@@ -27,6 +27,7 @@ import { _getAge, _formatDate } from '../../../Helper';
 import { _getSignupProgress } from '../../../Helper';
 import { Store } from '../../../Store';
 import { NomineeRadioGroup } from "../../Components/FormElement";
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 // add nominee data
 const ADD_NOMINEE = [
@@ -124,7 +125,7 @@ function NomineeDetail(props) {
     const [saveData, setSaveData] = useState(false);
     const [countryData, setCountryData] = useState([]);
     const [stateData, setStateData] = useState([]);
-    const [accountCreationStatus, setAccountCreationStatus] = useState(null);
+    const [accountCreationStatus, setAccountCreationStatus] = useState(86);
 
     useEffect(() => {
         if (optInNominee === 1) {
@@ -132,7 +133,9 @@ function NomineeDetail(props) {
                 setNomineeData([...NOMINEE_DATA]);
                 nomineeRef.current = [...NOMINEE_DATA];
             } else {
-                setNomineeData([...EMPTY_NOMINEE]);
+                let empty_nominee = [...EMPTY_NOMINEE];
+                empty_nominee[0].allocation = 100;
+                setNomineeData([...empty_nominee]);
                 // nomineeRef.current = [...EMPTY_NOMINEE]
             }
 
@@ -235,6 +238,8 @@ function NomineeDetail(props) {
                     let new_date = _formatDate(local_nominees[i]['dob']);
                     new_date = new Date(new_date);
                     let nominee_age = _getAge(new_date);
+                    const addressRegex = /^[a-zA-Z0-9\s,'\-./#()]{3,100}$/;
+                    const numberRegex = /^[0-9]{4}$/;
                     if (nominee_age <= 17) {
                         if ((local_nominees[i]['guardian_name'] == undefined) || (local_nominees[i]['guardian_name'] == null) || (local_nominees[i]['guardian_name'].length == 0)) {
 
@@ -262,6 +267,11 @@ function NomineeDetail(props) {
                                 index: i,
                                 guardianIdNumber: `Provide guardian's ID number`
                             }
+                        } else if (local_nominees[i]['guardian_id_proof_name'] == 'aadhaar' && !numberRegex.test(local_nominees[i]['guardian_id_proof_number'])) {
+                            nominee_errors = {
+                                index: i,
+                                guardianIdNumber: `Provide valid guardian's Aadhaar`
+                            }
                         } else if (local_nominees[i].guardian_contact_detail.phone_number == null || local_nominees[i].guardian_contact_detail.phone_number.length == 0) {
                             nominee_errors = {
                                 index: i,
@@ -286,6 +296,11 @@ function NomineeDetail(props) {
                             nominee_errors = {
                                 index: i,
                                 guardianAddress: `Provide your address`
+                            }
+                        } else if (!addressRegex.test(local_nominees[i].guardian_address.address_line1)) {
+                            nominee_errors = {
+                                index: i,
+                                guardianAddress: `Provide valid address`
                             }
                         } else if (local_nominees[i].guardian_address.state_id == null && local_nominees[i].guardian_address.country_id == 251) {
                             nominee_errors = {
@@ -325,6 +340,11 @@ function NomineeDetail(props) {
                                 index: i,
                                 nomineeIdNumber: `Provide nominee's ID number`
                             }
+                        } if (local_nominees[i]['identity_proof_name'] == 'aadhaar' && !numberRegex.test(local_nominees[i]['identity_proof_number'])) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeIdNumber: `Provide valid nominee's aadhaar`
+                            }
                         } else if (local_nominees[i].contact_detail.phone_number == null || local_nominees[i].contact_detail.phone_number.length == 0) {
                             nominee_errors = {
                                 index: i,
@@ -349,6 +369,11 @@ function NomineeDetail(props) {
                             nominee_errors = {
                                 index: i,
                                 nomineeAddress: `Provide your address`
+                            }
+                        } else if (!addressRegex.test(local_nominees[i].nominee_address.address_line1)) {
+                            nominee_errors = {
+                                index: i,
+                                guardianAddress: `Provide valid address`
                             }
                         } else if (local_nominees[i].nominee_address.state_id == null) {
                             nominee_errors = {
@@ -402,6 +427,9 @@ function NomineeDetail(props) {
         } else if (!isValidAllocation) {
             Toast.show({ type: 'failure', text1: 'Total allocation must be 100' });
             setApiLoading(false);
+        } else if (accountCreationStatus == null) {
+            Toast.show({ type: 'failure', text1: 'Please choose nominee visibility on account statement' });
+            setApiLoading(false);
         } else {
             _updateNominee();
         }
@@ -411,7 +439,11 @@ function NomineeDetail(props) {
     // handling nominee adding
     const _optInNominee = () => {
         let prev_data = [...nomineeData];
-        prev_data.push(EMPTY_NOMINEE);
+        let empty_nominee = EMPTY_NOMINEE;
+        if (nomineeData.length == 0) {
+            empty_nominee[0].allocation = 100;
+        }
+        prev_data.push(empty_nominee);
         setNomineeData(prev_data);
     }
 
@@ -513,8 +545,10 @@ function NomineeDetail(props) {
             console.log(api, 'response', JSON.stringify(response), JSON.stringify(params));
 
             if (response.status_code == 200) {
-                let update_signup_progress = await _getSignupProgress();
+                await _getSignupProgress();
                 if (isKycComplaint) {
+                    let refresh_token = Store.getState().Reducer.REFRESH_TOKEN;
+                    await EncryptedStorage.setItem('@INITIAL_INVESTMENT', refresh_token);
                     navigation.navigate('configurePin', {
                         flow: 'SIGNUP'
                     });

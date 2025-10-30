@@ -55,7 +55,7 @@ function AmountTextInput(props) {
         <View>
             {
                 props.label &&
-                <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, props.isV2 ? [Styles.marginLeft12, Styles.alignSelfFlexStart, Styles.paddingHorizontal4, { marginBottom: -CONSTANTS.Width8, backgroundColor: COLORS.WHITE, zIndex: 999 }] : [Styles.marginBottom8]]}>
+                <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, props.isV2 ? [Styles.marginLeft12, Styles.alignSelfFlexStart, Styles.paddingHorizontal4, { marginBottom: -CONSTANTS.Width8, backgroundColor: props.labelBGColor ? props.labelBGColor : COLORS.WHITE, zIndex: 999 }] : [Styles.marginBottom8]]}>
                     <Text style={[(props.type == 1) ? [Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14] : [Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24], Styles.colorBlack, props.isV2 && [Styles.fontSize12, Styles.lineHeight15]]}>
                         {props.label}
                     </Text>

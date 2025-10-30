@@ -35,6 +35,7 @@ export default function OrderStatusModal(props) {
     }
 
     async function _handleHome() {
+        await EncryptedStorage.removeItem('@INITIAL_INVESTMENT');
         let refresh_token = Store.getState().Reducer.REFRESH_TOKEN;
         await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
         await _getProfile();

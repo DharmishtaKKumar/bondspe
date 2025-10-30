@@ -21,8 +21,6 @@ function NomineeRadioGroup(props) {
 
     // initial set data
     useEffect(() => {
-
-        console.log("props.selectedItem", props.selectedItem, props.data)
         setType(props.type);
         setData(props.data);
     }, [props.data, props.type]);

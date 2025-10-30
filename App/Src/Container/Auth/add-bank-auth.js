@@ -23,6 +23,7 @@ import { Store } from '../../../Store';
 import { InfoModal } from '../../Components/Modal';
 import { _getSignupProgress } from '../../../Helper';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
+import { KYCStepProgressCard } from '../../Components/Cards';
 
 const YES_NO = [
     {
@@ -214,6 +215,11 @@ export default function AddBankAuth(props) {
                                 contentContainerStyle={[Styles.flexGrowOne]}
                                 showsVerticalScrollIndicator={false}>
 
+                                <View style={[Styles.paddingHorizontal16, Styles.marginBottom16]}>
+                                    <KYCStepProgressCard totalStep={isKycComplaint ? 3 : 4}
+                                        currentStep={2} />
+                                </View>
+
                                 <View style={[Styles.paddingHorizontal16]}>
                                     <CustomInputV2 id={'accNumber'}
                                         label={'Accont number*'}
@@ -284,7 +290,7 @@ export default function AddBankAuth(props) {
                                         onEndEditing={() => setFocusId('')}
                                         onSubmitEditing={() => { ifscCodeRef.current?.blur() }}
                                         onChangeText={value => {
-                                            setIfscCode(value);
+                                            setIfscCode(value?.toUpperCase());
                                         }} />
 
                                     <RadioGroup data={YES_NO}

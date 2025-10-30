@@ -37,7 +37,7 @@ export default function Webview(props) {
     // useState variables
     const [webUrl, setWebUrl] = useState(props.route.params?.url);
     const [type, setType] = useState(props.route.params?.type);
-    const [title, setTitle] = useState(props.route.params?.title ? props.route.params.title : 'Account setup');
+    const [title, setTitle] = useState(props.route.params?.title ? props.route.params.title : '');
     const [goalId, setGoalId] = useState(props.route.params?.goalId);
 
     const [failureMessage, setFailureMessage] = useState('');
@@ -96,6 +96,8 @@ export default function Webview(props) {
     };
 
     const _configurePIN = async () => {
+        let refresh_token = Store.getState().Reducer.REFRESH_TOKEN;
+        await EncryptedStorage.setItem('@INITIAL_INVESTMENT', refresh_token);
         await _getSignupProgress();
         navigation.replace('configurePin', {
             flow: 'SIGNUP'

@@ -155,7 +155,7 @@ function CustomCalender(props) {
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _onConfirm()}
                                 disabled={dateSelected.length == 0}
-                                style={[Styles.backgroundColorBlue, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.borderRadius8]}>
+                                style={[Styles.backgroundColorBlue, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.borderRadius8, dateSelected?.length == 0 && [Styles.opacity50]]}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
                                     Confirm
                                 </Text>

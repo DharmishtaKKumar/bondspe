@@ -103,6 +103,7 @@ export default function AuthPersonalDetails(props) {
     const [motherName, setMotherName] = useState('');
     const [motherNameError, setMotherNameError] = useState('');
     const [countryData, setCountryData] = useState([]);
+    const [overseasCountry, setOverseasCountry] = useState([]);
     const [countryId, setCountryId] = useState(251);
     const [countryError, setCountryError] = useState('');
     const [addressLine1, setAddressLine1] = useState('');
@@ -120,7 +121,7 @@ export default function AuthPersonalDetails(props) {
     const [pincode, setPincode] = useState('');
     const [pincodeError, setPincodeError] = useState('');
     const [differentCorrespondenceAddress, setDifferentCorrespondenceAddress] = useState(false);
-    const [isNRI, setIsNRI] = useState(true);
+    const [isNRI, setIsNRI] = useState(false);
     const [addressProofId, setAddressProofId] = useState(null);
     const [addressProofIdError, setAddressProofIdError] = useState('');
     const [proofNumber, setProofNumber] = useState('');
@@ -146,6 +147,12 @@ export default function AuthPersonalDetails(props) {
     const [corresCityError, setCorresCityError] = useState('');
     const [corresPinCode, setCorresPinCode] = useState('');
     const [corresPinCodeError, setCorresPinCodeError] = useState('');
+    const [otherCitizenCountry, setOtherCitizenCountry] = useState(null);
+    const [otherCitizenCountryError, setOtherCitizenCountryError] = useState('');
+    const [overseasStateError, setOverseasStateError] = useState('');
+    const [overseasState, setOverseasState] = useState('');
+    const [overseasCityError, setOverseasCityError] = useState('');
+    const [overseasCity, setOverseasCity] = useState('');
 
     useEffect(() => {
         _maxDate(18);
@@ -155,6 +162,10 @@ export default function AuthPersonalDetails(props) {
     useEffect(() => {
         setNamerError('');
     }, [name]);
+
+    useEffect(() => {
+        setOtherCitizenCountryError('');
+    }, [otherCitizenCountry]);
 
     useEffect(() => {
         setOccupationIdError('');
@@ -272,6 +283,15 @@ export default function AuthPersonalDetails(props) {
         }
     }, [corresStateId]);
 
+
+    useEffect(() => {
+        setOverseasCityError('');
+    }, [overseasCity]);
+
+    useEffect(() => {
+        setOverseasStateError('');
+    }, [overseasState])
+
     // get age
     function _getAge(dateString) {
         let today = new Date();
@@ -366,10 +386,10 @@ export default function AuthPersonalDetails(props) {
                 setCity(id.name);
                 setCityError('');
             } else if (type == 6) {
-                setAddressProofId(data);
+                setAddressProofId(id);
                 setAddressProofIdError('');
             } else if (type == 7) {
-                setCorresCountrId(data);
+                setCorresCountrId(id.id);
             } else if (type == 8) {
                 setCorresStateId(id.id);
                 setCorresStateName(id.name);
@@ -382,12 +402,15 @@ export default function AuthPersonalDetails(props) {
                 setTaxPayingCountryId(id.id);
             } else if (type == 11) {
                 setTaxProofId(id);
+            } else if (type == 12) {
+                setOtherCitizenCountry(id.id);
             }
         }
     }
 
     // fields validation
     const _validateFields = () => {
+        const addressRegex = /^[a-zA-Z0-9\s,'\-./#()]{3,100}$/;
         if (name.length == 0) {
             setNamerError('Please enter a name');
             nameRef.current.focus();
@@ -483,8 +506,18 @@ export default function AuthPersonalDetails(props) {
             address1Ref.current?.focus();
             return false;
         }
+        if (!addressRegex.test(addressLine1)) {
+            setAddressLine1Error('Please enter valid address');
+            address1Ref.current?.focus();
+            return false;
+        }
         if (addressLine2.length == 0) {
             setAddressLine2Error('Please enter your address');
+            address2Ref.current.focus();
+            return false;
+        }
+        if (!addressRegex.test(addressLine2)) {
+            setAddressLine2Error('Please enter valid address');
             address2Ref.current.focus();
             return false;
         }
@@ -511,9 +544,19 @@ export default function AuthPersonalDetails(props) {
                 corresAddressLine1Ref.current?.focus();
                 return false;
             }
+            if (!addressRegex.test(corresAddressLine1)) {
+                setCorresAddressLine1Error('Please enter valid address');
+                corresAddressLine1Ref.current?.focus();
+                return false;
+            }
             if (corresAddressLine2.length == 0) {
                 setCorresAddressLine2Error('Please enter your address');
                 corresAddressLine2Ref.current.focus();
+                return false;
+            }
+            if (!addressRegex.test(corresAddressLine2)) {
+                setCorresAddressLine2Error('Please enter valid address');
+                corresAddressLine2Ref.current?.focus();
                 return false;
             }
             if (corresStateId == null) {
@@ -530,6 +573,56 @@ export default function AuthPersonalDetails(props) {
                 return false;
             }
         }
+
+        if (otherCountryTaxPayer == 1) {
+            if (corresCountrId == null) {
+                setCorresCountryIdError('Please select Overseas country');
+                return false;
+            }
+            if (corresAddressLine1.length == 0) {
+                setCorresAddressLine1Error('Please enter address');
+                corresAddressLine1Ref.current?.focus();
+                return false;
+            }
+            if (!addressRegex.test(corresAddressLine1)) {
+                setCorresAddressLine1Error('Please enter valid address');
+                corresAddressLine1Ref.current?.focus();
+                return false;
+            }
+            if (corresAddressLine2.length == 0) {
+                setCorresAddressLine2Error('Please enter address');
+                corresAddressLine2Ref.current.focus();
+                return false;
+            }
+            if (!addressRegex.test(corresAddressLine2)) {
+                setCorresAddressLine2Error('Please enter valid address');
+                corresAddressLine2Ref.current?.focus();
+                return false;
+            }
+            if (overseasState?.length == 0) {
+                setOverseasStateError('Please select state');
+                return false;
+            }
+            if (!addressRegex.test(overseasState)) {
+                setOverseasStateError('Please enter valid address');
+                return false;
+            }
+            if (overseasCity?.length == 0) {
+                setOverseasCityError('Please select city');
+                return false;
+            }
+            if (!addressRegex.test(overseasCity)) {
+                setOverseasCityError('Please enter valid address');
+                return false;
+            }
+            if (corresPinCode.length == 0) {
+                setCorresPinCodeError('Please enter your pincode');
+                corresPinCodeRef.current?.focus();
+                return false;
+            }
+        }
+
+
         // if (addressProofId == null) {
         //     setAddressProofIdError('Please select your address proof');
         //     return false;
@@ -558,6 +651,8 @@ export default function AuthPersonalDetails(props) {
             await _getState();
 
             let signup_progress = await _getSignupProgress();
+            console.log('signup_progress |', JSON.stringify(signup_progress));
+
             let kyc_data = signup_progress?.data?.kyc_data;
 
             setIsKycComplaint(kyc_data?.is_kyc_compliant);
@@ -566,7 +661,12 @@ export default function AuthPersonalDetails(props) {
             if (kyc_data?.gender_id != null) setGender(kyc_data?.gender_id);
             if (kyc_data?.marital_status_id != null) setMartialStatus(kyc_data?.marital_status_id);
             if (kyc_data?.is_indian_citizen != null) setIndianCitizen(kyc_data?.is_indian_citizen == true ? 1 : 2);
-            if (kyc_data?.tax_payer_other_country != null) setOtherCountryTaxPayer(kyc_data?.tax_payer_other_country == true ? 1 : 2);
+            setIsNRI(kyc_data?.is_nri ? kyc_data?.is_nri : false);
+            if (kyc_data?.is_nri == true) {
+                setOtherCountryTaxPayer(1);
+            } else {
+                if (kyc_data?.is_indian_tax_payer != null) setOtherCountryTaxPayer(kyc_data?.is_indian_tax_payer == true ? 2 : 1);
+            }
             if (kyc_data?.tax_payer_other_country == true) {
                 setTaxProofId(kyc_data?.reference_proof_id ?? null);
                 setTaxRefNumber(kyc_data?.tax_reference_number ?? '');
@@ -582,11 +682,11 @@ export default function AuthPersonalDetails(props) {
                 setFatherName(kyc_data?.father_name ?? '');
                 setMotherName(kyc_data?.mother_name ?? '');
             }
-            setCountryId(kyc_data?.address?.permanent_address?.country_id);
+            setCountryId(kyc_data?.address?.permanent_address?.country_id ?? 251);
             setAddressLine1(kyc_data?.address?.permanent_address?.address_line1 ?? '');
             setAddressLine2(kyc_data?.address?.permanent_address?.address_line2 ?? '');
             setStateId(kyc_data?.address?.permanent_address?.state_id);
-            setStateName(kyc_data?.address?.permanent_address?.state_name ?? '');
+            setStateName(kyc_data?.address?.permanent_address?.state ?? '');
             setCityId(kyc_data?.address?.permanent_address?.city_id);
             setCity(kyc_data?.address?.permanent_address?.city ?? '');
             setPincode(kyc_data?.address?.permanent_address?.pincode ?? '');
@@ -596,7 +696,7 @@ export default function AuthPersonalDetails(props) {
                 setCorresAddressLine1(kyc_data?.address?.corresponding_address?.address_line1 ?? '');
                 setCorresAddressLine2(kyc_data?.address?.corresponding_address?.address_line2 ?? '');
                 setCorresStateId(kyc_data?.address?.corresponding_address?.state_id);
-                setCorresStateName(kyc_data?.address?.corresponding_address?.state_name ?? '');
+                setCorresStateName(kyc_data?.address?.corresponding_address?.state ?? '');
                 setCorresCityId(kyc_data?.address?.corresponding_address?.city_id);
                 setCorresCityName(kyc_data?.address?.corresponding_address?.city ?? '');
                 setCorresPinCode(kyc_data?.address?.corresponding_address?.pincode ?? '');
@@ -618,7 +718,6 @@ export default function AuthPersonalDetails(props) {
             let personal_data = {
                 dob: dateOfBirth,
                 gender_id: gender,
-                country_id: countryId,
                 is_indian_citizen: indianCitizen == 1 ? true : false,
                 annual_income: income,
                 occupation_id: occupationId,
@@ -629,6 +728,11 @@ export default function AuthPersonalDetails(props) {
                 tax_reference_number: (otherCountryTaxPayer == 2) ? null : taxRefNumber,
                 tax_country_id: (otherCountryTaxPayer == 2) ? null : taxPayingCountryId,
             };
+
+            if (isNRI == true && indianCitizen == 2) {
+                personal_data.country_id = otherCitizenCountry;
+            }
+
             if (isKycComplaint == false) {
                 personal_data.identity_proof_url = pan;
                 personal_data.signature_proof_url = signature;
@@ -648,15 +752,15 @@ export default function AuthPersonalDetails(props) {
             }
 
             let corresponding_address = {};
-            if (differentCorrespondenceAddress) {
+            if (differentCorrespondenceAddress || otherCountryTaxPayer == 1) {
                 corresponding_address.address_line1 = corresAddressLine1;
                 corresponding_address.address_line2 = corresAddressLine2;
                 corresponding_address.pincode = corresPinCode;
                 corresponding_address.country_id = corresCountrId;
-                corresponding_address.city = corresCityName;
-                corresponding_address.state_name = corresStateName;
-                corresponding_address.state_id = corresStateId;
-                corresponding_address.city_id = corresCityId;
+                corresponding_address.city = otherCountryTaxPayer == 1 ? overseasCity : corresCityName;
+                corresponding_address.state_name = otherCountryTaxPayer == 1 ? overseasState : corresStateName;
+                corresponding_address.state_id = otherCountryTaxPayer == 1 ? null : corresStateId;
+                corresponding_address.city_id = otherCountryTaxPayer == 1 ? null : corresCityId;
             };
 
             let params = {
@@ -664,7 +768,7 @@ export default function AuthPersonalDetails(props) {
                 address: {
                     permanent_address: permanent_address,
                     corresponding_address: corresponding_address,
-                    is_same_corresponding_address: !differentCorrespondenceAddress
+                    is_same_corresponding_address: otherCountryTaxPayer == 1 ? false : !differentCorrespondenceAddress
                 }
             };
 
@@ -708,7 +812,8 @@ export default function AuthPersonalDetails(props) {
 
             if (response.status_code == 200) {
                 await Store.dispatch({ type: 'UPDATE_COUNTRY_DATA', payload: response.data.countries_for_address });
-                setCountryData(response.data.countries_for_address);
+                setCountryData(response.data.countries_for_address ?? []);
+                setOverseasCountry(response.data.countries ?? []);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -850,21 +955,43 @@ export default function AuthPersonalDetails(props) {
                                         Nationality, Tax & Source
                                     </Text>
 
-                                    <RadioGroup data={YES_NO}
-                                        type={3}
-                                        wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
-                                        label={"Are you an Indian citizen?*"}
-                                        addMargin={true}
-                                        selectedItem={indianCitizen}
-                                        onSelectItem={_handleSelectItem} />
+                                    {
+                                        (isNRI == false) && (
+                                            <RadioGroup data={YES_NO}
+                                                type={3}
+                                                wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
+                                                label={"Are you an Indian citizen?*"}
+                                                addMargin={true}
+                                                selectedItem={indianCitizen}
+                                                onSelectItem={_handleSelectItem} />
+                                        )
+                                    }
 
-                                    <RadioGroup data={YES_NO}
-                                        type={4}
-                                        wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
-                                        label={"Are you a tax-paying resident in any other country?*"}
-                                        addMargin={true}
-                                        selectedItem={otherCountryTaxPayer}
-                                        onSelectItem={_handleSelectItem} />
+                                    {
+                                        (indianCitizen == 2 && isNRI) && (
+                                            <Dropdown label={'Country of citizenship*'}
+                                                isV2={true}
+                                                type={'country'}
+                                                data={countryData}
+                                                selectedId={otherCitizenCountry}
+                                                placeholder={'Select'}
+                                                error={otherCitizenCountryError}
+                                                onSelect={(data, status) => _handleDropdown(data, status, 12)} />
+                                        )
+                                    }
+
+                                    {
+                                        (isNRI == false) && (
+                                            <RadioGroup data={YES_NO}
+                                                type={4}
+                                                wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
+                                                label={"Are you a tax-paying resident in any other country?*"}
+                                                addMargin={true}
+                                                selectedItem={otherCountryTaxPayer}
+                                                onSelectItem={_handleSelectItem} />
+                                        )
+                                    }
+
                                     {
                                         (otherCountryTaxPayer == 1) && (
                                             <View>
@@ -1151,7 +1278,7 @@ export default function AuthPersonalDetails(props) {
                                         // editable={isKycComplaint == true ? true : false}
                                         // addressOpacity={isKycComplaint == true ? false : true}
                                         inputRef={pincodeRef}
-                                        keyboardType={'numeric'}
+                                        keyboardType={isNRI ? 'default' : 'numeric'}
                                         placeholderTextColor={COLORS.LIGHT_GREY}
                                         onFocus={() => setFocusId('pincode')}
                                         onEndEditing={() => setFocusId('')}
@@ -1163,27 +1290,33 @@ export default function AuthPersonalDetails(props) {
                                         onChangeText={value => {
                                             setPincode(value);
                                         }} />
-
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={() => setDifferentCorrespondenceAddress(!differentCorrespondenceAddress)}
-                                        style={[Styles.rowCenter, Styles.marginBottom24]}>
-                                        <View style={[Styles.width24, Styles.marginRight8]}>
-                                            <Icon name={differentCorrespondenceAddress == true ? 'box-check' : 'box-uncheck'}
-                                                size={CONSTANTS.Width24}
-                                                color={COLORS.BLUE} />
-                                        </View>
-                                        <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, { color: '#212121CC' }]}>
-                                            Have different correspondence addres
-                                        </Text>
-                                    </TouchableOpacity>
+                                    {
+                                        (otherCountryTaxPayer == 1) ?
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.colorBlack, Styles.marginBottom16]}>
+                                                Overseas address
+                                            </Text>
+                                            :
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={() => setDifferentCorrespondenceAddress(!differentCorrespondenceAddress)}
+                                                style={[Styles.rowCenter, Styles.marginBottom24]}>
+                                                <View style={[Styles.width24, Styles.marginRight8]}>
+                                                    <Icon name={differentCorrespondenceAddress == true ? 'box-check' : 'box-uncheck'}
+                                                        size={CONSTANTS.Width24}
+                                                        color={COLORS.BLUE} />
+                                                </View>
+                                                <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, { color: '#212121CC' }]}>
+                                                    Have different correspondence addres
+                                                </Text>
+                                            </TouchableOpacity>
+                                    }
 
                                     {
-                                        (differentCorrespondenceAddress) && (
+                                        (differentCorrespondenceAddress || otherCountryTaxPayer == 1) && (
                                             <View style={[Styles.paddingBottom20]}>
                                                 <Dropdown label={'Country*'}
                                                     isV2={true}
                                                     type={'country'}
-                                                    data={countryData}
+                                                    data={otherCountryTaxPayer == 1 ? overseasCountry : countryData}
                                                     selectedId={corresCountrId}
                                                     placeholder={'Select'}
                                                     error={corresCountryIdError}
@@ -1226,35 +1359,76 @@ export default function AuthPersonalDetails(props) {
                                                     onChangeText={value => {
                                                         setCorresAddressLine2(value);
                                                     }} />
+                                                {
+                                                    (otherCountryTaxPayer == 1) ?
+                                                        <View>
+                                                            <CustomInputV2 id={'Overseas_state'}
+                                                                label={'State*'}
+                                                                placeholder={'state'}
+                                                                value={overseasState}
+                                                                autoCapitalize='words'
+                                                                focusId={focusId}
+                                                                //inputRef={corresAddressLine2Ref}
+                                                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                                                onFocus={() => setFocusId('Overseas_state')}
+                                                                onEndEditing={() => setFocusId('')}
+                                                                //onSubmitEditing={() => corresAddressLine2Ref?.current?.blur()}
+                                                                returnKeyType={'next'}
+                                                                autoCompleteType={'off'}
+                                                                error={overseasStateError}
+                                                                maxLength={null}
+                                                                onChangeText={value => {
+                                                                    setOverseasState(value);
+                                                                }} />
+                                                            <CustomInputV2 id={'Overseas_city'}
+                                                                label={'City*'}
+                                                                placeholder={'city'}
+                                                                value={overseasCity}
+                                                                autoCapitalize='words'
+                                                                focusId={focusId}
+                                                                //inputRef={corresAddressLine2Ref}
+                                                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                                                onFocus={() => setFocusId('Overseas_city')}
+                                                                onEndEditing={() => setFocusId('')}
+                                                                //onSubmitEditing={() => corresAddressLine2Ref?.current?.blur()}
+                                                                returnKeyType={'next'}
+                                                                autoCompleteType={'off'}
+                                                                error={overseasCityError}
+                                                                maxLength={null}
+                                                                onChangeText={value => {
+                                                                    setOverseasCity(value);
+                                                                }} />
+                                                        </View>
+                                                        :
+                                                        <View style={[Styles.rowCenter]}>
+                                                            <View style={[Styles.flexOne, Styles.marginRight8]}>
+                                                                <Dropdown label={'State*'}
+                                                                    isV2={true}
+                                                                    type={'search-state'}
+                                                                    data={corresStateData}
+                                                                    placeholder={'Select'}
+                                                                    selectedId={corresStateId}
+                                                                    searchInput={true}
+                                                                    selectedName={corresStateName}
+                                                                    error={corresStateError}
+                                                                    onSelect={(id, status) => _handleDropdown(id, status, 8)} />
+                                                            </View>
 
-                                                <View style={[Styles.rowCenter]}>
-                                                    <View style={[Styles.flexOne, Styles.marginRight8]}>
-                                                        <Dropdown label={'State*'}
-                                                            isV2={true}
-                                                            type={'search-state'}
-                                                            data={corresStateData}
-                                                            placeholder={'Select'}
-                                                            selectedId={corresStateId}
-                                                            searchInput={true}
-                                                            selectedName={corresStateName}
-                                                            error={corresStateError}
-                                                            onSelect={(id, status) => _handleDropdown(id, status, 8)} />
-                                                    </View>
-
-                                                    <View style={[Styles.flexOne]}>
-                                                        <Dropdown label={'City*'}
-                                                            isV2={true}
-                                                            type={'search-city'}
-                                                            data={corresCityData}
-                                                            placeholder={'Select'}
-                                                            selectedId={corresCityId}
-                                                            searchInput={true}
-                                                            selectedName={corresCityName}
-                                                            disbleClr={true}
-                                                            error={corresCityError}
-                                                            onSelect={(id, status) => _handleDropdown(id, status, 9)} />
-                                                    </View>
-                                                </View>
+                                                            <View style={[Styles.flexOne]}>
+                                                                <Dropdown label={'City*'}
+                                                                    isV2={true}
+                                                                    type={'search-city'}
+                                                                    data={corresCityData}
+                                                                    placeholder={'Select'}
+                                                                    selectedId={corresCityId}
+                                                                    searchInput={true}
+                                                                    selectedName={corresCityName}
+                                                                    disbleClr={true}
+                                                                    error={corresCityError}
+                                                                    onSelect={(id, status) => _handleDropdown(id, status, 9)} />
+                                                            </View>
+                                                        </View>
+                                                }
 
                                                 <CustomInputV2 id={'corres_pincode'}
                                                     label={'Pincode*'}
@@ -1262,7 +1436,7 @@ export default function AuthPersonalDetails(props) {
                                                     value={corresPinCode}
                                                     focusId={focusId}
                                                     inputRef={corresPinCodeRef}
-                                                    keyboardType={'numeric'}
+                                                    keyboardType={isNRI ? 'default' : 'numeric'}
                                                     placeholderTextColor={COLORS.LIGHT_GREY}
                                                     onFocus={() => setFocusId('corres_pincode')}
                                                     onEndEditing={() => setFocusId('')}

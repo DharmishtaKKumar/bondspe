@@ -7,7 +7,7 @@
 */
 
 import React, { useState, useRef, Fragment, useEffect, memo } from 'react';
-import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform, Image, FlatList, ActivityIndicator } from 'react-native';
+import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform, Image, FlatList, ActivityIndicator, Modal, TouchableWithoutFeedback, TextInput } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
@@ -18,39 +18,28 @@ import { Service } from '../../../Service';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
+import { EmptyScreen } from '../../Components/EmptyScreen';
 
 const OPTIONS = [
     {
-        id: 3,
-        image: require('../../../Assets/images/equity.png'),
-        name: 'Equity',
-        avg_returns: 8,
-        fund_chart_data: [{ x: -2, y: 15 }, { x: -1, y: 10 }, { x: 0, y: 12 }, { x: 5, y: 8 }, { x: 6, y: 12 }, { x: 7, y: 14 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 18 }],
-        benchmark_chart_data: [{ x: -2, y: 6 }, { x: -1, y: 8 }, { x: 0, y: 8 }, { x: 5, y: 8 }, { x: 6, y: 10 }, { x: 7, y: 10 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 15 }]
-    },
-     {
-        id: 2,
-        image: require('../../../Assets/images/debt.png'),
-        name: 'Debt',
-        avg_returns: 5,
-        fund_chart_data: [{ x: -2, y: 15 }, { x: -1, y: 10 }, { x: 0, y: 12 }, { x: 5, y: 8 }, { x: 6, y: 12 }, { x: 7, y: 14 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 18 }],
-        benchmark_chart_data: [{ x: -2, y: 6 }, { x: -1, y: 8 }, { x: 0, y: 8 }, { x: 5, y: 8 }, { x: 6, y: 10 }, { x: 7, y: 10 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 15 }]
-    },
-    {
-        id: 4,
-        image: require('../../../Assets/images/bonds.png'),
-        name: 'Hybrid',
-        avg_returns: 8,
-        fund_chart_data: [{ x: -2, y: 15 }, { x: -1, y: 10 }, { x: 0, y: 12 }, { x: 5, y: 8 }, { x: 6, y: 12 }, { x: 7, y: 14 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 18 }],
-        benchmark_chart_data: [{ x: -2, y: 6 }, { x: -1, y: 8 }, { x: 0, y: 8 }, { x: 5, y: 8 }, { x: 6, y: 10 }, { x: 7, y: 10 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 15 }]
+        id: null,
+        name: 'All',
     },
     {
         id: 1,
-        image: require('../../../Assets/images/gold-silver.png'),
-        name: 'Other',
-        avg_returns: 8,
-        fund_chart_data: [{ x: -2, y: 15 }, { x: -1, y: 10 }, { x: 0, y: 12 }, { x: 5, y: 8 }, { x: 6, y: 12 }, { x: 7, y: 14 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 18 }],
-        benchmark_chart_data: [{ x: -2, y: 6 }, { x: -1, y: 8 }, { x: 0, y: 8 }, { x: 5, y: 8 }, { x: 6, y: 10 }, { x: 7, y: 10 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 15 }]
+        name: 'Gold/Silver',
+    },
+    {
+        id: 2,
+        name: 'Debt',
+    },
+    {
+        id: 3,
+        name: 'Explore',
+    },
+    {
+        id: 4,
+        name: 'Explore',
     },
 ];
 
@@ -60,21 +49,56 @@ export default function InitialInvestOptions(props) {
     const navigation = useNavigation();
 
     // useState variables
+    const [searchEnabled, setSearchEnabled] = useState(false);
     const [selectedCategory, setSelectedCategory] = useState(null);
     const [apiLoading, setApiLoading] = useState(true);
     const [funds, setFunds] = useState([]);
-    const [scheme, setScheme] = useState([]);
+    const [showWhyModal, setShowWhyModal] = useState(false);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [searchResult, setSearchResult] = useState([]);
+    const [endReached, setEndReached] = useState(false);
+    const [pageNum, setPageNum] = useState(0);
+    const [pageLoading, setPageLoading] = useState(false);
+
+    useEffect(() => {
+        _getExploreFundList(null);
+    }, []);
+
+    useEffect(() => {
+        if (searchEnabled) {
+            _handleSearch();
+        }
+    }, [searchQuery, searchEnabled, pageNum]);
+
+    // handling back button
+    const _handleback = () => {
+        if (searchEnabled) {
+            setSearchEnabled(false);
+        } else {
+            navigation.goBack();
+        }
+    }
 
     // handling invest now
     const _handleInvestNow = (id, name) => {
         setSelectedCategory(id);
         setFunds([]);
-        _getExploreFundList(name);
+        _getExploreFundList(id == null ? id : name);
     }
 
-    const _handleInvest = (item) =>{
+    // toggling search
+    const _toggleSearch = (status) => {
+        setSearchEnabled(status);
+    }
+
+    // toggling why modal
+    const _toggleWhyModal = (status) => {
+        setShowWhyModal(status);
+    }
+
+    const _handleInvest = (item) => {
         // navigation.navigate("startInvestment", {fundData: item});
-         navigation.navigate('investmentSummaryAuth', {
+        navigation.navigate('investmentSummaryAuth', {
             mf_id: item.mf_id,
             type: 'MF',
             is_invest_more: false,
@@ -92,16 +116,15 @@ export default function InitialInvestOptions(props) {
             page_num: 1,
             page_size: 10,
             scheme_name: '',
-            amc_code: null,  
+            amc_code: null,
             sort: 1,        // 1=> AUM , 2=> sort by returns
-            scheme_category: [name],     // Array of category ["Debt", "Hybrid"]
+            scheme_category: name == null ? null : [name],     // Array of category ["Debt", "Hybrid"]
         };
 
 
         try {
             let response = await Service(is_get, api, params);
-
-            //console.log('response', params, JSON.stringify(response));
+            console.log(api, 'response', params, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 setFunds(response?.data?.funds ?? [])
@@ -114,6 +137,46 @@ export default function InitialInvestOptions(props) {
         }
     }
 
+    // API - Search funds
+    async function _handleSearch() {
+        console.log('entered');
+
+        let is_get = false;
+        let api = 'scheme/list';
+        let auth_token = null;
+        let params = {
+            page_num: 1,
+            page_size: 100,
+            scheme_name: searchQuery
+        };
+
+        try {
+            setApiLoading(true);
+            let response = await Service(is_get, api, params, auth_token);
+            console.log(api, 'response |', JSON.stringify(response), params);
+
+            if (response.status_code == 200) {
+                if ((pageNum > 1) && (searchResult.length > 0)) {
+                    setSearchResult(searchResult.concat(response.data.funds));
+                } else {
+                    setSearchResult([...response.data.funds]);
+                };
+
+                setApiLoading(false);
+                setPageLoading(false);
+            } else if (response.status_code == 400) {
+                setEndReached(true);
+                if (pageNum == 1) {
+                    setSearchResult([]);
+                };
+            }
+            setApiLoading(false);
+            setPageLoading(false);
+        } catch (error) {
+            console.log(api, 'catch error |', error)
+        }
+    }
+
     return (
         <SafeAreaView style={[Styles.flexOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
             edges={CONSTANTS.edges}>
@@ -123,86 +186,52 @@ export default function InitialInvestOptions(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+                <View style={[Styles.flexOne]}>
 
-                {
-                    (selectedCategory == null) ? (
-                        <View style={[Styles.flexOne, Styles.marginTop24, Styles.paddingHorizontal16]}>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorOrngoonGreen]}>
-                                Start your first investment
-                            </Text>
-                            <View style={[Styles.marginTop2]}>
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, { color: '#151515' }]}>
-                                    Pick an option that suits your goals. See how each performs compared to its benchmark.
+                    <CustomHeader type={1}
+                        isV2={true}
+                        onBack={_handleback}
+                        label={searchEnabled ? 'Explore Mutual Funds' : ''} />
+
+                    {
+                        (!searchEnabled) && (
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _toggleWhyModal(true)}
+                                style={[Styles.position, { top: CONSTANTS.Width24, right: CONSTANTS.Width16 }]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlue]}>
+                                    Why Mandatory invest?
                                 </Text>
-                            </View>
+                            </TouchableOpacity>
+                        )
+                    }
 
-                            <View style={[Styles.flexOne, Styles.row, Styles.flexWrap, Styles.marginTop16]}>
-                                {
-                                    OPTIONS.map((item, index) => {
-                                        return (
-                                            <View key={index}
-                                                style={[Styles.padding12, Styles.borderRadius16, Styles.marginBottom16, Styles.Width138, { backgroundColor: '#E5E5FE66' }, (index % 2 === 0) && [Styles.marginRight16]]}>
-                                                <Image source={item.image}
-                                                    resizeMode={'cover'}
-                                                    style={[Styles.heightWidth56, Styles.alignSelfCenter]} />
+                    {
+                        (!searchEnabled) ? (
 
-                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorOrngoonGreen, Styles.textAlignCenter]}>
-                                                    {item.name}
-                                                </Text>
-                                                <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight20, Styles.colorDarkGreen, Styles.textAlignCenter]}>
-                                                    Avg. Returns {item.avg_returns}%
-                                                </Text>
 
-                                                <Chart style={{ height: CONSTANTS.Width57, width: CONSTANTS.Width132 }}
-                                                    data={item.fund_chart_data}
-                                                    xDomain={{ min: 0, max: 10 }}
-                                                    yDomain={{ min: 0, max: 20 }}>
-                                                    <Area theme={{ gradient: { from: { color: '#1C359F5C' }, to: { color: '#1C359F5C', opacity: 0.01 } } }} />
-                                                    <Line theme={{ stroke: { color: '#1C359F', width: 1 } }} />
-                                                    <Line data={item.benchmark_chart_data} theme={{ stroke: { color: '#E1E3E8', width: 1 } }} />
-                                                </Chart>
-
-                                                <View style={[Styles.marginTop4, Styles.marginBottom12, Styles.rowCenter, Styles.spaceBetween]}>
-                                                    <View style={[Styles.rowCenter]}>
-                                                        <View style={[Styles.height6, Styles.width6, Styles.borderRadius10, Styles.backgroundColorBlue, Styles.marginRight4]} />
-                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorLightBlack]}>
-                                                            Fund
-                                                        </Text>
-                                                    </View>
-                                                    <View style={[Styles.rowCenter]}>
-                                                        <View style={[Styles.height6, Styles.width6, Styles.borderRadius10, { backgroundColor: '#E1E3E8' }, Styles.marginRight4]} />
-                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorLightBlack]}>
-                                                            Benchmark
-                                                        </Text>
-                                                    </View>
-                                                </View>
-
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    onPress={() => _handleInvestNow(item.id, item.name)}
-                                                    style={[Styles.fullWidth, Styles.height32, Styles.backgroundColorBlue, Styles.borderRadius10, Styles.center]}>
-                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
-                                                        Invest Now
-                                                    </Text>
-                                                </TouchableOpacity>
-                                            </View>
-                                        )
-                                    })
-                                }
-                            </View>
-
-                        </View>
-                    ) : (
-                        <View style={[Styles.flexOne]}>
-
-                            <CustomHeader type={1}
-                                isV2={true}
-                                onBack={() => setSelectedCategory(null)}
-                                label={"Select Fund"} />
-
+                            // ---------------------------- TOP PICKS UI ----------------------------
                             <View style={[Styles.flexOne, Styles.paddingHorizontal16]}>
 
+                                <View style={[Styles.rowCenter, Styles.justifyCenter, Styles.marginBottom6]}>
+                                    <Image source={require('../../../Assets/images/feather-right.png')}
+                                        resizeMode={'contain'}
+                                        style={[{ width: CONSTANTS.Width8, height: CONSTANTS.Width14 }, Styles.transForm180, Styles.marginRight8]} />
+
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorOrngoonGreen]}>
+                                        Top picks for you
+                                    </Text>
+
+                                    <Image source={require('../../../Assets/images/feather-right.png')}
+                                        resizeMode={'contain'}
+                                        style={[{ width: CONSTANTS.Width8, height: CONSTANTS.Width14 }, Styles.marginLeft6]} />
+                                </View>
+
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.textAlignCenter, { color: '#151515' }]}>
+                                    200K + users invested in our top picks and earning high returens
+                                </Text>
+
                                 {/* categories */}
-                                <View style={[Styles.row]}>
+                                <View style={[Styles.row, Styles.marginTop24, Styles.marginBottom8]}>
                                     <ScrollView bounces={false}
                                         overScrollMode={'never'}
                                         horizontal={true}
@@ -229,10 +258,10 @@ export default function InitialInvestOptions(props) {
                                 {/* funds list */}
                                 {
                                     (apiLoading) ?
-                                        <View style= {[Styles.flexOne, Styles.center]}>
-                                            <ActivityIndicator color= {COLORS.PRIMARY_COLOR} size={'small'}/>
+                                        <View style={[Styles.flexOne, Styles.center]}>
+                                            <ActivityIndicator color={COLORS.PRIMARY_COLOR} size={'small'} />
                                         </View>
-                                    :
+                                        :
                                         <View style={[Styles.flexOne]}>
                                             <FlatList data={funds}
                                                 bounces={false}
@@ -240,61 +269,286 @@ export default function InitialInvestOptions(props) {
                                                 horizontal={false}
                                                 overScrollMode={'never'}
                                                 keyExtractor={(item, i) => `key-${i}`}
-                                                contentContainerStyle={[Styles.marginTop24]}
+                                                contentContainerStyle={[Styles.paddingTop16]}
                                                 renderItem={({ item, index }) => {
                                                     return (
                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                            onPress={()=> _handleInvest(item)}
-                                                            style={[Styles.flexOne, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, Styles.marginBottom16, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween, { borderColor: COLORS.SKY_BLUE }]}>
-                                                            <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.flexOne]}>
-                                                                <Image source={{uri: item.image}}
-                                                                    resizeMode={'cover'}
-                                                                    style={[Styles.heightWidth32]} />
-                                                                <View style={[Styles.marginLeft8, Styles.flexOne]}>
-                                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.flexOne, { color: '#151515' }]}>
-                                                                        {item.scheme_name}
-                                                                    </Text>
+                                                            onPress={() => _handleInvest(item)}
+                                                            style={[Styles.flexOne, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, Styles.marginBottom16, { borderColor: '#BFD8FE', backgroundColor: '#EFF5FF' }]}>
+                                                            <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
+                                                                <View style={[Styles.flexOne, Styles.rowCenter, Styles.paddingBottom8, Styles.borderBottomWidth1, { borderBottomColor: '#BFD8FE' }]}>
+                                                                    <Image source={{ uri: item.image }}
+                                                                        resizeMode={'cover'}
+                                                                        style={[Styles.heightWidth32]} />
 
-                                                                    <View style={[Styles.rowCenter, Styles.marginTop8]}>
-                                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
-                                                                            {item.asset_category}
+                                                                    <View style={[Styles.flexOne, Styles.marginLeft8]}>
+                                                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.flexOne]}
+                                                                            numberOfLines={1}
+                                                                            ellipsizeMode={'tail'}>
+                                                                            {item.scheme_name}
                                                                         </Text>
-                                                                        <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.borderRadius10, Styles.backgroundColorLiteLightGrey]} />
-                                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
-                                                                            {item.option_name}
-                                                                        </Text>
-                                                                        <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.borderRadius10, {backgroundColor: (item.risk == 'Risk High') ? 'rgba(207, 68, 68, 1)' : 'rgba(55, 214, 96, 1)'}]} />
-                                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, (item.risk == 'Risk High') ? {color: 'rgba(207, 68, 68, 1)'} : Styles.colorDarkGreen]}>
-                                                                            {item.risk}
-                                                                        </Text>
+
+                                                                        <View style={[Styles.rowCenter]}>
+                                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                                                Commodities
+                                                                            </Text>
+                                                                            <View style={[Styles.height2, Styles.borderRadius10, Styles.marginHorizontal4, { width: CONSTANTS.Width2, backgroundColor: '#93B5E9' }]} />
+                                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                                                {item.asset_category}
+                                                                            </Text>
+                                                                        </View>
                                                                     </View>
-                                                                </View>
-                                                            </View>
 
-                                                            <View>
-                                                                <View style={[Styles.rowCenter, Styles.marginBottom8]}>
-                                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkGreen]}>
-                                                                        {item?.returns?.returns_percentage_text ?? ''}
-                                                                    </Text>
-                                                                    <Icon name={'right-arrow'}
+                                                                    <Icon name={'chevron-down'}
                                                                         size={CONSTANTS.Width16}
-                                                                        color={COLORS.DARK_GREEN}
+                                                                        color={COLORS.BLUE}
                                                                         style={Styles.transForm270} />
                                                                 </View>
-                                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, { color: '#666666' }]}>
-                                                                {item?.returns?.tenure_text ?? ''}
-                                                                </Text>
                                                             </View>
+
+                                                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop12]}>
+                                                                <View>
+                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
+                                                                        Last {item?.returns?.tenure_text ?? ''}
+                                                                    </Text>
+                                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                                        {item?.returns?.returns_percentage_text ?? ''}
+                                                                    </Text>
+                                                                </View>
+
+                                                                <View>
+                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
+                                                                        Min invest
+                                                                    </Text>
+                                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                                        ₹1000
+                                                                    </Text>
+                                                                </View>
+
+                                                                <View>
+                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
+                                                                        Fund size
+                                                                    </Text>
+                                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                                        {item?.fund_size ?? ''}
+                                                                    </Text>
+                                                                </View>
+                                                            </View>
+                                                        </TouchableOpacity>
+                                                    )
+                                                }}
+                                                ListEmptyComponent={() => {
+                                                    return (
+                                                        <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
+                                                            <EmptyScreen image={require("../../../Assets/images/empty_screen.png")}
+                                                                title={'No result found'}
+                                                                message='There is nothing to show right now' />
+                                                        </View>
+                                                    )
+                                                }}
+                                                ListFooterComponent={() => {
+                                                    return (
+                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                            onPress={() => _toggleSearch(true)}
+                                                            style={[Styles.backgroundColorLightViolet, Styles.padding12, Styles.borderRadius16, Styles.rowCenter, Styles.marginVertical16]}>
+                                                            <View style={[Styles.flexOne]}>
+                                                                <Text style={[Styles.poppinsRegular, Styles.fontSize10, { color: '#151515' }, Styles.flexOne]}>
+                                                                    Explore our full range of funds and find more expert-backed investment opportunities.
+                                                                </Text>
+
+                                                                <View style={[Styles.marginTop8, Styles.paddingHorizontal8, Styles.paddingVertical4, Styles.borderRadius16, Styles.backgroundColorBlue, Styles.alignSelfFlexStart]}>
+                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.colorWhite]}>
+                                                                        Explore More Funds
+                                                                    </Text>
+                                                                </View>
+                                                            </View>
+
+                                                            <Image source={require('../../../Assets/images/search.png')}
+                                                                resizeMode={'cover'}
+                                                                style={[Styles.heightWidth40]} />
                                                         </TouchableOpacity>
                                                     )
                                                 }} />
                                         </View>
                                 }
                             </View>
-                        </View>
-                    )
-                }
+                        ) : (
+
+
+                            // ---------------------------- SEARCH UI ----------------------------
+                            <View style={[Styles.flexOne]}>
+
+                                {/* search input */}
+                                <View style={[Styles.marginHorizontal16, Styles.height48, Styles.marginBottom16, Styles.paddingHorizontal16, Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.borderWidth1, Styles.borderColorLiteLightGrey]}>
+
+                                    {/* search icon */}
+                                    <Icon name={'search-normal'}
+                                        size={CONSTANTS.Width24}
+                                        color={COLORS.LITE_GREY} />
+
+                                    <TextInput value={searchQuery}
+                                        allowFontScaling={false}
+                                        placeholder={'Search with fund name'}
+                                        selectionColor={COLORS.LAVENDER_GREY}
+                                        placeholderTextColor={COLORS.LAVENDER_GREY}
+                                        cursorColor={COLORS.PRIMARY_COLOR}
+                                        style={[Styles.height48, Styles.poppinsRegular, Styles.fontSize14, Styles.flexOne, Styles.paddingLeft16, Styles.colorBlack, { textAlign: 'justify' }]}
+                                        onChangeText={(query) => setSearchQuery(query)} />
+
+                                    {
+                                        (searchQuery != null && searchQuery.length != 0) &&
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            hitSlop={{ bottom: 10, left: 10, right: 10, top: 10 }}
+                                            onPress={() => {
+                                                setSearchQuery('');
+                                            }}>
+                                            <Icon name={'close'}
+                                                size={CONSTANTS.Width24}
+                                                color={COLORS.BLACK}
+                                                style={[Styles.marginLeft8]} />
+                                        </TouchableOpacity>
+                                    }
+                                </View>
+
+                                {
+                                    (apiLoading) ? (
+                                        <View style={[Styles.flexOne, Styles.center]}>
+                                            <ActivityIndicator color={COLORS.PRIMARY_COLOR} size={'small'} />
+                                        </View>
+                                    ) : (
+                                        <View style={[Styles.flexOne, Styles.paddingHorizontal16]}>
+                                            <FlatList data={searchResult}
+                                                bounces={false}
+                                                showsVerticalScrollIndicator={false}
+                                                horizontal={false}
+                                                overScrollMode={'never'}
+                                                keyExtractor={(item, i) => `key-${i}`}
+                                                contentContainerStyle={[Styles.paddingTop16]}
+                                                renderItem={({ item, index }) => {
+                                                    return (
+                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                            onPress={() => _handleInvest(item)}
+                                                            style={[Styles.flexOne, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, Styles.marginBottom16, { borderColor: '#BFD8FE', backgroundColor: '#EFF5FF' }]}>
+                                                            <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
+                                                                <View style={[Styles.flexOne, Styles.rowCenter, Styles.paddingBottom8, Styles.borderBottomWidth1, { borderBottomColor: '#BFD8FE' }]}>
+                                                                    <Image source={{ uri: item.image }}
+                                                                        resizeMode={'cover'}
+                                                                        style={[Styles.heightWidth32]} />
+
+                                                                    <View style={[Styles.flexOne, Styles.marginLeft8]}>
+                                                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.flexOne]}
+                                                                            numberOfLines={1}
+                                                                            ellipsizeMode={'tail'}>
+                                                                            {item.scheme_name}
+                                                                        </Text>
+
+                                                                        <View style={[Styles.rowCenter]}>
+                                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                                                Commodities
+                                                                            </Text>
+                                                                            <View style={[Styles.height2, Styles.borderRadius10, Styles.marginHorizontal4, { width: CONSTANTS.Width2, backgroundColor: '#93B5E9' }]} />
+                                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                                                {item.asset_category}
+                                                                            </Text>
+                                                                        </View>
+                                                                    </View>
+
+                                                                    <Icon name={'chevron-down'}
+                                                                        size={CONSTANTS.Width16}
+                                                                        color={COLORS.BLUE}
+                                                                        style={Styles.transForm270} />
+                                                                </View>
+                                                            </View>
+
+                                                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop12]}>
+                                                                <View>
+                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
+                                                                        Last {item?.returns?.tenure_text ?? ''}
+                                                                    </Text>
+                                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                                        {item?.returns?.returns_percentage_text ?? ''}
+                                                                    </Text>
+                                                                </View>
+
+                                                                <View>
+                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
+                                                                        Min invest
+                                                                    </Text>
+                                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                                        ₹1000
+                                                                    </Text>
+                                                                </View>
+
+                                                                <View>
+                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
+                                                                        Fund size
+                                                                    </Text>
+                                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                                        {item?.fund_size ?? ''}
+                                                                    </Text>
+                                                                </View>
+                                                            </View>
+                                                        </TouchableOpacity>
+                                                    )
+                                                }}
+                                                ListEmptyComponent={() => {
+                                                    return (
+                                                        <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
+                                                            <EmptyScreen
+                                                                image={require("../../../Assets/images/empty_screen.png")}
+                                                                title={(searchQuery.length > 0) && (searchResult.length === 0) ? 'No result found' : 'Nothing in here'}
+                                                                message='There is nothing to show right now' />
+                                                        </View>
+                                                    )
+                                                }} />
+                                        </View>
+                                    )
+                                }
+                            </View>
+                        )
+                    }
+
+                </View>
             </KeyboardAvoidingView>
+
+            {
+                (showWhyModal) && (
+                    <Modal animationType={'fade'}
+                        statusBarTranslucent
+                        transparent
+                        visible={showWhyModal}
+                        onRequestClose={() => _toggleWhyModal(false)}>
+
+                        {/* close modal */}
+                        <TouchableWithoutFeedback>
+                            <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
+                        </TouchableWithoutFeedback>
+
+                        <View style={[Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                            <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopRightRadius16, Styles.borderTopLeftRadius16, Styles.safeAreaBottom]}>
+                                <View style={[Styles.row, Styles.spaceBetween, Styles.marginBottom16]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                        Why Mandatory invest?
+                                    </Text>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                                        onPress={() => _toggleWhyModal(false)}>
+                                        <Icon name={'close'}
+                                            size={CONSTANTS.Width20}
+                                            color={COLORS.BLACK} />
+                                    </TouchableOpacity>
+                                </View>
+
+                                <View style={[Styles.marginBottom16]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
+                                        Please complete your first transaction to personalize your experience and proceed to the next step.
+                                    </Text>
+                                </View>
+                            </View>
+                        </View>
+                    </Modal>
+                )
+            }
         </SafeAreaView>
     )
 }

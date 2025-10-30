@@ -23,6 +23,10 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomInputV2, CustomTextInput, PhoneInput, RadioGroup } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { toastConfig } from "../../../Navigator/route";
+import { Store } from '../../../Store';
+import EncryptedStorage from 'react-native-encrypted-storage';
+import { _getSignupProgress } from '../../../Helper';
+import { ActivityIndicators } from '../../Components/Activity-Indicator';
 
 // tabs data
 const TABS = [
@@ -59,6 +63,7 @@ export default function Login(props) {
     const { isConnected } = useNetInfo();
 
     // useState variables
+    const [screenLoading, setScreenLoading] = useState(true);
     const [tabSelected, setTabSelected] = useState(0);
     const [countryCode, setCountryCode] = useState(props.route.params?.country_code ? props.route.params?.country_code : '+91');
     const [phone, setPhone] = useState(props.route.params?.phone ? props?.route.params?.phone : '');
@@ -73,12 +78,7 @@ export default function Login(props) {
     // hide splashScreen 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
-            SplashScreen.hide();
-            setTimeout(() => {
-                if (phoneRef.current) {
-                    phoneRef.current.focus();
-                }
-            }, 800);
+            _initialSetup();
         })
 
         return subscribe;
@@ -132,6 +132,36 @@ export default function Login(props) {
         setEmailError('');
     }, [email]);
 
+    // Functin initial setup
+    const _initialSetup = async () => {
+        let refresh_token = await EncryptedStorage.getItem('@INITIAL_INVESTMENT');
+        console.log('refresh_token |', refresh_token);
+
+        if (refresh_token != null) {
+            let signup_progress = await _getSignupProgress(refresh_token);
+            console.log('signup_progress |', signup_progress);
+
+            if (signup_progress?.data?.kyc_data?.status == 'ACCOUNT_CREATED') {
+                if (signup_progress?.data?.kyc_data?.is_auth_configured == true) {
+                    navigation.replace('mandatory-investments-info');
+                } else {
+                    navigation.replace('configurePin', {
+                        flow: 'SIGNUP'
+                    });
+                }
+            }
+        } else {
+            SplashScreen.hide();
+            Store.dispatch({ type: 'CLEAR_DATA' });
+            setTimeout(() => {
+                if (phoneRef.current) {
+                    phoneRef.current.focus();
+                }
+            }, 800);
+        }
+        setScreenLoading(false);
+    }
+
     // text input functions for focus
     const _onFocusAnimation = (data) => {
         setFocusId(data);
@@ -157,6 +187,9 @@ export default function Login(props) {
     const _handleCountryCode = (code) => {
         setCountryCode(code);
         setPhone('');
+        if (code != '+91') {
+            setNRIInvestor(1);
+        }
     }
 
     // Function - updating tabs
@@ -325,126 +358,132 @@ export default function Login(props) {
                     <ImageBackground source={require('../../../Assets/images/login-bg-v2.png')}
                         style={[Styles.flexOne]}>
 
-                        <ScrollView style={[Styles.flexOne]}
-                            keyboardShouldPersistTaps={'always'}
-                            bounces={false}
-                            showsVerticalScrollIndicator={false}
-                            contentContainerStyle={[Styles.flexGrowOne]}
-                            overScrollMode={'never'}>
-                            {/* auth banner */}
-                            <AuthBannerV2 type={2}
-                                imageurl={require("../../../Assets/images/login-v2.png")}
-                                title={"Let’s Confirm"}
-                                subtitle={'Enter your Aadhaar-linked mobile number and email.'} />
+                        {
+                            (screenLoading == true) ? (
+                                <ActivityIndicators />
+                            ) : (
+                                <ScrollView style={[Styles.flexOne]}
+                                    keyboardShouldPersistTaps={'always'}
+                                    bounces={false}
+                                    showsVerticalScrollIndicator={false}
+                                    contentContainerStyle={[Styles.flexGrowOne]}
+                                    overScrollMode={'never'}>
+                                    {/* auth banner */}
+                                    <AuthBannerV2 type={2}
+                                        imageurl={require("../../../Assets/images/login-v2.png")}
+                                        title={"Let’s Confirm"}
+                                        subtitle={'Enter your Aadhaar-linked mobile number and email.'} />
 
-                            <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                                    <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
 
-                                {/* phone and email tabs */}
-                                {/* <Tabs /> */}
+                                        {/* phone and email tabs */}
+                                        {/* <Tabs /> */}
 
-                                <RadioGroup data={YES_NO}
-                                    type={1}
-                                    wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
-                                    label={"Are you an NRI Investor *"}
-                                    addMargin={true}
-                                    selectedItem={NRIInvestor}
-                                    onSelectItem={(id, type) => setNRIInvestor(id)} />
+                                        <RadioGroup data={YES_NO}
+                                            type={1}
+                                            wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
+                                            label={"Are you an NRI Investor *"}
+                                            addMargin={true}
+                                            selectedItem={NRIInvestor}
+                                            onSelectItem={(id, type) => setNRIInvestor(id)} />
 
-                                <PhoneInput id={'phone'}
-                                    isV2={true}
-                                    isLogin
-                                    isCountriesDisabled={false}
-                                    countryCode={countryCode}
-                                    label={'Phone number*'}
-                                    placeholder={'Enter phone number'}
-                                    value={phone}
-                                    focusId={focusId}
-                                    editable={true}
-                                    inputRef={phoneRef}
-                                    error={phoneError}
-                                    returnKeyType={'next'}
-                                    keyboardType={'number-pad'}
-                                    onFocus={() => _onFocusAnimation('phone')}
-                                    onBlur={() => _onBlurAnimation()}
-                                    onSubmitEditing={() => emailRef.current?.focus()}
-                                    onChangeCountryCode={_handleCountryCode}
-                                    onChangeText={(value) => setPhone(value)} />
+                                        <PhoneInput id={'phone'}
+                                            isV2={true}
+                                            isLogin
+                                            isCountriesDisabled={false}
+                                            countryCode={countryCode}
+                                            label={'Phone number*'}
+                                            placeholder={'Enter phone number'}
+                                            value={phone}
+                                            focusId={focusId}
+                                            editable={true}
+                                            inputRef={phoneRef}
+                                            error={phoneError}
+                                            returnKeyType={'next'}
+                                            keyboardType={'number-pad'}
+                                            onFocus={() => _onFocusAnimation('phone')}
+                                            onBlur={() => _onBlurAnimation()}
+                                            onSubmitEditing={() => emailRef.current?.focus()}
+                                            onChangeCountryCode={_handleCountryCode}
+                                            onChangeText={(value) => setPhone(value)} />
 
-                                <CustomInputV2 id={'email'}
-                                    label={'Email*'}
-                                    isLogin
-                                    placeholder={'Enter your email'}
-                                    value={email}
-                                    autoCapitalize='none'
-                                    focusId={focusId}
-                                    editable={true}
-                                    inputRef={emailRef}
-                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                    returnKeyType={'done'}
-                                    keyboardType={'email-address'}
-                                    secureTextEntry={false}
-                                    autoCompleteType={'off'}
-                                    selectionColor={COLORS.GREY}
-                                    error={emailError}
-                                    onFocus={() => _onFocusAnimation('email')}
-                                    onBlur={() => _onBlurAnimation()}
-                                    onSubmitEditing={() => Keyboard.dismiss()}
-                                    onChangeText={text => {
-                                        setEmail(text?.trim()?.toLowerCase());
-                                    }} />
+                                        <CustomInputV2 id={'email'}
+                                            label={'Email*'}
+                                            isLogin
+                                            placeholder={'Enter your email'}
+                                            value={email}
+                                            autoCapitalize='none'
+                                            focusId={focusId}
+                                            editable={true}
+                                            inputRef={emailRef}
+                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                            returnKeyType={'done'}
+                                            keyboardType={'email-address'}
+                                            secureTextEntry={false}
+                                            autoCompleteType={'off'}
+                                            selectionColor={COLORS.GREY}
+                                            error={emailError}
+                                            onFocus={() => _onFocusAnimation('email')}
+                                            onBlur={() => _onBlurAnimation()}
+                                            onSubmitEditing={() => Keyboard.dismiss()}
+                                            onChangeText={text => {
+                                                setEmail(text?.trim()?.toLowerCase());
+                                            }} />
 
-                                <PrimaryButton label={"Get OTP"}
-                                    loading={apiLoading}
-                                    isDisabled={false}
-                                    onPress={() => _handleGetOtp()} />
+                                        <PrimaryButton label={"Get OTP"}
+                                            loading={apiLoading}
+                                            isDisabled={false}
+                                            onPress={() => _handleGetOtp()} />
 
-                                <View style={[Styles.rowCenter, Styles.marginVertical24]}>
-                                    <LinearGradient colors={['#FFFFFF', '#E4E4FF']}
-                                        useAngle={true}
-                                        style={[Styles.marginRight11, Styles.flexOne, Styles.height1]} />
+                                        <View style={[Styles.rowCenter, Styles.marginVertical24]}>
+                                            <LinearGradient colors={['#FFFFFF', '#E4E4FF']}
+                                                useAngle={true}
+                                                style={[Styles.marginRight11, Styles.flexOne, Styles.height1]} />
 
-                                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}>
-                                        Or Continue With
-                                    </Text>
-                                    <LinearGradient colors={['#E4E4FF', '#FFFFFF']}
-                                        useAngle={true}
-                                        style={[Styles.marginLeft12, Styles.flexOne, Styles.height1]} />
-                                </View>
-
-                                <View style={[Styles.rowCenter, Styles.marginBottom66]}>
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, Styles.marginRight8, { backgroundColor: '#F6F6FF' }]}
-                                        onPress={() => _handleOnGoogleLogin()}>
-                                        <Image source={require('../../../Assets/images/google.png')}
-                                            resizeMode={'contain'}
-                                            style={[Styles.heightWidth24, Styles.marginRight8]} />
-
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight15, Styles.colorBlack]}>
-                                            Google
-                                        </Text>
-                                    </TouchableOpacity>
-                                    {
-                                        (Platform.OS === 'ios') &&
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, { backgroundColor: '#F6F6FF' }]}
-                                            onPress={() => _handleAppleLogin()}>
-                                            <Image source={require('../../../Assets/images/apple.png')}
-                                                resizeMode={'contain'}
-                                                style={[Styles.heightWidth24, Styles.marginRight8]} />
-
-                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight15, Styles.colorBlack]}>
-                                                Apple
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}>
+                                                Or Continue With
                                             </Text>
-                                        </TouchableOpacity>
-                                    }
-                                </View>
-                            </View>
+                                            <LinearGradient colors={['#E4E4FF', '#FFFFFF']}
+                                                useAngle={true}
+                                                style={[Styles.marginLeft12, Styles.flexOne, Styles.height1]} />
+                                        </View>
 
-                            {/* footer banner */}
-                            {/* <View style={[Styles.marginTop32]}>
+                                        <View style={[Styles.rowCenter, Styles.marginBottom66]}>
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, Styles.marginRight8, { backgroundColor: '#F6F6FF' }]}
+                                                onPress={() => _handleOnGoogleLogin()}>
+                                                <Image source={require('../../../Assets/images/google.png')}
+                                                    resizeMode={'contain'}
+                                                    style={[Styles.heightWidth24, Styles.marginRight8]} />
+
+                                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight15, Styles.colorBlack]}>
+                                                    Google
+                                                </Text>
+                                            </TouchableOpacity>
+                                            {
+                                                (Platform.OS === 'ios') &&
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, { backgroundColor: '#F6F6FF' }]}
+                                                    onPress={() => _handleAppleLogin()}>
+                                                    <Image source={require('../../../Assets/images/apple.png')}
+                                                        resizeMode={'contain'}
+                                                        style={[Styles.heightWidth24, Styles.marginRight8]} />
+
+                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight15, Styles.colorBlack]}>
+                                                        Apple
+                                                    </Text>
+                                                </TouchableOpacity>
+                                            }
+                                        </View>
+                                    </View>
+
+                                    {/* footer banner */}
+                                    {/* <View style={[Styles.marginTop32]}>
                             <AuthFooterBanner />
                         </View> */}
-                        </ScrollView>
+                                </ScrollView>
+                            )
+                        }
                     </ImageBackground>
                 </LinearGradient>
             </KeyboardAvoidingView>

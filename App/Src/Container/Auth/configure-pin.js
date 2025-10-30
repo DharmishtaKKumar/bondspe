@@ -140,7 +140,7 @@ export default function ConfigurePin(props) {
         setShowAccountCreatedModal(false);
         if (isKycComplaint) {
             navigation.popToTop();
-            navigation.navigate('initialInvestmentOptions');
+            navigation.navigate('mandatory-investments-info');
         } else {
             Store.dispatch({type: 'CLEAR_DATA'});
             navigation.popToTop();
@@ -173,7 +173,7 @@ export default function ConfigurePin(props) {
                     if (isKycComplaint) {
                         setTitle('Almost done!');
                         setDescription('To activate your account, please set up a ₹1,000 SIP via eMandate. It’s quick, secure, and just a one-time step to get you started.');
-                        setButtonText('Start Investing');
+                        setButtonText('Invest now');
                     } else {
                         if (!isKycComplaint && signupProgressStatus == 'KYC_SUBMITTED') {
                             setTitle('Submitted');
@@ -182,7 +182,7 @@ export default function ConfigurePin(props) {
                         } else {
                             setTitle('Almost done!');
                             setDescription('To activate your account, please set up a ₹1,000 SIP via eMandate. It’s quick, secure, and just a one-time step to get you started.');
-                            setButtonText('Start Investing');
+                            setButtonText('Invest now');
                         }
                     }
                     setShowAccountCreatedModal(true);

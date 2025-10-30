@@ -16,7 +16,7 @@ import { useSelector } from 'react-redux';
 // manual import
 import { Service } from '../../../Service';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { CustomHeader, CustomTab } from "../../Components/Header";
+import { CustomHeader, CustomTabV2 } from "../../Components/Header";
 import { Statusbar } from '../../Components/Banner';
 import { RadioGroup, AmountTextInput, SectionTitle } from '../../Components/FormElement';
 import { AmountChip, Chip } from '../../Components/Chip';
@@ -515,16 +515,17 @@ export default function InvestmentSummary(props) {
 
                 let today = new Date();
                 let tomorrow = today.getDate() + 1;
-                if (sip_date_array.includes(tomorrow)) {
-                    setSipDate(tomorrow);
-                } else {
-                    let next_sip_date_index = sip_date_array.findIndex(date => date > tomorrow);
-                    if (next_sip_date_index != -1) {
-                        setSipDate(sip_date_array[next_sip_date_index]);
-                    } else {
-                        setSipDate(sip_date_array[0]);
-                    }
-                }
+                setSipDate(5);
+                // if (sip_date_array.includes(tomorrow)) {
+                //     setSipDate(tomorrow);
+                // } else {
+                //     let next_sip_date_index = sip_date_array.findIndex(date => date > tomorrow);
+                //     if (next_sip_date_index != -1) {
+                //         setSipDate(sip_date_array[next_sip_date_index]);
+                //     } else {
+                //         setSipDate(sip_date_array[0]);
+                //     }
+                // }
             }
             setPageLoadingStatus(false);
         } catch (error) {
@@ -565,16 +566,17 @@ export default function InvestmentSummary(props) {
 
                 let today = new Date();
                 let tomorrow = today.getDate() + 1;
-                if (sip_date_array.includes(tomorrow)) {
-                    setSipDate(tomorrow);
-                } else {
-                    let next_sip_date_index = sip_date_array.findIndex(date => date > tomorrow);
-                    if (next_sip_date_index != -1) {
-                        setSipDate(sip_date_array[next_sip_date_index]);
-                    } else {
-                        setSipDate(sip_date_array[0]);
-                    }
-                }
+                setSipDate(5);
+                // if (sip_date_array.includes(tomorrow)) {
+                //     setSipDate(tomorrow);
+                // } else {
+                //     let next_sip_date_index = sip_date_array.findIndex(date => date > tomorrow);
+                //     if (next_sip_date_index != -1) {
+                //         setSipDate(sip_date_array[next_sip_date_index]);
+                //     } else {
+                //         setSipDate(sip_date_array[0]);
+                //     }
+                // }
             }
             setPageLoadingStatus(false);
         } catch (error) {
@@ -625,16 +627,17 @@ export default function InvestmentSummary(props) {
 
                 let today = new Date();
                 let tomorrow = today.getDate() + 1;
-                if (sip_date_array.includes(tomorrow)) {
-                    setSipDate(tomorrow);
-                } else {
-                    let next_sip_date_index = sip_date_array.findIndex(date => date > tomorrow);
-                    if (next_sip_date_index != -1) {
-                        setSipDate(sip_date_array[next_sip_date_index]);
-                    } else {
-                        setSipDate(sip_date_array[0]);
-                    }
-                }
+                setSipDate(5);
+                // if (sip_date_array.includes(tomorrow)) {
+                //     setSipDate(tomorrow);
+                // } else {
+                //     let next_sip_date_index = sip_date_array.findIndex(date => date > tomorrow);
+                //     if (next_sip_date_index != -1) {
+                //         setSipDate(sip_date_array[next_sip_date_index]);
+                //     } else {
+                //         setSipDate(sip_date_array[0]);
+                //     }
+                // }
 
 
                 setPaymentMethod(data.payment_types[0].id); // default item in the payment method
@@ -645,7 +648,7 @@ export default function InvestmentSummary(props) {
                 // setSipDatesAllowed(sip_date_array);
                 setPageLoadingStatus(false);
 
-            } 
+            }
             setPageLoadingStatus(false);
         } catch (error) {
             setPageLoadingStatus(false);
@@ -958,7 +961,7 @@ export default function InvestmentSummary(props) {
     return (
 
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            edges= {CONSTANTS.edges}>
+            edges={CONSTANTS.edges}>
             {/* status bar */}
             <Statusbar />
 
@@ -984,11 +987,10 @@ export default function InvestmentSummary(props) {
                                 showsVerticalScrollIndicator={false}>
 
                                 {/* investment card */}
-                                <View style={[Styles.paddingTop4, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                                {/* <View style={[Styles.paddingTop4, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                                     <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16, (type == 'Goal' || type === 'Basket') && Styles.paddingBottom16]}>
 
-                                            {/* image */}
                                             <View style={[Styles.heightWidth48, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
                                                 <Image source={{ uri: (type == 'MF') ? summaryData.image : (type == 'Goal') ? summaryData.icon : summaryData.icon }}
                                                     style={[Styles.heightWidth34]}
@@ -1002,7 +1004,6 @@ export default function InvestmentSummary(props) {
                                             </View>
                                         </View>
 
-                                        {/* fund category chip which only available for MFs */}
                                         {
                                             (type == 'MF') &&
                                             <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
@@ -1025,27 +1026,85 @@ export default function InvestmentSummary(props) {
                                         }
 
                                     </View>
+                                </View> */}
+
+                                <View style={[Styles.flexOne, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, Styles.marginBottom16, Styles.marginHorizontal16, { borderColor: '#BFD8FE', backgroundColor: '#EFF5FF' }]}>
+                                    <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
+                                        <View style={[Styles.flexOne, Styles.rowCenter, Styles.paddingBottom8, Styles.borderBottomWidth1, { borderBottomColor: '#BFD8FE' }]}>
+                                            <Image source={require('../../../Assets/images/birla.png')}
+                                                resizeMode={'cover'}
+                                                style={[Styles.heightWidth32]} />
+
+                                            <View style={[Styles.flexOne, Styles.marginLeft8]}>
+                                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.flexOne]}
+                                                    numberOfLines={1}
+                                                    ellipsizeMode={'tail'}>
+                                                    ICICI Prudential Nifty 50 Index Direct Plan Growth t Growth
+                                                </Text>
+
+                                                <View style={[Styles.rowCenter]}>
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                        Commodities
+                                                    </Text>
+                                                    <View style={[Styles.height2, Styles.borderRadius10, Styles.marginHorizontal4, { width: CONSTANTS.Width2, backgroundColor: '#93B5E9' }]} />
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                        Debt
+                                                    </Text>
+                                                </View>
+                                            </View>
+
+                                            <Icon name={'chevron-down'}
+                                                size={CONSTANTS.Width16}
+                                                color={COLORS.BLUE}
+                                                style={Styles.transForm270} />
+                                        </View>
+                                    </View>
+
+                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop12]}>
+                                        <View>
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
+                                                Last 3Y
+                                            </Text>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                28.88%
+                                            </Text>
+                                        </View>
+
+                                        <View>
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
+                                                Min invest
+                                            </Text>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                ₹1000
+                                            </Text>
+                                        </View>
+
+                                        <View>
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
+                                                Fund size
+                                            </Text>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                ₹636.1 Cr
+                                            </Text>
+                                        </View>
+                                    </View>
                                 </View>
+
+                                {/* custom tab bar */}
+                                <CustomTabV2 data={(type === 'Basket' && summaryData.lumpsum_enabled == false && (isReInvest == null || isReInvest != null)) ? BASKET_SIP : (type === 'Basket' && summaryData.sip_enabled == false && (isReInvest == null || isReInvest != null)) ? REINVEST_TAB_DATA : ((type == 'MF' && (isReInvest == null || isReInvest != null)) || (type == 'Goal' && isReInvest == null) || (type == 'Basket' && isReInvest == null)) ? TAB_DATA : REINVEST_TAB_DATA}
+                                    selectedTab={selectedTab}
+                                    onPress={_handleSelectTab} />
 
                                 {/* sip card */}
                                 <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
-                                    {/* custom tab bar */}
-                                    {
-                                        (props.route?.params?.authFlow != true) &&
-                                        <View style={[Styles.height72]}>
-                                            {/* <View style={[Styles.marginTopMinus8]}> */}
-                                            <CustomTab data={(type === 'Basket' && summaryData.lumpsum_enabled == false && (isReInvest == null || isReInvest != null)) ? BASKET_SIP : (type === 'Basket' && summaryData.sip_enabled == false && (isReInvest == null || isReInvest != null)) ? REINVEST_TAB_DATA : ((type == 'MF' && (isReInvest == null || isReInvest != null)) || (type == 'Goal' && isReInvest == null) || (type == 'Basket' && isReInvest == null)) ? TAB_DATA : REINVEST_TAB_DATA}
-                                                spaceAround={true}
-                                                selectedTab={selectedTab}
-                                                onPress={_handleSelectTab} />
-                                        </View>
-                                    }
 
                                     {/* sip/lumpsum input */}
                                     <View style={[Styles.marginTop8, Styles.paddingHorizontal16]}>
                                         {
                                             (selectedTab == 0) ? // SIP
                                                 <AmountTextInput id={'sip'}
+                                                    isV2={true}
+                                                    labelBGColor={COLORS.WHITE_SMOKE}
                                                     type={1}
                                                     label={'SIP amount'}
                                                     placeHolder={String(minSipValue)}
@@ -1064,6 +1123,8 @@ export default function InvestmentSummary(props) {
                                                 :   // lumpsum
                                                 <AmountTextInput id={'lumpsum'}
                                                     type={1}
+                                                    isV2={true}
+                                                    labelBGColor={COLORS.WHITE_SMOKE}
                                                     label={'Lumpsum amount'}
                                                     placeHolder={String(minLumpsumValue)}
                                                     value={lumpsum}
@@ -1276,7 +1337,7 @@ export default function InvestmentSummary(props) {
                 (showOtpModal) &&
                 <VerifyOTPModal show={showOtpModal}
                     type={type}
-                    isAuthflow= {props.route?.params?.authFlow ?? false}
+                    isAuthflow={props.route?.params?.authFlow ?? false}
                     loadingStatus={apiLoading}
                     onClose={() => _handleCloseOtpModal(false)}
                     onPress={_handleInvestOtpModal}
