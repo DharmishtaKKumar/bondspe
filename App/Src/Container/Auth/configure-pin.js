@@ -142,7 +142,7 @@ export default function ConfigurePin(props) {
             navigation.popToTop();
             navigation.navigate('mandatory-investments-info');
         } else {
-            Store.dispatch({type: 'CLEAR_DATA'});
+            Store.dispatch({ type: 'CLEAR_DATA' });
             navigation.popToTop();
         }
     }
@@ -150,7 +150,7 @@ export default function ConfigurePin(props) {
     // handle navigation 
     function _handleNavigation() {
         navigation.popToTop();
-       // navigation.goBack();
+        // navigation.goBack();
     };
 
     // API - Configure pin for the very first time 
@@ -160,32 +160,34 @@ export default function ConfigurePin(props) {
         let get = false;
         let api = 'auth/set-pin';
         let params = { pin: pin };
-        let refresh_token = Store.getState().Reducer.USER_TOKEN;
+        let refresh_token = flowType == 'RESET' ? props.route.params.token : Store.getState().Reducer.USER_TOKEN;
 
         try {
             let response = await Service(get, api, params, refresh_token, true);
-            console.log('set pin===>', JSON.stringify(response), isKycComplaint, signupProgressStatus);
+            console.log(api, 'response |', JSON.stringify(response), refresh_token);
             if (response.status_code == 200) {
                 try {
-                    // await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-                    // _getBiometricInfo();
-
-                    if (isKycComplaint) {
-                        setTitle('Almost done!');
-                        setDescription('To activate your account, please set up a ₹1,000 SIP via eMandate. It’s quick, secure, and just a one-time step to get you started.');
-                        setButtonText('Invest now');
+                    if (flowType == 'RESET') {
+                        navigation.popToTop();
                     } else {
-                        if (!isKycComplaint && signupProgressStatus == 'KYC_SUBMITTED') {
-                            setTitle('Submitted');
-                            setDescription('The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.');
-                            setButtonText('Understood');
-                        } else {
+
+                        if (isKycComplaint) {
                             setTitle('Almost done!');
                             setDescription('To activate your account, please set up a ₹1,000 SIP via eMandate. It’s quick, secure, and just a one-time step to get you started.');
                             setButtonText('Invest now');
+                        } else {
+                            if (!isKycComplaint && signupProgressStatus == 'KYC_SUBMITTED') {
+                                setTitle('Submitted');
+                                setDescription('The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.');
+                                setButtonText('Understood');
+                            } else {
+                                setTitle('Almost done!');
+                                setDescription('To activate your account, please set up a ₹1,000 SIP via eMandate. It’s quick, secure, and just a one-time step to get you started.');
+                                setButtonText('Invest now');
+                            }
                         }
+                        setShowAccountCreatedModal(true);
                     }
-                    setShowAccountCreatedModal(true);
                 } catch (err) {
                     Toast.show({ type: 'failure', text1: err });
                 }

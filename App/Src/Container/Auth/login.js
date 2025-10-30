@@ -228,18 +228,18 @@ export default function Login(props) {
     };
 
     //Function to handle the google login
-      const _handleOnGoogleLogin = async () => {
-    try {
-      await GoogleSignin.hasPlayServices();
-      const userInfo = await GoogleSignin.signIn();
-        console.log('User Info:--->', userInfo);
-       // navigation.navigate('verifyotp');
-    } catch (error) {
-      console.log('Google Sign-In Error:', error);
-    }
-  };
+    const _handleOnGoogleLogin = async () => {
+        try {
+            await GoogleSignin.hasPlayServices();
+            const userInfo = await GoogleSignin.signIn();
+            console.log('User Info:--->', userInfo);
+            // navigation.navigate('verifyotp');
+        } catch (error) {
+            console.log('Google Sign-In Error:', error);
+        }
+    };
 
-        //Function to handle the apple login
+    //Function to handle the apple login
     const _handleAppleLogin = async () => {
         try {
             if (Platform.OS === 'ios') {
@@ -248,14 +248,14 @@ export default function Login(props) {
                         requestedOperation: appleAuth.Operation.LOGIN,
                         requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
                     });
-                    
-                        console.log('appleAuthResponse', appleAuthResponse);
-                        
+
+                    console.log('appleAuthResponse', appleAuthResponse);
+
                     console.log('Apple login response:', appleAuthResponse);
-                    Alert.alert("==>",appleAuthResponse.fullName)
+                    Alert.alert("==>", appleAuthResponse.fullName)
                 } catch (error) {
                     console.error('Apple login error:', error);
-                     Alert.alert("error==>",error)
+                    Alert.alert("error==>", error)
                 }
             } else {
                 Alert.alert('Apple Sign-In Not Supported', 'Apple login is only available on iOS 13 or later.');
