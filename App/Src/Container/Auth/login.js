@@ -199,8 +199,8 @@ export default function Login(props) {
     try {
       await GoogleSignin.hasPlayServices();
       const userInfo = await GoogleSignin.signIn();
-      console.log('User Info:--->', userInfo);
-               navigation.navigate('verifyotp', params);
+        console.log('User Info:--->', userInfo);
+       // navigation.navigate('verifyotp');
     } catch (error) {
       console.log('Google Sign-In Error:', error);
     }
@@ -423,18 +423,20 @@ export default function Login(props) {
                                             Google
                                         </Text>
                                     </TouchableOpacity>
+                                    {
+                                        (Platform.OS === 'ios') &&
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, { backgroundColor: '#F6F6FF' }]}
+                                            onPress={() => _handleAppleLogin()}>
+                                            <Image source={require('../../../Assets/images/apple.png')}
+                                                resizeMode={'contain'}
+                                                style={[Styles.heightWidth24, Styles.marginRight8]} />
 
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, { backgroundColor: '#F6F6FF' }]}
-                                        onPress={() => _handleAppleLogin()}>
-                                        <Image source={require('../../../Assets/images/apple.png')}
-                                            resizeMode={'contain'}
-                                            style={[Styles.heightWidth24, Styles.marginRight8]} />
-
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight15, Styles.colorBlack]}>
-                                            Apple
-                                        </Text>
-                                    </TouchableOpacity>
+                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight15, Styles.colorBlack]}>
+                                                Apple
+                                            </Text>
+                                        </TouchableOpacity>
+                                    }
                                 </View>
                             </View>
 
