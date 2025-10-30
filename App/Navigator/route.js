@@ -23,6 +23,7 @@ import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import crashlytics from '@react-native-firebase/crashlytics';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
@@ -904,6 +905,11 @@ export default function App() {
         // We recommend adjusting this value in production.
         tracesSampleRate: 1.0,
     });
+
+    GoogleSignin.configure({
+  webClientId: '624755345286-45pn3lnuv86desflig8a5eq21dt081iv.apps.googleusercontent.com', // from Google Cloud
+  offlineAccess: true, // if you need serverAuthCode
+});
 
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {

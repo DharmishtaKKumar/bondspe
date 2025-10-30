@@ -6,13 +6,15 @@
 */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking, ImageBackground, Image } from 'react-native';
+import { View, AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking, ImageBackground, Image, Alert } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import SplashScreen from 'react-native-splash-screen';
 import Toast from 'react-native-toast-message';
 import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
 import LinearGradient from 'react-native-linear-gradient';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import { appleAuth, AppleButton } from '@invertase/react-native-apple-authentication';
 
 // manual import
 import { Service } from '../../../Service';
@@ -225,6 +227,44 @@ export default function Login(props) {
         return true;
     };
 
+    //Function to handle the google login
+      const _handleOnGoogleLogin = async () => {
+    try {
+      await GoogleSignin.hasPlayServices();
+      const userInfo = await GoogleSignin.signIn();
+        console.log('User Info:--->', userInfo);
+       // navigation.navigate('verifyotp');
+    } catch (error) {
+      console.log('Google Sign-In Error:', error);
+    }
+  };
+
+        //Function to handle the apple login
+    const _handleAppleLogin = async () => {
+        try {
+            if (Platform.OS === 'ios') {
+                try {
+                    const appleAuthResponse = await appleAuth.performRequest({
+                        requestedOperation: appleAuth.Operation.LOGIN,
+                        requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
+                    });
+                    
+                        console.log('appleAuthResponse', appleAuthResponse);
+                        
+                    console.log('Apple login response:', appleAuthResponse);
+                    Alert.alert("==>",appleAuthResponse.fullName)
+                } catch (error) {
+                    console.error('Apple login error:', error);
+                     Alert.alert("error==>",error)
+                }
+            } else {
+                Alert.alert('Apple Sign-In Not Supported', 'Apple login is only available on iOS 13 or later.');
+            }
+        } catch (error) {
+            console.log("error in _onAppleButtonPress", error);
+        }
+    }
+
     // API - auth login
     async function _login() {
         let get = false;
@@ -410,7 +450,8 @@ export default function Login(props) {
 
                                         <View style={[Styles.rowCenter, Styles.marginBottom66]}>
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, Styles.marginRight8, { backgroundColor: '#F6F6FF' }]}>
+                                                style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, Styles.marginRight8, { backgroundColor: '#F6F6FF' }]}
+                                                onPress={() => _handleOnGoogleLogin()}>
                                                 <Image source={require('../../../Assets/images/google.png')}
                                                     resizeMode={'contain'}
                                                     style={[Styles.heightWidth24, Styles.marginRight8]} />
@@ -419,17 +460,20 @@ export default function Login(props) {
                                                     Google
                                                 </Text>
                                             </TouchableOpacity>
+                                            {
+                                                (Platform.OS === 'ios') &&
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, { backgroundColor: '#F6F6FF' }]}
+                                                    onPress={() => _handleAppleLogin()}>
+                                                    <Image source={require('../../../Assets/images/apple.png')}
+                                                        resizeMode={'contain'}
+                                                        style={[Styles.heightWidth24, Styles.marginRight8]} />
 
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, { backgroundColor: '#F6F6FF' }]}>
-                                                <Image source={require('../../../Assets/images/apple.png')}
-                                                    resizeMode={'contain'}
-                                                    style={[Styles.heightWidth24, Styles.marginRight8]} />
-
-                                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight15, Styles.colorBlack]}>
-                                                    Apple
-                                                </Text>
-                                            </TouchableOpacity>
+                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight15, Styles.colorBlack]}>
+                                                        Apple
+                                                    </Text>
+                                                </TouchableOpacity>
+                                            }
                                         </View>
                                     </View>
 
