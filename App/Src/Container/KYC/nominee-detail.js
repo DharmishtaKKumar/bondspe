@@ -27,6 +27,7 @@ import { _getAge, _formatDate } from '../../../Helper';
 import { _getSignupProgress } from '../../../Helper';
 import { Store } from '../../../Store';
 import { NomineeRadioGroup } from "../../Components/FormElement";
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 // add nominee data
 const ADD_NOMINEE = [
