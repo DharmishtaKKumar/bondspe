@@ -24,6 +24,7 @@ import Config from 'react-native-config';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import crashlytics from '@react-native-firebase/crashlytics';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import { firebase } from "@react-native-firebase/app";
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
@@ -907,9 +908,19 @@ export default function App() {
     });
 
     GoogleSignin.configure({
-  webClientId: '624755345286-45pn3lnuv86desflig8a5eq21dt081iv.apps.googleusercontent.com', // from Google Cloud
-  offlineAccess: true, // if you need serverAuthCode
-});
+        webClientId: '624755345286-45pn3lnuv86desflig8a5eq21dt081iv.apps.googleusercontent.com', // from Google Cloud
+        offlineAccess: true, // if you need serverAuthCode
+    });
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyB0bPbT1zlwdXne74V9_Q8N7XcL-mm8oJg",
+        authDomain: "index-fund-sahi-hai.firebaseapp.com",
+        projectId: "index-fund-sahi-hai",
+        storageBucket: "",
+        messagingSenderId: "",
+        appId: "1:624755345286:ios:da140255f6228d345a8e07",
+    };
+
 
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
@@ -1038,6 +1049,17 @@ export default function App() {
         //     console.log('OneSignal: notification clicked:', event);
         // });
     }
+
+    useEffect(()=> {
+        // Initialize Firebase only if not already initialized
+        if (Platform.OS === "ios") {
+            if (!firebase.apps.length) {
+                firebase.initializeApp(firebaseConfig);
+            } else {
+                firebase.app();
+            }
+        }
+    }, [])
 
     useEffect(() => {
         _getUpdateStatus();

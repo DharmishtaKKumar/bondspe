@@ -15,6 +15,7 @@ import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
 import LinearGradient from 'react-native-linear-gradient';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { appleAuth, AppleButton } from '@invertase/react-native-apple-authentication';
+import { getAuth, AppleAuthProvider, signInWithCredential } from '@react-native-firebase/auth';
 
 // manual import
 import { Service } from '../../../Service';
@@ -252,10 +253,18 @@ export default function Login(props) {
                         console.log('appleAuthResponse', appleAuthResponse);
                         
                     console.log('Apple login response:', appleAuthResponse);
-                    Alert.alert("==>",appleAuthResponse.fullName)
+
+                    const { identityToken, nonce } = appleAuthResponse;
+                    const appleCredential = AppleAuthProvider.credential(identityToken, nonce);
+
+                    let response = await signInWithCredential(getAuth(), appleCredential);
+                    let user = response?.user;
+                    let idToken = await user?.getIdToken();
+
+                    Alert.alert("==>", idToken)
                 } catch (error) {
                     console.error('Apple login error:', error);
-                     Alert.alert("error==>",error)
+                    Alert.alert("error==>",error)
                 }
             } else {
                 Alert.alert('Apple Sign-In Not Supported', 'Apple login is only available on iOS 13 or later.');
