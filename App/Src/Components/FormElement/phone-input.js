@@ -49,7 +49,7 @@ export default function PhoneTextInput(props) {
 
             {/* text input label */}
             {(label) &&
-                <View style={[props.isV2 && [Styles.marginLeft12, Styles.alignSelfFlexStart, Styles.paddingHorizontal4, { marginBottom: -CONSTANTS.Width8, backgroundColor: props.isLogin ? '#f5f6ff' : COLORS.WHITE, zIndex: 999 }]]}>
+                <View style={[props.isV2 && [Styles.marginLeft12, Styles.alignSelfFlexStart, Styles.paddingHorizontal4, { marginBottom: -CONSTANTS.Width8, backgroundColor: props.isLoginBg ? props.isLoginBg : COLORS.WHITE, zIndex: 999 }]]}>
                     <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, props.isV2 ? [Styles.fontSize12, Styles.lineHeight15] : [Styles.paddingBottom8]]}
                         numberOfLines={1}
                         ellipsizeMode={'tail'}>

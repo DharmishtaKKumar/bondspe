@@ -364,8 +364,11 @@ export default function InvestmentSummary(props) {
     }
 
     function _handleInvestOtpModal(otp) {
+        setInvestOtp('');
+        setTimeout(()=> {
+             setInvestOtp(otp);
+        }, 0);
         // if (selectedItem == 1) {
-        setInvestOtp(otp);
         // setShowOtpModal(false);
         // } else {
         //     setShowOtpModal(false);

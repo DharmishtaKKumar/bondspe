@@ -328,16 +328,15 @@ export default function MandatoryInvestmentInfo(props) {
                                 renderHeader={_renderHeader}
                                 renderContent={_renderContent}
                             />
-
-                            <View style={[Styles.padding16]}>
-                                <PrimaryButton label={"Start Investing"}
-                                    loading={false}
-                                    btnStyle={[Styles.borderRadius10]}
-                                    onPress={() => _startInvesting()} />
-                            </View>
                         </ScrollView>
                     )
                 }
+                <View style={[Styles.padding16]}>
+                    <PrimaryButton label={"Start Investing"}
+                        loading={false}
+                        btnStyle={[Styles.borderRadius10]}
+                        onPress={() => _startInvesting()} />
+                </View>
             </KeyboardAvoidingView>
         </SafeAreaView>
     )
