@@ -6,7 +6,7 @@
     Version: V1.1
 */
 
-import React, { useState, useEffect, useContext, createRef } from 'react';
+import React, { useState, useEffect, useContext, createRef, Fragment } from 'react';
 import { KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Linking, Keyboard, Platform, ImageBackground } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from '@react-navigation/native';
@@ -108,15 +108,26 @@ export default function VerifyOtp(props) {
     // validation function
 
     function _validateFields() {
-        if (otp.length == 0) {
-            setOtpError('Please enter the OTP received on your registered phone number');
-            return false;
-        }
-        if (otp.length != 4) {
-            setOtpError('Please enter a valid OTP')
-            return false;
-        }
-        if (flowType == 'SIGNUP' && countryCode == '+91') {
+        if (flowType == 'LOGIN' || flowType == 'RESET') {
+            if (otp.length == 0) {
+                setOtpError(`Please enter the OTP received on your registered ${email != '' ? 'Email' : 'Phone'}`);
+                return false;
+            }
+            if (otp.length != 4) {
+                setOtpError('Please enter a valid OTP')
+                return false;
+            }
+        } else {
+            if (countryCode == '+91') {
+                if (otp.length == 0) {
+                    setOtpError(`Please enter the OTP received on your registered Phone`);
+                    return false;
+                }
+                if (otp.length != 4) {
+                    setOtpError('Please enter a valid OTP')
+                    return false;
+                }
+            }
             if (emailOtp.length == 0) {
                 setEmailOtpError('Please enter the OTP received on your registered Email');
                 return false;
@@ -172,9 +183,9 @@ export default function VerifyOtp(props) {
     // API -  handle resend otp
     async function _handleResendOtp() {
         let is_get = false;
-        let api = flowType == 'LOGIN' ? 'auth/get-login-otp' : 'auth/get-signin-otp';
+        let api = (flowType == 'LOGIN' || flowType == 'RESET') ? 'auth/get-login-otp' : 'auth/get-signin-otp';
         let token = null;
-        let params = flowType == 'LOGIN' ? {
+        let params = (flowType == 'LOGIN' || flowType == 'RESET') ? {
             auth_type: email != '' ? 'EMAIL' : 'MOBILE',
             type: flowType,
             email: email != '' ? email : null,
@@ -212,7 +223,7 @@ export default function VerifyOtp(props) {
         if (flowType == 'LOGIN' || flowType == 'RESET') {
             if (email != '') {
                 params.email = email;
-                params.email_otp = emailOtp;
+                params.email_otp = otp;         // phone otp for email because showing phone otp input for this flows
             } else {
                 params.country_code = countryCode;
                 params.phone_number = phone;
@@ -220,10 +231,10 @@ export default function VerifyOtp(props) {
             }
         } else {
             params.email = email;
-            params.email_otp = (countryCode == '+91') ? emailOtp : otp;
-            params.country_code = (countryCode != '+91') ? null : countryCode;
-            params.phone_number = (countryCode != '+91') ? null : phone;
-            params.phone_otp = (countryCode != '+91') ? null : otp;
+            params.email_otp = emailOtp;
+            params.country_code = (countryCode == '+91') ? countryCode : null;
+            params.phone_number = (countryCode == '+91') ? phone : null;
+            params.phone_otp = (countryCode == '+91') ? otp : null;
         }
 
         try {
@@ -273,8 +284,8 @@ export default function VerifyOtp(props) {
                                 });
                             }
                         } else if (response.data?.signup_progress_text == 'KYC_REJECTED') {
-                                setKycStatus(2);
-                                setShowKycSubmittedModal(true);
+                            setKycStatus(2);
+                            setShowKycSubmittedModal(true);
                         } else {
 
                             switch (response.data?.signup_progress_text) {
@@ -384,15 +395,25 @@ export default function VerifyOtp(props) {
                             overScrollMode={'never'}>
 
                             {/* auth banner */}
-                            <AuthBannerV2 backButton={true}
-                                imageurl={require("../../../Assets/images/login-v2.png")}
-                                title={((flowType == 'LOGIN' || flowType == 'RESET') || (flowType == 'SIGNUP' && countryCode != '+91')) ? 'Verify Email / Phone number' : 'Verify Email & Phone number'}
-                                subtitle={((flowType == 'LOGIN' || flowType == 'RESET') || (flowType == 'SIGNUP' && countryCode != '+91')) ? 'Enter the 4 digit OTP received on your Email / Phone number' : 'Enter the 4 digit OTP received on your Email ID & Phone number'}
-                                onPress={_handleNavigation} />
+                            {
+                                (flowType == 'LOGIN' || flowType == 'RESET') ? (
+                                    <AuthBannerV2 backButton={true}
+                                        imageurl={require("../../../Assets/images/login-v2.png")}
+                                        title={email != '' ? 'Verify Email' : 'Verify Phone'}
+                                        subtitle={email != '' ? 'Enter the 4 digit OTP received on your Email' : 'Enter the 4 digit OTP received on your Phone'}
+                                        onPress={_handleNavigation} />
+                                ) : (
+                                    <AuthBannerV2 backButton={true}
+                                        imageurl={require("../../../Assets/images/login-v2.png")}
+                                        title={(countryCode == '+91') ? 'Verify Email & Phone' : 'Verify Email'}
+                                        subtitle={(countryCode == '+91') ? 'Enter the 4 digit OTP received on your Email & Phone' : 'Enter the 4 digit OTP received on your Email'}
+                                        onPress={_handleNavigation} />
+                                )
+                            }
 
                             <View style={[Styles.paddingHorizontal16, Styles.rowCenter]}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorOnyx]}>
-                                    {email ? email : ''} {`${countryCode} ${phone}`}
+                                    {email ? email : ''} {countryCode == '+91' ? `${countryCode} ${phone}` : ''}
                                 </Text>
 
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -407,25 +428,42 @@ export default function VerifyOtp(props) {
                             {/* otp input */}
                             <View style={[Styles.marginTop16]}>
                                 {
-                                    (phone != '' && countryCode == '+91') &&
-                                    <OTPInput reference={otpRef}
-                                        label={((flowType == 'LOGIN' || flowType == 'RESET') || (flowType == 'SIGNUP' && countryCode != '+91')) ? "Enter Phone/Email OTP" : "Enter Phone OTP *"}
-                                        error={otpError}
-                                        maxLength={4}
-                                        onFocus={true}
-                                        pinInvalid={invalidOtp}
-                                        onChangeOTP={_handleUpdateOtp} />
-                                }
+                                    (flowType == 'LOGIN' || flowType == 'RESET') ? (
 
-                                {
-                                    (email != '') && (
-                                        <OTPInput reference={emailOtpRef}
-                                            label={"Enter Email OTP *"}
-                                            error={emailOtpError}
+
+                                        // ----------------------- login or reset pin flow inputs -----------------------
+                                        <OTPInput reference={otpRef}
+                                            label={email != '' ? "Enter Email OTP *" : "Enter Phone OTP"}
+                                            error={otpError}
                                             maxLength={4}
-                                            onFocus={false}
-                                            pinInvalid={invalidEmailOtp}
-                                            onChangeOTP={_handleUpdateEmailOtp} />
+                                            onFocus={true}
+                                            pinInvalid={invalidOtp}
+                                            onChangeOTP={_handleUpdateOtp} />
+                                    ) : (
+
+
+                                        // ----------------------- signup flow inputs -----------------------
+                                        <Fragment>
+                                            {
+                                                (countryCode == '+91') && (
+                                                    <OTPInput reference={otpRef}
+                                                        label={"Enter Phone OTP *"}
+                                                        error={otpError}
+                                                        maxLength={4}
+                                                        onFocus={true}
+                                                        pinInvalid={invalidOtp}
+                                                        onChangeOTP={_handleUpdateOtp} />
+                                                )
+                                            }
+
+                                            <OTPInput reference={emailOtpRef}
+                                                label={"Enter Email OTP *"}
+                                                error={emailOtpError}
+                                                maxLength={4}
+                                                onFocus={(!isNRIInvestor && countryCode == '+91') ? false : true}
+                                                pinInvalid={invalidEmailOtp}
+                                                onChangeOTP={_handleUpdateEmailOtp} />
+                                        </Fragment>
                                     )
                                 }
 

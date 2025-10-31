@@ -165,20 +165,24 @@ export default function ReviewDetails(props) {
                                 </View>
 
                                 {/* parents details */}
-                                <View style={[Styles.borderWidth2, Styles.padding16, Styles.borderRadius16, Styles.marginBottom16, { borderColor: COLORS.SKY_BLUE }]}>
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
-                                        Parents Details
-                                    </Text>
+                                {
+                                    (!isKycComplaint) && (
+                                        <View style={[Styles.borderWidth2, Styles.padding16, Styles.borderRadius16, Styles.marginBottom16, { borderColor: COLORS.SKY_BLUE }]}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
+                                                Parents Details
+                                            </Text>
 
-                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
-                                        <CardItem label={'Fathers name'}
-                                            value={KYCData?.father_name ?? '-'}
-                                            type={1} />
-                                        <CardItem label={'Mother name'}
-                                            value={KYCData?.mother_name ?? '-'}
-                                            type={2} />
-                                    </View>
-                                </View>
+                                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
+                                                <CardItem label={'Fathers name'}
+                                                    value={KYCData?.father_name ?? '-'}
+                                                    type={1} />
+                                                <CardItem label={'Mother name'}
+                                                    value={KYCData?.mother_name ?? '-'}
+                                                    type={2} />
+                                            </View>
+                                        </View>
+                                    )
+                                }
 
                                 {/* personal info */}
                                 <View style={[Styles.borderWidth2, Styles.padding16, Styles.borderRadius16, { borderColor: COLORS.SKY_BLUE }]}>
