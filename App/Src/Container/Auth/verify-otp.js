@@ -164,7 +164,7 @@ export default function VerifyOtp(props) {
             Store.dispatch({ type: 'CLEAR_DATA' });
             navigation.popToTop();
         } else {
-            navigation.replace('confirmPan', { params: props.route.params });
+            navigation.replace('confirmPan');
         }
         setKycStatus(1);
     }
@@ -172,9 +172,15 @@ export default function VerifyOtp(props) {
     // API -  handle resend otp
     async function _handleResendOtp() {
         let is_get = false;
-        let api = 'auth/get-signin-otp';
+        let api = flowType == 'LOGIN' ? 'auth/get-login-otp' : 'auth/get-signin-otp';
         let token = null;
-        let params = {
+        let params = flowType == 'LOGIN' ? {
+            auth_type: email != '' ? 'EMAIL' : 'MOBILE',
+            type: flowType,
+            email: email != '' ? email : null,
+            country_code: countryCode != '' ? countryCode : null,
+            phone_number: phone != '' ? phone : null,
+        } : {
             type: null,
             country_code: countryCode,
             phone_number: phone,
@@ -201,17 +207,24 @@ export default function VerifyOtp(props) {
         let token = null;
         let params = {
             type: flowType,
-            email: email,
-            email_otp: (flowType == 'SIGNUP' && countryCode == '+91') ? emailOtp : otp,
-            country_code: countryCode,
-            phone_number: phone,
-            phone_otp: otp
         }
-        //  : {
-        //     type: flowType,
-        //     email: email,
-        //     email_otp: flowType == 'SIGNUP' ? emailOtp : otp,
-        // };
+
+        if (flowType == 'LOGIN' || flowType == 'RESET') {
+            if (email != '') {
+                params.email = email;
+                params.email_otp = emailOtp;
+            } else {
+                params.country_code = countryCode;
+                params.phone_number = phone;
+                params.phone_otp = otp;
+            }
+        } else {
+            params.email = email;
+            params.email_otp = (countryCode == '+91') ? emailOtp : otp;
+            params.country_code = (countryCode != '+91') ? null : countryCode;
+            params.phone_number = (countryCode != '+91') ? null : phone;
+            params.phone_otp = (countryCode != '+91') ? null : otp;
+        }
 
         try {
             let response = await Service(get, api, params, token, true);
@@ -266,7 +279,7 @@ export default function VerifyOtp(props) {
 
                             switch (response.data?.signup_progress_text) {
                                 case 'PHONE_OTP_VERIFIED':
-                                    navigation.replace('confirmPan', { params: props.route.params });
+                                    navigation.replace('confirmPan');
                                     break;
                                 case 'PAN_ADDED':
                                     navigation.replace('reviewDetails');

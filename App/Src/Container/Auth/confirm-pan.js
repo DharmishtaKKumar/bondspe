@@ -19,6 +19,7 @@ import { CustomInputV2 } from '../../Components/FormElement';
 import { Service } from '../../../Service';
 import { _getSignupProgress } from '../../../Helper';
 import { NRIWarningModal } from '../../Components/Modal';
+import { Store } from '../../../Store';
 
 export default function ConfirmPAN(props) {
 
@@ -101,7 +102,6 @@ export default function ConfirmPAN(props) {
 
     // API - checking KYC status
     const _confirmPAN = async () => {
-        console.log("props.route.params.param.is_nri", props.route.params)
         let is_valid = _validateFields();
         if (is_valid) {
             let api = 'kyc/check-kyc-status';
@@ -112,12 +112,14 @@ export default function ConfirmPAN(props) {
             }
 
             try {
+                Keyboard.dismiss();
                 setApiLoading(true);
                 let response = await Service(get, api, params, undefined, true);
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
-                    if (response.data?.is_kyc_compliant == false && props.route.params?.params?.is_nri) {
+                    let is_nri = Store.getState().Reducer.SIGNUP_PROGRESS_DATA?.kyc_data?.is_nri;
+                    if (response.data?.is_kyc_compliant == false && is_nri == true) {
                         setNriModal(true);
                     } else if (response.data?.is_kyc_compliant == true) {
                         navigation.navigate('reviewDetails', {

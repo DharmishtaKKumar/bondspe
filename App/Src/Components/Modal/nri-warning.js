@@ -42,17 +42,22 @@ export default function NRIWarningModal(props) {
                 <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,  Styles.safeAreaBottom]}>
                     <ImageBackground source={require("../../../Assets/images/nri_bg.png")}
                         imageStyle={[Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}
-                        style={[Styles.padding24]}>
+                        style={[Styles.paddingHorizontal16, Styles.paddingVertical24]}>
                         <Text style={[Styles.fontSize20, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack, Styles.textAlignCenter]}>
                             Account opening is restricted for NRI Non-KYC users
                         </Text>
 
                         <View style={[Styles.paddingTop16]}>
                             <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack, Styles.textAlignCenter]}>
-                                Unfortunately, you can’t open an investment account with us since the regular has not started accepting NRI non-KYC users online. For more information, please contact our support at{' '}
+                                Currently we do not support online KYC submission for NRI users. The KYC has to be done outside the app. Once the KYC is validated, you can resume the investment account creation in the app. For more information, please contact our support at{' '}
                                 <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlue]}
                                     onPress={() => Linking.openURL('mailto:help@indexfundssahihai.com')}>
                                     help@indexfundssahihai.com
+                                </Text>
+                                {' '}or
+                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlue]}
+                                    onPress={() => Linking.openURL('tel:+91 9324878598')}>
+                                    +91 9324878598
                                 </Text>
                             </Text>
                         </View>

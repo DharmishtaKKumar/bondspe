@@ -46,14 +46,14 @@ export default function AuthBankDetails(props) {
         let is_get = false;
         let api = 'kyc/save-bank';
         let params = {
-            account_number: banksList[0]?.account_number,
-            account_holder_name: banksList[0]?.account_holder_name,
-            account_type: banksList[0]?.account_type_id,
-            ifsc: banksList[0]?.ifsc,
-            is_joint_account: banksList[0]?.is_joint_account ?? false,
+            account_number: banksList[banksList.length - 1]?.account_number,
+            account_holder_name: banksList[banksList.length - 1]?.account_holder_name,
+            account_type: banksList[banksList.length - 1]?.account_type_id,
+            ifsc: banksList[banksList.length - 1]?.ifsc,
+            is_joint_account: banksList[banksList.length - 1]?.is_joint_account ?? false,
         }
         if (isKycComplaint === false) {
-            params.bank_proof_url = banksList[0]?.proof;
+            params.bank_proof_url = banksList[banksList.length - 1]?.proof;
         }
 
         try {

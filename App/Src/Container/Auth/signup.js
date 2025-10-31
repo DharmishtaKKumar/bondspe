@@ -1,79 +1,167 @@
-/* File : signup.js
- * Description : signup screen for the app
+/* File : login.js
+ * Description : login screen for the app
  *  Author URI : https://evoqins.com
- * Integrations :react-native-splash-screen,@react-navigation/native
- * Versions : v1.1
+ * Integrations :@react-navigation/native,react-native-splash-screen,react-native-toast-message,@react-native-community/netinfo, react-native-linear-gradient
+ * version : v1.1
 */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
+import { View, AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking, ImageBackground, Image, Alert } from 'react-native';
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import SplashScreen from "react-native-splash-screen";
-import { useIsFocused, useNavigation } from "@react-navigation/native";
+import SplashScreen from 'react-native-splash-screen';
 import Toast from 'react-native-toast-message';
+import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
+import LinearGradient from 'react-native-linear-gradient';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import { appleAuth, AppleButton } from '@invertase/react-native-apple-authentication';
+import { getAuth, AppleAuthProvider, signInWithCredential } from '@react-native-firebase/auth';
 
 // manual import
-import { Store } from '../../../Store';
 import { Service } from '../../../Service';
-import { AuthBanner, AuthFooterBanner, Statusbar } from '../../Components/Banner';
-import { Styles, COLORS, CONSTANTS } from '../../../Theme';
-import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
+import { AuthBanner, AuthBannerV2, AuthFooterBanner, Statusbar } from '../../Components/Banner';
+import { Styles, CONSTANTS, COLORS } from '../../../Theme';
+import { CustomInputV2, CustomTextInput, PhoneInput, RadioGroup } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
+import { toastConfig } from "../../../Navigator/route";
+import { Store } from '../../../Store';
+import EncryptedStorage from 'react-native-encrypted-storage';
+import { _getSignupProgress } from '../../../Helper';
+import { ActivityIndicators } from '../../Components/Activity-Indicator';
+
+// tabs data
+const TABS = [
+    {
+        icon: 'phone',
+        label: 'Phone'
+    },
+    {
+        icon: 'mail',
+        label: 'Mail'
+    }
+];
+
+const YES_NO = [
+    {
+        id: 1,
+        display_name: 'Yes'
+    },
+    {
+        id: 2,
+        display_name: 'No'
+    },
+];
 
 export default function Signup(props) {
 
-    // useIsFocused variable
+    // useRef and navigation  variables
     const isFocused = useIsFocused();
-
-    // navigation variables
-    const navigation = useNavigation();
-
-    // useRef variables
-    const nameRef = useRef();
-    const emailRef = useRef();
     const phoneRef = useRef();
+    const emailRef = useRef();
+    const navigation = useNavigation();
+    const onlineRef = useRef(true);
+    const appState = useRef(AppState.currentState);
+    const { isConnected } = useNetInfo();
 
     // useState variables
-    const [name, setName] = useState('');
-    const [nameError, setNameError] = useState('');
+    const [screenLoading, setScreenLoading] = useState(true);
+    const [tabSelected, setTabSelected] = useState(0);
+    const [countryCode, setCountryCode] = useState(props.route.params?.country_code ? props.route.params?.country_code : '+91');
+    const [phone, setPhone] = useState(props.route.params?.phone ? props?.route.params?.phone : '');
+    const [phoneError, setPhoneError] = useState('');
     const [email, setEmail] = useState(props.route.params?.email ? props.route.params?.email : '');
     const [emailError, setEmailError] = useState('');
-    const [countryCode, setCountryCode] = useState(props.route.params?.country_code ? props.route.params?.country_code : '+91');
-    const [phone, setPhone] = useState(props.route.params?.phone ? props.route.params?.phone : '');
-    const [phoneError, setPhoneError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
-    const [loginFlow, setLoginFlow] = useState(props.route.params?.login);
-    const [type, setType] = useState(props.route.params?.type);
+    const [appStateVisible, setAppStateVisible] = useState(appState.current);
+    const [NRIInvestor, setNRIInvestor] = useState(2);
 
     // hide splashScreen 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
-            SplashScreen.hide();
-            Store.dispatch({ type: 'PROFILE', data: [{ name: "user1" }] });
-            setTimeout(() => {
-                if (nameRef.current) {
-                    nameRef.current.focus();
-                }
-            }, 800);
+            _initialSetup();
         })
+
         return subscribe;
     }, [isFocused]);
 
-    // clear name error
-    useEffect(() => {
-        setNameError('');
-    }, [name]);
+    // useEffect(() => {
+    //     console.log('net info from login |', isConnected);
+    //     if (isConnected == false) {
+    //         navigation.navigate('connectivityError', { type: 2 });
+    //     }
+    // }, [isConnected]);
 
-    // clear email error
+    useEffect(() => {
+        const subscription = AppState.addEventListener('change', nextAppState => {
+            appState.current = nextAppState;
+            setAppStateVisible(appState.current);
+        });
+
+        return () => {
+            subscription.remove();
+        };
+    }, []);
+
+    // Callback  - check_network_status
+    // useEffect(() => {
+    //     const unsubscribe = NetInfo.addEventListener(state => {
+    //         onlineRef.current = state.isInternetReachable;
+    //         if (state.isInternetReachable == false && appStateVisible == 'active') {
+    //             navigation.navigate('connectivityError', { type: 2 });
+    //             // setTimeout(() => {
+    //             //     if (onlineRef.current == false && appStateVisible == 'active') {
+    //             //         navigation.navigate('connectivityError', { type: 2 });
+    //             //     }
+    //             // }, 1000);
+    //         }
+    //     });
+    //     return unsubscribe;
+    // }, []);
+
+
+    // clear phone error and handle get otp
+    useEffect(() => {
+        if (countryCode == '+91' && phone.length >= 10) {
+            Keyboard.dismiss();
+            // _handleGetOtp();
+        }
+        setPhoneError('');
+    }, [phone]);
+
     useEffect(() => {
         setEmailError('');
     }, [email]);
 
-    // clear phone error and handle get otp
-    useEffect(() => {
-        setPhoneError('');
-    }, [phone]);
+    // Functin initial setup
+    const _initialSetup = async () => {
+        let refresh_token = await EncryptedStorage.getItem('@INITIAL_INVESTMENT');
+        console.log('refresh_token |', refresh_token);
+
+        if (refresh_token != null) {
+            let signup_progress = await _getSignupProgress(refresh_token);
+            console.log('signup_progress |', signup_progress);
+
+            if (signup_progress?.data?.kyc_data?.status == 'ACCOUNT_CREATED') {
+                if (signup_progress?.data?.kyc_data?.is_auth_configured == true) {
+                    navigation.replace('mandatory-investments-info');
+                } else {
+                    navigation.replace('configurePin', {
+                        flow: 'SIGNUP'
+                    });
+                }
+            }
+        } else {
+            SplashScreen.hide();
+            Store.dispatch({ type: 'CLEAR_DATA' });
+            setTimeout(() => {
+                if (phoneRef.current) {
+                    phoneRef.current.focus();
+                }
+            }, 800);
+        }
+        setScreenLoading(false);
+    }
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -85,65 +173,118 @@ export default function Signup(props) {
         setFocusId('');
     };
 
+    // handle get otp
+    const _handleGetOtp = () => {
+        setFocusId('');
+        let valid = _validate();
+        if (valid == true) {
+            Keyboard.dismiss();
+            setApiLoading(true);
+            _login();
+        };
+    };
+
     // Function - handling country selection
     const _handleCountryCode = (code) => {
         setCountryCode(code);
         setPhone('');
+        if (code != '+91') {
+            setNRIInvestor(1);
+        }
     }
 
-    // handle otp
-    const _handleGetOtp = () => {
-        let valid = _validate();
-        if (valid == true) {
-            setApiLoading(true);
-            Keyboard.dismiss();
-            _signIn();
-        }
-    };
+    // Function - updating tabs
+    const _updateTab = (index) => {
+        setCountryCode('+91');
+        setPhone('');
+        setEmail('');
+        setEmailError('');
+        setPhoneError('');
+        setTabSelected(index);
+    }
 
     // validate 
     function _validate() {
-        if (!name) {
-            nameRef.current.focus();
-            setNameError('Please provide your full name, as it is mandatory');
-            return false;
-        } else if (!email) {
-            setEmailError('Please provide your email id');
-            emailRef.current.focus();
-            return false;
-        } else if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
-            setEmailError('Please enter a valid email id');
-            emailRef.current.focus();
-            return false;
-        }
-        else if (!phone) {
+        if (!phone) {
             phoneRef.current.focus();
             setPhoneError('Please enter a valid phone number');
             return false;
-        } else if (countryCode == '+91' && phone.length != 10) {
+        }
+        if (countryCode == '+91' && phone.length != 10) {
             phoneRef.current.focus();
             setPhoneError('Phone number can only be ten digits');
+            return false;
+        }
+        if (!email) {
+            setEmailError('Please provide your email id');
+            emailRef.current.focus();
+            return false;
+        }
+        if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
+            setEmailError('Please enter a valid email id');
+            emailRef.current.focus();
             return false;
         }
         return true;
     };
 
-    // handle back navigation
-    function _handleBackNavigation() {
-        navigation.goBack();
+    //Function to handle the google login
+    const _handleOnGoogleLogin = async () => {
+        try {
+            await GoogleSignin.hasPlayServices();
+            const userInfo = await GoogleSignin.signIn();
+            console.log('User Info:--->', userInfo);
+            // navigation.navigate('verifyotp');
+        } catch (error) {
+            console.log('Google Sign-In Error:', error);
+        }
     };
 
+    //Function to handle the apple login
+    const _handleAppleLogin = async () => {
+        try {
+            if (Platform.OS === 'ios') {
+                try {
+                    const appleAuthResponse = await appleAuth.performRequest({
+                        requestedOperation: appleAuth.Operation.LOGIN,
+                        requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
+                    });
+
+                    console.log('appleAuthResponse', appleAuthResponse);
+
+                    console.log('Apple login response:', appleAuthResponse);
+
+                    const { identityToken, nonce } = appleAuthResponse;
+                    const appleCredential = AppleAuthProvider.credential(identityToken, nonce);
+
+                    let response = await signInWithCredential(getAuth(), appleCredential);
+                    let user = response?.user;
+                    let idToken = await user?.getIdToken();
+
+                    Alert.alert("==>", idToken)
+                } catch (error) {
+                    console.error('Apple login error:', error);
+                    Alert.alert("error==>", error)
+                }
+            } else {
+                Alert.alert('Apple Sign-In Not Supported', 'Apple login is only available on iOS 13 or later.');
+            }
+        } catch (error) {
+            console.log("error in _onAppleButtonPress", error);
+        }
+    }
+
     // API - auth login
-    async function _signIn() {
+    async function _login() {
         let get = false;
         let api = 'auth/get-signin-otp';
         let token = null;
         let params = {
-            name: name.trim().replace(/\s{2,}/g, ' '),
+            type: null,
             country_code: countryCode,
             phone_number: phone,
             email: email,
-            type: null
+            is_nri: NRIInvestor == 1 ? true : false
         };
 
         try {
@@ -151,132 +292,214 @@ export default function Signup(props) {
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
-                navigation.navigate('verify-signup-otp', { country_code: countryCode, phone: phone, email: email, name: name });
-            } else {
 
-                Toast.show({ type: 'failure', text1: response.message });
+                // mobile number is not registered on Indexfund, navigate to sigUp flow
+                params.flow = 'SIGNUP';
+                navigation.navigate('verifyotp', params);
+            } else {
                 if (response.status_code == 400 && response?.data?.flow == 'LOGIN') {
+                    Toast.show({ type: 'success', text1: response.message });
                     setTimeout(() => {
-                        navigation.navigate('login', { country_code: countryCode, phone: phone, email: email });
-                    }, 1500);
-                }
-            }
+                        navigation.goBack();
+                    }, 1000);
+                } else if (response.status_code = 400) {
+                    Toast.show({ type: 'failure', text1: response.message });
+                };
+            };
+
             setTimeout(() => {
                 setApiLoading(false);
-            }, 500);
+            }, 500)
 
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
-    }
+    };
 
+    // Inline component - phone and mail tabs selection
+    const Tabs = () => {
+        return (
+            <View style={[Styles.rowCenter, Styles.marginBottom24]}>
+                {
+                    TABS.map((item, index) => {
+
+                        let is_selected = index == tabSelected;
+                        return (
+                            <TouchableOpacity key={index}
+                                activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _updateTab(index)}
+                                style={[Styles.rowCenter, Styles.backgroundColorWhite, Styles.padding12, Styles.borderRadius12, Styles.marginRight11, Styles.borderWidth2, is_selected ? [Styles.borderColorBlue, Styles.primaryCardShadow] : [Styles.borderColorLiteLightGrey, Styles.cardShadow]]}>
+                                <Icon name={item.icon}
+                                    size={CONSTANTS.Width20}
+                                    color={is_selected ? COLORS.BLUE : COLORS.BLACK}
+                                    style={[Styles.marginRight4]} />
+
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, is_selected ? [Styles.colorBlue] : [Styles.colorBlack]]}>
+                                    {item.label}
+                                </Text>
+
+                                <Icon name={is_selected ? 'active-radio' : 'radio'}
+                                    size={CONSTANTS.Width20}
+                                    color={is_selected ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                    style={[Styles.marginLeft8]} />
+                            </TouchableOpacity>
+                        )
+                    })
+                }
+            </View>
+        )
+    }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
-            edges= {CONSTANTS.edges}>
+            edges={CONSTANTS.edges}>
 
             {/* status bar */}
             <Statusbar />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
-                <ScrollView style={[Styles.flexOne]}
-                    keyboardShouldPersistTaps={'always'}
-                    bounces={false}
-                    showsVerticalScrollIndicator={false}
-                    contentContainerStyle={[Styles.flexGrowOne]}
-                    overScrollMode={'never'}>
+                <LinearGradient colors={['#FFFFFF', '#E2E3FF']}
+                    useAngle={true}
+                    angle={0}
+                    style={[Styles.flexOne]}>
 
-                    {/* auth banner */}
-                    <AuthBanner backButton={true}
-                        imageurl={require("../../../Assets/images/authbanner1.png")}
-                        title={"Welcome"}
-                        subtitle={`Start your wealth creation journey by creating your account`}
-                        onPress={_handleBackNavigation} />
+                    <ImageBackground source={require('../../../Assets/images/login-bg-v2.png')}
+                        style={[Styles.flexOne]}>
 
+                        {
+                            (screenLoading == true) ? (
+                                <ActivityIndicators />
+                            ) : (
+                                <ScrollView style={[Styles.flexOne]}
+                                    keyboardShouldPersistTaps={'always'}
+                                    bounces={false}
+                                    showsVerticalScrollIndicator={false}
+                                    contentContainerStyle={[Styles.flexGrowOne]}
+                                    overScrollMode={'never'}>
+                                    {/* auth banner */}
+                                    <AuthBannerV2 type={2}
+                                        backButton={true}
+                                        onPress={() => navigation.goBack()}
+                                        imageurl={require("../../../Assets/images/login-v2.png")}
+                                        title={"Let’s Confirm"}
+                                        subtitle={'Enter your Aadhaar-linked mobile number and email.'} />
 
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-                        <CustomTextInput id={'name'}
-                            label={'Name(As per PAN card)'}
-                            placeholder={'Enter your name'}
-                            value={name}
-                            autoCapitalize='words'
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={nameRef}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            returnKeyType={'next'}
-                            keyboardType={'default'}
-                            secureTextEntry={false}
-                            autoCompleteType={'off'}
-                            selectionColor={COLORS.GREY}
-                            error={nameError}
-                            onFocus={() => _onFocusAnimation('name')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => emailRef.current.focus()}
-                            onChangeText={text => {
-                                setName(text);
-                            }} />
-                        <CustomTextInput id={'email'}
-                            label={'Email'}
-                            placeholder={'Enter your email'}
-                            value={email}
-                            autoCapitalize='none'
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={emailRef}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            returnKeyType={'next'}
-                            keyboardType={'email-address'}
-                            secureTextEntry={false}
-                            autoCompleteType={'off'}
-                            selectionColor={COLORS.GREY}
-                            error={emailError}
-                            onFocus={() => _onFocusAnimation('email')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => phoneRef.current.focus()}
-                            onChangeText={text => {
-                                setEmail(text);
-                            }} />
+                                    <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
 
-                        {/* mobile number input */}
-                        <PhoneInput id={'phone'}
-                            isCountriesDisabled={false}
-                            countryCode={countryCode}
-                            label={'Phone number*'}
-                            placeholder={'9876543210'}
-                            value={phone}
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={phoneRef}
-                            returnKeyType={'done'}
-                            keyboardType={'number-pad'}
-                            multiline={false}
-                            // maxLength={10}
-                            error={phoneError}
-                            onFocus={() => _onFocusAnimation('phone')}
-                            onBlur={() => _onBlurAnimation()}
-                            onChangeCountryCode={_handleCountryCode}
-                            onSubmitEditing={() => Keyboard.dismiss()}
-                            onChangeText={(value) => {
-                                setPhone(value);
-                            }} />
+                                        {/* phone and email tabs */}
+                                        {/* <Tabs /> */}
 
-                        {/* get otp button */}
-                        <PrimaryButton label={"Continue"}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={() => _handleGetOtp()} />
+                                        <RadioGroup data={YES_NO}
+                                            type={1}
+                                            wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
+                                            label={"Are you an NRI Investor *"}
+                                            addMargin={true}
+                                            selectedItem={NRIInvestor}
+                                            onSelectItem={(id, type) => setNRIInvestor(id)} />
 
-                        <View style={[Styles.height20]} />
+                                        <PhoneInput id={'phone'}
+                                            isV2={true}
+                                            isLogin
+                                            isCountriesDisabled={false}
+                                            countryCode={countryCode}
+                                            label={'Phone number*'}
+                                            placeholder={'Enter phone number'}
+                                            value={phone}
+                                            focusId={focusId}
+                                            editable={true}
+                                            inputRef={phoneRef}
+                                            error={phoneError}
+                                            returnKeyType={'next'}
+                                            keyboardType={'number-pad'}
+                                            onFocus={() => _onFocusAnimation('phone')}
+                                            onBlur={() => _onBlurAnimation()}
+                                            onSubmitEditing={() => emailRef.current?.focus()}
+                                            onChangeCountryCode={_handleCountryCode}
+                                            onChangeText={(value) => setPhone(value)} />
 
-                        {/* footer banner */}
-                        <AuthFooterBanner />
-                    </View>
-                </ScrollView>
+                                        <CustomInputV2 id={'email'}
+                                            label={'Email*'}
+                                            isLogin
+                                            placeholder={'Enter your email'}
+                                            value={email}
+                                            autoCapitalize='none'
+                                            focusId={focusId}
+                                            editable={true}
+                                            inputRef={emailRef}
+                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                            returnKeyType={'done'}
+                                            keyboardType={'email-address'}
+                                            secureTextEntry={false}
+                                            autoCompleteType={'off'}
+                                            selectionColor={COLORS.GREY}
+                                            error={emailError}
+                                            onFocus={() => _onFocusAnimation('email')}
+                                            onBlur={() => _onBlurAnimation()}
+                                            onSubmitEditing={() => Keyboard.dismiss()}
+                                            onChangeText={text => {
+                                                setEmail(text?.trim()?.toLowerCase());
+                                            }} />
+
+                                        <PrimaryButton label={"Get OTP"}
+                                            loading={apiLoading}
+                                            isDisabled={false}
+                                            onPress={() => _handleGetOtp()} />
+
+                                        <View style={[Styles.rowCenter, Styles.marginVertical24]}>
+                                            <LinearGradient colors={['#FFFFFF', '#E4E4FF']}
+                                                useAngle={true}
+                                                style={[Styles.marginRight11, Styles.flexOne, Styles.height1]} />
+
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}>
+                                                Or Continue With
+                                            </Text>
+                                            <LinearGradient colors={['#E4E4FF', '#FFFFFF']}
+                                                useAngle={true}
+                                                style={[Styles.marginLeft12, Styles.flexOne, Styles.height1]} />
+                                        </View>
+
+                                        <View style={[Styles.rowCenter, Styles.marginBottom66]}>
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, Styles.marginRight8, { backgroundColor: '#F6F6FF' }]}
+                                                onPress={() => _handleOnGoogleLogin()}>
+                                                <Image source={require('../../../Assets/images/google.png')}
+                                                    resizeMode={'contain'}
+                                                    style={[Styles.heightWidth24, Styles.marginRight8]} />
+
+                                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight15, Styles.colorBlack]}>
+                                                    Google
+                                                </Text>
+                                            </TouchableOpacity>
+
+                                            {
+                                                (Platform.OS === 'ios') &&
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, { backgroundColor: '#F6F6FF' }]}
+                                                    onPress={() => _handleAppleLogin()}>
+                                                    <Image source={require('../../../Assets/images/apple.png')}
+                                                        resizeMode={'contain'}
+                                                        style={[Styles.heightWidth24, Styles.marginRight8]} />
+
+                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight15, Styles.colorBlack]}>
+                                                        Apple
+                                                    </Text>
+                                                </TouchableOpacity>
+                                            }
+                                        </View>
+                                    </View>
+
+                                    {/* footer banner */}
+                                    {/* <View style={[Styles.marginTop32]}>
+                            <AuthFooterBanner />
+                        </View> */}
+                                </ScrollView>
+                            )
+                        }
+                    </ImageBackground>
+                </LinearGradient>
             </KeyboardAvoidingView>
         </SafeAreaView>
     )
