@@ -35,7 +35,7 @@ const OPTIONS = [
     },
     {
         id: 3,
-        name: 'Explore',
+        name: 'Equity',
     },
     {
         id: 4,
@@ -109,12 +109,13 @@ export default function InitialInvestOptions(props) {
 
     // API : List funds
     async function _getExploreFundList(name) {
+        if (name == 'Explore') name = 'Other'
         setApiLoading(true);
         let is_get = false;
         let api = 'scheme/list';
         let params = {
             page_num: 1,
-            page_size: 10,
+            page_size: 100,
             scheme_name: '',
             amc_code: null,
             sort: 1,        // 1=> AUM , 2=> sort by returns
@@ -139,8 +140,6 @@ export default function InitialInvestOptions(props) {
 
     // API - Search funds
     async function _handleSearch() {
-        console.log('entered');
-
         let is_get = false;
         let api = 'scheme/list';
         let auth_token = null;

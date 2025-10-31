@@ -7,7 +7,7 @@
 */
 
 import React, { useState, useRef, Fragment, useEffect, memo } from 'react';
-import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform, Image, Modal } from 'react-native';
+import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform, Image, Modal, Keyboard } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
@@ -156,6 +156,7 @@ export default function AddBankAuth(props) {
             }
 
             try {
+                Keyboard.dismiss();
                 setApiLoading(true);
                 let response = await Service(is_get, api, params, undefined, true);
                 console.log(api, 'response |', response, params);

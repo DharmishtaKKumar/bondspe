@@ -775,6 +775,7 @@ export default function AuthPersonalDetails(props) {
             };
 
             try {
+                Keyboard.dismiss();
                 setApiLoading(true);
                 let response = await Service(is_get, api, params, undefined, true);
                 console.log(api, 'response |', response, params);
@@ -868,10 +869,15 @@ export default function AuthPersonalDetails(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+
                 {/* custom header */}
-                <CustomHeader type={1}
-                    isV2={true}
-                    label={"Personal Details"} />
+                {
+                    (!screenLoading) && (
+                        <CustomHeader type={1}
+                            isV2={true}
+                            label={"Personal Details"} />
+                    )
+                }
 
                 {
                     (screenLoading) ? (
@@ -965,7 +971,7 @@ export default function AuthPersonalDetails(props) {
                                     </Text>
 
                                     {
-                                        (isNRI == false) && (
+                                        (isNRI == true) && (
                                             <RadioGroup data={YES_NO}
                                                 type={3}
                                                 wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
@@ -990,7 +996,7 @@ export default function AuthPersonalDetails(props) {
                                     }
 
                                     {
-                                        (isNRI == false) && (
+                                        (isNRI == true) && (
                                             <RadioGroup data={YES_NO}
                                                 type={4}
                                                 wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}

@@ -216,6 +216,11 @@ export default function Login(props) {
                 setPhoneError('Phone number can only be ten digits');
                 return false;
             }
+            if (countryCode != '+91') {
+                phoneRef.current.focus();
+                setPhoneError("We can't send OTP to non indian numbers try to login with Email");
+                return false;
+            }
         } else {
             if (!email) {
                 setEmailError('Please provide your email id');

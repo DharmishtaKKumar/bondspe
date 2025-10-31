@@ -7,7 +7,7 @@
 */
 
 import React, { useState, useRef, Fragment, useEffect, memo } from 'react';
-import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform } from 'react-native';
+import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform, Keyboard } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
@@ -541,6 +541,7 @@ function NomineeDetail(props) {
         };
 
         try {
+            Keyboard.dismiss();
             let response = await Service(get, api, params);
             console.log(api, 'response', JSON.stringify(response), JSON.stringify(params));
 

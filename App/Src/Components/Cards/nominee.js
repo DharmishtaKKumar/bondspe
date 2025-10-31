@@ -273,12 +273,12 @@ function NomineeCard(props) {
             setGuardianIdNumberInfo(props.data?.guardian_id_proof_number ? props.data?.guardian_id_proof_number : null);
             setNomineeIdProofId(props.data?.identity_proof_type ? props.data?.identity_proof_type : null);
             setGuardianIdProofId(props.data?.guardian_id_proof_type ? props.data?.guardian_id_proof_type : null);
-            setCountryCode(props.data?.contact_detail?.country_code ? props.data?.contact_detail?.country_code : USER_DATA?.phone?.country_code ?? '+91');
-            setNomineePhone(props.data?.contact_detail?.phone_number ? props.data?.contact_detail?.phone_number : USER_DATA?.phone?.number ?? '');
-            setGuardianCountryCode(props.data?.guardian_contact_detail?.country_code ? props.data?.guardian_contact_detail?.country_code : USER_DATA?.phone?.country_code ?? '+91');
-            setGuardianPhone(props.data?.guardian_contact_detail?.phone_number ? props.data?.guardian_contact_detail?.phone_number : USER_DATA?.phone?.number ?? '');
-            setNomineeEmail(props.data?.contact_detail?.email ? props.data?.contact_detail?.email : SIGNUP_PROGRESS_DATA?.kyc_data?.email ?? '');
-            setGuardianEmail(props.data?.guardian_contact_detail?.email ? props.data?.guardian_contact_detail?.email : SIGNUP_PROGRESS_DATA?.kyc_data?.email ?? '');
+            if (props.data?.contact_detail?.country_code) setCountryCode(props.data?.contact_detail?.country_code);
+            if (props.data?.contact_detail?.phone_number) setNomineePhone(props.data?.contact_detail?.phone_number);
+            if (props.data?.guardian_contact_detail?.country_code) setGuardianCountryCode(props.data?.guardian_contact_detail?.country_code);
+            if (props.data?.guardian_contact_detail?.phone_number) setGuardianPhone(props.data?.guardian_contact_detail?.phone_number);
+            if (props.data?.contact_detail?.email) setNomineeEmail(props.data?.contact_detail?.email);
+            if (props.data?.guardian_contact_detail?.email) setGuardianEmail(props.data?.guardian_contact_detail?.email);
             //setSelectedNomineeCountryId(props.data.nominee_address?.country_id ? props.data?.nominee_address?.country_id : null);
             //setSelectedGuardianCountryId(props.data?.guardian_address?.country_id? props.data?.guardian_address?.country_id: null);
             setNomineeStateId(props.data?.nominee_address?.state_id ? props.data?.nominee_address?.state_id : null);
