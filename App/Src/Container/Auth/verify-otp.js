@@ -282,7 +282,7 @@ export default function VerifyOtp(props) {
                                     navigation.replace('confirmPan');
                                     break;
                                 case 'PAN_ADDED':
-                                    navigation.replace('reviewDetails');
+                                    navigation.replace('authPersonalDetails');
                                     break;
                                 case 'PERSONAL_DETAIL_ADDED' || 'ADDRESS_PROOF':
                                     if (is_kyc_compliant == false) {
@@ -386,8 +386,8 @@ export default function VerifyOtp(props) {
                             {/* auth banner */}
                             <AuthBannerV2 backButton={true}
                                 imageurl={require("../../../Assets/images/login-v2.png")}
-                                title={((flowType == 'LOGIN') || (flowType == 'SIGNUP' && countryCode != '+91')) ? 'Verify Email / Phone number' : 'Verify Email & Phone number'}
-                                subtitle={((flowType == 'LOGIN') || (flowType == 'SIGNUP' && countryCode != '+91')) ? 'Enter the 4 digit OTP received on your Email / Phone number' : 'Enter the 4 digit OTP received on your Email ID & Phone number'}
+                                title={((flowType == 'LOGIN' || flowType == 'RESET') || (flowType == 'SIGNUP' && countryCode != '+91')) ? 'Verify Email / Phone number' : 'Verify Email & Phone number'}
+                                subtitle={((flowType == 'LOGIN' || flowType == 'RESET') || (flowType == 'SIGNUP' && countryCode != '+91')) ? 'Enter the 4 digit OTP received on your Email / Phone number' : 'Enter the 4 digit OTP received on your Email ID & Phone number'}
                                 onPress={_handleNavigation} />
 
                             <View style={[Styles.paddingHorizontal16, Styles.rowCenter]}>
@@ -407,9 +407,9 @@ export default function VerifyOtp(props) {
                             {/* otp input */}
                             <View style={[Styles.marginTop16]}>
                                 {
-                                    // (countryCode == '+91' || flowType == 'LOGIN') &&
+                                    (phone != '' && countryCode == '+91') &&
                                     <OTPInput reference={otpRef}
-                                        label={((flowType == 'LOGIN') || (flowType == 'SIGNUP' && countryCode != '+91')) ? "Enter Phone/Email OTP" : "Enter Phone OTP *"}
+                                        label={((flowType == 'LOGIN' || flowType == 'RESET') || (flowType == 'SIGNUP' && countryCode != '+91')) ? "Enter Phone/Email OTP" : "Enter Phone OTP *"}
                                         error={otpError}
                                         maxLength={4}
                                         onFocus={true}
@@ -418,7 +418,7 @@ export default function VerifyOtp(props) {
                                 }
 
                                 {
-                                    (flowType == 'SIGNUP' && countryCode == '+91') && (
+                                    (email != '') && (
                                         <OTPInput reference={emailOtpRef}
                                             label={"Enter Email OTP *"}
                                             error={emailOtpError}
