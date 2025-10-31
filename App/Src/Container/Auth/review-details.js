@@ -51,7 +51,11 @@ export default function ReviewDetails(props) {
                 navigation.navigate('addBankAuth');
             }
         } else {
-            navigation.navigate('authBankDetails');
+            if (signup_progress.data?.kyc_data?.bank_details.length > 0) {
+                 navigation.navigate('authBankDetails');
+            } else {
+                navigation.navigate('addBankAuth');
+            }
         }
     }
 
