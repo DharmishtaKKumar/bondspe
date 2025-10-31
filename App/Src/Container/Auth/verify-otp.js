@@ -53,6 +53,7 @@ export default function VerifyOtp(props) {
     const [email, setEmail] = useState(props.route.params?.email ? props.route.params?.email : '');
     const [isNRIInvestor, setIsNRIInvestor] = useState(props.route.params.is_nri ? props.route.params.is_nri : false);
     const [showKycSubmittedModal, setShowKycSubmittedModal] = useState(false);
+    const [kycStatus, setKycStatus] = useState(1);
     const [agreeTerms, setAgreeTerms] = useState(true);
 
     // useEffect(() => {
@@ -107,15 +108,15 @@ export default function VerifyOtp(props) {
     // validation function
 
     function _validateFields() {
-        if (otp.length == 0 && countryCode == '+91') {
+        if (otp.length == 0) {
             setOtpError('Please enter the OTP received on your registered phone number');
             return false;
         }
-        if (otp.length != 4 && countryCode == '+91') {
+        if (otp.length != 4) {
             setOtpError('Please enter a valid OTP')
             return false;
         }
-        if (flowType == 'SIGNUP') {
+        if (flowType == 'SIGNUP' && countryCode == '+91') {
             if (emailOtp.length == 0) {
                 setEmailOtpError('Please enter the OTP received on your registered Email');
                 return false;
@@ -158,9 +159,14 @@ export default function VerifyOtp(props) {
 
     // Function - going back to login for non-kyc users
     const _goBackToLogin = () => {
-        Store.dispatch({ type: 'CLEAR_DATA' });
         setShowKycSubmittedModal(false);
-        navigation.popToTop();
+        if (kycStatus == 1) {
+            Store.dispatch({ type: 'CLEAR_DATA' });
+            navigation.popToTop();
+        } else {
+            navigation.replace('confirmPan', { params: props.route.params });
+        }
+        setKycStatus(1);
     }
 
     // API -  handle resend otp
@@ -193,89 +199,105 @@ export default function VerifyOtp(props) {
         let get = false;
         let api = 'auth/verify-otp';
         let token = null;
-        let params = countryCode == '+91' ? {
+        let params = {
             type: flowType,
             email: email,
-            email_otp: flowType == 'SIGNUP' ? emailOtp : otp,
+            email_otp: (flowType == 'SIGNUP' && countryCode == '+91') ? emailOtp : otp,
             country_code: countryCode,
             phone_number: phone,
             phone_otp: otp
-        } : {
-            type: flowType,
-            email: email,
-            email_otp: flowType == 'SIGNUP' ? emailOtp : otp,
-        };
-
+        }
+        //  : {
+        //     type: flowType,
+        //     email: email,
+        //     email_otp: flowType == 'SIGNUP' ? emailOtp : otp,
+        // };
 
         try {
             let response = await Service(get, api, params, token, true);
             console.log(api, 'response |', response, params);
+
             if (response.status_code == 200) {
                 try {
-                    let refresh_token = response.data?.refresh_token;
-                    let access_token = response.data?.access_token;
-                    Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token });
-                    Store.dispatch({ type: 'SIGN_IN', payload: access_token });
-                    await _getGeneralData(access_token);
-                    await _getProfile();
-                    let signup_progress = await _getSignupProgress(access_token);
-                    console.log('signup_progress |', JSON.stringify(signup_progress));
-                    let is_kyc_compliant = signup_progress?.data?.kyc_data?.is_kyc_compliant;
 
-                    if (response.data?.signup_progress_text == 'ACCOUNT_CREATED') {
-                        if (response.data?.is_auth_configured == true) {
-                            navigation.replace('mandatory-investments-info');
-                        } else {
-                            navigation.replace('configurePin', {
-                                flow: 'SIGNUP'
-                            });
-                        }
-                    } else if (response.data?.signup_progress_text == 'INVESTED') {
-                        await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-                        unlock();
-                    } else if (response.data?.signup_progress_text == 'KYC_SUBMITTED') {
-                        if (response.data?.is_auth_configured == true) {
-                            setShowKycSubmittedModal(true);
-                        } else {
-                            navigation.replace('configurePin', {
-                                flow: 'SIGNUP'
-                            });
-                        }
+                    // ---------------- forgot pin flow ----------------
+                    if (flowType == 'RESET') {
+                        navigation.replace('configurePin', {
+                            flow: 'RESET',
+                            token: response.data?.access_token
+                        });
                     } else {
 
-                        switch (response.data?.signup_progress_text) {
-                            case 'PHONE_OTP_VERIFIED':
-                                navigation.replace('confirmPan', { params: props.route.params });
-                                break;
-                            case 'PAN_ADDED':
-                                navigation.replace('reviewDetails');
-                                break;
-                            case 'PERSONAL_DETAIL_ADDED' || 'ADDRESS_PROOF':
-                                if (is_kyc_compliant == false) {
-                                    if (signup_progress?.data?.is_identity_verified == false) {
-                                        navigation.replace('fetch-aadhaar-auth', {
-                                            status: is_kyc_compliant
-                                        });
-                                    } else {
-                                        navigation.replace('addBankAuth');
-                                    }
-                                } else {
-                                    navigation.replace('authBankDetails');
-                                }
-                                break;
-                            case 'ADDRESS_PROOF':
-                                navigation.replace('addBankAuth');
-                                break;
-                            case 'KYC_ESIGN_REQUIRED':
-                                _getEsignUrl();
-                                break;
-                            case 'BANK_ACCOUNT_ADDED':
-                                navigation.replace('nomineeDetailAuth', {
-                                    is_kyc_compliant: is_kyc_compliant
+                        // ---------------- onboarding flow flow ----------------
+                        let refresh_token = response.data?.refresh_token;
+                        let access_token = response.data?.access_token;
+                        Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token });
+                        Store.dispatch({ type: 'SIGN_IN', payload: access_token });
+                        await _getGeneralData(access_token);
+                        await _getProfile();
+                        let signup_progress = await _getSignupProgress(access_token);
+                        console.log('signup_progress |', JSON.stringify(signup_progress));
+                        let is_kyc_compliant = signup_progress?.data?.kyc_data?.is_kyc_compliant;
+
+                        if (response.data?.signup_progress_text == 'ACCOUNT_CREATED') {
+                            if (response.data?.is_auth_configured == true) {
+                                navigation.replace('mandatory-investments-info');
+                            } else {
+                                navigation.replace('configurePin', {
+                                    flow: 'SIGNUP'
                                 });
-                                break;
-                            default:
-                                break;
+                            }
+                        } else if (response.data?.signup_progress_text == 'INVESTED') {
+                            await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+                            unlock();
+                        } else if (response.data?.signup_progress_text == 'KYC_SUBMITTED') {
+                            if (response.data?.is_auth_configured == true) {
+                                setKycStatus(1);
+                                setShowKycSubmittedModal(true);
+                            } else {
+                                navigation.replace('configurePin', {
+                                    flow: 'SIGNUP'
+                                });
+                            }
+                        } else if (response.data?.signup_progress_text == 'KYC_REJECTED') {
+                                setKycStatus(2);
+                                setShowKycSubmittedModal(true);
+                        } else {
+
+                            switch (response.data?.signup_progress_text) {
+                                case 'PHONE_OTP_VERIFIED':
+                                    navigation.replace('confirmPan', { params: props.route.params });
+                                    break;
+                                case 'PAN_ADDED':
+                                    navigation.replace('reviewDetails');
+                                    break;
+                                case 'PERSONAL_DETAIL_ADDED' || 'ADDRESS_PROOF':
+                                    if (is_kyc_compliant == false) {
+                                        if (signup_progress?.data?.is_identity_verified == false) {
+                                            navigation.replace('fetch-aadhaar-auth', {
+                                                status: is_kyc_compliant
+                                            });
+                                        } else {
+                                            navigation.replace('addBankAuth');
+                                        }
+                                    } else {
+                                        navigation.replace('authBankDetails');
+                                    }
+                                    break;
+                                case 'ADDRESS_PROOF':
+                                    navigation.replace('addBankAuth');
+                                    break;
+                                case 'KYC_ESIGN_REQUIRED':
+                                    _getEsignUrl();
+                                    break;
+                                case 'BANK_ACCOUNT_ADDED':
+                                    navigation.replace('nomineeDetailAuth', {
+                                        is_kyc_compliant: is_kyc_compliant
+                                    });
+                                    break;
+                                default:
+                                    break;
+                            }
                         }
                     }
                     setApiLoading(false);
@@ -351,8 +373,8 @@ export default function VerifyOtp(props) {
                             {/* auth banner */}
                             <AuthBannerV2 backButton={true}
                                 imageurl={require("../../../Assets/images/login-v2.png")}
-                                title={(flowType == 'SIGNUP') ? 'Verify Email & Phone number' : 'Verify Phone number'}
-                                subtitle={(flowType == 'SIGNUP') ? 'Enter the 4 digit OTP received on your Email ID & Phone number' : 'Enter the 4 digit OTP received on your Phone number'}
+                                title={((flowType == 'LOGIN') || (flowType == 'SIGNUP' && countryCode != '+91')) ? 'Verify Email / Phone number' : 'Verify Email & Phone number'}
+                                subtitle={((flowType == 'LOGIN') || (flowType == 'SIGNUP' && countryCode != '+91')) ? 'Enter the 4 digit OTP received on your Email / Phone number' : 'Enter the 4 digit OTP received on your Email ID & Phone number'}
                                 onPress={_handleNavigation} />
 
                             <View style={[Styles.paddingHorizontal16, Styles.rowCenter]}>
@@ -372,9 +394,9 @@ export default function VerifyOtp(props) {
                             {/* otp input */}
                             <View style={[Styles.marginTop16]}>
                                 {
-                                    (countryCode == '+91' || flowType == 'LOGIN') &&
+                                    // (countryCode == '+91' || flowType == 'LOGIN') &&
                                     <OTPInput reference={otpRef}
-                                        label={"Enter Phone OTP *"}
+                                        label={((flowType == 'LOGIN') || (flowType == 'SIGNUP' && countryCode != '+91')) ? "Enter Phone/Email OTP" : "Enter Phone OTP *"}
                                         error={otpError}
                                         maxLength={4}
                                         onFocus={true}
@@ -383,7 +405,7 @@ export default function VerifyOtp(props) {
                                 }
 
                                 {
-                                    (flowType == 'SIGNUP') && (
+                                    (flowType == 'SIGNUP' && countryCode == '+91') && (
                                         <OTPInput reference={emailOtpRef}
                                             label={"Enter Email OTP *"}
                                             error={emailOtpError}
@@ -440,9 +462,9 @@ export default function VerifyOtp(props) {
                 {
                     (showKycSubmittedModal) && (
                         <InfoModal show={showKycSubmittedModal}
-                            image={require('../../../Assets/images/success.png')}
-                            title={'Submitted'}
-                            description={'The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.'}
+                            image={(kycStatus == 1) ? require('../../../Assets/images/success.png') : require('../../../Assets/images/failed.png')}
+                            title={(kycStatus == 1) ? 'Submitted' : 'Submission Failed'}
+                            description={(kycStatus == 1) ? 'The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.' : 'We couldn’t complete your account creation process due to a verification or system issue. Please review your details or try submitting again.'}
                             primaryBtnTxt={'Understood'}
                             onPrimarySubmit={_goBackToLogin} />
                     )

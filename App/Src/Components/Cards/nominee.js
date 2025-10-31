@@ -995,7 +995,7 @@ function NomineeCard(props) {
         <View>
             <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
                 <CustomInputV2 id={'name'}
-                    label={'Nane as per PAN*'}
+                    label={'Name as per PAN*'}
                     placeholder={'Jane Doe'}
                     value={nomineeName}
                     autoCapitalize='words'
