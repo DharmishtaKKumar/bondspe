@@ -161,7 +161,9 @@ export default function AddBankAuth(props) {
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
-                    setShowpennyDropSuccessModal(true);
+                    setTimeout(() => {
+                        setShowpennyDropSuccessModal(true);
+                    }, Platform.OS == 'ios' ? 1000 : 200);
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });
                 }

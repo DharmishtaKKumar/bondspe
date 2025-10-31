@@ -159,25 +159,28 @@ export default function ForgotPin(props) {
 
     // validate 
     function _validate() {
-        if (!phone) {
-            phoneRef.current.focus();
-            setPhoneError('Please enter a valid phone number');
-            return false;
-        }
-        if (countryCode == '+91' && phone.length != 10) {
-            phoneRef.current.focus();
-            setPhoneError('Phone number can only be ten digits');
-            return false;
-        }
-        if (!email) {
-            setEmailError('Please provide your email id');
-            emailRef.current.focus();
-            return false;
-        }
-        if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
-            setEmailError('Please enter a valid email id');
-            emailRef.current.focus();
-            return false;
+        if (tabSelected == 0) {
+            if (!phone) {
+                phoneRef.current.focus();
+                setPhoneError('Please enter a valid phone number');
+                return false;
+            }
+            if (countryCode == '+91' && phone.length != 10) {
+                phoneRef.current.focus();
+                setPhoneError('Phone number can only be ten digits');
+                return false;
+            }
+        } else {
+            if (!email) {
+                setEmailError('Please provide your email id');
+                emailRef.current.focus();
+                return false;
+            }
+            if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
+                setEmailError('Please enter a valid email id');
+                emailRef.current.focus();
+                return false;
+            }
         }
         return true;
     };
@@ -188,13 +191,16 @@ export default function ForgotPin(props) {
         let api = 'auth/get-login-otp';
         let token = null;
         let params = {
-            type: 'RESET',
-            country_code: countryCode,
-            phone_number: phone,
-            email: email,
-            is_nri: NRIInvestor == 1 ? true : false,
-            auth_type: countryCode == '+91' ? 'MOBILE' : 'EMAIL',
+            auth_type: tabSelected == 0 ? 'MOBILE' : 'EMAIL',
+            type: 'RESET'
         };
+
+        if (tabSelected == 0) {
+            params.country_code = countryCode;
+            params.phone_number = phone
+        } else {
+            params.email = email;
+        }
 
         try {
             let response = await Service(get, api, params, token, true);
@@ -207,12 +213,45 @@ export default function ForgotPin(props) {
                 Toast.show({ type: 'failure', text1: response.message });
             };
             setApiLoading(false);
-
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
     };
+
+    // Inline component - phone and mail tabs selection
+    const Tabs = () => {
+        return (
+            <View style={[Styles.rowCenter, Styles.marginBottom24]}>
+                {
+                    TABS.map((item, index) => {
+
+                        let is_selected = index == tabSelected;
+                        return (
+                            <TouchableOpacity key={index}
+                                activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _updateTab(index)}
+                                style={[Styles.rowCenter, Styles.padding12, Styles.borderRadius12, Styles.marginRight11, Styles.borderWidth2, is_selected ? [Styles.borderColorBlue] : [Styles.borderColorLiteLightGrey]]}>
+                                <Icon name={item.icon}
+                                    size={CONSTANTS.Width20}
+                                    color={is_selected ? COLORS.BLUE : COLORS.BLACK}
+                                    style={[Styles.marginRight4]} />
+
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, is_selected ? [Styles.colorBlue] : [Styles.colorBlack]]}>
+                                    {item.label}
+                                </Text>
+
+                                <Icon name={is_selected ? 'active-radio' : 'radio'}
+                                    size={CONSTANTS.Width20}
+                                    color={is_selected ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                    style={[Styles.marginLeft8]} />
+                            </TouchableOpacity>
+                        )
+                    })
+                }
+            </View>
+        )
+    }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
@@ -247,64 +286,60 @@ export default function ForgotPin(props) {
                                         backButton={true}
                                         onPress={_goBack}
                                         imageurl={require("../../../Assets/images/login-v2.png")}
-                                        title={"Let’s Confirm"}
-                                        subtitle={'Enter your Aadhaar-linked mobile number and email.'} />
+                                        title={"Forgot pin"}
+                                        subtitle={`Enter your Phone number or Email to reset PIN`} />
 
                                     <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
 
                                         {/* phone and email tabs */}
-                                        {/* <Tabs /> */}
+                                        <Tabs />
 
-                                        <RadioGroup data={YES_NO}
-                                            type={1}
-                                            wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
-                                            label={"Are you an NRI Investor *"}
-                                            addMargin={true}
-                                            selectedItem={NRIInvestor}
-                                            onSelectItem={(id, type) => setNRIInvestor(id)} />
-
-                                        <PhoneInput id={'phone'}
-                                            isV2={true}
-                                            isLogin
-                                            isCountriesDisabled={false}
-                                            countryCode={countryCode}
-                                            label={'Phone number*'}
-                                            placeholder={'Enter phone number'}
-                                            value={phone}
-                                            focusId={focusId}
-                                            editable={true}
-                                            inputRef={phoneRef}
-                                            error={phoneError}
-                                            returnKeyType={'next'}
-                                            keyboardType={'number-pad'}
-                                            onFocus={() => _onFocusAnimation('phone')}
-                                            onBlur={() => _onBlurAnimation()}
-                                            onSubmitEditing={() => emailRef.current?.focus()}
-                                            onChangeCountryCode={_handleCountryCode}
-                                            onChangeText={(value) => setPhone(value)} />
-
-                                        <CustomInputV2 id={'email'}
-                                            label={'Email*'}
-                                            isLogin
-                                            placeholder={'Enter your email'}
-                                            value={email}
-                                            autoCapitalize='none'
-                                            focusId={focusId}
-                                            editable={true}
-                                            inputRef={emailRef}
-                                            placeholderTextColor={COLORS.LIGHT_GREY}
-                                            returnKeyType={'done'}
-                                            keyboardType={'email-address'}
-                                            secureTextEntry={false}
-                                            autoCompleteType={'off'}
-                                            selectionColor={COLORS.GREY}
-                                            error={emailError}
-                                            onFocus={() => _onFocusAnimation('email')}
-                                            onBlur={() => _onBlurAnimation()}
-                                            onSubmitEditing={() => Keyboard.dismiss()}
-                                            onChangeText={text => {
-                                                setEmail(text?.trim()?.toLowerCase());
-                                            }} />
+                                        {
+                                            (tabSelected == 0) ? (
+                                                <PhoneInput id={'phone'}
+                                                    isV2={true}
+                                                    isLogin
+                                                    isCountriesDisabled={false}
+                                                    countryCode={countryCode}
+                                                    label={'Phone number*'}
+                                                    placeholder={'Enter phone number'}
+                                                    value={phone}
+                                                    focusId={focusId}
+                                                    editable={true}
+                                                    inputRef={phoneRef}
+                                                    error={phoneError}
+                                                    returnKeyType={'done'}
+                                                    keyboardType={'number-pad'}
+                                                    onFocus={() => _onFocusAnimation('phone')}
+                                                    onBlur={() => _onBlurAnimation()}
+                                                    onSubmitEditing={() => phoneRef.current?.blur()}
+                                                    onChangeCountryCode={_handleCountryCode}
+                                                    onChangeText={(value) => setPhone(value)} />
+                                            ) : (
+                                                <CustomInputV2 id={'email'}
+                                                    label={'Email*'}
+                                                    isLogin
+                                                    placeholder={'Enter your email'}
+                                                    value={email}
+                                                    autoCapitalize='none'
+                                                    focusId={focusId}
+                                                    editable={true}
+                                                    inputRef={emailRef}
+                                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                                    returnKeyType={'done'}
+                                                    keyboardType={'email-address'}
+                                                    secureTextEntry={false}
+                                                    autoCompleteType={'off'}
+                                                    selectionColor={COLORS.GREY}
+                                                    error={emailError}
+                                                    onFocus={() => _onFocusAnimation('email')}
+                                                    onBlur={() => _onBlurAnimation()}
+                                                    onSubmitEditing={() => Keyboard.dismiss()}
+                                                    onChangeText={text => {
+                                                        setEmail(text?.trim()?.toLowerCase());
+                                                    }} />
+                                            )
+                                        }
 
                                         <PrimaryButton label={"Get OTP"}
                                             loading={apiLoading}

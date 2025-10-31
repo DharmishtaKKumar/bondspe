@@ -702,9 +702,11 @@ export default function AuthPersonalDetails(props) {
                 setCorresPinCode(kyc_data?.address?.corresponding_address?.pincode ?? '');
             }
 
-            setScreenLoading(false);
+            setTimeout(() => {
+                setScreenLoading(false);
+            }, 1000);
         } catch (error) {
-            console.log('personal details catch error |', error)
+            console.log('personal details catch error |', error);
         }
     }
 
@@ -778,19 +780,8 @@ export default function AuthPersonalDetails(props) {
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
-                    const update_signup_progress = await _getSignupProgress();
-
-                    if (isKycComplaint == false) {
-                        if (update_signup_progress?.data?.is_identity_verified == false) {
-                            navigation.navigate('fetch-aadhaar-auth', {
-                                status: isKycComplaint
-                            });
-                        } else {
-                            navigation.navigate('addBankAuth');
-                        }
-                    } else {
-                        navigation.navigate('authBankDetails');
-                    }
+                    await _getSignupProgress();
+                    navigation.navigate('reviewDetails');
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });
                 }
@@ -884,7 +875,25 @@ export default function AuthPersonalDetails(props) {
 
                 {
                     (screenLoading) ? (
-                        <ActivityIndicators />
+                        <View style={[Styles.flexOne, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                            <Image source={require('../../../Assets/images/logo.png')}
+                                resizeMode={'contain'}
+                                style={[Styles.width84, Styles.height75, Styles.marginTop40]} />
+
+                            <Image source={require('../../../Assets/images/rotating-loader.gif')}
+                                resizeMode={'contain'}
+                                style={[Styles.width155, Styles.height120]} />
+
+                            <View style={[Styles.row, Styles.center, Styles.marginBottom16]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize20, Styles.lineHeight22, Styles.colorBlack]}>
+                                    Fetching Details
+                                </Text>
+
+                                <Image source={require('../../../Assets/images/spinning-loader.gif')}
+                                    resizeMode={'contain'}
+                                    style={[Styles.heightWidth40]} />
+                            </View>
+                        </View>
                     ) : (
                         <View style={[Styles.flexOne]}>
                             <ScrollView bounces={false}

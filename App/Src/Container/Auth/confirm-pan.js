@@ -121,14 +121,8 @@ export default function ConfirmPAN(props) {
                     let is_nri = Store.getState().Reducer.SIGNUP_PROGRESS_DATA?.kyc_data?.is_nri;
                     if (response.data?.is_kyc_compliant == false && is_nri == true) {
                         setNriModal(true);
-                    } else if (response.data?.is_kyc_compliant == true) {
-                        navigation.navigate('reviewDetails', {
-                            is_kyc_compliant: true
-                        });
                     } else {
-                        navigation.navigate('reviewDetails', {
-                            is_kyc_compliant: false
-                        });
+                        navigation.navigate('authPersonalDetails');
                     }
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });
