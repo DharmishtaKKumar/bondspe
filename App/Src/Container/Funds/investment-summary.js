@@ -597,7 +597,7 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log("data ... ", response)
+            console.log("data ... ", JSON.stringify(response))
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
@@ -1034,7 +1034,7 @@ export default function InvestmentSummary(props) {
                                 <View style={[Styles.flexOne, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, Styles.marginBottom16, Styles.marginHorizontal16, { borderColor: '#BFD8FE', backgroundColor: '#EFF5FF' }]}>
                                     <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
                                         <View style={[Styles.flexOne, Styles.rowCenter, Styles.paddingBottom8, Styles.borderBottomWidth1, { borderBottomColor: '#BFD8FE' }]}>
-                                            <Image source={require('../../../Assets/images/birla.png')}
+                                            <Image source={{uri: props.route.params.data.image}}
                                                 resizeMode={'cover'}
                                                 style={[Styles.heightWidth32]} />
 
@@ -1042,16 +1042,16 @@ export default function InvestmentSummary(props) {
                                                 <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.flexOne]}
                                                     numberOfLines={1}
                                                     ellipsizeMode={'tail'}>
-                                                    ICICI Prudential Nifty 50 Index Direct Plan Growth t Growth
+                                                    {props.route.params?.data?.amc_name}
                                                 </Text>
 
                                                 <View style={[Styles.rowCenter]}>
                                                     <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
-                                                        Commodities
+                                                        {props.route.params?.data?.asset_category}
                                                     </Text>
                                                     <View style={[Styles.height2, Styles.borderRadius10, Styles.marginHorizontal4, { width: CONSTANTS.Width2, backgroundColor: '#93B5E9' }]} />
                                                     <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
-                                                        Debt
+                                                        {props.route.params?.data?.option_name}
                                                     </Text>
                                                 </View>
                                             </View>
@@ -1069,7 +1069,7 @@ export default function InvestmentSummary(props) {
                                                 Last 3Y
                                             </Text>
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                                28.88%
+                                                {props.route.params?.data?.returns?.returns_percentage_text}
                                             </Text>
                                         </View>
 
@@ -1078,7 +1078,7 @@ export default function InvestmentSummary(props) {
                                                 Min invest
                                             </Text>
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                                ₹1000
+                                               {selectedTab == 0 ? summaryData.min_investment.sip : summaryData.min_investment.lumpsum}
                                             </Text>
                                         </View>
 
@@ -1087,7 +1087,7 @@ export default function InvestmentSummary(props) {
                                                 Fund size
                                             </Text>
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                                ₹636.1 Cr
+                                              {props.route.params?.data?.fund_size}
                                             </Text>
                                         </View>
                                     </View>

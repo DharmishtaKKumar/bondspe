@@ -102,7 +102,8 @@ export default function InitialInvestOptions(props) {
             mf_id: item.mf_id,
             type: 'MF',
             is_invest_more: false,
-            authFlow: true
+            authFlow: true,
+            data: item
         });
     }
 
@@ -125,7 +126,7 @@ export default function InitialInvestOptions(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            console.log(api, 'response', params, JSON.stringify(response));
+            console.log(api, 'response', params);
 
             if (response.status_code == 200) {
                 setFunds(response?.data?.funds ?? [])
@@ -270,6 +271,7 @@ export default function InitialInvestOptions(props) {
                                                 keyExtractor={(item, i) => `key-${i}`}
                                                 contentContainerStyle={[Styles.paddingTop16]}
                                                 renderItem={({ item, index }) => {
+                                                    // console.log("", item)
                                                     return (
                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                             onPress={() => _handleInvest(item)}
@@ -320,7 +322,7 @@ export default function InitialInvestOptions(props) {
                                                                         Min invest
                                                                     </Text>
                                                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                                                        ₹1000
+                                                                        -
                                                                     </Text>
                                                                 </View>
 
@@ -345,29 +347,33 @@ export default function InitialInvestOptions(props) {
                                                         </View>
                                                     )
                                                 }}
-                                                ListFooterComponent={() => {
-                                                    return (
-                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                            onPress={() => _toggleSearch(true)}
-                                                            style={[Styles.backgroundColorLightViolet, Styles.padding12, Styles.borderRadius16, Styles.rowCenter, Styles.marginVertical16]}>
-                                                            <View style={[Styles.flexOne]}>
-                                                                <Text style={[Styles.poppinsRegular, Styles.fontSize10, { color: '#151515' }, Styles.flexOne]}>
-                                                                    Explore our full range of funds and find more expert-backed investment opportunities.
-                                                                </Text>
+                                                // ListFooterComponent={() => {
+                                                //     return (
+                                                        
+                                                //     )
+                                                // }}
+                                                 />
+                                            <View>
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    onPress={() => _toggleSearch(true)}
+                                                    style={[Styles.backgroundColorLightViolet, Styles.padding12, Styles.borderRadius16, Styles.rowCenter, Styles.marginVertical16]}>
+                                                    <View style={[Styles.flexOne]}>
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, { color: '#151515' }]}>
+                                                            Explore our full range of funds and find more expert-backed investment opportunities.
+                                                        </Text>
 
-                                                                <View style={[Styles.marginTop8, Styles.paddingHorizontal8, Styles.paddingVertical4, Styles.borderRadius16, Styles.backgroundColorBlue, Styles.alignSelfFlexStart]}>
-                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.colorWhite]}>
-                                                                        Explore More Funds
-                                                                    </Text>
-                                                                </View>
-                                                            </View>
+                                                        <View style={[Styles.marginTop8, Styles.paddingHorizontal8, Styles.paddingVertical4, Styles.borderRadius16, Styles.backgroundColorBlue, Styles.alignSelfFlexStart]}>
+                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.colorWhite]}>
+                                                                Explore More Funds
+                                                            </Text>
+                                                        </View>
+                                                    </View>
 
-                                                            <Image source={require('../../../Assets/images/search.png')}
-                                                                resizeMode={'cover'}
-                                                                style={[Styles.heightWidth40]} />
-                                                        </TouchableOpacity>
-                                                    )
-                                                }} />
+                                                    <Image source={require('../../../Assets/images/search.png')}
+                                                        resizeMode={'cover'}
+                                                        style={[Styles.heightWidth40]} />
+                                                </TouchableOpacity>
+                                            </View>
                                         </View>
                                 }
                             </View>
@@ -474,7 +480,7 @@ export default function InitialInvestOptions(props) {
                                                                         Min invest
                                                                     </Text>
                                                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                                                        ₹1000
+                                                                        -
                                                                     </Text>
                                                                 </View>
 
