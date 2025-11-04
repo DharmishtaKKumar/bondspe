@@ -74,9 +74,9 @@ function NomineeCard(props) {
     const [nomineeIdNumberInfo, setNomineeIdNumberInfo] = useState(props?.data?.identity_proof_number ?? '');
     const [guardianIdNumberInfo, setGuardianIdNumberInfo] = useState(props.data?.guardian_id_proof_number ? props.data?.guardian_id_proof_number : '');
     const [nomineeIdProofId, setNomineeIdProofId] = useState(props.data?.identity_proof_type ? props.data?.identity_proof_type : _findAadhaarId());
-    const [nomineeIdProofIdName, setNomineeIdProofIdName] = useState('aadhaar');
+    const [nomineeIdProofIdName, setNomineeIdProofIdName] = useState('Aadhaar');
     const [guardianIdProofId, setGuardianIdProofId] = useState(props.data?.id_proof ? props.data?.id_proof : _findAadhaarId());
-    const [guardianIdProofIdName, setGuardianIdProofIdName] = useState(props.data?.id_proof ? props.data?.id_proof : 'aadhaar');
+    const [guardianIdProofIdName, setGuardianIdProofIdName] = useState(props.data?.id_proof ? props.data?.id_proof : 'Aadhaar');
     // const [guardianPanNumber, setGuardianPanNumber] = useState(props.data.guardian_pan ? props.data.guardian_pan : null);
     const [countryCode, setCountryCode] = useState(props.data.contact_detail?.country_code ? props.data.contact_detail?.country_code : USER_DATA?.phone?.country_code ?? '+91');
     const [nomineePhone, setNomineePhone] = useState(props.data.contact_detail?.phone_number ? props.data.contact_detail?.phone_number : USER_DATA?.phone?.number ?? '');
@@ -192,11 +192,11 @@ function NomineeCard(props) {
             setNomineeCity('');
             setNomineeCityId('');
         }
-    }, [sameAsMyAddress])
+    }, [sameAsMyAddress]);
 
     function _findAadhaarId() {
         let id = 104;
-        let index = props?.general_data?.nominee_identity_proof?.findIndex((item) => item.name == 'aadhaar');
+        let index = props?.general_data?.nominee_identity_proof?.findIndex((item) => item?.name?.toLowerCase() == 'aadhaar');
         if (index != -1) {
             id = props?.general_data?.nominee_identity_proof[index].id;
         }
@@ -206,11 +206,11 @@ function NomineeCard(props) {
     useEffect(() => {
         let index = props?.general_data?.nominee_identity_proof?.findIndex((item) => item.id == props.data?.identity_proof_type);
         if (index != -1) {
-            setNomineeIdProofIdName(props?.general_data?.nominee_identity_proof[index].name)
+            setNomineeIdProofIdName(props?.general_data?.nominee_identity_proof[index].name);
         }
         let index2 = props?.general_data?.nominee_identity_proof?.findIndex((item) => item.id == props.data?.id_proof);
-        if (index != -1) {
-            setGuardianIdProofIdName(props?.general_data?.nominee_identity_proof[index].name)
+        if (index2 != -1) {
+            setGuardianIdProofIdName(props?.general_data?.nominee_identity_proof[index].name);
         }
     }, [props?.general_data]);
 
@@ -272,21 +272,21 @@ function NomineeCard(props) {
             // setGuardianPanNumber(props.data.guardian_pan ? props.data.guardian_pan : null);
             setNomineeIdNumberInfo(props.data?.identity_proof_number ?? '');
             setGuardianIdNumberInfo(props.data?.guardian_id_proof_number ? props.data?.guardian_id_proof_number : null);
-            setNomineeIdProofId(props.data?.identity_proof_type ? props.data?.identity_proof_type : null);
-            setGuardianIdProofId(props.data?.guardian_id_proof_type ? props.data?.guardian_id_proof_type : null);
-            // if (props.data?.contact_detail?.country_code) setCountryCode(props.data?.contact_detail?.country_code);
-            // if (props.data?.contact_detail?.phone_number) setNomineePhone(props.data?.contact_detail?.phone_number);
-            // if (props.data?.guardian_contact_detail?.country_code) setGuardianCountryCode(props.data?.guardian_contact_detail?.country_code);
-            // if (props.data?.guardian_contact_detail?.phone_number) setGuardianPhone(props.data?.guardian_contact_detail?.phone_number);
-            // if (props.data?.contact_detail?.email) setNomineeEmail(props.data?.contact_detail?.email);
-            // if (props.data?.guardian_contact_detail?.email) setGuardianEmail(props.data?.guardian_contact_detail?.email);
+            if (props.data?.guardian_id_proof_type) setGuardianIdProofId(props.data?.guardian_id_proof_type);
+            if (props.data?.identity_proof_type) setNomineeIdProofId(props.data?.identity_proof_type);
+            if (props.data?.contact_detail?.country_code) setCountryCode(props.data?.contact_detail?.country_code);
+            if (props.data?.contact_detail?.phone_number) setNomineePhone(props.data?.contact_detail?.phone_number);
+            if (props.data?.guardian_contact_detail?.country_code) setGuardianCountryCode(props.data?.guardian_contact_detail?.country_code);
+            if (props.data?.guardian_contact_detail?.phone_number) setGuardianPhone(props.data?.guardian_contact_detail?.phone_number);
+            if (props.data?.contact_detail?.email) setNomineeEmail(props.data?.contact_detail?.email);
+            if (props.data?.guardian_contact_detail?.email) setGuardianEmail(props.data?.guardian_contact_detail?.email);
             
-            setCountryCode(props.data?.contact_detail?.country_code ? props.data?.contact_detail?.country_code : USER_DATA?.phone?.country_code ?? '+91');
-            setNomineePhone(props.data?.contact_detail?.phone_number ? props.data?.contact_detail?.phone_number : USER_DATA?.phone?.number ?? '');
-            setGuardianCountryCode(props.data?.guardian_contact_detail?.country_code ? props.data?.guardian_contact_detail?.country_code : USER_DATA?.phone?.country_code ?? '+91');
-            setGuardianPhone(props.data?.guardian_contact_detail?.phone_number ? props.data?.guardian_contact_detail?.phone_number : USER_DATA?.phone?.number ?? '');
-            setNomineeEmail(props.data?.contact_detail?.email ? props.data?.contact_detail?.email : SIGNUP_PROGRESS_DATA?.kyc_data?.email ?? '');
-            setGuardianEmail(props.data?.guardian_contact_detail?.email ? props.data?.guardian_contact_detail?.email : SIGNUP_PROGRESS_DATA?.kyc_data?.email ?? '');
+            // setCountryCode(props.data?.contact_detail?.country_code ? props.data?.contact_detail?.country_code : USER_DATA?.phone?.country_code ?? '+91');
+            // setNomineePhone(props.data?.contact_detail?.phone_number ? props.data?.contact_detail?.phone_number : USER_DATA?.phone?.number ?? '');
+            // setGuardianCountryCode(props.data?.guardian_contact_detail?.country_code ? props.data?.guardian_contact_detail?.country_code : USER_DATA?.phone?.country_code ?? '+91');
+            // setGuardianPhone(props.data?.guardian_contact_detail?.phone_number ? props.data?.guardian_contact_detail?.phone_number : USER_DATA?.phone?.number ?? '');
+            // setNomineeEmail(props.data?.contact_detail?.email ? props.data?.contact_detail?.email : SIGNUP_PROGRESS_DATA?.kyc_data?.email ?? '');
+            // setGuardianEmail(props.data?.guardian_contact_detail?.email ? props.data?.guardian_contact_detail?.email : SIGNUP_PROGRESS_DATA?.kyc_data?.email ?? '');
             
             
             //setSelectedNomineeCountryId(props.data.nominee_address?.country_id ? props.data?.nominee_address?.country_id : null);
@@ -1169,13 +1169,13 @@ function NomineeCard(props) {
                                 (guardianIdProofId != null) &&
                                 <CustomInputV2 id={'guardian_id_proof_number'}
                                     label={`${guardianIdProofIdName} number*`}
-                                    placeholder={guardianIdProofIdName == 'aadhaar' ? 'Enter the last 4 digits of aadhaar*' : `Enter nominee's ${guardianIdProofIdName} number`}
+                                    placeholder={guardianIdProofIdName == 'Aadhaar' ? 'Enter the last 4 digits of aadhaar*' : `Enter nominee's ${guardianIdProofIdName} number`}
                                     value={guardianIdNumberInfo}
                                     autoCapitalize='words'
                                     focusId={focusId}
                                     editable={true}
                                     inputRef={idGuardianNumberRef}
-                                    keyboardType={guardianIdProofIdName == 'aadhaar' ? 'number-pad' : null}
+                                    keyboardType={guardianIdProofIdName == 'Aadhaar' ? 'number-pad' : null}
                                     placeholderTextColor={COLORS.LIGHT_GREY}
                                     onFocus={() => _onFocusAnimation('guardian_id_proof_number')}
                                     onEndEditing={() => _onBlurAnimation()}
@@ -1185,7 +1185,7 @@ function NomineeCard(props) {
                                     autoCompleteType={'off'}
                                     selectionColor={COLORS.GREY}
                                     error={guardianIdNumberInfoError}
-                                    maxLength={guardianIdProofIdName == 'aadhaar' ? 4 : null}
+                                    maxLength={guardianIdProofIdName == 'Aadhaar' ? 4 : null}
                                     onChangeText={value => {
                                         setGuardianIdNumberInfo(value);
                                     }} />
@@ -1431,13 +1431,13 @@ function NomineeCard(props) {
                                     // label={'ID no*'}
                                     // label={'Enter nominee' `${nomineeIdProofIdName}`}
                                     label={`${nomineeIdProofIdName} number*`}
-                                    placeholder={nomineeIdProofIdName == 'aadhaar' ? 'Enter the last 4 digits of aadhaar*' : `Enter nominee's ${nomineeIdProofIdName} number`}
+                                    placeholder={nomineeIdProofIdName == 'Aadhaar' ? 'Enter the last 4 digits of aadhaar*' : `Enter nominee's ${nomineeIdProofIdName} number`}
                                     value={nomineeIdNumberInfo}
                                     autoCapitalize='words'
                                     focusId={focusId}
                                     editable={true}
                                     inputRef={idNumberRef}
-                                    keyboardType={nomineeIdProofIdName == 'aadhaar' ? 'number-pad' : null}
+                                    keyboardType={nomineeIdProofIdName == 'Aadhaar' ? 'number-pad' : null}
                                     placeholderTextColor={COLORS.LIGHT_GREY}
                                     onFocus={() => _onFocusAnimation('nominee_id_number')}
                                     onEndEditing={() => _onBlurAnimation()}
@@ -1447,7 +1447,7 @@ function NomineeCard(props) {
                                     autoCompleteType={'off'}
                                     selectionColor={COLORS.GREY}
                                     error={nomineeIdNumberInfoError}
-                                    maxLength={nomineeIdProofIdName == 'aadhaar' ? 4 : null}
+                                    maxLength={nomineeIdProofIdName == 'Aadhaar' ? 4 : null}
                                     onChangeText={value => {
                                         setNomineeIdNumberInfo(value);
                                     }} />

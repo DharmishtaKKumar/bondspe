@@ -19,6 +19,7 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
 import { EmptyScreen } from '../../Components/EmptyScreen';
+import { _formatToRupees } from '../../../Helper';
 
 const OPTIONS = [
     {
@@ -125,8 +126,8 @@ export default function InitialInvestOptions(props) {
 
 
         try {
-            let response = await Service(is_get, api, params);
-            console.log(api, 'response', params);
+            let response = await Service(is_get, api, params, undefined, true);
+            console.log(api, 'response', JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 setFunds(response?.data?.funds ?? [])
@@ -143,7 +144,6 @@ export default function InitialInvestOptions(props) {
     async function _handleSearch() {
         let is_get = false;
         let api = 'scheme/list';
-        let auth_token = null;
         let params = {
             page_num: 1,
             page_size: 100,
@@ -152,7 +152,7 @@ export default function InitialInvestOptions(props) {
 
         try {
             setApiLoading(true);
-            let response = await Service(is_get, api, params, auth_token);
+            let response = await Service(is_get, api, params, undefined, true);
             console.log(api, 'response |', JSON.stringify(response), params);
 
             if (response.status_code == 200) {
@@ -322,7 +322,7 @@ export default function InitialInvestOptions(props) {
                                                                         Min invest
                                                                     </Text>
                                                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                                                        -
+                                                                        {_formatToRupees(item?.min_investment?.lumpsum)}
                                                                     </Text>
                                                                 </View>
 

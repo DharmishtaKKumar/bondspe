@@ -12,6 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 import Accordion from 'react-native-collapsible/Accordion';
+import SplashScreen from 'react-native-splash-screen';
 
 //manual imports
 import { Service } from '../../../Service';
@@ -69,6 +70,10 @@ export default function MandatoryInvestmentInfo(props) {
     // useState variables
     const [screenLoading, setScreenLoading] = useState(false);
     const [activeSection, setActiveSection] = useState([]);
+
+    useEffect(() => {
+        SplashScreen.hide();
+    }, []);
 
     // handling faq accordian
     const _handleFAQ = (index, is_active) => {

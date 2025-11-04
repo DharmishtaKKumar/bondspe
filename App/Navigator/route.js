@@ -3,13 +3,13 @@
 /* File : route.js
  * Description : initial screen for the app
  *  Author URI : https://evoqins.com
- * Integrations : react-native-vector-icons, react-native-encrypted-storage, react-native-code-push, react-native-onesignal, react-native-config
+ * Integrations : react-native-vector-icons, react-native-encrypted-storage, react-native-code-push, react-native-onesignal, react-native-config, @microsoft/react-native-clarity
  * Version : v1.1
 */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { LogBox, Platform, View, Text } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, useNavigationContainerRef } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -25,6 +25,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import crashlytics from '@react-native-firebase/crashlytics';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { firebase } from "@react-native-firebase/app";
+import * as Clarity from '@microsoft/react-native-clarity';
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
@@ -900,6 +901,10 @@ function SingIn() {
 }
 
 export default function App() {
+
+    const navigationRef = useNavigationContainerRef();
+    const routeNameRef = useRef();
+
     Sentry.init({
         dsn: "https://989e3178b9dcef3bdbc6c0f53eeb3bcd@o302461.ingest.sentry.io/4506578570510336",
         // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
@@ -1050,7 +1055,7 @@ export default function App() {
         // });
     }
 
-    useEffect(()=> {
+    useEffect(() => {
         // Initialize Firebase only if not already initialized
         if (Platform.OS === "ios") {
             if (!firebase.apps.length) {
@@ -1127,7 +1132,25 @@ export default function App() {
         <ReduxProvider store={Store}>
             <SafeAreaProvider>
                 <AuthContext.Provider value={authContext}>
-                    <NavigationContainer>
+                    <NavigationContainer ref={navigationRef}
+                        onReady={() => {
+                            routeNameRef.current = navigationRef?.getCurrentRoute()?.name;
+                            const clarityConfig = {
+                                logLevel: Clarity.LogLevel.Verbose
+                            };
+
+                            Clarity.initialize('qxoeebuytn', clarityConfig);
+                            Clarity.setCurrentScreenName(routeNameRef.current);
+                        }}
+                        onStateChange={() => {
+                            const previousRouteName = routeNameRef.current;
+                            const currentRouteName = navigationRef?.getCurrentRoute()?.name;
+
+                            if (previousRouteName !== currentRouteName) {
+                                routeNameRef.current = currentRouteName;
+                                Clarity.setCurrentScreenName(currentRouteName);
+                            }
+                        }}>
                         {
                             state.isLoading == false && (
                                 (state.appInstallationStatus == null) ?

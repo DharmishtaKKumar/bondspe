@@ -18,7 +18,7 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
 import { PrimaryButton } from '../../Components/Button';
-import { CustomInputV2, FileSelector, RadioGroup } from '../../Components/FormElement';
+import { CustomInputV2, Dropdown, FileSelector, RadioGroup } from '../../Components/FormElement';
 import { Store } from '../../../Store';
 import { InfoModal } from '../../Components/Modal';
 import { _getSignupProgress } from '../../../Helper';
@@ -63,10 +63,27 @@ export default function AddBankAuth(props) {
     const [bankDoc, setBankDoc] = useState('');
     const [bankDocError, setBankDocError] = useState('');
     const [showpennyDropSuccessModal, setShowpennyDropSuccessModal] = useState(false);
+    const [ifscTrue, setIfscTrue] = useState(false);
+    const [bankList, setBankList] = useState([]);
+    const [bankError, setBankError] = useState('');
+    const [selectedBankId, setSelectedBankId] = useState(null);
+    const [branchList, setBranchList] = useState([]);
+    const [branchError, setBranchError] = useState('');
+    const [selectedBranchId, setSelectedBranchId] = useState(null);
+    const [loadBranch, setLoadBranch] = useState(false);
 
     useEffect(() => {
         _getDetails();
+        _getBankList();
     }, []);
+
+    useEffect(() => {
+        if (selectedBankId != null) {
+            _branchList();
+        } else {
+            setBranchList([]);
+        }
+    }, [selectedBankId])
 
     useEffect(() => {
         setAccountNumberError('');
@@ -83,6 +100,14 @@ export default function AddBankAuth(props) {
     useEffect(() => {
         setBankDocError('');
     }, [bankDoc]);
+
+    useEffect(() => {
+        setBankError('');
+    }, [selectedBankId]);
+
+    useEffect(() => {
+        setBranchError('');
+    }, [selectedBranchId]);
 
     // handle toast error
     function _handleToastError(error) {
@@ -103,6 +128,18 @@ export default function AddBankAuth(props) {
             is_kyc_compliant: isKycComplaint
         });
     }
+
+
+    // handling occupation type dropdown data
+    function _handleDropdown(data, status, type) {
+        if (status == true && type == 1) {
+            setSelectedBankId(data);
+        } else if (type == 2) {
+            setIfscTrue(false);
+            setIfscCode(status);
+            setSelectedBankId(null);
+        }
+    };
 
     // Function - fields validation
     const _validateFields = () => {
@@ -125,17 +162,25 @@ export default function AddBankAuth(props) {
             nameRef.current.focus();
             return false;
         }
-        if (ifscCode.length == 0) {
+        if (ifscTrue == true) {
+            if (selectedBankId == null) {
+                setBankError('Please select bank name');
+                return false;
+            } else if (selectedBranchId == null) {
+                setBranchError('Please select branch name');
+                return false;
+            }
+        } else if (ifscCode.length == 0) {
             setIfscCodeError(`Please provide your bank's IFSC`);
             ifscCodeRef.current.focus();
             return false;
         }
-        if (isKycComplaint === false) {
-            if (bankDoc.length == 0) {
-                setBankDocError('Please upload the required document');
-                return false;
-            }
-        }
+        // if (isKycComplaint === false) {
+        //     if (bankDoc.length == 0) {
+        //         setBankDocError('Please upload the required document');
+        //         return false;
+        //     }
+        // }
         return true;
     }
 
@@ -152,7 +197,8 @@ export default function AddBankAuth(props) {
                 account_type: accountType,
                 ifsc: ifscCode,
                 is_joint_account: isJointAccount == 1 ? true : false,
-                bank_proof_url: !isKycComplaint ? bankDoc : null
+                is_default: true,
+                // bank_proof_url: !isKycComplaint ? bankDoc : null
             }
 
             try {
@@ -191,6 +237,47 @@ export default function AddBankAuth(props) {
         }
         setScreenLoading(false);
     }
+
+    // API - get bank list
+    async function _getBankList() {
+        let is_get = false;
+        let api = 'general/banks';
+        let params = {
+            query: null
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                setBankList(response.data);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            // console.log('api error')
+        }
+    }
+
+        // API - get branch list
+        async function _branchList() {
+            setLoadBranch(true);
+            let is_get = false;
+            let api = 'general/branches';
+            let params = {
+                bank_id: selectedBankId,
+                query: null
+            }
+            try {
+                let response = await Service(is_get, api, params);
+                if (response.status_code == 200) {
+                    setBranchList(response.data);
+                } else {
+                    Toast.show({ type: 'failure', text1: response.message });
+                }
+            } catch (error) {
+                // console.log('api error')
+            }
+            setLoadBranch(false);
+        }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
@@ -273,28 +360,79 @@ export default function AddBankAuth(props) {
                                         selectedItem={accountType}
                                         onSelectItem={(id, type) => setAccountType(id)} />
 
-                                    <CustomInputV2 id={'ifsc'}
-                                        label={`IFSC Code*`}
-                                        placeholder={'FDRL00178235'}
-                                        value={ifscCode}
-                                        autoCapitalize='words'
-                                        focusId={focusId}
-                                        editable={true}
-                                        inputRef={ifscCodeRef}
-                                        placeholderTextColor={COLORS.LAVENDER_GREY}
-                                        returnKeyType={'done'}
-                                        keyboardType={'default'}
-                                        secureTextEntry={false}
-                                        autoCompleteType={'off'}
-                                        selectionColor={COLORS.GREY}
-                                        error={ifscCodeError}
-                                        maxLength={null}
-                                        onFocus={() => setFocusId('ifsc')}
-                                        onEndEditing={() => setFocusId('')}
-                                        onSubmitEditing={() => { ifscCodeRef.current?.blur() }}
-                                        onChangeText={value => {
-                                            setIfscCode(value?.toUpperCase());
-                                        }} />
+                                    {
+                                        (!ifscTrue) ? (
+                                            <CustomInputV2 id={'ifsc'}
+                                                label={`IFSC Code*`}
+                                                placeholder={'FDRL00178235'}
+                                                value={ifscCode}
+                                                autoCapitalize='words'
+                                                focusId={focusId}
+                                                editable={true}
+                                                inputRef={ifscCodeRef}
+                                                placeholderTextColor={COLORS.LAVENDER_GREY}
+                                                returnKeyType={'done'}
+                                                keyboardType={'default'}
+                                                secureTextEntry={false}
+                                                autoCompleteType={'off'}
+                                                selectionColor={COLORS.GREY}
+                                                error={ifscCodeError}
+                                                maxLength={null}
+                                                onFocus={() => setFocusId('ifsc')}
+                                                onEndEditing={() => setFocusId('')}
+                                                onSubmitEditing={() => { ifscCodeRef.current?.blur() }}
+                                                onChangeText={value => {
+                                                    setIfscCode(value?.toUpperCase());
+                                                }} />
+                                        ) : (
+                                            <View>
+                                                <Dropdown label={'Bank name*'}
+                                                    isV2={true}
+                                                    type={'bankName'}
+                                                    data={bankList}
+                                                    placeholder={'Select'}
+                                                    selectedId={selectedBankId}
+                                                    error={bankError}
+                                                    onSelect={(data, status) => _handleDropdown(data, status, 1)} />
+
+                                                <Dropdown label={'Branch*'}
+                                                    isV2={true}
+                                                    type={'branchName'}
+                                                    data={branchList}
+                                                    placeholder={'Select'}
+                                                    disabled={branchList.length == 0}
+                                                    selectedId={selectedBranchId}
+                                                    error={branchError}
+                                                    loading={loadBranch}
+                                                    onSelect={(data, status) => _handleDropdown(data, status, 2)} />
+                                            </View>
+                                        )
+                                    }
+
+                                    <View style={[Styles.marginTop6]}>
+                                        {
+                                            (ifscTrue == false) ?
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    style={[Styles.marginTopMinus24, Styles.justifyFlexEnd, Styles.marginRight16, Styles.marginBottom24]}
+                                                    hitSlop={CONSTANTS.normalHitSlop}
+                                                    onPress={() => setIfscTrue(true)}>
+                                                    <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.textAlignRight, Styles.textAlignFlexEnd, Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                                        Find IFSC code
+                                                    </Text>
+                                                    <View style={[Styles.borderBottomWidth1, Styles.width104, Styles.positionAbsoluteRight, Styles.borderColorBlue]} />
+                                                </TouchableOpacity>
+                                                :
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    style={[Styles.marginTopMinus24, Styles.justifyFlexEnd, Styles.marginRight16, Styles.marginBottom24]}
+                                                    hitSlop={CONSTANTS.normalHitSlop}
+                                                    onPress={() => setIfscTrue(false)}>
+                                                    <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.textAlignRight, Styles.textAlignFlexEnd, Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                                        Go back
+                                                    </Text>
+                                                    <View style={[Styles.borderBottomWidth1, Styles.Width59, Styles.positionAbsoluteRight, Styles.borderColorBlue]} />
+                                                </TouchableOpacity>
+                                        }
+                                    </View>
 
                                     <RadioGroup data={YES_NO}
                                         type={1}
@@ -304,7 +442,7 @@ export default function AddBankAuth(props) {
                                         selectedItem={isJointAccount}
                                         onSelectItem={(id, type) => setIsJointAccount(id)} />
 
-                                    {
+                                    {/* {
                                         (isKycComplaint == false) && (
                                             <FileSelector label={"Cancelled cheque image*(max. 5mb) "}
                                                 fileName={bankDoc}
@@ -317,7 +455,7 @@ export default function AddBankAuth(props) {
                                                 onToastError={_handleToastError}
                                                 onSelect={_handleFileSelect} />
                                         )
-                                    }
+                                    } */}
                                 </View>
                             </ScrollView>
 

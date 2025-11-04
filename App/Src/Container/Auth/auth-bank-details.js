@@ -25,16 +25,20 @@ export default function AuthBankDetails(props) {
 
     // navigation variables
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
 
     // useState variables
+    const [screenLoading, setScreenLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
     const [isKycComplaint, setIsKycComplaint] = useState(Store.getState().Reducer.SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
     const [banksList, setBanksList] = useState([]);
-    const [screenLoading, setScreenLoading] = useState(true);
+    const [defaultBankIndex, setDefaultBankIndex] = useState(0);
 
     useEffect(() => {
-        _getBankDetails();
-    }, []);
+        if (isFocused) {
+            _getBankDetails();
+        }
+    }, [isFocused]);
 
     // Function - add another bank page
     const _addAnotherBank = async () => {
@@ -46,15 +50,16 @@ export default function AuthBankDetails(props) {
         let is_get = false;
         let api = 'kyc/save-bank';
         let params = {
-            account_number: banksList[banksList.length - 1]?.account_number,
-            account_holder_name: banksList[banksList.length - 1]?.account_holder_name,
-            account_type: banksList[banksList.length - 1]?.account_type_id,
-            ifsc: banksList[banksList.length - 1]?.ifsc,
-            is_joint_account: banksList[banksList.length - 1]?.is_joint_account ?? false,
+            account_number: banksList[defaultBankIndex]?.account_number,
+            account_holder_name: banksList[defaultBankIndex]?.account_holder_name,
+            account_type: banksList[defaultBankIndex]?.account_type_id,
+            ifsc: banksList[defaultBankIndex]?.ifsc,
+            is_joint_account: banksList[defaultBankIndex]?.is_joint_account ?? false,
+            is_default: true,
         }
-        if (isKycComplaint === false) {
-            params.bank_proof_url = banksList[banksList.length - 1]?.proof;
-        }
+        // if (isKycComplaint === false) {
+        //     params.bank_proof_url = banksList[defaultBankIndex]?.proof;
+        // }
 
         try {
             setApiLoading(true);
@@ -81,7 +86,13 @@ export default function AuthBankDetails(props) {
             let signup_progress = await _getSignupProgress();
             console.log('signup_progress |', JSON.stringify(signup_progress));
 
-            setBanksList(signup_progress.data?.kyc_data?.bank_details);
+            let bank_details = signup_progress.data?.kyc_data?.bank_details ?? [];
+            setBanksList(bank_details);
+
+            let default_index = bank_details?.findIndex((item, index) => item?.is_default == true);
+            if (default_index != -1) {
+                setDefaultBankIndex(default_index);
+            }
             setScreenLoading(false);
         } catch (error) {
             console.log(api, 'catch error |', error);
@@ -120,8 +131,12 @@ export default function AuthBankDetails(props) {
 
                                 {
                                     banksList?.map((item, index) => {
+
+                                        let is_default = defaultBankIndex == index;
                                         return (
-                                            <View key={index}
+                                            <TouchableOpacity key={index}
+                                                activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={() => setDefaultBankIndex(index)}
                                                 style={[Styles.padding16, Styles.marginBottom16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
                                                 <View style={[Styles.row, Styles.alignItemsFlexStart]}>
                                                     <View style={[]}>
@@ -144,13 +159,13 @@ export default function AuthBankDetails(props) {
                                                 </View>
 
                                                 {
-                                                    (item?.is_default == true) && (
+                                                    (is_default == true) && (
                                                         <Image source={require('../../../Assets/images/green-tick.png')}
                                                             resizeMode={'contain'}
                                                             style={[Styles.heightWidth16]} />
                                                     )
                                                 }
-                                            </View>
+                                            </TouchableOpacity>
                                         )
                                     })
                                 }

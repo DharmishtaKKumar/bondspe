@@ -13,6 +13,7 @@ import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
 import * as LocalAuthentication from 'expo-local-authentication';
+import SplashScreen from 'react-native-splash-screen';
 
 // manual import
 import { Store } from '../../../Store';
@@ -53,6 +54,10 @@ export default function ConfigurePin(props) {
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
     const [buttonText, setButtonText] = useState('');
+
+    useEffect(() => {
+        SplashScreen.hide();
+    }, []);
 
     // clear pin error
     useEffect(() => {

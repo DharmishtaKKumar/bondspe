@@ -158,7 +158,7 @@ export default function ConfirmPAN(props) {
                         label={`10 Digit PAN*`}
                         placeholder={'IHRPK2866H'}
                         value={pan}
-                        autoCapitalize='words'
+                        autoCapitalize='character'
                         focusId={focusId}
                         editable={true}
                         inputRef={panRef}

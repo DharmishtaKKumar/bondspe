@@ -55,6 +55,7 @@ export default function VerifyOtp(props) {
     const [showKycSubmittedModal, setShowKycSubmittedModal] = useState(false);
     const [kycStatus, setKycStatus] = useState(1);
     const [agreeTerms, setAgreeTerms] = useState(true);
+    const [focusConfirmPin, setFocusConfirmPin] = useState(false);
 
     // useEffect(() => {
     //     const unsubscribe = navigation.addListener('focus', () => {
@@ -145,6 +146,7 @@ export default function VerifyOtp(props) {
         setOtpError('');
         setOtp(data);
         setInvalidOtp(false);
+        if (status) setFocusConfirmPin(true);
     }
 
     const _handleTermsConditions = async () => {
@@ -161,6 +163,8 @@ export default function VerifyOtp(props) {
         setEmailOtpError('');
         setEmailOtp(data);
         setInvalidEmailOtp(false);
+
+        if (status) setFocusConfirmPin(false);
     }
 
     // handle navigation 
@@ -264,6 +268,7 @@ export default function VerifyOtp(props) {
                         let is_kyc_compliant = signup_progress?.data?.kyc_data?.is_kyc_compliant;
 
                         if (response.data?.signup_progress_text == 'ACCOUNT_CREATED') {
+                            await EncryptedStorage.setItem('@INITIAL_INVESTMENT', access_token);
                             if (response.data?.is_auth_configured == true) {
                                 navigation.replace('mandatory-investments-info');
                             } else {
@@ -413,7 +418,7 @@ export default function VerifyOtp(props) {
 
                             <View style={[Styles.paddingHorizontal16, Styles.rowCenter]}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorOnyx]}>
-                                    {email ? email : ''} {countryCode == '+91' ? `${countryCode} ${phone}` : ''}
+                                    {email ? email : ''} {countryCode == '+91' ? `${email ? ', ' : ''}${countryCode} ${phone}` : ''}
                                 </Text>
 
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -436,7 +441,7 @@ export default function VerifyOtp(props) {
                                             label={email != '' ? "Enter Email OTP *" : "Enter Phone OTP"}
                                             error={otpError}
                                             maxLength={4}
-                                            onFocus={true}
+                                            // onFocus={true}
                                             pinInvalid={invalidOtp}
                                             onChangeOTP={_handleUpdateOtp} />
                                     ) : (
@@ -450,7 +455,7 @@ export default function VerifyOtp(props) {
                                                         label={"Enter Phone OTP *"}
                                                         error={otpError}
                                                         maxLength={4}
-                                                        onFocus={true}
+                                                        // onFocus={true}
                                                         pinInvalid={invalidOtp}
                                                         onChangeOTP={_handleUpdateOtp} />
                                                 )
@@ -460,7 +465,7 @@ export default function VerifyOtp(props) {
                                                 label={"Enter Email OTP *"}
                                                 error={emailOtpError}
                                                 maxLength={4}
-                                                onFocus={(!isNRIInvestor && countryCode == '+91') ? false : true}
+                                                onFocus={(countryCode != '+91') ? undefined : focusConfirmPin}
                                                 pinInvalid={invalidEmailOtp}
                                                 onChangeOTP={_handleUpdateEmailOtp} />
                                         </Fragment>

@@ -61,6 +61,8 @@ export default function AuthPersonalDetails(props) {
     const proofNumberRef = useRef();
     const corresAddressLine1Ref = useRef();
     const corresAddressLine2Ref = useRef();
+    const corresStateRef = useRef();
+    const corresCityRef = useRef();
     const corresPinCodeRef = useRef();
     const taxRefNumberRef = useRef('');
 
@@ -149,10 +151,6 @@ export default function AuthPersonalDetails(props) {
     const [corresPinCodeError, setCorresPinCodeError] = useState('');
     const [otherCitizenCountry, setOtherCitizenCountry] = useState(null);
     const [otherCitizenCountryError, setOtherCitizenCountryError] = useState('');
-    const [overseasStateError, setOverseasStateError] = useState('');
-    const [overseasState, setOverseasState] = useState('');
-    const [overseasCityError, setOverseasCityError] = useState('');
-    const [overseasCity, setOverseasCity] = useState('');
 
     useEffect(() => {
         _maxDate(18);
@@ -249,7 +247,7 @@ export default function AuthPersonalDetails(props) {
 
     useEffect(() => {
         setCorresCountryIdError('');
-    }, [countryId]);
+    }, [corresCountrId]);
 
     useEffect(() => {
         setCorresAddressLine1Error('');
@@ -282,15 +280,6 @@ export default function AuthPersonalDetails(props) {
             _getCityList(corresStateId, 2);
         }
     }, [corresStateId]);
-
-
-    useEffect(() => {
-        setOverseasCityError('');
-    }, [overseasCity]);
-
-    useEffect(() => {
-        setOverseasStateError('');
-    }, [overseasState])
 
     // get age
     function _getAge(dateString) {
@@ -390,6 +379,8 @@ export default function AuthPersonalDetails(props) {
                 setAddressProofIdError('');
             } else if (type == 7) {
                 setCorresCountrId(id.id);
+                setCorresStateName('');
+                setCorresCityName('')
             } else if (type == 8) {
                 setCorresStateId(id.id);
                 setCorresStateName(id.name);
@@ -425,6 +416,12 @@ export default function AuthPersonalDetails(props) {
             setDateOfBirthError('Please select your date of birth');
             return false;
         }
+        if (indianCitizen == 2 && isNRI == true) {
+            if (otherCitizenCountry == null) {
+                setOtherCitizenCountryError('Please select Country of citizenship');
+                return false;
+            }
+        }
         if (otherCountryTaxPayer == 1) {
             if (taxPayingCountryId == null) {
                 setTaxPayingCountryError('Please select country to which tax is paid');
@@ -449,6 +446,11 @@ export default function AuthPersonalDetails(props) {
             return false;
         }
         if (income.length == 0) {
+            setIncomeError('Please provide your income information');
+            incomeRef.current?.focus();
+            return false;
+        }
+        if (income == 0) {
             setIncomeError('Please provide your income information');
             incomeRef.current?.focus();
             return false;
@@ -534,9 +536,9 @@ export default function AuthPersonalDetails(props) {
             pincodeRef.current?.focus();
             return false;
         }
-        if (differentCorrespondenceAddress == true) {
+        if (differentCorrespondenceAddress == true || isNRI == true) {
             if (corresCountrId == null) {
-                setCorresCountryIdError('Please select your country');
+                setCorresCountryIdError(isNRI ? 'Please select Overseas country' : 'Please select your country');
                 return false;
             }
             if (corresAddressLine1.length == 0) {
@@ -559,61 +561,36 @@ export default function AuthPersonalDetails(props) {
                 corresAddressLine2Ref.current?.focus();
                 return false;
             }
-            if (corresStateId == null) {
-                setCorresStateError('Please select your state');
-                return false;
-            }
-            if (corresCityId == null) {
-                setCorresCityError('Please select your city');
-                return false;
-            }
-            if (corresPinCode.length == 0) {
-                setCorresPinCodeError('Please enter your pincode');
-                corresPinCodeRef.current?.focus();
-                return false;
-            }
-        }
-
-        if (otherCountryTaxPayer == 1) {
-            if (corresCountrId == null) {
-                setCorresCountryIdError('Please select Overseas country');
-                return false;
-            }
-            if (corresAddressLine1.length == 0) {
-                setCorresAddressLine1Error('Please enter address');
-                corresAddressLine1Ref.current?.focus();
-                return false;
-            }
-            if (!addressRegex.test(corresAddressLine1)) {
-                setCorresAddressLine1Error('Please enter valid address');
-                corresAddressLine1Ref.current?.focus();
-                return false;
-            }
-            if (corresAddressLine2.length == 0) {
-                setCorresAddressLine2Error('Please enter address');
-                corresAddressLine2Ref.current.focus();
-                return false;
-            }
-            if (!addressRegex.test(corresAddressLine2)) {
-                setCorresAddressLine2Error('Please enter valid address');
-                corresAddressLine2Ref.current?.focus();
-                return false;
-            }
-            if (overseasState?.length == 0) {
-                setOverseasStateError('Please select state');
-                return false;
-            }
-            if (!addressRegex.test(overseasState)) {
-                setOverseasStateError('Please enter valid address');
-                return false;
-            }
-            if (overseasCity?.length == 0) {
-                setOverseasCityError('Please select city');
-                return false;
-            }
-            if (!addressRegex.test(overseasCity)) {
-                setOverseasCityError('Please enter valid address');
-                return false;
+            if (corresCountrId == 251) {
+                if (corresStateId == null) {
+                    setCorresStateError('Please select your state');
+                    return false;
+                }
+                if (corresCityId == null) {
+                    setCorresCityError('Please select your city');
+                    return false;
+                }
+            } else {
+                if (corresStateName?.length == 0) {
+                    setCorresStateError('Please enter your state');
+                    corresStateRef?.current?.focus();
+                    return false;
+                }
+                if (!addressRegex.test(corresStateName)) {
+                    setCorresStateError('Please enter valid state');
+                    corresStateRef?.current?.focus();
+                    return false;
+                }
+                if (corresCityName?.length == 0) {
+                    setCorresCityError('Please enter your city');
+                    corresCityRef?.current?.focus();
+                    return false;
+                }
+                if (!addressRegex.test(corresCityName)) {
+                    setCorresCityError('Please enter valid city');
+                    corresCityRef?.current?.focus();
+                    return false;
+                }
             }
             if (corresPinCode.length == 0) {
                 setCorresPinCodeError('Please enter your pincode');
@@ -664,6 +641,7 @@ export default function AuthPersonalDetails(props) {
             setIsNRI(kyc_data?.is_nri ? kyc_data?.is_nri : false);
             if (kyc_data?.is_nri == true) {
                 setOtherCountryTaxPayer(1);
+                setCorresCountrId(null);
             } else {
                 if (kyc_data?.is_indian_tax_payer != null) setOtherCountryTaxPayer(kyc_data?.is_indian_tax_payer == true ? 2 : 1);
             }
@@ -690,7 +668,7 @@ export default function AuthPersonalDetails(props) {
             setCityId(kyc_data?.address?.permanent_address?.city_id);
             setCity(kyc_data?.address?.permanent_address?.city ?? '');
             setPincode(kyc_data?.address?.permanent_address?.pincode ?? '');
-            setDifferentCorrespondenceAddress(kyc_data?.is_same_corresponding_address ? !kyc_data?.is_same_corresponding_address : false)
+            setDifferentCorrespondenceAddress(kyc_data?.is_same_corresponding_address != null ? !kyc_data?.is_same_corresponding_address : false)
             if (kyc_data?.is_same_corresponding_address != true && (Object?.keys(kyc_data?.address?.corresponding_address ?? [])?.length != 0)) {
                 setCorresCountrId(kyc_data?.address?.corresponding_address?.country_id);
                 setCorresAddressLine1(kyc_data?.address?.corresponding_address?.address_line1 ?? '');
@@ -754,15 +732,15 @@ export default function AuthPersonalDetails(props) {
             }
 
             let corresponding_address = {};
-            if (differentCorrespondenceAddress || otherCountryTaxPayer == 1) {
+            if (differentCorrespondenceAddress || isNRI == true) {
                 corresponding_address.address_line1 = corresAddressLine1;
                 corresponding_address.address_line2 = corresAddressLine2;
                 corresponding_address.pincode = corresPinCode;
                 corresponding_address.country_id = corresCountrId;
-                corresponding_address.city = otherCountryTaxPayer == 1 ? overseasCity : corresCityName;
-                corresponding_address.state_name = otherCountryTaxPayer == 1 ? overseasState : corresStateName;
-                corresponding_address.state_id = otherCountryTaxPayer == 1 ? null : corresStateId;
-                corresponding_address.city_id = otherCountryTaxPayer == 1 ? null : corresCityId;
+                corresponding_address.city = corresCityName;
+                corresponding_address.state_name = corresStateName;
+                corresponding_address.state_id = corresCountrId == 251 ? corresStateId : null;
+                corresponding_address.city_id = corresCountrId == 251 ? corresCityId : null;
             };
 
             let params = {
@@ -770,7 +748,7 @@ export default function AuthPersonalDetails(props) {
                 address: {
                     permanent_address: permanent_address,
                     corresponding_address: corresponding_address,
-                    is_same_corresponding_address: otherCountryTaxPayer == 1 ? false : !differentCorrespondenceAddress
+                    is_same_corresponding_address: isNRI == true ? false : !differentCorrespondenceAddress
                 }
             };
 
@@ -1211,6 +1189,8 @@ export default function AuthPersonalDetails(props) {
 
                                     <Dropdown label={'Country*'}
                                         isV2={true}
+                                        disabled={true}
+                                        disbleClr={false}
                                         type={'country'}
                                         data={countryData}
                                         selectedId={countryId}
@@ -1248,7 +1228,7 @@ export default function AuthPersonalDetails(props) {
                                         onFocus={() => setFocusId('address_line2')}
                                         onEndEditing={() => setFocusId('')}
                                         onSubmitEditing={() => address2Ref?.current?.blur()}
-                                        returnKeyType={'next'}
+                                        returnKeyType={'done'}
                                         autoCompleteType={'off'}
                                         error={addressLine2Error}
                                         maxLength={null}
@@ -1306,7 +1286,7 @@ export default function AuthPersonalDetails(props) {
                                             setPincode(value);
                                         }} />
                                     {
-                                        (otherCountryTaxPayer == 1) ?
+                                        (isNRI == true) ?
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.colorBlack, Styles.marginBottom16]}>
                                                 Overseas address
                                             </Text>
@@ -1326,12 +1306,12 @@ export default function AuthPersonalDetails(props) {
                                     }
 
                                     {
-                                        (differentCorrespondenceAddress || otherCountryTaxPayer == 1) && (
+                                        (differentCorrespondenceAddress || isNRI == true) && (
                                             <View style={[Styles.paddingBottom20]}>
                                                 <Dropdown label={'Country*'}
                                                     isV2={true}
                                                     type={'country'}
-                                                    data={otherCountryTaxPayer == 1 ? overseasCountry : countryData}
+                                                    data={isNRI == true ? overseasCountry : countryData}
                                                     selectedId={corresCountrId}
                                                     placeholder={'Select'}
                                                     error={corresCountryIdError}
@@ -1366,55 +1346,17 @@ export default function AuthPersonalDetails(props) {
                                                     placeholderTextColor={COLORS.LIGHT_GREY}
                                                     onFocus={() => setFocusId('corres_address_line2')}
                                                     onEndEditing={() => setFocusId('')}
-                                                    onSubmitEditing={() => corresAddressLine2Ref?.current?.blur()}
-                                                    returnKeyType={'next'}
+                                                    onSubmitEditing={() => (corresCountrId == 251) ? corresAddressLine2Ref?.current?.blur() : corresStateRef?.current?.focus()}
+                                                    returnKeyType={(corresCountrId == 251) ? 'done' : 'next'}
                                                     autoCompleteType={'off'}
                                                     error={corresAddressLine2Error}
                                                     maxLength={null}
                                                     onChangeText={value => {
                                                         setCorresAddressLine2(value);
                                                     }} />
+
                                                 {
-                                                    (otherCountryTaxPayer == 1) ?
-                                                        <View>
-                                                            <CustomInputV2 id={'Overseas_state'}
-                                                                label={'State*'}
-                                                                placeholder={'state'}
-                                                                value={overseasState}
-                                                                autoCapitalize='words'
-                                                                focusId={focusId}
-                                                                //inputRef={corresAddressLine2Ref}
-                                                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                                                onFocus={() => setFocusId('Overseas_state')}
-                                                                onEndEditing={() => setFocusId('')}
-                                                                //onSubmitEditing={() => corresAddressLine2Ref?.current?.blur()}
-                                                                returnKeyType={'next'}
-                                                                autoCompleteType={'off'}
-                                                                error={overseasStateError}
-                                                                maxLength={null}
-                                                                onChangeText={value => {
-                                                                    setOverseasState(value);
-                                                                }} />
-                                                            <CustomInputV2 id={'Overseas_city'}
-                                                                label={'City*'}
-                                                                placeholder={'city'}
-                                                                value={overseasCity}
-                                                                autoCapitalize='words'
-                                                                focusId={focusId}
-                                                                //inputRef={corresAddressLine2Ref}
-                                                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                                                onFocus={() => setFocusId('Overseas_city')}
-                                                                onEndEditing={() => setFocusId('')}
-                                                                //onSubmitEditing={() => corresAddressLine2Ref?.current?.blur()}
-                                                                returnKeyType={'next'}
-                                                                autoCompleteType={'off'}
-                                                                error={overseasCityError}
-                                                                maxLength={null}
-                                                                onChangeText={value => {
-                                                                    setOverseasCity(value);
-                                                                }} />
-                                                        </View>
-                                                        :
+                                                    (corresCountrId == 251) ?
                                                         <View style={[Styles.rowCenter]}>
                                                             <View style={[Styles.flexOne, Styles.marginRight8]}>
                                                                 <Dropdown label={'State*'}
@@ -1442,6 +1384,45 @@ export default function AuthPersonalDetails(props) {
                                                                     error={corresCityError}
                                                                     onSelect={(id, status) => _handleDropdown(id, status, 9)} />
                                                             </View>
+                                                        </View>
+                                                        :
+                                                        <View>
+                                                            <CustomInputV2 id={'state'}
+                                                                label={'State*'}
+                                                                placeholder={'state'}
+                                                                value={corresStateName}
+                                                                autoCapitalize='words'
+                                                                focusId={focusId}
+                                                                inputRef={corresStateRef}
+                                                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                                                onFocus={() => setFocusId('state')}
+                                                                onEndEditing={() => setFocusId('')}
+                                                                onSubmitEditing={() => corresCityRef?.current?.focus()}
+                                                                returnKeyType={'next'}
+                                                                autoCompleteType={'off'}
+                                                                error={corresStateError}
+                                                                maxLength={null}
+                                                                onChangeText={value => {
+                                                                    setCorresStateName(value);
+                                                                }} />
+                                                            <CustomInputV2 id={'city'}
+                                                                label={'City*'}
+                                                                placeholder={'city'}
+                                                                value={corresCityName}
+                                                                autoCapitalize='words'
+                                                                focusId={focusId}
+                                                                inputRef={corresCityRef}
+                                                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                                                onFocus={() => setFocusId('city')}
+                                                                onEndEditing={() => setFocusId('')}
+                                                                onSubmitEditing={() => corresPinCodeRef?.current?.focus()}
+                                                                returnKeyType={'next'}
+                                                                autoCompleteType={'off'}
+                                                                error={corresCityError}
+                                                                maxLength={null}
+                                                                onChangeText={value => {
+                                                                    setCorresCityName(value);
+                                                                }} />
                                                         </View>
                                                 }
 

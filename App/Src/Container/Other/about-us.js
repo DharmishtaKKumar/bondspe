@@ -57,7 +57,7 @@ export default function AboutUs() {
 
     //Function to handle the feedback
     async function _handleFeedback() {
-        let url = 'mailto:feedbacks@indexfundsahai.com';
+        let url = 'mailto:help@indexfundssahihai.com';
         await Linking.openURL(url);
         // try {
         //     let supported = await Linking.canOpenURL(url);
@@ -194,7 +194,7 @@ export default function AboutUs() {
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={_handleFeedback}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorBlue]}>
-                            feedbacks@indexfundsahai.com
+                            help@indexfundssahihai.com
                         </Text>
                     </TouchableOpacity>
                 </View>

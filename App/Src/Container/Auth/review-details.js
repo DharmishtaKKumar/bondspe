@@ -52,7 +52,7 @@ export default function ReviewDetails(props) {
             }
         } else {
             if (signup_progress.data?.kyc_data?.bank_details.length > 0) {
-                 navigation.navigate('authBankDetails');
+                navigation.navigate('authBankDetails');
             } else {
                 navigation.navigate('addBankAuth');
             }
@@ -62,6 +62,8 @@ export default function ReviewDetails(props) {
     // API - getting details
     const _getDetails = async () => {
         let kyc_data = Store.getState().Reducer.SIGNUP_PROGRESS_DATA?.kyc_data;
+        console.log('kyc_data |', kyc_data);
+        
         setKYCData(kyc_data);
         setScreenLoading(false);
     }
@@ -139,14 +141,18 @@ export default function ReviewDetails(props) {
                                         Nationality, Tax & Source
                                     </Text>
 
-                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
-                                        <CardItem label={'Indian Citizen'}
-                                            value={KYCData?.is_indian_citizen == true ? 'Yes' : 'No'}
-                                            type={1} />
-                                        <CardItem label={'Foreign Tax Residency?'}
-                                            value={KYCData?.foreign_tax_residence == true ? 'Yes' : 'No'}
-                                            type={2} />
-                                    </View>
+                                    {
+                                        (KYCData?.is_nri == true) && (
+                                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
+                                                <CardItem label={'Indian Citizen'}
+                                                    value={KYCData?.is_indian_citizen == true ? 'Yes' : 'No'}
+                                                    type={1} />
+                                                <CardItem label={'Foreign Tax Residency?'}
+                                                    value={KYCData?.foreign_tax_residence == true ? 'Yes' : 'No'}
+                                                    type={2} />
+                                            </View>
+                                        )
+                                    }
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                                         <CardItem label={'Occupation'}
@@ -191,10 +197,20 @@ export default function ReviewDetails(props) {
                                     </Text>
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
-                                        <CardItem label={'Address'}
-                                            value={`${KYCData?.address?.permanent_address?.address_line1 ?? ''}, ${KYCData?.address?.permanent_address?.address_line2 ?? ''}, ${KYCData?.address?.permanent_address?.city ?? ''} ${KYCData?.address?.permanent_address?.state_name ?? ''}, ${KYCData?.address?.permanent_address?.country_name ?? ''}, ${KYCData?.address?.permanent_address?.pincode}`}
+                                        <CardItem label={'Permanent Address'}
+                                            value={`${KYCData?.address?.permanent_address?.address_line1 ? KYCData?.address?.permanent_address?.address_line1 + ',' : ''} ${KYCData?.address?.permanent_address?.address_line2 ? KYCData?.address?.permanent_address?.address_line2 + ',' : ''} ${KYCData?.address?.permanent_address?.city ? KYCData?.address?.permanent_address?.city + ',' : ''} ${KYCData?.address?.permanent_address?.state ? KYCData?.address?.permanent_address?.state + ',' : ''} ${KYCData?.address?.permanent_address?.country ? KYCData?.address?.permanent_address?.country + ',' : ''} ${KYCData?.address?.permanent_address?.pincode ?? ''}`}
                                             type={1} />
                                     </View>
+
+                                    {
+                                        (Object.keys(KYCData?.address?.corresponding_address ?? {})?.length > 0) && (
+                                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
+                                                <CardItem label={KYCData?.is_nri == true ? 'Overseas Address' : 'Corresponding Address'}
+                                                    value={`${KYCData?.address?.corresponding_address?.address_line1 ? KYCData?.address?.corresponding_address?.address_line1 + ',' : ''} ${KYCData?.address?.corresponding_address?.address_line2 ? KYCData?.address?.corresponding_address?.address_line2 + ',' : ''} ${KYCData?.address?.corresponding_address?.city ? KYCData?.address?.corresponding_address?.city + ',' : ''} ${KYCData?.address?.corresponding_address?.state ? KYCData?.address?.corresponding_address?.state + ',' : ''} ${KYCData?.address?.corresponding_address?.country ? KYCData?.address?.corresponding_address?.country + ',' : ''} ${KYCData?.address?.corresponding_address?.pincode ?? ''}`}
+                                                    type={1} />
+                                            </View>
+                                        )
+                                    }
                                 </View>
                             </ScrollView>
 

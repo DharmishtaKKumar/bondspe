@@ -44,7 +44,7 @@ export default function OrdersListing(props) {
     const [pageLoading, setPageLoadingStatus] = useState(false);
     const [apiLoading, setAPILoadingStatus] = useState(true);
     const [loader, setLoader] = useState(true);
-    const [selectedTab, setSelectedTab] = useState(0);
+    const [selectedTab, setSelectedTab] = useState(2);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
     const [orderFilterData, setOrderFilterData] = useState(null);
     const [selectedFilterId, setSelectedFilterId] = useState(null);
@@ -64,7 +64,7 @@ export default function OrdersListing(props) {
         setPageLoadingStatus(true);
         // _getOrderList();
         _getFilterData();
-        let default_type = (props.route.params?.type) ? props.route.params.type : 'Goal';
+        let default_type = (props.route.params?.type) ? props.route.params.type : 'Funds';
         if (default_type == 'Goal') {
             setSelectedTab(0);
         } else if (default_type == 'Basket') {

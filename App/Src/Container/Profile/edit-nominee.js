@@ -58,7 +58,7 @@ export default function EditNominee(props) {
     const [nomineeOtpModal, setNomineeOtpModal] = useState(false);
     const [countryData, setCountryData] = useState([]);
     const [stateData, setStateData] = useState([]);
-    const [accountCreationStatus, setAccountCreationStatus] = useState(null);
+    const [accountCreationStatus, setAccountCreationStatus] = useState(Store.getState().Reducer.USER_KYC_DATA?.nominations_info_visibility[0]?.id);
 
     useEffect(() => {
         _getCountry();

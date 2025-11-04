@@ -774,7 +774,7 @@ export default function InvestmentSummary(props) {
 
 
         try {
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, undefined, true);
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -881,7 +881,7 @@ export default function InvestmentSummary(props) {
         }
 
         try {
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, undefined, true);
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
