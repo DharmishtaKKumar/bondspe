@@ -36,7 +36,7 @@ export default function ReviewDetails(props) {
 
     // Function - udpating details
     const _updateDetails = () => {
-        navigation.goBack();
+        navigation.replace('authPersonalDetails');
     }
 
     // Function - handling prinmary button
@@ -44,17 +44,17 @@ export default function ReviewDetails(props) {
         let signup_progress = Store.getState().Reducer.SIGNUP_PROGRESS_DATA;
         if (isKycComplaint == false) {
             if (signup_progress?.is_identity_verified == false) {
-                navigation.navigate('fetch-aadhaar-auth', {
+                navigation.replace('fetch-aadhaar-auth', {
                     status: isKycComplaint
                 });
             } else {
-                navigation.navigate('addBankAuth');
+                navigation.replace('addBankAuth');
             }
         } else {
             if (signup_progress.data?.kyc_data?.bank_details.length > 0) {
-                navigation.navigate('authBankDetails');
+                navigation.replace('authBankDetails');
             } else {
-                navigation.navigate('addBankAuth');
+                navigation.replace('addBankAuth');
             }
         }
     }

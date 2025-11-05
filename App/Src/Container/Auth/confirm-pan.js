@@ -122,7 +122,7 @@ export default function ConfirmPAN(props) {
                     if (response.data?.is_kyc_compliant == false && is_nri == true) {
                         setNriModal(true);
                     } else {
-                        navigation.navigate('authPersonalDetails');
+                        navigation.replace('authPersonalDetails');
                     }
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });

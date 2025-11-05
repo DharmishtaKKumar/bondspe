@@ -145,7 +145,7 @@ export default function ConfigurePin(props) {
         setShowAccountCreatedModal(false);
         if (isKycComplaint) {
             navigation.popToTop();
-            navigation.navigate('mandatory-investments-info');
+            navigation.replace('mandatory-investments-info');
         } else {
             Store.dispatch({ type: 'CLEAR_DATA' });
             navigation.popToTop();

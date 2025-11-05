@@ -67,7 +67,7 @@ export default function AuthBankDetails(props) {
             console.log(api, 'response |', response, params);
             
             if (response.status_code == 200) {
-                navigation.navigate('nomineeDetailAuth', {
+                navigation.replace('nomineeDetailAuth', {
                     is_kyc_compliant: isKycComplaint
                 });
             } else {

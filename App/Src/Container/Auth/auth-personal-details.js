@@ -760,7 +760,7 @@ export default function AuthPersonalDetails(props) {
 
                 if (response.status_code == 200) {
                     await _getSignupProgress();
-                    navigation.navigate('reviewDetails');
+                    navigation.replace('reviewDetails');
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });
                 }

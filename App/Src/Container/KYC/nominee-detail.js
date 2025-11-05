@@ -550,7 +550,7 @@ function NomineeDetail(props) {
                 if (isKycComplaint) {
                     let refresh_token = Store.getState().Reducer.USER_TOKEN;
                     await EncryptedStorage.setItem('@INITIAL_INVESTMENT', refresh_token);
-                    navigation.navigate('configurePin', {
+                    navigation.replace('configurePin', {
                         flow: 'SIGNUP'
                     });
                 } else {
