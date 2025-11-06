@@ -21,8 +21,12 @@ import ManageBank from "./manage-bank";
 import ManageNominee from "./manage-nominees";
 import Update from "./update";
 import ManageFamily from "./manage-family";
+import ManageBankDetails from "./manage-bank-details";
+import AddEditBank from "./add-edit-bank";
+import CreateMandate from "./create-mandate";
 
 export {
     Refer, AboutUs, Calculators, Support, CreateTicket, FAQ, UpdatePhoneModal, Reports, ConnectivityError,
-    FundPortfolio, Webview, ManageBank, ManageNominee, Update, ManageFamily
+    FundPortfolio, Webview, ManageBank, ManageNominee, Update, ManageFamily, ManageBankDetails, AddEditBank,
+    CreateMandate
 };

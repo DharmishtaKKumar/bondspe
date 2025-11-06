@@ -7,7 +7,7 @@
 */
 
 import React, { useState, useEffect } from 'react';
-import { Text, View, TouchableOpacity, ScrollView } from 'react-native';
+import { Text, View, TouchableOpacity, ScrollView, FlatList } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from '@react-navigation/native';
 
@@ -15,9 +15,10 @@ import { useNavigation } from '@react-navigation/native';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
-import { _getProfile } from '../../../Helper';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
 import { ToastView } from '../../Components/Toast';
+import { Store } from '../../../Store';
+import { _getSignupProgress } from '../../../Helper';
 
 // TO Do memo
 export default function ManageBank(props) {
@@ -40,9 +41,24 @@ export default function ManageBank(props) {
     // get bank data
     const _getBankData = async () => {
         setScreenLoading(true);
-        let user_back_detail = await _getProfile();
-        setData(user_back_detail.data.bank);
+        await _getSignupProgress();
+        let signup_progress = Store.getState().Reducer.SIGNUP_PROGRESS_DATA;
+        // console.log('signup_progress |', JSON.stringify(signup_progress));
+
+        setData(signup_progress?.kyc_data?.bank_details ?? []);
         setScreenLoading(false);
+    }
+
+    // handling bank details
+    const _bankDetails = (bank) => {
+        navigation.navigate('manage-bank-details', { bank });
+    }
+
+    // handling new bank
+    const _addAnotherBank = () => {
+        navigation.navigate('add-edit-bank', {
+            type: 'ADD',
+        });
     }
 
     // handle edit
@@ -60,14 +76,15 @@ export default function ManageBank(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
-            edges= {CONSTANTS.edges}>
+            edges={CONSTANTS.edges}>
 
             {/* status bar */}
             <Statusbar />
 
             {/* custom header */}
             <CustomHeader type={1}
-                label={"Manage bank accounts"} />
+                isV2={true}
+                label={"Manage Bank"} />
 
             {
                 (screenLoading == false) ?
@@ -78,99 +95,62 @@ export default function ManageBank(props) {
                         style={[Styles.flexOne]}
                         showsVerticalScrollIndicator={false}>
 
-                        <View style={[Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween]}>
-                            <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack]}>
-                                Bank details
+                        <View style={[Styles.marginHorizontal16]}>
+
+                            <FlatList data={data}
+                                bounces={false}
+                                overScrollMode={'never'}
+                                showsVerticalScrollIndicator={false}
+                                keyExtractor={(item, i) => `key-${i}`}
+                                renderItem={({ item, index }) => {
+                                    return (
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            onPress={() => _bankDetails(item)}
+                                            style={[Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginBottom16, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
+                                            <View style={[{ width: '90%' }]}>
+                                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
+                                                    {item?.bank_name}
+                                                </Text>
+                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, { color: '#626262' }, Styles.marginTop2]}>
+                                                    {item?.account_number}
+                                                </Text>
+                                                <View style={[Styles.rowCenter, Styles.marginTop2]}>
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
+                                                        {item.account_holder_name}
+                                                    </Text>
+                                                    <View style={[Styles.height6, Styles.width6, Styles.borderRadius10, Styles.backgroundColorLiteLightGrey, Styles.marginHorizontal4]} />
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
+                                                        IFSC:{item.ifsc}
+                                                    </Text>
+                                                </View>
+
+                                                {
+                                                    (item?.is_default == true) && (
+                                                        <View style={[Styles.paddingVertical4, Styles.paddingHorizontal8, Styles.borderRadius16, { backgroundColor: '#EBEFFF' }, Styles.position, Styles.right0]}>
+                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight12, { color: '#262626' }]}>
+                                                                Primary
+                                                            </Text>
+                                                        </View>
+                                                    )
+                                                }
+                                            </View>
+
+                                            <Icon name={'chevron-down'}
+                                                size={CONSTANTS.Width16}
+                                                color={COLORS.BLUE}
+                                                style={Styles.transForm270} />
+                                        </TouchableOpacity>
+                                    )
+                                }} />
+                        </View>
+
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.center, Styles.marginBottom40]}
+                            onPress={() => _addAnotherBank()}>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlue, Styles.textAlignCenter]}>
+                                +Add another bank
                             </Text>
-                        </View>
-
-                        <View style={[Styles.marginHorizontal16, Styles.marginTop16, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
-
-                            <View style={[Styles.row, Styles.spaceBetween]}>
-                                {/* bank name */}
-                                <View>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                        Bank name
-                                    </Text>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        {data.bank_name ? data.bank_name : '-'}
-                                    </Text>
-                                </View>
-
-                                {/* edit link */}
-                                <View>
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        style={[Styles.column, Styles.paddingTop8]}
-                                        hitSlop={CONSTANTS.normalHitSlop}
-                                        onPress={() => _handleEdit()}>
-                                        <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlue]}>
-                                            Edit
-                                        </Text>
-                                        <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
-                                    </TouchableOpacity>
-                                </View>
-                            </View>
-
-
-                            <View style={[Styles.row, Styles.paddingTop16]}>
-                                <View style={[Styles.flexOne]}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                        Account holder
-                                    </Text>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        {data.account_holder_name ? data.account_holder_name : '-'}
-                                    </Text>
-                                </View>
-                                <View style={[Styles.flexOne]}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                        IFSC
-                                    </Text>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        {data.ifsc ? data.ifsc : '-'}
-                                    </Text>
-                                </View>
-                            </View>
-
-                            <View style={[Styles.row, Styles.paddingTop16]}>
-                                <View style={[Styles.flexOne]}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                        Account type
-                                    </Text>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        {data.account_type ? data.account_type : '-'}
-                                    </Text>
-                                </View>
-                                <View style={[Styles.flexOne]}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                        Account number
-                                    </Text>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        {data.account_number ? data.account_number : '-'}
-                                    </Text>
-                                </View>
-                            </View>
-
-                            <View style={[Styles.row, Styles.paddingTop16]}>
-                                {/* <View style={[Styles.flexOne]}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                        Joint account
-                                    </Text>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        {data.is_joint_account == true ? 'Yes' : 'No'}
-                                    </Text>
-                                </View> */}
-                                <View style={[Styles.flexOne]}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                        Autopay ID
-                                    </Text>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        {data.autopay_id ? data.autopay_id : '-'}
-                                    </Text>
-                                </View>
-                            </View>
-
-                        </View>
-
+                        </TouchableOpacity>
                     </ScrollView>
                     :
                     <ActivityIndicators color={COLORS.PRIMARY_COLOR}

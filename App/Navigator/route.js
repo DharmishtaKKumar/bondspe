@@ -33,7 +33,7 @@ import { FundDetail, Funds, InvestmentSummary } from '../Src/Container/Funds';
 import { CancelSIP, EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
-import { ConnectivityError, CreateTicket, ManageBank, ManageFamily, ManageNominee, Refer, Reports, Support } from '../Src/Container/Other';
+import { AddEditBank, ConnectivityError, CreateMandate, CreateTicket, ManageBank, ManageBankDetails, ManageFamily, ManageNominee, Refer, Reports, Support } from '../Src/Container/Other';
 import { ExternalFundsModal, Portfolio, Redeem, InvestedMf, InvestedGoal, InvestedBasket } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin, VerifySignupOTP, ConfirmPAN, ReviewDetails, AuthPersonalDetails, AuthNomineeDetails, StartInvestment, SelectBankAuth, AddBankAuth, AuthAttachDocuments, AuthESignDocuments, InitialInvestOptions, AuthBankDetails, MandatoryInvestmentInfo } from '../Src/Container/Auth';
 import { Store } from '../Store';
@@ -864,12 +864,36 @@ function SingIn() {
                             headerShown: false,
                             ...TransitionPresets.SlideFromRightIOS
                         }} />
+                    <Stack.Screen name='manage-bank-details'
+                        component={ManageBankDetails}
+                        options={{
+                            headerShown: false,
+                            ...TransitionPresets.SlideFromRightIOS
+                        }} />
+                    <Stack.Screen name='add-edit-bank'
+                        component={AddEditBank}
+                        options={{
+                            headerShown: false,
+                            ...TransitionPresets.SlideFromRightIOS
+                        }} />
                 </Stack.Group>
 
                 <Stack.Group screenOptions={{ presentation: 'modal' }}>
 
                     <Stack.Screen name='createTicket'
                         component={CreateTicket}
+                        options={{
+                            cardStyle: {
+                                // backgroundColor: COLORS.RED
+                                backgroundColor: COLORS.MODAL
+                            },
+                            presentation: 'transparentModal',
+                            headerShown: false,
+                            cardOverlayEnabled: false,
+                            ...TransitionPresets.ModalSlideFromBottomIOS
+                        }} />
+                    <Stack.Screen name='create-mandate'
+                        component={CreateMandate}
                         options={{
                             cardStyle: {
                                 // backgroundColor: COLORS.RED
