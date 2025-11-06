@@ -110,7 +110,8 @@ export default function Webview(props) {
             let nav_id = props.route.params?.navigateId;
             navigation.navigate(`${nav_id}`, {
                 create_mandate: status,
-                authFlow: props.route.params?.isAuthflow
+                authFlow: props.route.params?.isAuthflow,
+                data: props.route.params?.data ? props.route.params?.data : undefined
                 // additional_investment: props.route.params?.paramsData?.additionalInvestment
             });
         } else {

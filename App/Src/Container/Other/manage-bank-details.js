@@ -228,13 +228,13 @@ export default function ManageBankDetails(props) {
                                     )
                                 }
 
-                                <View style={[Styles.marginVertical16]}>
+                                {/* <View style={[Styles.marginVertical16]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
                                         Active Mandates
                                     </Text>
-                                </View>
+                                </View> */}
 
-                                {
+                                {/* {
                                     [1, 2].map((item, index) => {
                                         return (
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -257,7 +257,7 @@ export default function ManageBankDetails(props) {
                                             </TouchableOpacity>
                                         )
                                     })
-                                }
+                                } */}
                             </ScrollView>
 
                             {

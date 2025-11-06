@@ -143,7 +143,7 @@ export default function Login(props) {
             console.log('signup_progress |', signup_progress);
 
             if (signup_progress?.data?.kyc_data?.status == 'ACCOUNT_CREATED') {
-                if (signup_progress?.data?.kyc_data?.is_auth_configured == true) {
+                if (signup_progress?.data?.is_auth_configured == true) {
                     navigation.replace('mandatory-investments-info');
                 } else {
                     navigation.replace('configurePin', {

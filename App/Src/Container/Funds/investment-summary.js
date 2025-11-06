@@ -365,8 +365,8 @@ export default function InvestmentSummary(props) {
 
     function _handleInvestOtpModal(otp) {
         setInvestOtp('');
-        setTimeout(()=> {
-             setInvestOtp(otp);
+        setTimeout(() => {
+            setInvestOtp(otp);
         }, 0);
         // if (selectedItem == 1) {
         // setShowOtpModal(false);
@@ -668,7 +668,7 @@ export default function InvestmentSummary(props) {
         };
 
         try {
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, undefined, true);
 
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
@@ -678,7 +678,8 @@ export default function InvestmentSummary(props) {
                         title: 'Create Bank Mandate for SIP',
                         navigateId: props.route?.params?.authFlow ? 'investmentSummaryAuth' : "investmentSummary",
                         isGoback: false,
-                        isAuthflow: props.route?.params?.authFlow ?? false
+                        isAuthflow: props.route?.params?.authFlow ?? false,
+                        data: props.route?.params?.authFlow == true ? props.route?.params?.data : undefined,
                     });
                     setApiLoading(false);
                 }
@@ -990,108 +991,112 @@ export default function InvestmentSummary(props) {
                                 showsVerticalScrollIndicator={false}>
 
                                 {/* investment card */}
-                                {/* <View style={[Styles.paddingTop4, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
-                                    <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
-                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16, (type == 'Goal' || type === 'Basket') && Styles.paddingBottom16]}>
+                                {
+                                    (props.route.params?.authFlow == true) ? (
+                                        <View style={[Styles.flexOne, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, Styles.marginBottom16, Styles.marginHorizontal16, { borderColor: '#BFD8FE', backgroundColor: '#EFF5FF' }]}>
+                                            <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
+                                                <View style={[Styles.flexOne, Styles.rowCenter, Styles.paddingBottom8, Styles.borderBottomWidth1, { borderBottomColor: '#BFD8FE' }]}>
+                                                    <Image source={{ uri: props.route.params?.data?.image }}
+                                                        resizeMode={'cover'}
+                                                        style={[Styles.heightWidth32]} />
 
-                                            <View style={[Styles.heightWidth48, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
-                                                <Image source={{ uri: (type == 'MF') ? summaryData.image : (type == 'Goal') ? summaryData.icon : summaryData.icon }}
-                                                    style={[Styles.heightWidth34]}
-                                                    resizeMode='contain' />
-                                            </View>
+                                                    <View style={[Styles.flexOne, Styles.marginLeft8]}>
+                                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.flexOne]}
+                                                            numberOfLines={1}
+                                                            ellipsizeMode={'tail'}>
+                                                            {props.route.params?.data?.amc_name}
+                                                        </Text>
 
-                                            <View style={[Styles.flexOne, Styles.paddingLeft14, Styles.paddingRight16]}>
-                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}>
-                                                    {(type == 'MF') ? summaryData.name : (type == 'Goal') ? "Life Goal : " + summaryData.goal : summaryData.basket}
-                                                </Text>
-                                            </View>
-                                        </View>
-
-                                        {
-                                            (type == 'MF') &&
-                                            <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
-                                                {
-                                                    (summaryData.option_name != null) &&
-                                                    <View style={[Styles.marginRight8]}>
-                                                        <Chip name={summaryData.option_name}
-                                                            disabled={true} />
+                                                        <View style={[Styles.rowCenter]}>
+                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                                {props.route.params?.data?.asset_category}
+                                                            </Text>
+                                                            <View style={[Styles.height2, Styles.borderRadius10, Styles.marginHorizontal4, { width: CONSTANTS.Width2, backgroundColor: '#93B5E9' }]} />
+                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                                {props.route.params?.data?.option_name}
+                                                            </Text>
+                                                        </View>
                                                     </View>
-                                                }
-                                                {
-                                                    (summaryData.scheme_category != null) &&
-                                                    <View>
-                                                        <Chip name={summaryData.scheme_category}
-                                                            disabled={true} />
-                                                    </View>
-                                                }
 
-                                            </View>
-                                        }
-
-                                    </View>
-                                </View> */}
-
-                                <View style={[Styles.flexOne, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, Styles.marginBottom16, Styles.marginHorizontal16, { borderColor: '#BFD8FE', backgroundColor: '#EFF5FF' }]}>
-                                    <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
-                                        <View style={[Styles.flexOne, Styles.rowCenter, Styles.paddingBottom8, Styles.borderBottomWidth1, { borderBottomColor: '#BFD8FE' }]}>
-                                            <Image source={{uri: props.route.params.data.image}}
-                                                resizeMode={'cover'}
-                                                style={[Styles.heightWidth32]} />
-
-                                            <View style={[Styles.flexOne, Styles.marginLeft8]}>
-                                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.flexOne]}
-                                                    numberOfLines={1}
-                                                    ellipsizeMode={'tail'}>
-                                                    {props.route.params?.data?.amc_name}
-                                                </Text>
-
-                                                <View style={[Styles.rowCenter]}>
-                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
-                                                        {props.route.params?.data?.asset_category}
-                                                    </Text>
-                                                    <View style={[Styles.height2, Styles.borderRadius10, Styles.marginHorizontal4, { width: CONSTANTS.Width2, backgroundColor: '#93B5E9' }]} />
-                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
-                                                        {props.route.params?.data?.option_name}
-                                                    </Text>
+                                                    <Icon name={'chevron-down'}
+                                                        size={CONSTANTS.Width16}
+                                                        color={COLORS.BLUE}
+                                                        style={Styles.transForm270} />
                                                 </View>
                                             </View>
 
-                                            <Icon name={'chevron-down'}
-                                                size={CONSTANTS.Width16}
-                                                color={COLORS.BLUE}
-                                                style={Styles.transForm270} />
-                                        </View>
-                                    </View>
+                                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop12]}>
+                                                <View>
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
+                                                        Last 3Y
+                                                    </Text>
+                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                        {props.route.params?.data?.returns?.returns_percentage_text}
+                                                    </Text>
+                                                </View>
 
-                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop12]}>
-                                        <View>
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
-                                                Last 3Y
-                                            </Text>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                                {props.route.params?.data?.returns?.returns_percentage_text}
-                                            </Text>
-                                        </View>
+                                                <View>
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
+                                                        Min invest
+                                                    </Text>
+                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                        {selectedTab == 0 ? summaryData?.min_investment?.sip : summaryData?.min_investment?.lumpsum}
+                                                    </Text>
+                                                </View>
 
-                                        <View>
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
-                                                Min invest
-                                            </Text>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                               {selectedTab == 0 ? summaryData.min_investment.sip : summaryData.min_investment.lumpsum}
-                                            </Text>
+                                                <View>
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
+                                                        Fund size
+                                                    </Text>
+                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                        {props.route.params?.data?.fund_size}
+                                                    </Text>
+                                                </View>
+                                            </View>
                                         </View>
+                                    ) : (
+                                        <View style={[Styles.paddingTop4, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                                            <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
+                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16, (type == 'Goal' || type === 'Basket') && Styles.paddingBottom16]}>
 
-                                        <View>
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
-                                                Fund size
-                                            </Text>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                              {props.route.params?.data?.fund_size}
-                                            </Text>
+                                                    <View style={[Styles.heightWidth48, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                                                        <Image source={{ uri: (type == 'MF') ? summaryData.image : (type == 'Goal') ? summaryData.icon : summaryData.icon }}
+                                                            style={[Styles.heightWidth34]}
+                                                            resizeMode='contain' />
+                                                    </View>
+
+                                                    <View style={[Styles.flexOne, Styles.paddingLeft14, Styles.paddingRight16]}>
+                                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}>
+                                                            {(type == 'MF') ? summaryData.name : (type == 'Goal') ? "Life Goal : " + summaryData.goal : summaryData.basket}
+                                                        </Text>
+                                                    </View>
+                                                </View>
+
+                                                {
+                                                    (type == 'MF') &&
+                                                    <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
+                                                        {
+                                                            (summaryData.option_name != null) &&
+                                                            <View style={[Styles.marginRight8]}>
+                                                                <Chip name={summaryData.option_name}
+                                                                    disabled={true} />
+                                                            </View>
+                                                        }
+                                                        {
+                                                            (summaryData.scheme_category != null) &&
+                                                            <View>
+                                                                <Chip name={summaryData.scheme_category}
+                                                                    disabled={true} />
+                                                            </View>
+                                                        }
+
+                                                    </View>
+                                                }
+
+                                            </View>
                                         </View>
-                                    </View>
-                                </View>
+                                    )
+                                }
 
                                 {/* custom tab bar */}
                                 <CustomTabV2 data={(type === 'Basket' && summaryData.lumpsum_enabled == false && (isReInvest == null || isReInvest != null)) ? BASKET_SIP : (type === 'Basket' && summaryData.sip_enabled == false && (isReInvest == null || isReInvest != null)) ? REINVEST_TAB_DATA : ((type == 'MF' && (isReInvest == null || isReInvest != null)) || (type == 'Goal' && isReInvest == null) || (type == 'Basket' && isReInvest == null)) ? TAB_DATA : REINVEST_TAB_DATA}

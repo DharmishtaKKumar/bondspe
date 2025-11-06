@@ -17,11 +17,14 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { AmountTextInput } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
+import { ToastView } from "../../Components/Toast";
+import { InfoModal } from "../../Components/Modal";
 
 export default function CreateMandate(props) {
 
     // navigation variables
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
 
     // reference variables
     const amountRef = useRef();
@@ -29,8 +32,17 @@ export default function CreateMandate(props) {
     // useState variables
     const [apiLoading, setApiLoading] = useState(false);
     const [focusId, setFocusId] = useState('');
-    const [amount, setAmount] = useState('');
+    const [amount, setAmount] = useState('100000');
     const [amountError, setAmountError] = useState('');
+    const [showmandateSuccessModal, setShowmandateSuccessModal] = useState(false);
+
+    useEffect(() => {
+        if (isFocused) {
+            if (props.route.params?.create_mandate == true) {
+                setShowmandateSuccessModal(true);
+            }
+        }
+    }, [isFocused]);
 
     useEffect(() => {
         setAmountError('');
@@ -55,11 +67,48 @@ export default function CreateMandate(props) {
         return true;
     }
 
-    const _handlePrimaryButton = () => {
+    // handling back to home
+    const _backToHome = () => {
+        setShowmandateSuccessModal(false);
+        navigation.popToTop();
+    }
+
+    // API - creating mandate
+    const _createMandate = async () => {
         let is_valid = _validateFields();
 
         if (is_valid) {
-            //
+            let get = false;
+            let api = 'mandate/check';
+            let params = {
+                create: true,
+                Platform: 'mobile'
+            };
+
+            try {
+                Keyboard.dismiss();
+                setApiLoading(true);
+                let response = await Service(get, api, params, undefined, true);
+                console.log(api, 'response |', response, params);
+                
+                if (response.status_code == 200) {
+                    if (response.data.mandate_url != null) {
+                        navigation.navigate("webview", {
+                            type: 2,
+                            url: response.data.mandate_url,
+                            title: 'Create Bank Mandate for SIP',
+                            navigateId: "create-mandate",
+                            isAuthflow: false
+                        });
+                    }
+                    setApiLoading(false);
+                } else {
+                    setApiLoading(false);
+                    Toast.show({ type: 'failure', text1: response.message });
+                }
+            } catch (err) {
+                console.log(api, 'catch error |', err);
+            }
         }
     }
 
@@ -148,10 +197,24 @@ export default function CreateMandate(props) {
                     <PrimaryButton label={'Continue'}
                         loading={apiLoading}
                         btnStyle={[Styles.borderRadius10]}
-                        onPress={_handlePrimaryButton} />
+                        onPress={_createMandate} />
                 </View>
-
             </KeyboardAvoidingView>
+
+            {/* mandate creation success modal */}
+            {
+                (showmandateSuccessModal) && (
+                    <InfoModal show={showmandateSuccessModal}
+                        image={require('../../../Assets/images/success.png')}
+                        title={'Mandate Created Successfully'}
+                        description={'You can now enable auto-debit for your transactions seamlessly.'}
+                        primaryBtnTxt={'Back to Home'}
+                        onPrimarySubmit={_backToHome} />
+                )
+            }
+
+            {/* Toast view */}
+            <ToastView />
         </SafeAreaView>
     )
 }
