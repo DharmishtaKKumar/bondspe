@@ -307,14 +307,24 @@ export default function VerifyOtp(props) {
                                                 status: is_kyc_compliant
                                             });
                                         } else {
-                                            navigation.replace('addBankAuth');
+                                            //navigation.replace('addBankAuth');
+                                            if (signup_progress.data?.kyc_data?.bank_details.length > 0) {
+                                                navigation.replace('authBankDetails');
+                                            } else {
+                                                navigation.replace('addBankAuth');
+                                            }
                                         }
                                     } else {
                                         navigation.replace('authBankDetails');
                                     }
                                     break;
                                 case 'ADDRESS_PROOF':
-                                    navigation.replace('addBankAuth');
+                                    // navigation.replace('addBankAuth');
+                                    if (signup_progress.data?.kyc_data?.bank_details.length > 0) {
+                                        navigation.replace('authBankDetails');
+                                    } else {
+                                        navigation.replace('addBankAuth');
+                                    }
                                     break;
                                 case 'KYC_ESIGN_REQUIRED':
                                     _getEsignUrl();

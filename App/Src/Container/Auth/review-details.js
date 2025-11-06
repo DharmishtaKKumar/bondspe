@@ -48,7 +48,11 @@ export default function ReviewDetails(props) {
                     status: isKycComplaint
                 });
             } else {
-                navigation.replace('addBankAuth');
+               if (signup_progress.data?.kyc_data?.bank_details.length > 0) {
+                    navigation.replace('authBankDetails');
+                } else {
+                    navigation.replace('addBankAuth');
+                }
             }
         } else {
             if (signup_progress.data?.kyc_data?.bank_details.length > 0) {

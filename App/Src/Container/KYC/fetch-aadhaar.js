@@ -50,7 +50,7 @@ export default function FetchAadhaar(props) {
     useEffect(() => {
         if (SIGNUP_PROGRESS_DATA.is_identity_verified == true) {
             setSuccessMsg(true);
-            if (isKycComplaint) {
+            if (isKycComplaint || SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details.length > 0) {
                 navigation.replace('authBankDetails');
             } else {
                 navigation.replace('addBankAuth');
