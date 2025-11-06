@@ -20,11 +20,13 @@ import { Service } from '../../../Service';
 import { _getSignupProgress } from '../../../Helper';
 import { NRIWarningModal } from '../../Components/Modal';
 import { Store } from '../../../Store';
+import { useSelector } from 'react-redux';
 
 export default function ConfirmPAN(props) {
 
     // navigation variables
     const navigation = useNavigation();
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
     // reference variables
     const panRef = useRef();
@@ -40,6 +42,13 @@ export default function ConfirmPAN(props) {
     const [validName, setValidName] = useState(false);
     const [namerError, setNameError] = useState('');
     const [nriModal, setNriModal] = useState(false);
+
+    useEffect(()=> {
+        if (SIGNUP_PROGRESS_DATA?.kyc_data?.status === 'KYC_REJECTED') {
+            setPan(SIGNUP_PROGRESS_DATA?.kyc_data?.pan ?? '');
+            setName(SIGNUP_PROGRESS_DATA?.kyc_data?.name ?? '');
+        }
+    }, [])
 
     useEffect(() => {
         setPanError('');
