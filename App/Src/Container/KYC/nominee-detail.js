@@ -606,31 +606,25 @@ function NomineeDetail(props) {
                             currentStep={3} />
                     </View>
 
-                    {
-                        (optInNominee == 2) &&
-                        <View>
+                    <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.backgroundColorLightOrange, Styles.borderRadius16]}>
+                        <Icon name={'info-circle'}
+                            size={CONSTANTS.Width20}
+                            color={COLORS.GOLDEN_ORANGE}
+                            style={[Styles.marginRight8]} />
+                        <Text style={[Styles.width258, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorGoldenOrange]}>
+                            Adding a nominee ensures your chosen person will receive your assets, simplifying the transfer process when needed
+                        </Text>
+                    </View>
 
-                            <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.backgroundColorLightOrange, Styles.borderRadius16]}>
-                                <Icon name={'info-circle'}
-                                    size={CONSTANTS.Width20}
-                                    color={COLORS.GOLDEN_ORANGE}
-                                    style={[Styles.marginRight8]} />
-                                <Text style={[Styles.width258, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorGoldenOrange]}>
-                                    Adding a nominee ensures your chosen person will receive your assets, simplifying the transfer process when needed
-                                </Text>
-                            </View>
-
-                            <View style={[Styles.marginTop20]}>
-                                <RadioGroup data={ADD_NOMINEE}
-                                    type={1}
-                                    wrapperStyle={[Styles.marginBottom16]}
-                                    label={'Do you want to add a nominee to your investment account?*'}
-                                    addMargin={true}
-                                    selectedItem={optInNominee}
-                                    onSelectItem={(id, type) => setOptInNominee(id)} />
-                            </View>
-                        </View>
-                    }
+                    <View style={[Styles.marginTop20]}>
+                        <RadioGroup data={ADD_NOMINEE}
+                            type={1}
+                            wrapperStyle={[Styles.marginBottom16]}
+                            label={'Do you want to add a nominee to your investment account?*'}
+                            addMargin={true}
+                            selectedItem={optInNominee}
+                            onSelectItem={(id, type) => setOptInNominee(id)} />
+                    </View>
 
                     {
                         (optInNominee == 1) &&

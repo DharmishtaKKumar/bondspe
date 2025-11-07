@@ -82,7 +82,8 @@ export default function CreateMandate(props) {
             let api = 'mandate/check';
             let params = {
                 create: true,
-                Platform: 'mobile'
+                Platform: 'mobile',
+                amount: amount,
             };
 
             try {

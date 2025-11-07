@@ -43,7 +43,7 @@ export default function ManageBank(props) {
         setScreenLoading(true);
         await _getSignupProgress();
         let signup_progress = Store.getState().Reducer.SIGNUP_PROGRESS_DATA;
-        // console.log('signup_progress |', JSON.stringify(signup_progress));
+        console.log('signup_progress |', JSON.stringify(signup_progress));
 
         setData(signup_progress?.kyc_data?.bank_details ?? []);
         setScreenLoading(false);

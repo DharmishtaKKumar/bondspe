@@ -23,6 +23,9 @@ import CustomInputV2 from '../FormElement/custom-input-v2';
 export default memo(NomineeCard);
 function NomineeCard(props) {
 
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+    const USER_DATA = useSelector((state) => state.Reducer.USER_DATA);
+
     // lumpsum amt data
     const ACCOUNT_STATEMENT = [
         {
@@ -142,9 +145,7 @@ function NomineeCard(props) {
     const [hideNomineeAddress, setHideNomineeAddress] = useState(false);
 
     // nominee address
-    const [sameAsMyAddress, setSameAsMyAddress] = useState(false);
-    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
-    const USER_DATA = useSelector((state) => state.Reducer.USER_DATA);
+    const [sameAsMyAddress, setSameAsMyAddress] = useState(true);
 
     const _validateAddress = (address) => {
         if (!address?.address_line1 || !address?.pincode || !address?.country_id || !address?.state || !address?.state_id || !address?.city || !address?.city_id) {
@@ -192,7 +193,7 @@ function NomineeCard(props) {
             setNomineeCity('');
             setNomineeCityId('');
         }
-    }, [sameAsMyAddress]);
+    }, [sameAsMyAddress, showGuardianSection]);
 
     function _findAadhaarId() {
         let id = 104;
@@ -280,28 +281,28 @@ function NomineeCard(props) {
             if (props.data?.guardian_contact_detail?.phone_number) setGuardianPhone(props.data?.guardian_contact_detail?.phone_number);
             if (props.data?.contact_detail?.email) setNomineeEmail(props.data?.contact_detail?.email);
             if (props.data?.guardian_contact_detail?.email) setGuardianEmail(props.data?.guardian_contact_detail?.email);
-            
+
             // setCountryCode(props.data?.contact_detail?.country_code ? props.data?.contact_detail?.country_code : USER_DATA?.phone?.country_code ?? '+91');
             // setNomineePhone(props.data?.contact_detail?.phone_number ? props.data?.contact_detail?.phone_number : USER_DATA?.phone?.number ?? '');
             // setGuardianCountryCode(props.data?.guardian_contact_detail?.country_code ? props.data?.guardian_contact_detail?.country_code : USER_DATA?.phone?.country_code ?? '+91');
             // setGuardianPhone(props.data?.guardian_contact_detail?.phone_number ? props.data?.guardian_contact_detail?.phone_number : USER_DATA?.phone?.number ?? '');
             // setNomineeEmail(props.data?.contact_detail?.email ? props.data?.contact_detail?.email : SIGNUP_PROGRESS_DATA?.kyc_data?.email ?? '');
             // setGuardianEmail(props.data?.guardian_contact_detail?.email ? props.data?.guardian_contact_detail?.email : SIGNUP_PROGRESS_DATA?.kyc_data?.email ?? '');
-            
-            
+
+
             //setSelectedNomineeCountryId(props.data.nominee_address?.country_id ? props.data?.nominee_address?.country_id : null);
             //setSelectedGuardianCountryId(props.data?.guardian_address?.country_id? props.data?.guardian_address?.country_id: null);
-            setNomineeStateId(props.data?.nominee_address?.state_id ? props.data?.nominee_address?.state_id : null);
-            setGuardianStateId(props.data?.guardian_address?.state_id ? props.data?.guardian_address?.state_id : null);
-            setNomineeAddressOne(props.data.nominee_address?.address_line1 ? props.data.nominee_address?.address_line1 : null);
-            setGuardianAddressOne(props.data?.guardian_address?.address_line1 ? props.data?.guardian_address?.address_line1 : null);
-            setNomineeCityId(props.data?.nominee_address?.city_id ? props.data?.nominee_address?.city_id : null);
-            setGuardianCityId(props.data?.guardian_address?.city_id ? props.data?.guardian_address?.city_id : null);
-            setNomineeCity(props.data.nominee_address?.city ? props.data?.nominee_address?.city : null);
-            setGuardianCity(props.data?.guardian_address?.city ?? null);
-            setNomineePincode(props.data?.nominee_address?.pincode ? props.data?.nominee_address?.pincode : null);
-            setGuardianPincode(props.data?.guardian_address?.pincode ? props.data?.guardian_address?.pincode : null)
-            setAllocation(props.data.allocation != null ? String(props.data.allocation) : null);
+            if (props.data?.nominee_address?.state_id) setNomineeStateId(props.data?.nominee_address?.state_id);
+            if (props.data?.guardian_address?.state_id) setGuardianStateId(props.data?.guardian_address?.state_id);
+            if (props.data.nominee_address?.address_line1) setNomineeAddressOne(props.data.nominee_address?.address_line1);
+            if (props.data?.guardian_address?.address_line1) setGuardianAddressOne(props.data?.guardian_address?.address_line1);
+            if (props.data?.nominee_address?.city_id) setNomineeCityId(props.data?.nominee_address?.city_id);
+            if (props.data?.guardian_address?.city_id) setGuardianCityId(props.data?.guardian_address?.city_id);
+            if (props.data.nominee_address?.city) setNomineeCity(props.data?.nominee_address?.city);
+            if (props.data?.guardian_address?.city) setGuardianCity(props.data?.guardian_address?.city);
+            if (props.data?.nominee_address?.pincode) setNomineePincode(props.data?.nominee_address?.pincode);
+            if (props.data?.guardian_address?.pincode) setGuardianPincode(props.data?.guardian_address?.pincode)
+            if (props.data.allocation != null) setAllocation(String(props.data.allocation));
         }
 
     }, [props.data]);

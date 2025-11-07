@@ -360,7 +360,7 @@ export default function Signup(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
-                 <ScrollView style={[Styles.flexOne]}
+                <ScrollView style={[Styles.flexOne]}
                     keyboardShouldPersistTaps={'always'}
                     bounces={false}
                     showsVerticalScrollIndicator={false}
@@ -399,6 +399,16 @@ export default function Signup(props) {
                                                 addMargin={true}
                                                 selectedItem={NRIInvestor}
                                                 onSelectItem={(id, type) => setNRIInvestor(id)} />
+
+                                            {
+                                                (NRIInvestor == 1) && (
+                                                    <View style={[Styles.padding8, Styles.borderRadius16, Styles.backgroundColorLightOrange, Styles.marginBottom16]}>
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorGoldenOrange]}>
+                                                            As an NRI investor, verification will be done via your email address. You’ll receive an OTP on your registered email. Your phone number will be added without OTP verification.
+                                                        </Text>
+                                                    </View>
+                                                )
+                                            }
 
                                             <PhoneInput id={'phone'}
                                                 isV2={true}

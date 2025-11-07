@@ -135,12 +135,13 @@ export default function Webview(props) {
 
     // handle order modal
     function _handelOrderModal(type) {
-        console.log('_handelOrderModal', _handelOrderModal);
         if (type == 1) {
             navigation.popToTop();
             navigation.navigate('orderDetail', {
                 data: { 'order_id': goalId }
             });
+        } else if (type == 7) {
+            navigation.goBack();
         } else {
             navigation.popToTop();
             navigation.navigate('home');

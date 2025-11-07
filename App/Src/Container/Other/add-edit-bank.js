@@ -168,13 +168,16 @@ export default function AddEditBank(props) {
             let is_get = false;
             let api = 'profile/bank/update';
             let params = {
-                bank_id: routeParams.type == 'EDIT' ? routeParams?.data?.id : null,
                 account_number: accountNumber,
                 account_holder_name: name,
                 account_type: accountType,
                 ifsc: ifscCode,
                 is_joint_account: isJointAccount == 1 ? true : false,
                 is_default: false,
+            }
+
+            if (routeParams.type == 'EDIT') {
+                params.bank_id = routeParams?.data?.id;
             }
 
             try {

@@ -24,9 +24,10 @@ import ManageFamily from "./manage-family";
 import ManageBankDetails from "./manage-bank-details";
 import AddEditBank from "./add-edit-bank";
 import CreateMandate from "./create-mandate";
+import YoutubeVideoPlayer from "./youtube-player";
 
 export {
     Refer, AboutUs, Calculators, Support, CreateTicket, FAQ, UpdatePhoneModal, Reports, ConnectivityError,
     FundPortfolio, Webview, ManageBank, ManageNominee, Update, ManageFamily, ManageBankDetails, AddEditBank,
-    CreateMandate
+    CreateMandate, YoutubeVideoPlayer
 };

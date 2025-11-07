@@ -139,6 +139,7 @@ export default function Login(props) {
         console.log('refresh_token |', refresh_token);
 
         if (refresh_token != null) {
+            Store.dispatch({ type: 'SIGN_IN', payload: refresh_token });
             let signup_progress = await _getSignupProgress(refresh_token);
             console.log('signup_progress |', signup_progress);
 

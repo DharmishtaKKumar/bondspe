@@ -6,7 +6,7 @@
     Version:V1.1
 */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Fragment } from 'react';
 import { Text, View, TouchableOpacity, ScrollView, Image, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from '@react-navigation/native';
@@ -21,7 +21,7 @@ import { ToastView } from '../../Components/Toast';
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
 import { PrimaryButton } from '../../Components/Button';
-import { ActionModal } from '../../Components/Modal';
+import { ActionModal, MandateInfoModal } from '../../Components/Modal';
 
 // TO Do memo
 export default function ManageBankDetails(props) {
@@ -36,6 +36,8 @@ export default function ManageBankDetails(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [deleteLoading, setDeleteLoading] = useState(false);
     const [showDeleteBankModal, setShowDeleteBankModal] = useState(false);
+    const [mandateInfo, setMandateInfo] = useState(null);
+    const [showMandateInfoModal, setShowMandateInfoModal] = useState(false);
 
     useEffect(() => {
         setData(props.route.params.bank);
@@ -54,6 +56,12 @@ export default function ManageBankDetails(props) {
     // handling add new mandate
     const _addNewMandate = () => {
         navigation.navigate('create-mandate');
+    }
+
+    // handling mandate info modal
+    const _mandateInfo = (status, item) => {
+        setMandateInfo(item);
+        setShowMandateInfoModal(status);
     }
 
     // API - handling delete
@@ -145,7 +153,7 @@ export default function ManageBankDetails(props) {
                                                     size={CONSTANTS.Width20}
                                                     color={'#151515'} />
                                             </TouchableOpacity>
-                                            
+
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                 disabled={deleteLoading}
                                                 onPress={() => setShowDeleteBankModal(true)}>
@@ -228,36 +236,42 @@ export default function ManageBankDetails(props) {
                                     )
                                 }
 
-                                {/* <View style={[Styles.marginVertical16]}>
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
-                                        Active Mandates
-                                    </Text>
-                                </View> */}
+                                {
+                                    (isDefaultBank && data?.mandates?.length > 0) && (
+                                        <Fragment>
+                                            <View style={[Styles.marginVertical16]}>
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
+                                                    Active Mandates
+                                                </Text>
+                                            </View>
 
-                                {/* {
-                                    [1, 2].map((item, index) => {
-                                        return (
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                key={index}
+                                            {
+                                                data?.mandates?.map((item, index) => {
+                                                    return (
+                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                            key={index}
+                                                            onPress={() => _mandateInfo(true, item)}
+                                                            style={[Styles.marginBottom16, Styles.borderWidth2, { borderColor: COLORS.SKY_BLUE }, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom16]}>
+                                                            <View>
+                                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLiteLightGrey, Styles.marginBottom8]}>
+                                                                    Mandate {index + 1}
+                                                                </Text>
+                                                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack]}>
+                                                                    Expires on {item?.end_date}
+                                                                </Text>
+                                                            </View>
 
-                                                style={[Styles.marginBottom16, Styles.borderWidth2, { borderColor: COLORS.SKY_BLUE }, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom16]}>
-                                                <View>
-                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLiteLightGrey, Styles.marginBottom8]}>
-                                                        Mandate {item}
-                                                    </Text>
-                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack]}>
-                                                        Expires on 24 Jul 2028
-                                                    </Text>
-                                                </View>
-
-                                                <Icon name={'chevron-down'}
-                                                    size={CONSTANTS.Width16}
-                                                    color={COLORS.BLUE}
-                                                    style={Styles.transForm270} />
-                                            </TouchableOpacity>
-                                        )
-                                    })
-                                } */}
+                                                            <Icon name={'chevron-down'}
+                                                                size={CONSTANTS.Width16}
+                                                                color={COLORS.BLUE}
+                                                                style={Styles.transForm270} />
+                                                        </TouchableOpacity>
+                                                    )
+                                                })
+                                            }
+                                        </Fragment>
+                                    )
+                                }
                             </ScrollView>
 
                             {
@@ -272,6 +286,15 @@ export default function ManageBankDetails(props) {
                     )
                 }
             </View>
+
+            {/* mandate info modal */}
+            {
+                (showMandateInfoModal) && (
+                    <MandateInfoModal show={showMandateInfoModal}
+                        data={mandateInfo}
+                        onClose={() => _mandateInfo(false, null)} />
+                )
+            }
 
             {/* account delete modal */}
             {

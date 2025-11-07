@@ -35,11 +35,15 @@ export default function OrderStatusModal(props) {
     }
 
     async function _handleHome() {
-        await EncryptedStorage.removeItem('@INITIAL_INVESTMENT');
-        let refresh_token = Store.getState().Reducer.REFRESH_TOKEN;
-        await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-        await _getProfile();
-        signIn();
+        if (type == 1) {
+            await EncryptedStorage.removeItem('@INITIAL_INVESTMENT');
+            let refresh_token = Store.getState().Reducer.REFRESH_TOKEN;
+            await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+            await _getProfile();
+            signIn();
+        } else {
+            _handleModal(7);
+        }
     }
 
     // initial set data
@@ -111,7 +115,7 @@ export default function OrderStatusModal(props) {
                                     style={[Styles.fullWidth, Styles.height48, Styles.marginTop24, Styles.borderRadius16,
                                     Styles.center, Styles.backgroundColorBlue]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorWhite, Styles.paddingVertical6]}>
-                                        View Home
+                                        {type == 1 ? 'View Home' : 'Go Back'}
                                     </Text>
                                 </TouchableOpacity>
                                 :

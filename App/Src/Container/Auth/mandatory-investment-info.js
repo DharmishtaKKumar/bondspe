@@ -68,11 +68,13 @@ export default function MandatoryInvestmentInfo(props) {
     const navigation = useNavigation();
 
     // useState variables
-    const [screenLoading, setScreenLoading] = useState(false);
+    const [screenLoading, setScreenLoading] = useState(true);
     const [activeSection, setActiveSection] = useState([]);
+    const [videosList, setVideosList] = useState([]);
 
     useEffect(() => {
         SplashScreen.hide();
+        _getInfo();
     }, []);
 
     // handling faq accordian
@@ -85,17 +87,35 @@ export default function MandatoryInvestmentInfo(props) {
     }
 
     // handling video links
-    const _handleVideo = async (item) => {
-        let link = 'https://www.google.com';
-        let is_supported = await Linking.canOpenURL(link);
-        if (is_supported) {
-            Linking.openURL(link);
-        }
+    const _handleYoutubePlayer = async (item) => {
+        navigation.navigate('youtube-player-auth', {
+            id: item?.video_id
+        })
     }
 
     // handlig primary button
     const _startInvesting = async () => {
         navigation.navigate('initialInvestmentOptions');
+    }
+
+    // API - initial info data
+    const _getInfo = async () => {
+        let get = true;
+        let api = 'videos/get';
+        let params = null;
+
+        try {
+            setScreenLoading(true);
+            let response = await Service(get, api, params, undefined, true);
+            console.log(api, 'response |', JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                setVideosList(response.data);
+            }
+            setScreenLoading(false);
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
     }
 
     // Inline component - faq header
@@ -221,28 +241,39 @@ export default function MandatoryInvestmentInfo(props) {
                                 showsHorizontalScrollIndicator={false}
                                 contentContainerStyle={[Styles.marginTop16, Styles.paddingLeft16]}>
                                 {
-                                    [1, 2].map((item, index) => {
+                                    videosList?.map((item, index) => {
                                         return (
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                 key={index}
-                                                onPress={() => _handleVideo(item)}
+                                                onPress={() => _handleYoutubePlayer(item)}
                                                 style={[Styles.borderRadius16, Styles.width258, Styles.marginRight16, { backgroundColor: '#F9FAFF', borderColor: '#E1E7FF' }, Styles.borderWidth1]}>
-                                                <Image source={require('../../../Assets/images/mandatory-investments-thumbnail.png')}
+                                                <Image source={{ uri: item?.thumbnail }}
                                                     resizeMode={'cover'}
                                                     style={[Styles.width258, Styles.height116, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]} />
 
+                                                <View style={[Styles.padding4, Styles.borderRadius100, Styles.rowCenter, Styles.position, { top: CONSTANTS.Width81, left: CONSTANTS.Width12, backgroundColor: '#FFFFFF80' }]}>
+                                                    <Icon name={'video-circle'}
+                                                        size={CONSTANTS.Width16}
+                                                        color={'#151515'}
+                                                        style={[Styles.marginRight4]} />
+
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                        {item?.duration}
+                                                    </Text>
+                                                </View>
+
                                                 <View style={[Styles.paddingHorizontal12, Styles.paddingTop12, Styles.paddingBottom16]}>
                                                     <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, { color: '#151515' }]}>
-                                                        Backed by expert research, Index Fund invests with conviction.
+                                                        {item?.title}
                                                     </Text>
 
                                                     <View style={[Styles.marginTop12, Styles.marginBottom2]}>
                                                         <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, { color: '#151515' }]}>
-                                                            Sooraj Raveendran
+                                                            {item?.speaker_name}
                                                         </Text>
                                                     </View>
                                                     <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
-                                                        Founder & CEO
+                                                        {item?.designation}
                                                     </Text>
                                                 </View>
                                             </TouchableOpacity>
@@ -302,7 +333,8 @@ export default function MandatoryInvestmentInfo(props) {
                                         {
                                             INVESTMENTS_DATA.map((item, index) => {
                                                 return (
-                                                    <View style={[Styles.row, Styles.alignItemsFlexStart]}>
+                                                    <View style={[Styles.row, Styles.alignItemsFlexStart]}
+                                                        key={index}>
                                                         <View style={[Styles.width70, Styles.height36, Styles.center, Styles.borderLeft2, Styles.borderBottomWidth1, { borderLeftColor: '#E1E7FF', borderBottomColor: '#E1E7FF', backgroundColor: '#F9FAFF' }, index == INVESTMENTS_DATA.length - 1 && [Styles.borderBottomLeftRadius16]]}>
                                                             <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight20, { color: '#151515' }]}>
                                                                 {item.state}
