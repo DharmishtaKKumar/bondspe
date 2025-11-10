@@ -13,6 +13,7 @@ import Toast from "react-native-toast-message";
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { toastConfig } from "../../../Navigator/route";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 // account proof data
 const ACCOUNT_PROOF = [
@@ -60,7 +61,7 @@ export default function AccountProof(props) {
             </TouchableWithoutFeedback>
 
             {/* name of the  dropdown and list*/}
-            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur, Styles.maxHeightFull80]}>
+            <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur, Styles.maxHeightFull80]}>
                 <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
@@ -106,10 +107,10 @@ export default function AccountProof(props) {
                         }} />
 
                 </View>
-            </View>
+            </SafeAreaView>
             
             <Toast position='bottom'
-                bottomOffset={20}
+                bottomOffset={40}
                 config={toastConfig}
                 autoHide={true}
                 onPress={() => Toast.hide()} />

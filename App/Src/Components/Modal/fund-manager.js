@@ -13,6 +13,7 @@ import Toast from "react-native-toast-message";
 //manual imports 
 import { Styles, CONSTANTS } from "../../../Theme";
 import { toastConfig } from "../../../Navigator/route";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function FundMangerModal(props) {
 
@@ -43,8 +44,8 @@ export default function FundMangerModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24,  Styles.safeAreaBottom]}>
+            <SafeAreaView style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24]}>
 
                     <View style={[Styles.row, Styles.spaceBetween]}>
                         <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.paddingBottom8]}>
@@ -70,7 +71,7 @@ export default function FundMangerModal(props) {
                         </Text>
                     </View>
                 </View>
-            </View>
+            </SafeAreaView>
             
             <Toast position='bottom'
                 bottomOffset={20}

@@ -21,7 +21,7 @@ import CodePush from 'react-native-code-push';
 import * as Sentry from "@sentry/react-native";
 import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
-import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import crashlytics from '@react-native-firebase/crashlytics';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { firebase } from "@react-native-firebase/app";
@@ -219,7 +219,7 @@ function Tabs() {
                 tabBarHideOnKeyboard: true,
                 swipeEnabled: true,
                 tabBarStyle: {
-                    height: CONSTANTS.Width70 + (Platform.OS === 'android' ? insets.bottom : 0),
+                    height: CONSTANTS.Width70,
                     // paddingBottom: CONSTANTS.Width16,
                 }
             }}>
@@ -1197,6 +1197,7 @@ export default function App() {
                                 Clarity.setCurrentScreenName(currentRouteName);
                             }
                         }}>
+                    <SafeAreaView style= {{backgroundColor: 'black', flexGrow: 1}} edges={Platform.OS === 'android' ? ['bottom']: []}>
                         {
                             state.isLoading == false && (
                                 (state.appInstallationStatus == null) ?
@@ -1214,6 +1215,7 @@ export default function App() {
                                             <SingIn />
                             )
                         }
+                    </SafeAreaView>
                     </NavigationContainer>
                     <Toast position='bottom'
                         bottomOffset={50}

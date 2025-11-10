@@ -15,6 +15,7 @@ import { Styles, CONSTANTS,COLORS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { PrimaryButton, SecondaryButton } from "../Button";
 import { toastConfig } from "../../../Navigator/route";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function AMCFilterModal(props) {
 
@@ -136,8 +137,8 @@ export default function AMCFilterModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.paddingTop32, Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.paddingHorizontal16,  Styles.safeAreaBottom]}>
+            <SafeAreaView style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <View style={[Styles.paddingTop32, Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.paddingHorizontal16]}>
                     <View style={[Styles.row, Styles.spaceBetween]}>
                         <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
                             Filter
@@ -219,7 +220,7 @@ export default function AMCFilterModal(props) {
                         </View>
                     </View>
                 </View>
-            </View>
+            </SafeAreaView>
             
             <Toast position='bottom'
                 bottomOffset={20}

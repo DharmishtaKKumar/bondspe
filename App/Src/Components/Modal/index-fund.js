@@ -14,6 +14,7 @@ import { useNavigation } from "@react-navigation/native";
 // manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton } from "../Button";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function IndexFundModal(props) {
 
@@ -43,7 +44,7 @@ export default function IndexFundModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur, Styles.center]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.flexGrowOne, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
+            <SafeAreaView style={[Styles.flexGrowOne, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
                 <LinearGradient
                     start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
                     colors={['#FCFCFD', '#FCFCFD']}
@@ -134,7 +135,7 @@ export default function IndexFundModal(props) {
                         </View>
                     </View>
                 </LinearGradient>
-            </View>
+            </SafeAreaView>
         </Modal >
 
     )

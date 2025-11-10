@@ -40,7 +40,7 @@ export default function LogoutModal(props) {
             <TouchableWithoutFeedback>
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
-            <SafeAreaView style= {[Styles.flexGrowOne]} edges={CONSTANTS.edges}>
+            <SafeAreaView style= {[Styles.flexGrowOne]}>
                 <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                     <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, { maxHeight: '80%' }]}>
 

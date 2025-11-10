@@ -12,6 +12,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, Linking, ImageBackground }
 // manual import
 import { Styles } from "../../../Theme";
 import { PrimaryButton } from "../Button";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function NRIWarningModal(props) {
 
@@ -38,8 +39,8 @@ export default function NRIWarningModal(props) {
                 <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur, Styles.maxHeightFull70]}>
-                <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,  Styles.safeAreaBottom]}>
+            <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur, Styles.maxHeightFull70]}>
+                <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
                     <ImageBackground source={require("../../../Assets/images/nri_bg.png")}
                         imageStyle={[Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}
                         style={[Styles.paddingHorizontal16, Styles.paddingVertical24]}>
@@ -69,7 +70,7 @@ export default function NRIWarningModal(props) {
                         </View>
                     </ImageBackground>
                 </View>
-            </View>
+            </SafeAreaView>
 
         </Modal >
     )

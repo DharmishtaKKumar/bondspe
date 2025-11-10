@@ -16,6 +16,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { SecondaryButton, PrimaryButton } from "../Button";
 import { toastConfig } from "../../../Navigator/route";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 AUM = [
     {
@@ -111,8 +112,8 @@ export default function FundSortModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.paddingHorizontal16,  Styles.safeAreaBottom]}>
+            <SafeAreaView style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.paddingHorizontal16]}>
                     <View style={[Styles.row, Styles.spaceBetween]}>
                         <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
                             Sort by
@@ -170,7 +171,7 @@ export default function FundSortModal(props) {
                         </View>
                     </View>
                 </View>
-            </View>
+            </SafeAreaView>
 
             <Toast position='bottom'
                 bottomOffset={20}

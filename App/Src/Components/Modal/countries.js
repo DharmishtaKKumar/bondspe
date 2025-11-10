@@ -11,6 +11,7 @@ import { View, Text, Modal, Image, KeyboardAvoidingView, TouchableOpacity, FlatL
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function CountriesModal(props) {
 
@@ -68,8 +69,8 @@ export default function CountriesModal(props) {
                 behavior={Platform.OS == 'ios' ? 'padding' : null}>
 
                 {/* name of the  dropdown and list*/}
-                <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
-                    <View style={[Styles.fullWidth, Styles.height434, Styles.paddingHorizontal16, Styles.borderTopRightRadius16, Styles.borderTopLeftRadius16, Styles.backgroundColorWhite,  Styles.safeAreaBottom]}>
+                <SafeAreaView style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
+                    <View style={[Styles.fullWidth, Styles.height434, Styles.paddingHorizontal16, Styles.borderTopRightRadius16, Styles.borderTopLeftRadius16, Styles.backgroundColorWhite]}>
 
                         {/* heading */}
                         <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.marginVertical16, Styles.borderBottomWidth1, Styles.borderBottomColorGreenWhite]}>
@@ -141,7 +142,7 @@ export default function CountriesModal(props) {
                                 )
                             }} />
                     </View>
-                </View>
+                </SafeAreaView>
             </KeyboardAvoidingView>
         </Modal>
     )

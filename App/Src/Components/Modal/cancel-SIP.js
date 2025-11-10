@@ -11,6 +11,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function CancelSIPModal(props) {
 
@@ -50,7 +51,7 @@ export default function CancelSIPModal(props) {
                 <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur, Styles.maxHeightFull70]}>
+            <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur, Styles.maxHeightFull70]}>
                 <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingTop4]}>
@@ -93,7 +94,7 @@ export default function CancelSIPModal(props) {
                             )
                         }} />
                 </View>
-            </View>
+            </SafeAreaView>
         </Modal>
     )
 }

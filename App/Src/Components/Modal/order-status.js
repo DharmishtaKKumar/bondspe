@@ -15,6 +15,7 @@ import { CONSTANTS, Styles } from "../../../Theme";
 import { AuthContext, toastConfig } from "../../../Navigator/route";
 import { Store } from "../../../Store";
 import { _getProfile } from "../../../Helper";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function OrderStatusModal(props) {
 
@@ -91,8 +92,8 @@ export default function OrderStatusModal(props) {
             statusBarTranslucent
             transparent
             visible={visible}>
-            <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}>
-                <View style={[Styles.width360, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.position, Styles.bottom0, Styles.backgroundColorWhite, Styles.safeAreaBottom]}>
+            <SafeAreaView style={[Styles.flexOne, Styles.center, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <View style={[Styles.width360, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.backgroundColorWhite]}>
                     <ImageBackground imageStyle={[Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}
                         source={require('../../../Assets/images/success_modal_bg.png')}
                         style={[Styles.padding16]}>
@@ -141,7 +142,7 @@ export default function OrderStatusModal(props) {
                         }
                     </ImageBackground>
                 </View>
-            </View>
+            </SafeAreaView>
 
             <Toast position='bottom'
                 bottomOffset={20}

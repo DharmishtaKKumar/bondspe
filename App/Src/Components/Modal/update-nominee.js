@@ -12,6 +12,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, ScrollVi
 //manual imports 
 import { Styles, CONSTANTS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function UpdateNomineeModal(props) {
 
@@ -34,8 +35,8 @@ export default function UpdateNomineeModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.safeAreaBottom]}>
+            <SafeAreaView style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24]}>
                    
                     <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight29, Styles.poppinsSemiBold, Styles.colorBlack]}>
@@ -73,7 +74,7 @@ export default function UpdateNomineeModal(props) {
                         </View>
                     </ScrollView>
                 </View>
-            </View >
+            </SafeAreaView >
         </Modal >
     )
 }

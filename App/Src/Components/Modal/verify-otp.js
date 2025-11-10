@@ -19,6 +19,7 @@ import { SecondaryButton, PrimaryButton } from "../Button";
 import { _get2FAOtp } from '../../../Helper';
 import { toastConfig } from "../../../Navigator/route";
 import { Service } from "../../../Service";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function VerifyOTPModal(props) {
 
@@ -235,7 +236,7 @@ export default function VerifyOTPModal(props) {
                 keyboardShouldPersistTaps={'always'}>
 
 
-                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd]}>
+                <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd]}>
                     {
                         (props.isAuthflow) ?
                             <View style={[Styles.backgroundColorWhite, Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
@@ -387,7 +388,7 @@ export default function VerifyOTPModal(props) {
                                 </View>
                             </View>
                     }
-                </View>
+                </SafeAreaView>
             </KeyboardAvoidingView>
 
             <Toast position='bottom'

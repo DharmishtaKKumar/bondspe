@@ -13,15 +13,21 @@ import { useNavigation } from "@react-navigation/native";
 //manual imports 
 import { Styles } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
+import { useSelector } from "react-redux";
+import { UpdateNomineeModal } from "../Modal";
 
 export default function InvestedSipCard(props) {
 
     //navigation 
     const navigation = useNavigation();
+    const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
     //useState variables
     const [data, setData] = useState(props.data);
     const [apiLoading, setApiLoading] = useState(false);
+    const [showUpdateNomineeModal, setShowUpdateNomineeModal] = useState(false);
+
     // handle on cancel sip
     const _onCancelSip = () => {
         navigation.navigate('cancelSip', { canceldata: data });
@@ -29,8 +35,22 @@ export default function InvestedSipCard(props) {
 
     // handle edit sip
     const _editSip = () => {
+         if (!PROFILE?.nominee_updated) {
+            setShowUpdateNomineeModal(true);
+            return;
+        }
         navigation.navigate('editSip', { data: data });   // navigate to edit-sip-modal with sip-data
     };
+
+    const  _handleUpdateNominee = (status) => {
+        if (status) {
+            navigation.navigate('edit-nominee', {
+                nomineeData: SIGNUP_PROGRESS_DATA?.kyc_data?.nominee ?? []
+            });
+        }
+        setShowUpdateNomineeModal(false);
+    }
+
 
     //  INLINE COMPONENT for the card details
     const Details = (props) => {
@@ -109,7 +129,11 @@ export default function InvestedSipCard(props) {
                     </View>
                 </View>
             </View>
-
+            {
+                (showUpdateNomineeModal) &&
+                <UpdateNomineeModal show= {showUpdateNomineeModal}
+                    handleClose= {_handleUpdateNominee}/>
+            }
         </Fragment>
     )
 
