@@ -447,7 +447,7 @@ export default function AddEditBank(props) {
                     (showpennyDropSuccessModal) && (
                         <InfoModal show={showpennyDropSuccessModal}
                             image={require('../../../Assets/images/success.png')}
-                            title={'Penny drop verification successful'}
+                            title={'Verification successful'}
                             description={'Now you can create the SIP mandate for smooth investments.'}
                             primaryBtnTxt={'Back to Home'}
                             onPrimarySubmit={_bankToHome} />
@@ -469,7 +469,7 @@ export default function AddEditBank(props) {
                                         style={[Styles.heightWidth88, Styles.alignSelfCenter, Styles.marginBottom12]} />
 
                                     <Text style={[Styles.paddingHorizontal20, Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight20, Styles.textAlignCenter, { color: '#000000' }]}>
-                                        Your penny drop verification is in progressing...
+                                        Your verification is in progressing...
                                     </Text>
                                 </View>
                             </View>

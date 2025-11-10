@@ -36,7 +36,7 @@ const YES_NO = [
 
 const INFORMATION = [
     "For first SIP order, a mandate will be created automate monthly recurring transactions.",
-    "The mandate is for Rs. 5 lakhs, which will be used for future rebalancing and other SIP.",
+    "The mandate is for Rs. 1 lakhs, which will be used for future rebalancing and other SIP.",
     "We won't deduct any extra money other than the SIP order amount using the mandate.",
     "Once the mandate has been created, you can proceed with the first installment.",
 ];

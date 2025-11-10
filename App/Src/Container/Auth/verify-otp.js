@@ -236,9 +236,11 @@ export default function VerifyOtp(props) {
         } else {
             params.email = email;
             params.email_otp = emailOtp;
-            params.country_code = (countryCode == '+91') ? countryCode : null;
-            params.phone_number = (countryCode == '+91') ? phone : null;
-            params.phone_otp = (countryCode == '+91') ? otp : null;
+            if (!isNRIInvestor) {
+                params.country_code =countryCode;
+                params.phone_number =phone;
+                params.phone_otp = otp;
+            }
         }
 
         try {

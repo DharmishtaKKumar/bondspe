@@ -107,7 +107,7 @@ export default function SelectBankAuth(props) {
                                             style={[Styles.heightWidth40, Styles.marginBottom12]} />
 
                                         <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.colorBlack, Styles.poppinsMedium, Styles.textAlignCenter]}>
-                                            Your penny drop verification is {'\n'}in progressing...
+                                            Your verification is {'\n'}in progressing...
                                         </Text>
                                     </View>
                                     :
@@ -203,7 +203,7 @@ export default function SelectBankAuth(props) {
                     (showpennyDropSuccessModal) && (
                         <InfoModal show={showpennyDropSuccessModal}
                             image={require('../../../Assets/images/success.png')}
-                            title={'Penny drop verification successful'}
+                            title={'Verification successful'}
                             description={'Now you can create the SIP mandate for smooth investments.'}
                             primaryBtnTxt={'Create Mandate'}
                             onPrimarySubmit={_createMandate} />

@@ -468,7 +468,7 @@ function NomineeDetail(props) {
         if (optInNominee == 1) {
             setOptInNominee(2);
         } else {
-            navigation.goBack();
+            navigation.replace('authBankDetails');
         }
     }
 
@@ -542,7 +542,7 @@ function NomineeDetail(props) {
 
         try {
             Keyboard.dismiss();
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, null, true);
             console.log(api, 'response', JSON.stringify(response), JSON.stringify(params));
 
             if (response.status_code == 200) {

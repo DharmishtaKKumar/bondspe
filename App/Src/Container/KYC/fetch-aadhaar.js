@@ -58,6 +58,11 @@ export default function FetchAadhaar(props) {
         }
     }, [successMsg, SIGNUP_PROGRESS_DATA]);
 
+
+    const _handleBack = () => {
+        navigation.replace('reviewDetails');
+    }
+
     //  API - to get the digilocker
     async function _fetchDetails() {
         setApiLoading(true);
@@ -92,6 +97,7 @@ export default function FetchAadhaar(props) {
             <View style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
                 <CustomHeader type={1}
                     isV2={true}
+                    onBack={_handleBack}
                     label={""} />
 
                 <View style={[Styles.flexOne]}>

@@ -48,14 +48,14 @@ export default function ReviewDetails(props) {
                     status: isKycComplaint
                 });
             } else {
-               if (signup_progress.data?.kyc_data?.bank_details.length > 0) {
+               if (signup_progress?.kyc_data?.bank_details.length > 0 || true) { // true for matching navigation
                     navigation.replace('authBankDetails');
                 } else {
                     navigation.replace('addBankAuth');
                 }
             }
         } else {
-            if (signup_progress.data?.kyc_data?.bank_details.length > 0) {
+            if (signup_progress?.kyc_data?.bank_details.length > 0 || true) { // true for matching navigation
                 navigation.replace('authBankDetails');
             } else {
                 navigation.replace('addBankAuth');
@@ -66,7 +66,7 @@ export default function ReviewDetails(props) {
     // API - getting details
     const _getDetails = async () => {
         let kyc_data = Store.getState().Reducer.SIGNUP_PROGRESS_DATA?.kyc_data;
-        console.log('kyc_data |', kyc_data);
+        console.log('kyc_data |', KYCData);
         
         setKYCData(kyc_data);
         setScreenLoading(false);
@@ -100,6 +100,7 @@ export default function ReviewDetails(props) {
                     (!screenLoading) && (
                         <CustomHeader type={1}
                             isV2={true}
+                            isHideIcon
                             label={'Review your details'} />
                     )
                 }
@@ -152,7 +153,7 @@ export default function ReviewDetails(props) {
                                                     value={KYCData?.is_indian_citizen == true ? 'Yes' : 'No'}
                                                     type={1} />
                                                 <CardItem label={'Foreign Tax Residency?'}
-                                                    value={KYCData?.foreign_tax_residence == true ? 'Yes' : 'No'}
+                                                    value={KYCData?.is_indian_tax_payer == false ? 'Yes' : 'No'}
                                                     type={2} />
                                             </View>
                                         )

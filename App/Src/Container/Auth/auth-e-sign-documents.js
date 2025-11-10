@@ -63,6 +63,12 @@ export default function AuthESignDocuments(props) {
         navigation.navigate('mandatory-investments-info');
     }
 
+    const _handleBack = () => {
+        navigation.replace('nomineeDetailAuth', {
+            is_kyc_compliant: isKycComplaint
+        });
+    }
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
             edges={CONSTANTS.edges}>
@@ -76,6 +82,7 @@ export default function AuthESignDocuments(props) {
                 {/* custom header */}
                 <CustomHeader type={1}
                     isV2={true}
+                    onBack={_handleBack}
                     label={"E- Sign Documents"} />
 
                 <ScrollView bounces={false}

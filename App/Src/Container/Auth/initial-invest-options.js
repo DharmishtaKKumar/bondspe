@@ -279,7 +279,7 @@ export default function InitialInvestOptions(props) {
                                                             <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
                                                                 <View style={[Styles.flexOne, Styles.rowCenter, Styles.paddingBottom8, Styles.borderBottomWidth1, { borderBottomColor: '#BFD8FE' }]}>
                                                                     <Image source={{ uri: item.image }}
-                                                                        resizeMode={'cover'}
+                                                                        resizeMode={'contain'}
                                                                         style={[Styles.heightWidth32]} />
 
                                                                     <View style={[Styles.flexOne, Styles.marginLeft8]}>

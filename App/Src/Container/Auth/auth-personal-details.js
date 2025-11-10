@@ -151,6 +151,7 @@ export default function AuthPersonalDetails(props) {
     const [corresPinCodeError, setCorresPinCodeError] = useState('');
     const [otherCitizenCountry, setOtherCitizenCountry] = useState(null);
     const [otherCitizenCountryError, setOtherCitizenCountryError] = useState('');
+    const [signupProgress, setSignupProgress] = useState({});
 
     useEffect(() => {
         _maxDate(18);
@@ -280,6 +281,10 @@ export default function AuthPersonalDetails(props) {
             _getCityList(corresStateId, 2);
         }
     }, [corresStateId]);
+
+    const _handleBack = () => {
+       navigation.replace('reviewDetails');
+    }
 
     // get age
     function _getAge(dateString) {
@@ -631,6 +636,7 @@ export default function AuthPersonalDetails(props) {
             console.log('signup_progress |', JSON.stringify(signup_progress));
 
             let kyc_data = signup_progress?.data?.kyc_data;
+            setSignupProgress(signup_progress?.data);
 
             setIsKycComplaint(kyc_data?.is_kyc_compliant);
             setName(kyc_data?.name ?? '');
@@ -853,6 +859,8 @@ export default function AuthPersonalDetails(props) {
                     (!screenLoading) && (
                         <CustomHeader type={1}
                             isV2={true}
+                            isHideIcon={signupProgress?.kyc_data?.status === 'PAN_ADDED'}
+                            onBack={_handleBack}
                             label={"Personal Details"} />
                     )
                 }

@@ -154,7 +154,13 @@ export default function ConfigurePin(props) {
 
     // handle navigation 
     function _handleNavigation() {
-        navigation.popToTop();
+        if (flowType != 'RESET') {
+            navigation.replace('nomineeDetailAuth', {
+                is_kyc_compliant: isKycComplaint
+            });
+        } else {
+           navigation.popToTop();
+        }
         // navigation.goBack();
     };
 

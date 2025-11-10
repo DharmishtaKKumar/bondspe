@@ -109,6 +109,10 @@ export default function AddBankAuth(props) {
         setBranchError('');
     }, [selectedBranchId]);
 
+    const _handleBack = () => {
+        navigation.replace('authBankDetails');
+    }
+
     // handle toast error
     function _handleToastError(error) {
         Toast.show({ type: 'failure', text1: error });
@@ -293,6 +297,7 @@ export default function AddBankAuth(props) {
                 {/* custom header */}
                 <CustomHeader type={1}
                     isV2={true}
+                    onBack={_handleBack}
                     label={"Add Bank"} />
 
                 {
@@ -474,7 +479,7 @@ export default function AddBankAuth(props) {
                     (showpennyDropSuccessModal) && (
                         <InfoModal show={showpennyDropSuccessModal}
                             image={require('../../../Assets/images/success.png')}
-                            title={'Penny drop verification successful'}
+                            title={'Verification successful'}
                             description={'Now you can create the SIP mandate for smooth investments.'}
                             primaryBtnTxt={'Add Nominee Details'}
                             onPrimarySubmit={_addNomineeDetails} />
@@ -495,7 +500,7 @@ export default function AddBankAuth(props) {
                                         style={[Styles.heightWidth88, Styles.alignSelfCenter, Styles.marginBottom12]} />
 
                                     <Text style={[Styles.paddingHorizontal20, Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight20, Styles.textAlignCenter, { color: '#000000' }]}>
-                                        Your penny drop verification is in progressing...
+                                        Your verification is in progressing...
                                     </Text>
                                 </View>
                             </View>

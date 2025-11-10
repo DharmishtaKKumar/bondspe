@@ -27,14 +27,17 @@ export default function CustomHeader(props) {
     return (
         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginRight32, (props.marginBottom == false) ? [Styles.paddingTop16, Styles.paddingHorizontal16] : [Styles.padding16], [props.containerStyle && props.containerStyle]]}>
             {/* drawer navigation */}
-            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                onPress={_handleNavigation}
-                style={[Styles.heightWidth32, Styles.center, Styles.marginRight16, !props.isV2 && [Styles.borderRadius32, Styles.backgroundColorTealishBlue]]}>
-                <Icon name={props.isV2 ? 'right-arrow' : 'back-arrow'}
-                    size={props.isV2 ? CONSTANTS.Width24 : CONSTANTS.Width14}
-                    color={COLORS.BLACK}
-                    style={[props.isV2 && [Styles.transForm180]]} />
-            </TouchableOpacity>
+            {
+                (props.isHideIcon != true) &&
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={_handleNavigation}
+                        style={[Styles.heightWidth32, Styles.center, Styles.marginRight16, !props.isV2 && [Styles.borderRadius32, Styles.backgroundColorTealishBlue]]}>
+                        <Icon name={props.isV2 ? 'right-arrow' : 'back-arrow'}
+                            size={props.isV2 ? CONSTANTS.Width24 : CONSTANTS.Width14}
+                            color={COLORS.BLACK}
+                            style={[props.isV2 && [Styles.transForm180]]} />
+                    </TouchableOpacity>
+            }
 
             {
                 (props.image) &&

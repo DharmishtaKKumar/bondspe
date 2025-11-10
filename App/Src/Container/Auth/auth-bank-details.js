@@ -44,6 +44,10 @@ export default function AuthBankDetails(props) {
     const _addAnotherBank = async () => {
         navigation.navigate('addBankAuth');
     }
+    
+    const _handleBack = () => {
+        navigation.replace('reviewDetails');
+    }
 
     // Function - verify and add nominee
     const _handleVerify = async () => {
@@ -111,6 +115,7 @@ export default function AuthBankDetails(props) {
                 {/* custom header */}
                 <CustomHeader type={1}
                     isV2={true}
+                    onBack={_handleBack}
                     label={'Bank Details'} />
 
                 {
@@ -128,6 +133,17 @@ export default function AuthBankDetails(props) {
                                     <KYCStepProgressCard totalStep={isKycComplaint ? 3 : 4}
                                         currentStep={2} />
                                 </View>
+
+                                {
+                                    (banksList?.length === 0) &&
+                                    <View style={[Styles.marginTop16]}>
+                                        <View style={[Styles.padding8, Styles.borderRadius16, Styles.backgroundColorLightOrange, Styles.marginBottom16]}>
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorGoldenOrange]}>
+                                                Bank details not found please add bank details to continue.
+                                            </Text>
+                                        </View>
+                                    </View>
+                                }
 
                                 {
                                     banksList?.map((item, index) => {
@@ -182,6 +198,7 @@ export default function AuthBankDetails(props) {
 
                                 <PrimaryButton label={"Verify"}
                                     loading={apiLoading}
+                                    isDisabled={banksList?.length === 0}
                                     btnStyle={[Styles.borderRadius10]}
                                     onPress={() => _handleVerify()} />
                             </View>

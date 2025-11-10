@@ -531,7 +531,7 @@ function NomineeCard(props) {
             guardian_relationship_id: showGuardianSection ? guardianRelation : null,
             guardian_relationship: null,
             guardian_id_proof_type: showGuardianSection ? guardianIdProofId : null,
-            guardian_id_proof_name: showGuardianSection ? guardianIdProofIdName : null,
+            guardian_id_proof_type_name: showGuardianSection ? guardianIdProofIdName : null,
             guardian_id_proof_number: showGuardianSection ? guardianIdNumberInfo : null,
             guardian_address: {
                 address_line1: showGuardianSection ? guardianAddressOne : null,

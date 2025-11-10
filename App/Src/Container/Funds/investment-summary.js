@@ -57,7 +57,7 @@ const INFORMATION_DATA = [
         description: "For first SIP order, a mandate will be created automate monthly recurring transactions."
     }, {
         id: 2,
-        description: "The mandate is for Rs. 5 lakhs, which will be used for future rebalancing and other SIP."
+        description: "The mandate is for Rs. 1 lakhs, which will be used for future rebalancing and other SIP."
     }, {
         id: 3,
         description: "We won't deduct any extra money other than the SIP order amount using the mandate."
@@ -997,7 +997,7 @@ export default function InvestmentSummary(props) {
                                             <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
                                                 <View style={[Styles.flexOne, Styles.rowCenter, Styles.paddingBottom8, Styles.borderBottomWidth1, { borderBottomColor: '#BFD8FE' }]}>
                                                     <Image source={{ uri: props.route.params?.data?.image }}
-                                                        resizeMode={'cover'}
+                                                        resizeMode={'contain'}
                                                         style={[Styles.heightWidth32]} />
 
                                                     <View style={[Styles.flexOne, Styles.marginLeft8]}>
