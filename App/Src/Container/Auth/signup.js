@@ -398,7 +398,12 @@ export default function Signup(props) {
                                                 label={"Are you an NRI Investor *"}
                                                 addMargin={true}
                                                 selectedItem={NRIInvestor}
-                                                onSelectItem={(id, type) => setNRIInvestor(id)} />
+                                                onSelectItem={(id, type) => {
+                                                    setNRIInvestor(id);
+                                                    if (id == 2) {
+                                                        setCountryCode('+91');
+                                                    }
+                                                }} />
 
                                             {
                                                 (NRIInvestor == 1) && (

@@ -11,6 +11,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, ScrollVi
 
 //manual imports 
 import { Styles, CONSTANTS } from "../../../Theme";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function KycStatusCheckModal(props) {
 
@@ -39,8 +40,8 @@ export default function KycStatusCheckModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24,  Styles.safeAreaBottom]}>
+            <SafeAreaView style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24]}>
                     <ImageBackground source={require("../../../Assets/images/accountbg.png")}
                         imageStyle={[Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
                         <View style={[Styles.paddingTop16, Styles.paddingHorizontal38, Styles.paddingBottom8]}>
@@ -86,7 +87,7 @@ export default function KycStatusCheckModal(props) {
 
                     </ImageBackground>
                 </View>
-            </View >
+            </SafeAreaView >
         </Modal >
     )
 }

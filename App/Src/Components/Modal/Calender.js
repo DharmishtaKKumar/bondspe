@@ -14,6 +14,7 @@ import Toast from "react-native-toast-message";
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { toastConfig } from "../../../Navigator/route";
 import CalendarPicker from './CalendarPicker';
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default memo(CustomCalender);
 function CustomCalender(props) {
@@ -113,7 +114,7 @@ function CustomCalender(props) {
             visible={true}
             onRequestClose={() => _onClose()}>
 
-            <View style={[Styles.flexOne, Styles.justifyCenter, Styles.paddingHorizontal10, Styles.backgroundColorBlur]}>
+            <SafeAreaView style={[Styles.flexOne, Styles.justifyCenter, Styles.paddingHorizontal10, Styles.backgroundColorBlur]}>
                 <View style={[Styles.borderRadius16, Styles.padding16, Styles.backgroundColorWhite]}>
 
                     <CalendarPicker selectedStartDate={dateSelected}
@@ -164,7 +165,7 @@ function CustomCalender(props) {
 
                     </View>
                 </View>
-            </View>
+            </SafeAreaView>
             
             <Toast position='bottom'
                 bottomOffset={20}

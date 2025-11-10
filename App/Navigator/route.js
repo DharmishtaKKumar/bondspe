@@ -21,7 +21,7 @@ import CodePush from 'react-native-code-push';
 import * as Sentry from "@sentry/react-native";
 import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
-import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import crashlytics from '@react-native-firebase/crashlytics';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { firebase } from "@react-native-firebase/app";
@@ -219,7 +219,7 @@ function Tabs() {
                 tabBarHideOnKeyboard: true,
                 swipeEnabled: true,
                 tabBarStyle: {
-                    height: CONSTANTS.Width70 + (Platform.OS === 'android' ? insets.bottom : 0),
+                    height: CONSTANTS.Width70,
                     // paddingBottom: CONSTANTS.Width16,
                 }
             }}>
@@ -1178,43 +1178,45 @@ export default function App() {
         <ReduxProvider store={Store}>
             <SafeAreaProvider>
                 <AuthContext.Provider value={authContext}>
-                    <NavigationContainer ref={navigationRef}
-                        onReady={() => {
-                            routeNameRef.current = navigationRef?.getCurrentRoute()?.name;
-                            const clarityConfig = {
-                                logLevel: Clarity.LogLevel.Verbose
-                            };
+                    <SafeAreaView style= {{backgroundColor: 'black', flexGrow: 1}} edges={Platform.OS === 'android' ? ['bottom']: []}>
+                        <NavigationContainer ref={navigationRef}
+                            onReady={() => {
+                                routeNameRef.current = navigationRef?.getCurrentRoute()?.name;
+                                const clarityConfig = {
+                                    logLevel: Clarity.LogLevel.Verbose
+                                };
 
-                            Clarity.initialize('qxoeebuytn', clarityConfig);
-                            Clarity.setCurrentScreenName(routeNameRef.current);
-                        }}
-                        onStateChange={() => {
-                            const previousRouteName = routeNameRef.current;
-                            const currentRouteName = navigationRef?.getCurrentRoute()?.name;
+                                Clarity.initialize('qxoeebuytn', clarityConfig);
+                                Clarity.setCurrentScreenName(routeNameRef.current);
+                            }}
+                            onStateChange={() => {
+                                const previousRouteName = routeNameRef.current;
+                                const currentRouteName = navigationRef?.getCurrentRoute()?.name;
 
-                            if (previousRouteName !== currentRouteName) {
-                                routeNameRef.current = currentRouteName;
-                                Clarity.setCurrentScreenName(currentRouteName);
-                            }
-                        }}>
-                        {
-                            state.isLoading == false && (
-                                (state.appInstallationStatus == null) ?
-                                    <Introduction />
-                                    :
-                                    (state.isUpdation == true) ?
-                                        <Updation />
+                                if (previousRouteName !== currentRouteName) {
+                                    routeNameRef.current = currentRouteName;
+                                    Clarity.setCurrentScreenName(currentRouteName);
+                                }
+                            }}>
+                            {
+                                state.isLoading == false && (
+                                    (state.appInstallationStatus == null) ?
+                                        <Introduction />
                                         :
-                                        (state.unlock == true) ?
-                                            (state.userToken == null) ?
-                                                <Login />
-                                                :
-                                                <Unlock />
+                                        (state.isUpdation == true) ?
+                                            <Updation />
                                             :
-                                            <SingIn />
-                            )
-                        }
-                    </NavigationContainer>
+                                            (state.unlock == true) ?
+                                                (state.userToken == null) ?
+                                                    <Login />
+                                                    :
+                                                    <Unlock />
+                                                :
+                                                <SingIn />
+                                )
+                            }
+                        </NavigationContainer>
+                    </SafeAreaView>
                     <Toast position='bottom'
                         bottomOffset={50}
                         config={toastConfig}

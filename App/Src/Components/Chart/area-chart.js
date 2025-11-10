@@ -48,14 +48,14 @@ function AreaChart(props) {
         let data = props.data ? props.data : [];
         let temp_array = [];
 
-        if (data.length > 0) {
+        if (data.length > 2) {
             for (let i = 0; i < data.length; i++) {
                 temp_array.push({ 'x': i, 'y': data[i] });
             }
             setChartData([...temp_array]);
             setApiLoading(false)
             setYaxisMax(props.data.reduce((a, b) => Math.max(a, b), 0));
-        }
+        } 
     }, [props.data]);
 
     
@@ -114,7 +114,7 @@ function AreaChart(props) {
                     <View>
                         <View style={[Styles.marginTop16, Styles.row, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                             <Text style={[Styles.fontSize24, Styles.lineHeight29, Styles.poppinsMedium, (returns > 0) ? Styles.colorLiteGreen : Styles.colorRed]}>
-                                {returns.toFixed(2)}%
+                                {returns?.toFixed(2)}%
                             </Text>
                             <View style={[Styles.paddingLeft8, Styles.alignSelfFlexEnd]}>
                                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>

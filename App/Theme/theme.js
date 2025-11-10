@@ -2544,8 +2544,4 @@ export default StyleSheet.create({
 	primaryCardShadow: {
 		...BASE.primaryCardShadow
 	},
-
-	safeAreaBottom: {
-		paddingBottom: CONSTANTS.insetsBottom
-	}
 })

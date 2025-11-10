@@ -13,6 +13,7 @@ import Toast from "react-native-toast-message";
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { toastConfig } from "../../../Navigator/route";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function PortfolioModal(props) {
 
@@ -48,7 +49,7 @@ export default function PortfolioModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+            <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                 <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, { maxHeight: '80%' }]}>
 
                     <View style={[Styles.row, Styles.spaceBetween]}>
@@ -98,7 +99,7 @@ export default function PortfolioModal(props) {
 
 
                 </View>
-            </View>
+            </SafeAreaView>
 
             <Toast position='bottom'
                 bottomOffset={20}

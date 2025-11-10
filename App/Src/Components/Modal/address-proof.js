@@ -13,6 +13,7 @@ import Toast from "react-native-toast-message";
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { toastConfig } from "../../../Navigator/route";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function AddressProof(props) {
 
@@ -54,8 +55,8 @@ export default function AddressProof(props) {
             </TouchableWithoutFeedback>
 
             {/* name of the  dropdown and list*/}
-            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur, Styles.maxHeightFull80]}>
-                <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.safeAreaBottom]}>
+            <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur, Styles.maxHeightFull80]}>
+                <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingTop4]}>
@@ -100,10 +101,10 @@ export default function AddressProof(props) {
                         }} />
 
                 </View>
-            </View>
+            </SafeAreaView>
 
             <Toast position='bottom'
-                bottomOffset={20}
+                bottomOffset={40}
                 config={toastConfig}
                 autoHide={true}
                 onPress={() => Toast.hide()} />

@@ -45,7 +45,7 @@ function Funds(props) {
     const [categoryFilterSelection, setCategoryFilterSelection] = useState([]);
     const [pageLoading, setPageLoading] = useState(false);
     const [endReached, setEndReached] = useState(false);
-    const [sortType, setSortType] = useState(1);
+    const [sortType, setSortType] = useState(2);
     const [showFilterBadge, setFilterBadgeStatus] = useState(false);
     const [FilterBadgeCount, setFilterBadgeCount] = useState(0);
     const [filterLoading, setFilterLoading] = useState(false);

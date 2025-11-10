@@ -13,6 +13,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, FlatList, ScrollView, Touc
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { PrimaryButton, SecondaryButton } from "../Button";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default memo(OrderFilterModal);
 function OrderFilterModal(props) {
@@ -214,8 +215,8 @@ function OrderFilterModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.paddingHorizontal16,  Styles.safeAreaBottom]}>
+            <SafeAreaView style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.paddingHorizontal16]}>
 
                     {/* header */}
                     <View style={[Styles.row, Styles.spaceBetween]}>
@@ -320,7 +321,7 @@ function OrderFilterModal(props) {
                         </View>
                     </View>
                 </View>
-            </View>
+            </SafeAreaView>
         </Modal>
     )
 }

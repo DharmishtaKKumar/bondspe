@@ -49,7 +49,7 @@ export default function FundPortfolio(props) {
                 </TouchableWithoutFeedback>
 
                 <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd]}>
-                    <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.justifyFlexEnd, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.safeAreaBottom]}>
+                    <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.justifyFlexEnd, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
 
                         <View style={[Styles.marginTop40, Styles.marginBottom16]}>
                             <View style={[Styles.row, Styles.paddingBottom8, Styles.spaceBetween, Styles.paddingHorizontal16]}>

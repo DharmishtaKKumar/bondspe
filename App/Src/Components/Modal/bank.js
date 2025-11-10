@@ -16,6 +16,7 @@ import { toastConfig } from "../../../Navigator/route";
 import { SearchInput } from "../FormElement";
 import { EmptyScreen } from "../EmptyScreen";
 import { ActivityIndicators } from "../Activity-Indicator";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Bank(props) {
 
@@ -95,7 +96,7 @@ export default function Bank(props) {
                 keyboardShouldPersistTaps={'always'}>
 
                 {/* name of the  dropdown and list*/}
-                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                     <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.height393]}>
 
                         <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
@@ -176,7 +177,7 @@ export default function Bank(props) {
 
 
                     </View>
-                </View>
+                </SafeAreaView>
 
             </KeyboardAvoidingView>
             <Toast position='bottom'
