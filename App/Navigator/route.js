@@ -1178,45 +1178,45 @@ export default function App() {
         <ReduxProvider store={Store}>
             <SafeAreaProvider>
                 <AuthContext.Provider value={authContext}>
-                    <NavigationContainer ref={navigationRef}
-                        onReady={() => {
-                            routeNameRef.current = navigationRef?.getCurrentRoute()?.name;
-                            const clarityConfig = {
-                                logLevel: Clarity.LogLevel.Verbose
-                            };
-
-                            Clarity.initialize('qxoeebuytn', clarityConfig);
-                            Clarity.setCurrentScreenName(routeNameRef.current);
-                        }}
-                        onStateChange={() => {
-                            const previousRouteName = routeNameRef.current;
-                            const currentRouteName = navigationRef?.getCurrentRoute()?.name;
-
-                            if (previousRouteName !== currentRouteName) {
-                                routeNameRef.current = currentRouteName;
-                                Clarity.setCurrentScreenName(currentRouteName);
-                            }
-                        }}>
                     <SafeAreaView style= {{backgroundColor: 'black', flexGrow: 1}} edges={Platform.OS === 'android' ? ['bottom']: []}>
-                        {
-                            state.isLoading == false && (
-                                (state.appInstallationStatus == null) ?
-                                    <Introduction />
-                                    :
-                                    (state.isUpdation == true) ?
-                                        <Updation />
+                        <NavigationContainer ref={navigationRef}
+                            onReady={() => {
+                                routeNameRef.current = navigationRef?.getCurrentRoute()?.name;
+                                const clarityConfig = {
+                                    logLevel: Clarity.LogLevel.Verbose
+                                };
+
+                                Clarity.initialize('qxoeebuytn', clarityConfig);
+                                Clarity.setCurrentScreenName(routeNameRef.current);
+                            }}
+                            onStateChange={() => {
+                                const previousRouteName = routeNameRef.current;
+                                const currentRouteName = navigationRef?.getCurrentRoute()?.name;
+
+                                if (previousRouteName !== currentRouteName) {
+                                    routeNameRef.current = currentRouteName;
+                                    Clarity.setCurrentScreenName(currentRouteName);
+                                }
+                            }}>
+                            {
+                                state.isLoading == false && (
+                                    (state.appInstallationStatus == null) ?
+                                        <Introduction />
                                         :
-                                        (state.unlock == true) ?
-                                            (state.userToken == null) ?
-                                                <Login />
-                                                :
-                                                <Unlock />
+                                        (state.isUpdation == true) ?
+                                            <Updation />
                                             :
-                                            <SingIn />
-                            )
-                        }
+                                            (state.unlock == true) ?
+                                                (state.userToken == null) ?
+                                                    <Login />
+                                                    :
+                                                    <Unlock />
+                                                :
+                                                <SingIn />
+                                )
+                            }
+                        </NavigationContainer>
                     </SafeAreaView>
-                    </NavigationContainer>
                     <Toast position='bottom'
                         bottomOffset={50}
                         config={toastConfig}

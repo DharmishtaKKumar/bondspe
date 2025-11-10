@@ -236,7 +236,7 @@ export default function VerifyOtp(props) {
         } else {
             params.email = email;
             params.email_otp = emailOtp;
-            if (!isNRIInvestor) {
+            if (!isNRIInvestor || countryCode == '+91') {
                 params.country_code =countryCode;
                 params.phone_number =phone;
                 params.phone_otp = otp;
