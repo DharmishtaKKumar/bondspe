@@ -19,6 +19,7 @@ import { Service } from '../../../Service';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
 import { Store } from '../../../Store';
 import { _getSignupProgress } from '../../../Helper';
+import { ImagePreviewModal } from '../../Components/Modal';
 
 export default function ReviewDetails(props) {
 
@@ -29,6 +30,8 @@ export default function ReviewDetails(props) {
     const [isKycComplaint, setIsKycComplaint] = useState(Store.getState().Reducer.SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
     const [screenLoading, setScreenLoading] = useState(true);
     const [KYCData, setKYCData] = useState({});
+    const [showPreviewModal, setShowPreviewModal] = useState(false);
+    const [imageUrl, setImageUrl] = useState('');
 
     useEffect(() => {
         _getDetails();
@@ -42,13 +45,15 @@ export default function ReviewDetails(props) {
     // Function - handling prinmary button
     const _handleContinue = () => {
         let signup_progress = Store.getState().Reducer.SIGNUP_PROGRESS_DATA;
+        console.log('signup_progress |', JSON.stringify(signup_progress));
+
         if (isKycComplaint == false) {
             if (signup_progress?.is_identity_verified == false) {
                 navigation.replace('fetch-aadhaar-auth', {
                     status: isKycComplaint
                 });
             } else {
-               if (signup_progress?.kyc_data?.bank_details.length > 0 || true) { // true for matching navigation
+                if (signup_progress?.kyc_data?.bank_details.length > 0 || true) { // true for matching navigation
                     navigation.replace('authBankDetails');
                 } else {
                     navigation.replace('addBankAuth');
@@ -63,11 +68,23 @@ export default function ReviewDetails(props) {
         }
     }
 
+    // Function - previewing the images
+    const _previewImage = (type) => {
+        if (type == 1) {
+            setImageUrl(KYCData?.identity_proof_url);
+        } else if (type == 2) {
+            setImageUrl(KYCData?.signature_proof_url);
+        } else if (type == 3) {
+            setImageUrl(KYCData?.photo_proof_url);
+        }
+        setShowPreviewModal(true);
+    }
+
     // API - getting details
     const _getDetails = async () => {
         let kyc_data = Store.getState().Reducer.SIGNUP_PROGRESS_DATA?.kyc_data;
         console.log('kyc_data |', KYCData);
-        
+
         setKYCData(kyc_data);
         setScreenLoading(false);
     }
@@ -79,7 +96,8 @@ export default function ReviewDetails(props) {
                 <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLiteLightGrey, Styles.marginBottom8, item_prop.type == 1 ? [Styles.textAlignLeft] : [Styles.textAlignRight]]}>
                     {item_prop.label}
                 </Text>
-                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack, item_prop.type == 1 ? [Styles.textAlignLeft] : [Styles.textAlignRight]]}>
+                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack, item_prop.type == 1 ? [Styles.textAlignLeft] : [Styles.textAlignRight], item_prop.isValueLink && [Styles.underLine, Styles.colorBlue]]}
+                    onPress={() => item_prop.onPressValue && item_prop.onPressValue()}>
                     {item_prop.value}
                 </Text>
             </View>
@@ -191,6 +209,31 @@ export default function ReviewDetails(props) {
                                                     value={KYCData?.mother_name ?? '-'}
                                                     type={2} />
                                             </View>
+
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop16]}>
+                                                Uploaded documents
+                                            </Text>
+
+                                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
+                                                <CardItem label={'Pan card'}
+                                                    value={'View preview'}
+                                                    isValueLink={true}
+                                                    onPressValue={() => _previewImage(1)}
+                                                    type={1} />
+                                                <CardItem label={'Signature'}
+                                                    value={'View preview'}
+                                                    isValueLink={true}
+                                                    onPressValue={() => _previewImage(2)}
+                                                    type={2} />
+                                            </View>
+
+                                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
+                                                <CardItem label={'Image'}
+                                                    value={'View preview'}
+                                                    isValueLink={true}
+                                                    onPressValue={() => _previewImage(2)}
+                                                    type={1} />
+                                            </View>
                                         </View>
                                     )
                                 }
@@ -243,6 +286,15 @@ export default function ReviewDetails(props) {
                     )
                 }
             </View>
+
+                        {/* preview modal */}
+                        {
+                            (showPreviewModal) && (
+                                <ImagePreviewModal show={showPreviewModal}
+                                    imageUrl={imageUrl}
+                                    onClose={() => setShowPreviewModal(false)} />
+                            )
+                        }
         </SafeAreaView>
     )
 }

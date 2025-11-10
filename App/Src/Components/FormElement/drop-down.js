@@ -7,7 +7,7 @@
  *   Version : v1.1
  */
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, memo } from "react";
 import { View, Text, TouchableOpacity, TextInput } from "react-native";
 
 // manual import
@@ -15,10 +15,11 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, TaxProofModal, CancelSIPModal, Bank, BankBranch, FamilyList, IdentityDocument } from "../Modal";
 import { ActivityIndicators } from "../Activity-Indicator";
 
-export default function Dropdown(props) {
+export default memo(Dropdown)
+function Dropdown(props) {
 
     // useState variable
-    const [data, setData] = useState([]);
+    const [data, setData] = useState(props.data ?? []);
     const [occupationId, setOccupationId] = useState(null);
     const [incomeSource, setIncomeSource] = useState(null);
     const [country, setCountry] = useState(null);
@@ -32,7 +33,7 @@ export default function Dropdown(props) {
     const [placeholder, setPlaceholder] = useState(props.placeholder);
     const [value, setValue] = useState('');
     const [showModal, setShowModal] = useState(false);
-    const [selectedId, setSelectedId] = useState(null);
+    const [selectedId, setSelectedId] = useState(props.selectedId ?? null);
     const [bankNameId, setBankNameId] = useState(null);
     const [branchNameId, setBankBranchId] = useState(null);
     // const [familyId, setFamilyId] = useState(null);
@@ -41,9 +42,16 @@ export default function Dropdown(props) {
 
     // initial data
     useEffect(() => {
-        setData(props.data);
-        setSelectedId(props.selectedId);
-    }, [props.data, props.selectedId]);
+        if (data != props.data) {
+            setData(props.data);
+        }
+    }, [props.data]);
+
+    useEffect(() => {
+        if (selectedId != props.selectedId) {
+            setSelectedId(props.selectedId);
+        }
+    }, [props.selectedId]);
 
     // initial find select id
     useEffect(() => {

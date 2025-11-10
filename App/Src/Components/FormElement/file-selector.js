@@ -16,7 +16,7 @@ import ImageCropPicker, { openCamera } from "react-native-image-crop-picker";
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Service } from "../../../Service";
 import { AwsService } from "../../../Service";
-import { ImageSelector } from "../Modal";
+import { ImagePreviewModal, ImageSelector } from "../Modal";
 
 export default memo(FileSelector);
 function FileSelector(props) {
@@ -29,6 +29,8 @@ function FileSelector(props) {
     const [fileLoading, setFileLoading] = useState(false);
     const [error, setError] = useState('');
     const [selectorModalVisible, setSelectorModalVisible] = useState(false);
+    const [showPreviewModal, setShowPreviewModal] = useState(false);
+    const [imageUrl, setImageUrl] = useState('');
 
     // initial set type of file selector
     useEffect(() => {
@@ -43,14 +45,19 @@ function FileSelector(props) {
     // initial set file name 
     useEffect(() => {
         let defaultUrl = props.fileName;
+        setImageUrl(props.fileName);
         setFileName((defaultUrl != null) && defaultUrl.substring(defaultUrl.lastIndexOf('/') + 1, defaultUrl.length).split('?')[0].trim());
     }, [props.fileName]);
 
 
     //Function to open the image selection modal
     const _handleImageSelector = () => {
-        Keyboard.dismiss();
-        setSelectorModalVisible(true);
+        if (fileName) {
+            setShowPreviewModal(true);
+        } else {
+            Keyboard.dismiss();
+            setSelectorModalVisible(true);
+        }
     }
 
     //Function to close the image option modal
@@ -217,6 +224,7 @@ function FileSelector(props) {
                     if (awsResponse.status == 'ok') {
                         setFileName(file.name);
                         setFileLoading(false);
+                        setImageUrl(response.data.view_info);
                         props.onSelect(response.data.view_info, type);
                     } else {
                         props.onToastError(awsResponse.message);
@@ -263,7 +271,7 @@ function FileSelector(props) {
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             // onPress={_handleFileSelection}
                             onPress={() => _handleImageSelector()}
-                            style={[Styles.row]}>
+                            style={[Styles.row, (fileName) && [Styles.paddingHorizontal16]]}>
                             {
                                 // document image
                                 (fileName) &&
@@ -317,10 +325,18 @@ function FileSelector(props) {
 
             {
                 (selectorModalVisible) &&
-                <ImageSelector
-                    show={selectorModalVisible}
+                <ImageSelector show={selectorModalVisible}
                     onClose={_handleImageModalClose}
                     onSelect={_handleImageSelect} />
+            }
+
+            {/* preview modal */}
+            {
+                (showPreviewModal) && (
+                    <ImagePreviewModal show={showPreviewModal}
+                        imageUrl={imageUrl}
+                        onClose={() => setShowPreviewModal(false)} />
+                )
             }
         </View>
     );

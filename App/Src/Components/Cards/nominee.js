@@ -71,7 +71,7 @@ function NomineeCard(props) {
     const [nomineeId, setNomineeId] = useState(props.data.nominee_id ? props.data.nominee_id : null);
     const [dateOfBirth, setDateOfBirth] = useState(props.data.dob ? props.data.dob : '');
     const [relation, setRelation] = useState(props.data.relation_id ? props.data.relation_id : 33);
-    const [allocation, setAllocation] = useState(props.data.allocation != null ? String(props.data.allocation) : null);
+    const [allocation, setAllocation] = useState(props.data.allocation != null ? String(props.data.allocation) : '');
     const [guardianName, setGuardianName] = useState(props.data.guardian_name ? props.data.guardian_name : null);
     const [guardianRelation, setGuardianRelation] = useState(props.data?.guardian_relationship_id ? props.data?.guardian_relationship_id : 33);
     const [nomineeIdNumberInfo, setNomineeIdNumberInfo] = useState(props?.data?.identity_proof_number ?? '');
@@ -249,8 +249,6 @@ function NomineeCard(props) {
     // initial callback 
     useEffect(() => {
         if (props.data != undefined) {
-            setAllocation(String(props.data.allocation));
-
             if (props.data.dob) {
                 let date = props.data.dob
                 let selected_date = date.split("-").reverse().join("-");
@@ -305,7 +303,7 @@ function NomineeCard(props) {
             if (props.data.allocation != null) setAllocation(String(props.data.allocation));
         }
 
-    }, [props.data]);
+    }, []);
 
     // clear nominee name error
     useEffect(() => {
