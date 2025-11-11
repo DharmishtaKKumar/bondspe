@@ -1186,7 +1186,7 @@ export default function App() {
                                     logLevel: Clarity.LogLevel.Verbose
                                 };
 
-                                Clarity.initialize('qxoeebuytn', clarityConfig);
+                                Clarity.initialize('u3y3528fil', clarityConfig);
                                 Clarity.setCurrentScreenName(routeNameRef.current);
                             }}
                             onStateChange={() => {
