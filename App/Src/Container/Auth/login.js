@@ -6,7 +6,7 @@
 */
 
 import React, { useState, useEffect, useRef, useContext } from 'react';
-import { View, AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking, ImageBackground, Image, Alert } from 'react-native';
+import { View, AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking, ImageBackground, Image, Alert, ActivityIndicator } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import SplashScreen from 'react-native-splash-screen';
@@ -67,6 +67,7 @@ export default function Login(props) {
 
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
+    const [googleAppleLoading, setGoogleAppleLoading] = useState(false);
     const [tabSelected, setTabSelected] = useState(0);
     const [countryCode, setCountryCode] = useState(props.route.params?.country_code ? props.route.params?.country_code : '+91');
     const [phone, setPhone] = useState(props.route.params?.phone ? props?.route.params?.phone : '');
@@ -249,31 +250,36 @@ export default function Login(props) {
     //Function to handle the google login
     const _handleOnGoogleLogin = async () => {
         try {
-            await GoogleSignin.hasPlayServices();
+            Keyboard.dismiss();
+            let has_service = await GoogleSignin.hasPlayServices();
+            if (!has_service) return;
             const userInfo = await GoogleSignin.signIn();
             console.log('User Info:--->', userInfo);
 
-           
-            const idToken = userInfo?.data?.idToken; 
-            console.log('Google ID Token:', idToken);
+            setGoogleAppleLoading(true);
+            if (userInfo?.data != null) {
+                const idToken = userInfo?.data?.idToken;
+                console.log('Google ID Token:', idToken);
 
-            // 3️⃣ Create a Firebase credential using the token
-            const googleCredential = GoogleAuthProvider.credential(idToken);
+                // 3️⃣ Create a Firebase credential using the token
+                const googleCredential = GoogleAuthProvider.credential(idToken);
 
-            // 4️⃣ Sign in with Firebase using the credential
-            const firebaseUserCredential = await signInWithCredential(getAuth(), googleCredential);
+                // 4️⃣ Sign in with Firebase using the credential
+                const firebaseUserCredential = await signInWithCredential(getAuth(), googleCredential);
 
-            // 5️⃣ Get Firebase user and token
-            const user = firebaseUserCredential.user;
-            const firebaseIdToken = await user.getIdToken();
+                // 5️⃣ Get Firebase user and token
+                const user = firebaseUserCredential.user;
+                const firebaseIdToken = await user.getIdToken();
 
-            let params= {
-                idToken: firebaseIdToken,
-                user: user
+                let params = {
+                    idToken: firebaseIdToken,
+                    user: user
+                }
+
+                await _googleLogin(params);
+                // navigation.navigate('verifyotp');
             }
-
-            _googleLogin(params);
-            // navigation.navigate('verifyotp');
+            setGoogleAppleLoading(false);
         } catch (error) {
             console.log('Google Sign-In Error:', error);
         }
@@ -290,7 +296,7 @@ export default function Login(props) {
         setKycStatus(1);
     }
 
-     // API - auth login
+    // API - auth login
     async function _googleLogin(data) {
         let get = false;
         let api = 'auth/google-signin';
@@ -303,141 +309,25 @@ export default function Login(props) {
 
             if (response.status_code == 200) {
 
-                if (response?.data?.flow === 'SIGNUP' || response?.data?.is_mobile_verified == false) {
-                    navigation.navigate('signup', { data: data});
-                } else {
-                    // ---------------- onboarding flow flow ----------------
-                    let refresh_token = response.data?.refresh_token;
-                    let access_token = response.data?.access_token;
-                    Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token });
-                    Store.dispatch({ type: 'SIGN_IN', payload: access_token });
-                    await _getGeneralData(access_token);
-                    await _getProfile();
-                    let signup_progress = await _getSignupProgress(access_token);
-                    console.log('signup_progress |', JSON.stringify(signup_progress));
-                    let is_kyc_compliant = signup_progress?.data?.kyc_data?.is_kyc_compliant;
-
-                    if (response.data?.signup_progress_text == 'EMAIL_OTP_VERIFIED'){
-                         navigation.replace('confirmPan');
-                    } else if (response.data?.signup_progress_text == 'ACCOUNT_CREATED') {
-                        await EncryptedStorage.setItem('@INITIAL_INVESTMENT', access_token);
-                        if (response.data?.is_auth_configured == true) {
-                            navigation.replace('mandatory-investments-info');
-                        } else {
-                            navigation.replace('configurePin', {
-                                flow: 'SIGNUP'
-                            });
-                        }
-                    } else if (response.data?.signup_progress_text == 'INVESTED') {
-                        await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-                        unlock();
-                    } else if (response.data?.signup_progress_text == 'KYC_SUBMITTED') {
-                        if (response.data?.is_auth_configured == true) {
-                            setKycStatus(1);
-                            setShowKycSubmittedModal(true);
-                        } else {
-                            navigation.replace('configurePin', {
-                                flow: 'SIGNUP'
-                            });
-                        }
-                    } else if (response.data?.signup_progress_text == 'KYC_REJECTED') {
-                        setKycStatus(2);
-                        setShowKycSubmittedModal(true);
-                    } else {
-
-                        switch (response.data?.signup_progress_text) {
-                            case 'PHONE_OTP_VERIFIED':
-                                navigation.replace('confirmPan');
-                                break;
-                            case 'PAN_ADDED':
-                                navigation.replace('authPersonalDetails');
-                                break;
-                            case 'PERSONAL_DETAIL_ADDED' || 'ADDRESS_PROOF':
-                                if (is_kyc_compliant == false) {
-                                    if (signup_progress?.data?.is_identity_verified == false) {
-                                        navigation.replace('fetch-aadhaar-auth', {
-                                            status: is_kyc_compliant
-                                        });
-                                    } else {
-                                        //navigation.replace('addBankAuth');
-                                        if (signup_progress.data?.kyc_data?.bank_details.length > 0) {
-                                            navigation.replace('authBankDetails');
-                                        } else {
-                                            navigation.replace('addBankAuth');
-                                        }
-                                    }
-                                } else {
-                                    navigation.replace('authBankDetails');
-                                }
-                                break;
-                            case 'ADDRESS_PROOF':
-                                // navigation.replace('addBankAuth');
-                                if (signup_progress.data?.kyc_data?.bank_details.length > 0) {
-                                    navigation.replace('authBankDetails');
-                                } else {
-                                    navigation.replace('addBankAuth');
-                                }
-                                break;
-                            case 'KYC_ESIGN_REQUIRED':
-                                _getEsignUrl();
-                                break;
-                            case 'BANK_ACCOUNT_ADDED':
-                                navigation.replace('nomineeDetailAuth', {
-                                    is_kyc_compliant: is_kyc_compliant
-                                });
-                                break;
-                            default:
-                                break;
-                        }
-                    }
-                }
+                _handleRedirection(response);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
-
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
-            setApiLoading(false);
         }
     };
-
-     // API  - GET: E-sign url
-    async function _getEsignUrl() {
-        let get = true;
-        let api = 'kyc/create-esign';
-        let params = null;
-        try {
-            let response = await Service(get, api, params);
-            console.log(api, 'response', JSON.stringify(response), JSON.stringify(params));
-
-            if (response.status_code == 200) {
-                navigation.navigate('webviewAuth', { url: response.data.redirect_url, title: 'E-Sign Documents', type: 3 });
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-            }
-            setApiLoading(false);
-        } catch (error) {
-            Toast.show({ type: 'failure', text1: error });
-
-        }
-    }
-
-
 
     //Function to handle the apple login
     const _handleAppleLogin = async () => {
         try {
+            setGoogleAppleLoading(true);
             if (Platform.OS === 'ios') {
                 try {
                     const appleAuthResponse = await appleAuth.performRequest({
                         requestedOperation: appleAuth.Operation.LOGIN,
                         requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
                     });
-
-                    console.log('appleAuthResponse', appleAuthResponse);
-
-                    console.log('Apple login response:', appleAuthResponse);
-
                     const { identityToken, nonce } = appleAuthResponse;
                     const appleCredential = AppleAuthProvider.credential(identityToken, nonce);
 
@@ -445,7 +335,8 @@ export default function Login(props) {
                     let user = response?.user;
                     let idToken = await user?.getIdToken();
 
-                    Alert.alert("==>", idToken)
+                    let params = { idToken }
+                    await _appleLogin(params);
                 } catch (error) {
                     console.error('Apple login error:', error);
                     Alert.alert("error==>", error)
@@ -453,14 +344,127 @@ export default function Login(props) {
             } else {
                 Alert.alert('Apple Sign-In Not Supported', 'Apple login is only available on iOS 13 or later.');
             }
+            setGoogleAppleLoading(false);
         } catch (error) {
             console.log("error in _onAppleButtonPress", error);
         }
     }
 
+    // API - apple login
+    const _appleLogin = async (params) => {
+        let get = false;
+        let api = 'auth/apple-signin';
+        let token = null;
 
-    
+        try {
+            let response = await Service(get, api, params, token, true);
+            console.log(api, 'response |', response, params);
 
+            if (response.status_code == 200) {
+
+                _handleRedirection(response);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
+    // Function - handling redirection
+    const _handleRedirection = async (response) => {
+        if (response?.data?.flow === 'SIGNUP' || response?.data?.is_mobile_verified == false) {
+            navigation.navigate('signup', { data: data });
+        } else {
+            // ---------------- onboarding flow flow ----------------
+            let refresh_token = response.data?.refresh_token;
+            let access_token = response.data?.access_token;
+            Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token });
+            Store.dispatch({ type: 'SIGN_IN', payload: access_token });
+            await _getGeneralData(access_token);
+            await _getProfile();
+            let signup_progress = await _getSignupProgress(access_token);
+            console.log('signup_progress |', JSON.stringify(signup_progress));
+            let is_kyc_compliant = signup_progress?.data?.kyc_data?.is_kyc_compliant;
+
+            if (response.data?.signup_progress_text == 'ACCOUNT_CREATED') {
+                await EncryptedStorage.setItem('@INITIAL_INVESTMENT', access_token);
+                if (response.data?.is_auth_configured == true) {
+                    navigation.replace('mandatory-investments-info');
+                } else {
+                    navigation.replace('configurePin', {
+                        flow: 'SIGNUP'
+                    });
+                }
+            } else if (response.data?.signup_progress_text == 'INVESTED') {
+                await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+                unlock();
+            } else if (response.data?.signup_progress_text == 'KYC_SUBMITTED') {
+                if (response.data?.is_auth_configured == true) {
+                    setKycStatus(1);
+                    setShowKycSubmittedModal(true);
+                } else {
+                    navigation.replace('configurePin', {
+                        flow: 'SIGNUP'
+                    });
+                }
+            } else if (response.data?.signup_progress_text == 'KYC_REJECTED') {
+                setKycStatus(2);
+                setShowKycSubmittedModal(true);
+            } else {
+
+                switch (response.data?.signup_progress_text) {
+                    case 'EMAIL_OTP_VERIFIED':
+                        navigation.navigate('confirmPan');
+                        break;
+                    case 'PHONE_OTP_VERIFIED':
+                        navigation.navigate('confirmPan');
+                        break;
+                    case 'PAN_ADDED':
+                        navigation.navigate('authPersonalDetails');
+                        break;
+                    case 'PERSONAL_DETAIL_ADDED':
+                    case 'ADDRESS_PROOF':
+                    case 'ADDRESS_ADDED':
+                        if (is_kyc_compliant == false) {
+                            if (signup_progress?.data?.is_identity_verified == false) {
+                                navigation.navigate('fetch-aadhaar-auth', {
+                                    status: is_kyc_compliant
+                                });
+                            } else {
+                                //navigation.navigate('addBankAuth');
+                                if (signup_progress.data?.kyc_data?.bank_details.length > 0) {
+                                    navigation.navigate('authBankDetails');
+                                } else {
+                                    navigation.navigate('addBankAuth');
+                                }
+                            }
+                        } else {
+                            navigation.navigate('authBankDetails');
+                        }
+                        break;
+                    case 'ADDRESS_PROOF':
+                        // navigation.navigate('addBankAuth');
+                        if (signup_progress.data?.kyc_data?.bank_details.length > 0) {
+                            navigation.navigate('authBankDetails');
+                        } else {
+                            navigation.navigate('addBankAuth');
+                        }
+                        break;
+                    case 'KYC_ESIGN_REQUIRED':
+                        _getEsignUrl();
+                        break;
+                    case 'BANK_ACCOUNT_ADDED':
+                        navigation.navigate('nomineeDetailAuth', {
+                            is_kyc_compliant: is_kyc_compliant
+                        });
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+    }
 
     // API - auth login
     async function _login() {
@@ -504,6 +508,27 @@ export default function Login(props) {
             setApiLoading(false);
         }
     };
+
+    // API  - GET: E-sign url
+    async function _getEsignUrl() {
+        let get = true;
+        let api = 'kyc/create-esign';
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response', JSON.stringify(response), JSON.stringify(params));
+
+            if (response.status_code == 200) {
+                navigation.navigate('webviewAuth', { url: response.data.redirect_url, title: 'E-Sign Documents', type: 3 });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: error });
+
+        }
+    }
 
     // Inline component - phone and mail tabs selection
     const Tabs = () => {
@@ -590,7 +615,7 @@ export default function Login(props) {
                                                 (tabSelected == 0) ? (
                                                     <PhoneInput id={'phone'}
                                                         isV2={true}
-                                                        isLoginBg= {'#f2f3ff'}
+                                                        isLoginBg={'#f2f3ff'}
                                                         isCountriesDisabled={false}
                                                         countryCode={countryCode}
                                                         label={'Phone number*'}
@@ -610,7 +635,7 @@ export default function Login(props) {
                                                 ) : (
                                                     <CustomInputV2 id={'email'}
                                                         label={'Email*'}
-                                                        isLoginBg= {'#f2f3ff'}
+                                                        isLoginBg={'#f2f3ff'}
                                                         placeholder={'Enter your email'}
                                                         value={email}
                                                         autoCapitalize='none'
@@ -703,6 +728,15 @@ export default function Login(props) {
                         </ImageBackground>
                     </LinearGradient>
                 </ScrollView>
+
+                {
+                    (googleAppleLoading == true) && (
+                        <View style={[Styles.position, Styles.width, Styles.fullHeight, Styles.backgroundColorBlur, Styles.center]}>
+                            <ActivityIndicator size={'large'}
+                                color={COLORS.BLUE} />
+                        </View>
+                    )
+                }
                 {
                     (showKycSubmittedModal) && (
                         <InfoModal show={showKycSubmittedModal}

@@ -6,7 +6,7 @@
 */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking, ImageBackground, Image, Alert } from 'react-native';
+import { View, AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking, ImageBackground, Image, Alert, ActivityIndicator } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import SplashScreen from 'react-native-splash-screen';
@@ -65,6 +65,7 @@ export default function Signup(props) {
 
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
+    const [googleAppleLoading, setGoogleAppleLoading] = useState(false);
     const [tabSelected, setTabSelected] = useState(0);
     const [countryCode, setCountryCode] = useState(props.route.params?.country_code ? props.route.params?.country_code : '+91');
     const [phone, setPhone] = useState(props.route.params?.phone ? props?.route.params?.phone : '');
@@ -78,7 +79,7 @@ export default function Signup(props) {
     const [isSdkSignup, setSdkSignup] = useState(false);
 
 
-    useEffect(()=> {
+    useEffect(() => {
         if (props.route?.params?.data && props.route.params?.data?.user?.email) {
             //setEmail()
             console.log("props.route.params.data", props.route.params.data.user.email)
@@ -217,7 +218,7 @@ export default function Signup(props) {
     // validate 
     function _validate() {
         if (isSdkSignup) {
-             if (!phone) {
+            if (!phone) {
                 phoneRef.current.focus();
                 setPhoneError('Please enter a valid phone number');
                 return false;
@@ -229,7 +230,7 @@ export default function Signup(props) {
             }
             return true
         } else {
-             if (!phone) {
+            if (!phone) {
                 phoneRef.current.focus();
                 setPhoneError('Please enter a valid phone number');
                 return false;
@@ -256,41 +257,47 @@ export default function Signup(props) {
     //Function to handle the google login
     const _handleOnGoogleLogin = async () => {
         try {
-            await GoogleSignin.hasPlayServices();
+            Keyboard.dismiss();
+            let has_service = await GoogleSignin.hasPlayServices();
+            if (!has_service) return;
             const userInfo = await GoogleSignin.signIn();
             console.log('User Info:--->', userInfo);
             // navigation.navigate('verifyotp');
-            _googleLogin(userInfo.data);
-            setEmail(userInfo?.data?.user?.email ?? '');
+            setGoogleAppleLoading(true);
+            if (userInfo?.data != null) {
+                await _googleLogin(userInfo.data);
+                setEmail(userInfo?.data?.user?.email ?? '');
+            }
+            setGoogleAppleLoading(false);
         } catch (error) {
             console.log('Google Sign-In Error:', error);
         }
     };
 
-     // API - auth login
-        async function _googleLogin(data) {
-            let get = false;
-            let api = 'auth/google-signin';
-            let token = null;
-            let params = data;
-    
-            try {
-                let response = await Service(get, api, params, token, true);
-                console.log(api, 'response |', response, params);
+    // API - auth login
+    async function _googleLogin(data) {
+        let get = false;
+        let api = 'auth/google-signin';
+        let token = null;
+        let params = data;
 
-    
-                if (response.status_code == 200) {
-                    setSdkSignup(true);
-                } else {
-                    Toast.show({ type: 'failure', text1: response.message });
-                };
-    
-    
-            } catch (err) {
-                console.log('Something went wrong while fetching data. ', err);
-                setApiLoading(false);
-            }
-        };
+        try {
+            let response = await Service(get, api, params, token, true);
+            console.log(api, 'response |', response, params);
+
+
+            if (response.status_code == 200) {
+                setSdkSignup(true);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            };
+
+
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    };
 
     //Function to handle the apple login
     const _handleAppleLogin = async () => {
@@ -347,8 +354,10 @@ export default function Signup(props) {
 
                 // mobile number is not registered on Indexfund, navigate to sigUp flow
                 params.flow = 'SIGNUP';
-                params.isSdk = true;
-                params.token = response.data?.refresh_token;
+                if (isSdkSignup) {
+                    params.isSdk = true;
+                    params.token = response.data?.refresh_token;
+                }
                 navigation.navigate('verifyotp', params);
             } else {
                 if (response.status_code == 400 && response?.data?.flow == 'LOGIN') {
@@ -439,7 +448,7 @@ export default function Signup(props) {
                                             onPress={() => navigation.goBack()}
                                             imageurl={require("../../../Assets/images/login-v2.png")}
                                             title={isSdkSignup ? "One more step" : "Let’s Confirm"}
-                                            subtitle={isSdkSignup ? 'Enter your Aadhaar-linked mobile number.' :'Enter your Aadhaar-linked mobile number and email.'} />
+                                            subtitle={isSdkSignup ? 'Enter your Aadhaar-linked mobile number.' : 'Enter your Aadhaar-linked mobile number and email.'} />
 
                                         <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
 
@@ -588,6 +597,15 @@ export default function Signup(props) {
                         </ImageBackground>
                     </LinearGradient>
                 </ScrollView>
+
+                                {
+                                    (googleAppleLoading == true) && (
+                                        <View style={[Styles.position, Styles.width, Styles.fullHeight, Styles.backgroundColorBlur, Styles.center]}>
+                                            <ActivityIndicator size={'large'}
+                                                color={COLORS.BLUE} />
+                                        </View>
+                                    )
+                                }
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

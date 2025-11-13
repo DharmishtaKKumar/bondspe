@@ -317,7 +317,9 @@ export default function VerifyOtp(props) {
                                 case 'PAN_ADDED':
                                     navigation.replace('authPersonalDetails');
                                     break;
-                                case 'PERSONAL_DETAIL_ADDED' || 'ADDRESS_PROOF':
+                                case 'PERSONAL_DETAIL_ADDED':
+                                case 'ADDRESS_PROOF':
+                                case 'ADDRESS_ADDED':
                                     if (is_kyc_compliant == false) {
                                         if (signup_progress?.data?.is_identity_verified == false) {
                                             navigation.replace('fetch-aadhaar-auth', {
