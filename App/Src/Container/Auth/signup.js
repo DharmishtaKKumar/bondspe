@@ -75,6 +75,16 @@ export default function Signup(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [appStateVisible, setAppStateVisible] = useState(appState.current);
     const [NRIInvestor, setNRIInvestor] = useState(2);
+    const [isSdkSignup, setSdkSignup] = useState(false);
+
+
+    useEffect(()=> {
+        if (props.route.params.data) {
+            //setEmail()
+            console.log("props.route.params.data", props.route.params.data)
+            setSdkSignup(true);
+        }
+    }, [props.route.params.data])
 
     // hide splashScreen 
     useEffect(() => {
@@ -205,27 +215,40 @@ export default function Signup(props) {
 
     // validate 
     function _validate() {
-        if (!phone) {
-            phoneRef.current.focus();
-            setPhoneError('Please enter a valid phone number');
-            return false;
+        if (isSdkSignup) {
+             if (!phone) {
+                phoneRef.current.focus();
+                setPhoneError('Please enter a valid phone number');
+                return false;
+            }
+            if (countryCode == '+91' && phone.length != 10) {
+                phoneRef.current.focus();
+                setPhoneError('Phone number can only be ten digits');
+                return false;
+            }
+        } else {
+             if (!phone) {
+                phoneRef.current.focus();
+                setPhoneError('Please enter a valid phone number');
+                return false;
+            }
+            if (countryCode == '+91' && phone.length != 10) {
+                phoneRef.current.focus();
+                setPhoneError('Phone number can only be ten digits');
+                return false;
+            }
+            if (!email) {
+                setEmailError('Please provide your email id');
+                emailRef.current.focus();
+                return false;
+            }
+            if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
+                setEmailError('Please enter a valid email id');
+                emailRef.current.focus();
+                return false;
+            }
+            return true;
         }
-        if (countryCode == '+91' && phone.length != 10) {
-            phoneRef.current.focus();
-            setPhoneError('Phone number can only be ten digits');
-            return false;
-        }
-        if (!email) {
-            setEmailError('Please provide your email id');
-            emailRef.current.focus();
-            return false;
-        }
-        if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
-            setEmailError('Please enter a valid email id');
-            emailRef.current.focus();
-            return false;
-        }
-        return true;
     };
 
     //Function to handle the google login
@@ -235,10 +258,37 @@ export default function Signup(props) {
             const userInfo = await GoogleSignin.signIn();
             console.log('User Info:--->', userInfo);
             // navigation.navigate('verifyotp');
+            _googleLogin(userInfo.data);
+            setEmail(userInfo?.data?.user?.email ?? '');
         } catch (error) {
             console.log('Google Sign-In Error:', error);
         }
     };
+
+     // API - auth login
+        async function _googleLogin(data) {
+            let get = false;
+            let api = 'auth/google-signin';
+            let token = null;
+            let params = data;
+    
+            try {
+                let response = await Service(get, api, params, token, true);
+                console.log(api, 'response |', response, params);
+
+    
+                if (response.status_code == 200) {
+                    setSdkSignup(true);
+                } else {
+                    Toast.show({ type: 'failure', text1: response.message });
+                };
+    
+    
+            } catch (err) {
+                console.log('Something went wrong while fetching data. ', err);
+                setApiLoading(false);
+            }
+        };
 
     //Function to handle the apple login
     const _handleAppleLogin = async () => {
@@ -384,8 +434,8 @@ export default function Signup(props) {
                                             backButton={true}
                                             onPress={() => navigation.goBack()}
                                             imageurl={require("../../../Assets/images/login-v2.png")}
-                                            title={"Let’s Confirm"}
-                                            subtitle={'Enter your Aadhaar-linked mobile number and email.'} />
+                                            title={isSdkSignup ? "One more step" : "Let’s Confirm"}
+                                            subtitle={isSdkSignup ? 'Enter your Aadhaar-linked mobile number.' :'Enter your Aadhaar-linked mobile number and email.'} />
 
                                         <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
 
@@ -434,88 +484,94 @@ export default function Signup(props) {
                                                 onSubmitEditing={() => emailRef.current?.focus()}
                                                 onChangeCountryCode={_handleCountryCode}
                                                 onChangeText={(value) => setPhone(value)} />
+                                            {
+                                                (!isSdkSignup) &&
+                                                <CustomInputV2 id={'email'}
+                                                    label={'Email*'}
+                                                    isLoginBg={'#f5f6ff'}
+                                                    placeholder={'Enter your email'}
+                                                    value={email}
+                                                    autoCapitalize='none'
+                                                    focusId={focusId}
+                                                    editable={true}
+                                                    inputRef={emailRef}
+                                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                                    returnKeyType={'done'}
+                                                    keyboardType={'email-address'}
+                                                    secureTextEntry={false}
+                                                    autoCompleteType={'off'}
+                                                    selectionColor={COLORS.GREY}
+                                                    error={emailError}
+                                                    onFocus={() => _onFocusAnimation('email')}
+                                                    onBlur={() => _onBlurAnimation()}
+                                                    onSubmitEditing={() => Keyboard.dismiss()}
+                                                    onChangeText={text => {
+                                                        setEmail(text?.trim()?.toLowerCase());
+                                                    }} />
+                                            }
 
-                                            <CustomInputV2 id={'email'}
-                                                label={'Email*'}
-                                                isLoginBg={'#f5f6ff'}
-                                                placeholder={'Enter your email'}
-                                                value={email}
-                                                autoCapitalize='none'
-                                                focusId={focusId}
-                                                editable={true}
-                                                inputRef={emailRef}
-                                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                                returnKeyType={'done'}
-                                                keyboardType={'email-address'}
-                                                secureTextEntry={false}
-                                                autoCompleteType={'off'}
-                                                selectionColor={COLORS.GREY}
-                                                error={emailError}
-                                                onFocus={() => _onFocusAnimation('email')}
-                                                onBlur={() => _onBlurAnimation()}
-                                                onSubmitEditing={() => Keyboard.dismiss()}
-                                                onChangeText={text => {
-                                                    setEmail(text?.trim()?.toLowerCase());
-                                                }} />
-
-                                            <PrimaryButton label={"Get OTP"}
+                                            <PrimaryButton label={isSdkSignup ? 'Continue' : "Get OTP"}
                                                 loading={apiLoading}
                                                 isDisabled={false}
                                                 onPress={() => _handleGetOtp()} />
-
-                                            <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
-                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter]}>
-                                                    Already have an account?
-                                                </Text>
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    onPress={() => navigation.goBack()}>
-                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue, Styles.marginLeft4]}>
-                                                        Signin
-                                                    </Text>
-                                                </TouchableOpacity>
-                                            </View>
-
-                                            <View style={[Styles.rowCenter, Styles.marginVertical24]}>
-                                                <LinearGradient colors={['#FFFFFF', '#E4E4FF']}
-                                                    useAngle={true}
-                                                    style={[Styles.marginRight11, Styles.flexOne, Styles.height1]} />
-
-                                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}>
-                                                    Or Continue With
-                                                </Text>
-                                                <LinearGradient colors={['#E4E4FF', '#FFFFFF']}
-                                                    useAngle={true}
-                                                    style={[Styles.marginLeft12, Styles.flexOne, Styles.height1]} />
-                                            </View>
-
-                                            <View style={[Styles.rowCenter, Styles.marginBottom66]}>
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, Styles.marginRight8, { backgroundColor: '#F6F6FF' }]}
-                                                    onPress={() => _handleOnGoogleLogin()}>
-                                                    <Image source={require('../../../Assets/images/google.png')}
-                                                        resizeMode={'contain'}
-                                                        style={[Styles.heightWidth24, Styles.marginRight8]} />
-
-                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight15, Styles.colorBlack]}>
-                                                        Google
-                                                    </Text>
-                                                </TouchableOpacity>
-
-                                                {
-                                                    (Platform.OS === 'ios') &&
-                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                        style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, { backgroundColor: '#F6F6FF' }]}
-                                                        onPress={() => _handleAppleLogin()}>
-                                                        <Image source={require('../../../Assets/images/apple.png')}
-                                                            resizeMode={'contain'}
-                                                            style={[Styles.heightWidth24, Styles.marginRight8]} />
-
-                                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight15, Styles.colorBlack]}>
-                                                            Apple
+                                            {
+                                                (!isSdkSignup) &&
+                                                <View>
+                                                    <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter]}>
+                                                            Already have an account?
                                                         </Text>
-                                                    </TouchableOpacity>
-                                                }
-                                            </View>
+                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                            onPress={() => navigation.goBack()}>
+                                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue, Styles.marginLeft4]}>
+                                                                Signin
+                                                            </Text>
+                                                        </TouchableOpacity>
+                                                    </View>
+
+                                                    <View style={[Styles.rowCenter, Styles.marginVertical24]}>
+                                                        <LinearGradient colors={['#FFFFFF', '#E4E4FF']}
+                                                            useAngle={true}
+                                                            style={[Styles.marginRight11, Styles.flexOne, Styles.height1]} />
+
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}>
+                                                            Or Continue With
+                                                        </Text>
+                                                        <LinearGradient colors={['#E4E4FF', '#FFFFFF']}
+                                                            useAngle={true}
+                                                            style={[Styles.marginLeft12, Styles.flexOne, Styles.height1]} />
+                                                    </View>
+
+                                                    <View style={[Styles.rowCenter, Styles.marginBottom66]}>
+                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                            style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, Styles.marginRight8, { backgroundColor: '#F6F6FF' }]}
+                                                            onPress={() => _handleOnGoogleLogin()}>
+                                                            <Image source={require('../../../Assets/images/google.png')}
+                                                                resizeMode={'contain'}
+                                                                style={[Styles.heightWidth24, Styles.marginRight8]} />
+
+                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight15, Styles.colorBlack]}>
+                                                                Google
+                                                            </Text>
+                                                        </TouchableOpacity>
+
+                                                        {
+                                                            (Platform.OS === 'ios') &&
+                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, { backgroundColor: '#F6F6FF' }]}
+                                                                onPress={() => _handleAppleLogin()}>
+                                                                <Image source={require('../../../Assets/images/apple.png')}
+                                                                    resizeMode={'contain'}
+                                                                    style={[Styles.heightWidth24, Styles.marginRight8]} />
+
+                                                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight15, Styles.colorBlack]}>
+                                                                    Apple
+                                                                </Text>
+                                                            </TouchableOpacity>
+                                                        }
+                                                    </View>
+                                                </View>
+                                            }
                                         </View>
 
                                         {/* footer banner */}

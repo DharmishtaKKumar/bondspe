@@ -961,6 +961,7 @@ export default function App() {
     GoogleSignin.configure({
         webClientId: '624755345286-45pn3lnuv86desflig8a5eq21dt081iv.apps.googleusercontent.com', // from Google Cloud
         offlineAccess: true, // if you need serverAuthCode
+        forceCodeForRefreshToken: true,
     });
 
     const firebaseConfig = {

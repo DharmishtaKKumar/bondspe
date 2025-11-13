@@ -5,7 +5,7 @@
  * version : v1.1
 */
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useContext } from 'react';
 import { View, AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking, ImageBackground, Image, Alert } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -15,7 +15,7 @@ import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
 import LinearGradient from 'react-native-linear-gradient';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { appleAuth, AppleButton } from '@invertase/react-native-apple-authentication';
-import { getAuth, AppleAuthProvider, signInWithCredential } from '@react-native-firebase/auth';
+import { getAuth, AppleAuthProvider, signInWithCredential, GoogleAuthProvider } from '@react-native-firebase/auth';
 
 // manual import
 import { Service } from '../../../Service';
@@ -23,10 +23,10 @@ import { AuthBanner, AuthBannerV2, AuthFooterBanner, Statusbar } from '../../Com
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomInputV2, CustomTextInput, PhoneInput, RadioGroup } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
-import { toastConfig } from "../../../Navigator/route";
+import { AuthContext, toastConfig } from "../../../Navigator/route";
 import { Store } from '../../../Store';
 import EncryptedStorage from 'react-native-encrypted-storage';
-import { _getSignupProgress } from '../../../Helper';
+import { _getGeneralData, _getProfile, _getSignupProgress } from '../../../Helper';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
 
 // tabs data
@@ -63,6 +63,8 @@ export default function Login(props) {
     const appState = useRef(AppState.currentState);
     const { isConnected } = useNetInfo();
 
+    const { unlock } = useContext(AuthContext);
+
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
     const [tabSelected, setTabSelected] = useState(0);
@@ -75,6 +77,8 @@ export default function Login(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [appStateVisible, setAppStateVisible] = useState(appState.current);
     const [NRIInvestor, setNRIInvestor] = useState(2);
+    const [kycStatus, setKycStatus] = useState(1);
+    const [showKycSubmittedModal, setShowKycSubmittedModal] = useState(false);
 
     // hide splashScreen 
     useEffect(() => {
@@ -248,11 +252,175 @@ export default function Login(props) {
             await GoogleSignin.hasPlayServices();
             const userInfo = await GoogleSignin.signIn();
             console.log('User Info:--->', userInfo);
+
+           
+            const idToken = userInfo?.data?.idToken; 
+            console.log('Google ID Token:', idToken);
+
+            // 3️⃣ Create a Firebase credential using the token
+            const googleCredential = GoogleAuthProvider.credential(idToken);
+
+            // 4️⃣ Sign in with Firebase using the credential
+            const firebaseUserCredential = await signInWithCredential(getAuth(), googleCredential);
+
+            // 5️⃣ Get Firebase user and token
+            const user = firebaseUserCredential.user;
+            const firebaseIdToken = await user.getIdToken();
+
+            let params= {
+                idToken: firebaseIdToken,
+                user: user
+            }
+
+            _googleLogin(params);
             // navigation.navigate('verifyotp');
         } catch (error) {
             console.log('Google Sign-In Error:', error);
         }
     };
+
+    const _goBackToLogin = () => {
+        setShowKycSubmittedModal(false);
+        if (kycStatus == 1) {
+            Store.dispatch({ type: 'CLEAR_DATA' });
+            navigation.popToTop();
+        } else {
+            navigation.replace('confirmPan');
+        }
+        setKycStatus(1);
+    }
+
+     // API - auth login
+    async function _googleLogin(data) {
+        let get = false;
+        let api = 'auth/google-signin';
+        let token = null;
+        let params = data;
+
+        try {
+            let response = await Service(get, api, params, token, true);
+            console.log(api, 'response |', response, params);
+
+            if (response.status_code == 200) {
+
+                if (response?.data?.flow === 'SIGNUP' || response?.data?.is_mobile_verified == false) {
+                    navigation.navigate('signup', { data: data});
+                } else {
+                    // ---------------- onboarding flow flow ----------------
+                    let refresh_token = response.data?.refresh_token;
+                    let access_token = response.data?.access_token;
+                    Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token });
+                    Store.dispatch({ type: 'SIGN_IN', payload: access_token });
+                    await _getGeneralData(access_token);
+                    await _getProfile();
+                    let signup_progress = await _getSignupProgress(access_token);
+                    console.log('signup_progress |', JSON.stringify(signup_progress));
+                    let is_kyc_compliant = signup_progress?.data?.kyc_data?.is_kyc_compliant;
+
+                    if (response.data?.signup_progress_text == 'ACCOUNT_CREATED') {
+                        await EncryptedStorage.setItem('@INITIAL_INVESTMENT', access_token);
+                        if (response.data?.is_auth_configured == true) {
+                            navigation.replace('mandatory-investments-info');
+                        } else {
+                            navigation.replace('configurePin', {
+                                flow: 'SIGNUP'
+                            });
+                        }
+                    } else if (response.data?.signup_progress_text == 'INVESTED') {
+                        await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+                        unlock();
+                    } else if (response.data?.signup_progress_text == 'KYC_SUBMITTED') {
+                        if (response.data?.is_auth_configured == true) {
+                            setKycStatus(1);
+                            setShowKycSubmittedModal(true);
+                        } else {
+                            navigation.replace('configurePin', {
+                                flow: 'SIGNUP'
+                            });
+                        }
+                    } else if (response.data?.signup_progress_text == 'KYC_REJECTED') {
+                        setKycStatus(2);
+                        setShowKycSubmittedModal(true);
+                    } else {
+
+                        switch (response.data?.signup_progress_text) {
+                            case 'PHONE_OTP_VERIFIED':
+                                navigation.replace('confirmPan');
+                                break;
+                            case 'PAN_ADDED':
+                                navigation.replace('authPersonalDetails');
+                                break;
+                            case 'PERSONAL_DETAIL_ADDED' || 'ADDRESS_PROOF':
+                                if (is_kyc_compliant == false) {
+                                    if (signup_progress?.data?.is_identity_verified == false) {
+                                        navigation.replace('fetch-aadhaar-auth', {
+                                            status: is_kyc_compliant
+                                        });
+                                    } else {
+                                        //navigation.replace('addBankAuth');
+                                        if (signup_progress.data?.kyc_data?.bank_details.length > 0) {
+                                            navigation.replace('authBankDetails');
+                                        } else {
+                                            navigation.replace('addBankAuth');
+                                        }
+                                    }
+                                } else {
+                                    navigation.replace('authBankDetails');
+                                }
+                                break;
+                            case 'ADDRESS_PROOF':
+                                // navigation.replace('addBankAuth');
+                                if (signup_progress.data?.kyc_data?.bank_details.length > 0) {
+                                    navigation.replace('authBankDetails');
+                                } else {
+                                    navigation.replace('addBankAuth');
+                                }
+                                break;
+                            case 'KYC_ESIGN_REQUIRED':
+                                _getEsignUrl();
+                                break;
+                            case 'BANK_ACCOUNT_ADDED':
+                                navigation.replace('nomineeDetailAuth', {
+                                    is_kyc_compliant: is_kyc_compliant
+                                });
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                }
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            };
+
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    };
+
+     // API  - GET: E-sign url
+    async function _getEsignUrl() {
+        let get = true;
+        let api = 'kyc/create-esign';
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response', JSON.stringify(response), JSON.stringify(params));
+
+            if (response.status_code == 200) {
+                navigation.navigate('webviewAuth', { url: response.data.redirect_url, title: 'E-Sign Documents', type: 3 });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: error });
+
+        }
+    }
+
+
 
     //Function to handle the apple login
     const _handleAppleLogin = async () => {
@@ -287,6 +455,10 @@ export default function Login(props) {
             console.log("error in _onAppleButtonPress", error);
         }
     }
+
+
+    
+
 
     // API - auth login
     async function _login() {
@@ -529,6 +701,16 @@ export default function Login(props) {
                         </ImageBackground>
                     </LinearGradient>
                 </ScrollView>
+                {
+                    (showKycSubmittedModal) && (
+                        <InfoModal show={showKycSubmittedModal}
+                            image={(kycStatus == 1) ? require('../../../Assets/images/success.png') : require('../../../Assets/images/failed.png')}
+                            title={(kycStatus == 1) ? 'Submitted' : 'Submission Failed'}
+                            description={(kycStatus == 1) ? 'The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.' : 'We couldn’t complete your account creation process due to a verification or system issue. Please review your details or try submitting again.'}
+                            primaryBtnTxt={'Understood'}
+                            onPrimarySubmit={_goBackToLogin} />
+                    )
+                }
             </KeyboardAvoidingView>
         </SafeAreaView>
     )
