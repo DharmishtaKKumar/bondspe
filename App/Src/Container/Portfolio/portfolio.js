@@ -204,7 +204,7 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'External Folio :: ', response, params);
+            console.log(api, 'External Folio :: ', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 setExternalHoldingData(response.data.holdings);
                 setDashboardSummary(response.data.summary);
@@ -438,7 +438,7 @@ export default function Portfolio(props) {
                                             bounces={false}
                                             overScrollMode={'never'}
                                             style={[Styles.flexOne]}
-                                            contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                                            contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom86]}
                                             initialNumToRender={5}
                                             showsVerticalScrollIndicator={false}
                                             keyExtractor={(item, i) => `key-${i}`}
