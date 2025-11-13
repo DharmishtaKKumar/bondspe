@@ -317,7 +317,9 @@ export default function Login(props) {
                     console.log('signup_progress |', JSON.stringify(signup_progress));
                     let is_kyc_compliant = signup_progress?.data?.kyc_data?.is_kyc_compliant;
 
-                    if (response.data?.signup_progress_text == 'ACCOUNT_CREATED') {
+                    if (response.data?.signup_progress_text == 'EMAIL_OTP_VERIFIED'){
+                         navigation.replace('confirmPan');
+                    } else if (response.data?.signup_progress_text == 'ACCOUNT_CREATED') {
                         await EncryptedStorage.setItem('@INITIAL_INVESTMENT', access_token);
                         if (response.data?.is_auth_configured == true) {
                             navigation.replace('mandatory-investments-info');

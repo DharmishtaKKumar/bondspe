@@ -118,6 +118,18 @@ export default function VerifyOtp(props) {
                 setOtpError('Please enter a valid OTP')
                 return false;
             }
+        } else if (props.route?.params?.isSdk == true) {
+            if (countryCode == '+91') {
+                if (otp.length == 0) {
+                    setOtpError(`Please enter the OTP received on your registered Phone`);
+                    return false;
+                }
+                if (otp.length != 4) {
+                    setOtpError('Please enter a valid OTP')
+                    return false;
+                }
+            }
+            return true;
         } else {
             if (countryCode == '+91') {
                 if (otp.length == 0) {
@@ -219,7 +231,7 @@ export default function VerifyOtp(props) {
     async function _verifyOtp() {
         let get = false;
         let api = 'auth/verify-otp';
-        let token = null;
+        let token = props.route?.params?.isSdk == true ? props.route?.params?.token : null;
         let params = {
             type: flowType,
         }
@@ -245,7 +257,7 @@ export default function VerifyOtp(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
-            console.log(api, 'response |', response, params);
+            console.log(api, 'response | ==================>', response, params);
 
             if (response.status_code == 200) {
                 try {
@@ -296,6 +308,9 @@ export default function VerifyOtp(props) {
                         } else {
 
                             switch (response.data?.signup_progress_text) {
+                                case 'EMAIL_OTP_VERIFIED':
+                                    navigation.replace('confirmPan');
+                                    break;
                                 case 'PHONE_OTP_VERIFIED':
                                     navigation.replace('confirmPan');
                                     break;
@@ -419,27 +434,42 @@ export default function VerifyOtp(props) {
                                         title={email != '' ? 'Verify Email' : 'Verify Phone'}
                                         subtitle={email != '' ? 'Enter the 4 digit OTP received on your Email' : 'Enter the 4 digit OTP received on your Phone'}
                                         onPress={_handleNavigation} />
-                                ) : (
+                                ) : (props.route?.params?.isSdk == true ) ?
                                     <AuthBannerV2 backButton={true}
                                         imageurl={require("../../../Assets/images/login-v2.png")}
-                                        title={(countryCode == '+91') ? 'Verify Email & Phone' : 'Verify Email'}
-                                        subtitle={(countryCode == '+91') ? 'Enter the 4 digit OTP received on your Email & Phone' : 'Enter the 4 digit OTP received on your Email'}
+                                        title={isNRIInvestor ? "" : 'Verify Phone'}
+                                        subtitle={isNRIInvestor ? "For non indian phone number OTP will not be verified" : 'Enter the 4 digit OTP received on your Phone'}
+                                        onPress={_handleNavigation} />
+                                 : (
+                                    <AuthBannerV2 backButton={true}
+                                        imageurl={require("../../../Assets/images/login-v2.png")}
+                                        title={props.route?.params?.isSdk == true ? 'Verify Phone' : (countryCode == '+91') ? 'Verify Email & Phone' : 'Verify Email'}
+                                        subtitle={props.route?.params?.isSdk == true ? 'Enter the 4 digit OTP received on your Phone' : (countryCode == '+91') ? 'Enter the 4 digit OTP received on your Email & Phone' : 'Enter the 4 digit OTP received on your Email'}
                                         onPress={_handleNavigation} />
                                 )
                             }
 
                             <View style={[Styles.paddingHorizontal16, Styles.rowCenter]}>
-                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorOnyx]}>
-                                    {email ? email : ''} {countryCode == '+91' ? `${email ? ', ' : ''}${countryCode} ${phone}` : ''}
-                                </Text>
+                                {(props.route?.params?.isSdk == true) ?
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorOnyx]}>
+                                        {countryCode == '+91' ? `${countryCode} ${phone}` : ''}
+                                    </Text>
+                                :
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorOnyx]}>
+                                        {email ? email : ''} {countryCode == '+91' ? `${email ? ', ' : ''}${countryCode} ${phone}` : ''}
+                                    </Text>
+                                }
 
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    style={[Styles.marginLeft4]}
-                                    onPress={() => _handleNavigation()}>
-                                    <Icon name={'edit'}
-                                        size={CONSTANTS.Width20}
-                                        color={COLORS.BLUE} />
-                                </TouchableOpacity>
+                                {
+                                    (props.route?.params?.isSdk !== true) &&
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            style={[Styles.marginLeft4]}
+                                            onPress={() => _handleNavigation()}>
+                                            <Icon name={'edit'}
+                                                size={CONSTANTS.Width20}
+                                                color={COLORS.BLUE} />
+                                        </TouchableOpacity>
+                                }
                             </View>
 
                             {/* otp input */}
@@ -473,13 +503,16 @@ export default function VerifyOtp(props) {
                                                 )
                                             }
 
-                                            <OTPInput reference={emailOtpRef}
-                                                label={"Enter Email OTP *"}
-                                                error={emailOtpError}
-                                                maxLength={4}
-                                                onFocus={(countryCode != '+91') ? undefined : focusConfirmPin}
-                                                pinInvalid={invalidEmailOtp}
-                                                onChangeOTP={_handleUpdateEmailOtp} />
+                                            {
+                                                (props.route?.params?.isSdk != true) &&
+                                                <OTPInput reference={emailOtpRef}
+                                                    label={"Enter Email OTP *"}
+                                                    error={emailOtpError}
+                                                    maxLength={4}
+                                                    onFocus={(countryCode != '+91') ? undefined : focusConfirmPin}
+                                                    pinInvalid={invalidEmailOtp}
+                                                    onChangeOTP={_handleUpdateEmailOtp} />
+                                                }
                                         </Fragment>
                                     )
                                 }
@@ -487,18 +520,21 @@ export default function VerifyOtp(props) {
                                 <View style={[Styles.paddingHorizontal16]}>
 
                                     {/* Resend otp timer */}
-                                    <View style={[Styles.rowCenter, Styles.marginBottom24]}>
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack]}>
-                                            Didn't get the OTP?{'  '}
-                                        </Text>
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            disabled={second != 0}
-                                            onPress={() => _handleResendOtp()} >
-                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlue]}>
-                                                Resend{' '}{second > 0 ? <Text style={[Styles.colorMountainMist]}>in {second} {(second > 1) ? 'seconds' : 'second'}</Text> : ''}
-                                            </Text>
-                                        </TouchableOpacity>
-                                    </View>
+                                    {
+                                        (props.route?.params?.isSdk !== true) &&
+                                            <View style={[Styles.rowCenter, Styles.marginBottom24]}>
+                                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack]}>
+                                                    Didn't get the OTP?{'  '}
+                                                </Text>
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    disabled={second != 0}
+                                                    onPress={() => _handleResendOtp()} >
+                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlue]}>
+                                                        Resend{' '}{second > 0 ? <Text style={[Styles.colorMountainMist]}>in {second} {(second > 1) ? 'seconds' : 'second'}</Text> : ''}
+                                                    </Text>
+                                                </TouchableOpacity>
+                                            </View>
+                                    }
 
                                     <PrimaryButton label={"Continue"}
                                         loading={apiLoading}

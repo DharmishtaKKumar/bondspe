@@ -79,12 +79,13 @@ export default function Signup(props) {
 
 
     useEffect(()=> {
-        if (props.route.params.data) {
+        if (props.route?.params?.data && props.route.params?.data?.user?.email) {
             //setEmail()
-            console.log("props.route.params.data", props.route.params.data)
+            console.log("props.route.params.data", props.route.params.data.user.email)
             setSdkSignup(true);
+            setEmail(props.route?.params?.data?.user?.email ?? '')
         }
-    }, [props.route.params.data])
+    }, [props.route?.params?.data])
 
     // hide splashScreen 
     useEffect(() => {
@@ -226,6 +227,7 @@ export default function Signup(props) {
                 setPhoneError('Phone number can only be ten digits');
                 return false;
             }
+            return true
         } else {
              if (!phone) {
                 phoneRef.current.focus();
@@ -345,6 +347,8 @@ export default function Signup(props) {
 
                 // mobile number is not registered on Indexfund, navigate to sigUp flow
                 params.flow = 'SIGNUP';
+                params.isSdk = true;
+                params.token = response.data?.refresh_token;
                 navigation.navigate('verifyotp', params);
             } else {
                 if (response.status_code == 400 && response?.data?.flow == 'LOGIN') {
