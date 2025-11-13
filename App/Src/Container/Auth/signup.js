@@ -347,8 +347,10 @@ export default function Signup(props) {
 
                 // mobile number is not registered on Indexfund, navigate to sigUp flow
                 params.flow = 'SIGNUP';
-                params.isSdk = true;
-                params.token = response.data?.refresh_token;
+                if (isSdkSignup) {
+                    params.isSdk = true;
+                    params.token = response.data?.refresh_token;
+                }
                 navigation.navigate('verifyotp', params);
             } else {
                 if (response.status_code == 400 && response?.data?.flow == 'LOGIN') {
