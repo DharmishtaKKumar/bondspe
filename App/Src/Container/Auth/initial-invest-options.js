@@ -22,10 +22,7 @@ import { EmptyScreen } from '../../Components/EmptyScreen';
 import { _formatToRupees } from '../../../Helper';
 
 const OPTIONS = [
-    {
-        id: null,
-        name: 'All',
-    },
+
     {
         id: 1,
         name: 'Gold/Silver',
@@ -51,7 +48,7 @@ export default function InitialInvestOptions(props) {
 
     // useState variables
     const [searchEnabled, setSearchEnabled] = useState(false);
-    const [selectedCategory, setSelectedCategory] = useState(null);
+    const [selectedCategory, setSelectedCategory] = useState(1);
     const [apiLoading, setApiLoading] = useState(true);
     const [funds, setFunds] = useState([]);
     const [showWhyModal, setShowWhyModal] = useState(false);
@@ -62,7 +59,7 @@ export default function InitialInvestOptions(props) {
     const [pageLoading, setPageLoading] = useState(false);
 
     useEffect(() => {
-        _getExploreFundList(null);
+        _getExploreFundList('Gold/Silver');
     }, []);
 
     useEffect(() => {
@@ -84,7 +81,7 @@ export default function InitialInvestOptions(props) {
     const _handleInvestNow = (id, name) => {
         setSelectedCategory(id);
         setFunds([]);
-        _getExploreFundList(id == null ? id : name);
+        _getExploreFundList(name);
     }
 
     // toggling search

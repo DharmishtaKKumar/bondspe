@@ -125,7 +125,7 @@ function NomineeDetail(props) {
     const [saveData, setSaveData] = useState(false);
     const [countryData, setCountryData] = useState([]);
     const [stateData, setStateData] = useState([]);
-    const [accountCreationStatus, setAccountCreationStatus] = useState(86);
+    const [accountCreationStatus, setAccountCreationStatus] = useState(null);
 
     useEffect(() => {
         if (optInNominee === 1) {
@@ -148,6 +148,7 @@ function NomineeDetail(props) {
     useEffect(() => {
         _getCountry();
         _getState();
+        _getNomineeVisibilityId();
     }, []);
 
     // callback
@@ -169,6 +170,15 @@ function NomineeDetail(props) {
         };
 
     }, [nomineeData, saveData, optInNominee]);
+
+    // Function - identifying the nominee visibility id
+    const _getNomineeVisibilityId = () => {
+        let nominations_info_visibility = Store.getState().Reducer.USER_KYC_DATA?.nominations_info_visibility;
+        let index = nominations_info_visibility.findIndex((item, index) => item?.name == 'show_all_nominee_names');
+        console.log('index |', index);
+        
+        if (index != -1) setAccountCreationStatus(nominations_info_visibility[index]?.id);
+    }
 
     // handle on save data
     function _proceedToSave() {
