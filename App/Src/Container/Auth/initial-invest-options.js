@@ -24,19 +24,19 @@ import { _formatToRupees } from '../../../Helper';
 const OPTIONS = [
 
     {
-        id: 1,
+        id: 'GOLD/SILVER',
         name: 'Gold/Silver',
     },
     {
-        id: 2,
+        id: 'DEBT',
         name: 'Debt',
     },
     {
-        id: 3,
+        id: 'EQUITY',
         name: 'Equity',
     },
     {
-        id: 4,
+        id: 'EXPLORE',
         name: 'Explore',
     },
 ];
@@ -48,7 +48,7 @@ export default function InitialInvestOptions(props) {
 
     // useState variables
     const [searchEnabled, setSearchEnabled] = useState(false);
-    const [selectedCategory, setSelectedCategory] = useState(1);
+    const [selectedCategory, setSelectedCategory] = useState('GOLD/SILVER');
     const [apiLoading, setApiLoading] = useState(true);
     const [funds, setFunds] = useState([]);
     const [showWhyModal, setShowWhyModal] = useState(false);
@@ -59,7 +59,7 @@ export default function InitialInvestOptions(props) {
     const [pageLoading, setPageLoading] = useState(false);
 
     useEffect(() => {
-        _getExploreFundList('Gold/Silver');
+        _getExploreFundList(selectedCategory);
     }, []);
 
     useEffect(() => {
@@ -81,7 +81,7 @@ export default function InitialInvestOptions(props) {
     const _handleInvestNow = (id, name) => {
         setSelectedCategory(id);
         setFunds([]);
-        _getExploreFundList(name);
+        _getExploreFundList(id);
     }
 
     // toggling search
@@ -107,8 +107,7 @@ export default function InitialInvestOptions(props) {
 
 
     // API : List funds
-    async function _getExploreFundList(name) {
-        if (name == 'Explore') name = 'Other'
+    async function _getExploreFundList(id) {
         setApiLoading(true);
         let is_get = false;
         let api = 'scheme/list';
@@ -117,8 +116,9 @@ export default function InitialInvestOptions(props) {
             page_size: 100,
             scheme_name: '',
             onboarding: true,
+            amc_code: null,
             sort: 1,        // 1=> AUM , 2=> sort by returns
-            fund_category: name,
+            fund_category: id,
         };
 
 
