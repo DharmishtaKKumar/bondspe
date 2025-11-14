@@ -24,41 +24,26 @@ import { PrimaryButton } from '../../Components/Button';
 const FAQ = [
     {
         id: 1,
-        question: 'What is the min amount I need to invest?',
-        answer: 'answer is here'
+        question: "What's the minimum investment?",
     },
     {
         id: 2,
-        question: 'How do I ensure my money is safe?',
-        answer: 'answer is here'
-    },
-    {
-        id: 1,
-        question: 'What is the min amount I need to invest?',
-        answer: 'answer is here'
-    },
-    {
-        id: 1,
-        question: 'How do I ensure my money is safe?',
-        answer: 'answer is here'
+        question: "How do I ensure my money is safe?",
     },
 ];
 
 const INVESTMENTS_DATA = [
     {
-        state: 'Kerala',
-        daily: '₹1.1 Cr',
-        overall: '₹4.4 Cr'
+        state: 'Equity',
+        daily: '₹2.1 Lakh Cr',
     },
     {
-        state: 'Kerala',
-        daily: '₹1.1 Cr',
-        overall: '₹4.4 Cr'
+        state: 'Bonds',
+        daily: '₹1.01 Lakh Cr',
     },
     {
-        state: 'Kerala',
-        daily: '₹1.1 Cr',
-        overall: '₹4.4 Cr'
+        state: 'Gold & Silver ETF',
+        daily: '₹1.4 Lakh Cr',
     },
 ];
 
@@ -143,9 +128,38 @@ export default function MandatoryInvestmentInfo(props) {
         return (
             <View style={[Styles.paddingHorizontal16, (isActive) ? [Styles.borderBottomWidth1, { borderBottomColor: '#EBEBEB' }, Styles.paddingBottom8] : [Styles.marginBottom16]]}>
                 <View style={[Styles.paddingTop2]}>
-                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, { color: '#151515' }]}>
-                        {section.answer}
-                    </Text>
+                    {
+                        (section.id == 1) && (
+                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, { color: '#151515' }]}>
+                                We don't set the minimums—the investment funds do. But here's the good news: many popular funds let you start your journey for as little as <Text style={[Styles.poppinsBold]}>₹500!</Text> Getting started is easier and more accessible than you think.
+                            </Text>
+                        )
+                    }
+                    {
+                        (section.id == 2) && (
+                            <Fragment>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, { color: '#151515' }]}>
+                                    Your security is our <Text style={[Styles.poppinsBold]}>top priority.</Text>
+                                </Text>
+
+                                <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.marginTop12]}>
+                                    <View style={[Styles.heightWidth4, Styles.borderRadius10, Styles.marginRight16, Styles.marginTop6, { backgroundColor: '#151515' }]} />
+
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.flexOne, { color: '#151515' }]}>
+                                        <Text style={[Styles.poppinsBold]}>Regulated and Licensed:</Text>We are fully regulated by <Text style={[Styles.poppinsBold]}>SEBI</Text> (Securities and Exchange Board of India) and licensed under <Text style={[Styles.poppinsBold]}>AMFI</Text> (Association of Mutual Funds in India). This means we operate under the strictest government oversight.
+                                    </Text>
+                                </View>
+
+                                <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.marginTop12]}>
+                                    <View style={[Styles.heightWidth4, Styles.borderRadius10, Styles.marginRight16, Styles.marginTop6, { backgroundColor: '#151515' }]} />
+
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.flexOne, { color: '#151515' }]}>
+                                        <Text style={[Styles.poppinsBold]}>Direct Investment:</Text>The money you invest is <Text style={[Styles.poppinsBold]}>never</Text> held by us. It goes <Text style={[Styles.poppinsBold]}>directly</Text> to the Asset Management Company (AMC) you choose. We act purely as a secure platform, ensuring <Text style={[Styles.poppinsBold]}>complete safety</Text> for your capital.
+                                    </Text>
+                                </View>
+                            </Fragment>
+                        )
+                    }
                 </View>
             </View>
         )
@@ -170,14 +184,14 @@ export default function MandatoryInvestmentInfo(props) {
                             keyboardShouldPersistTaps={'always'}
                             nestedScrollEnabled={true}
                             showsVerticalScrollIndicator={false}>
-                            <View style={[Styles.marginTop32, Styles.alignSelfCenter, Styles.paddingHorizontal24]}>
+                            <View style={[Styles.marginTop32, Styles.alignSelfCenter]}>
                                 <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, { color: '#000000' }, Styles.textAlignCenter]}>
-                                    Know why a mandatory investment
+                                    Welcome to a <Text style={[Styles.colorBlue]}>smarter way to invest</Text>
                                 </Text>
 
                                 <View style={[Styles.marginTop8]}>
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize20, Styles.colorBlack, Styles.textAlignCenter]}>
-                                        Dynamic investments{'\n'} <Text style={[Styles.colorBlue]}>tailored to your goals</Text> and{'\n'} market trends.
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.colorBlack, Styles.textAlignCenter]}>
+                                        Your profile is now set.{'\n'}Based on your goals and risk{'\n'}comfort, we'll giude you with{'\n'}<Text style={[Styles.colorBlue]}>personolised investment choices</Text>
                                     </Text>
                                 </View>
 
@@ -215,7 +229,7 @@ export default function MandatoryInvestmentInfo(props) {
                                 </View>
 
                                 <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight12, Styles.textAlignCenter, { color: '#151515' }]}>
-                                    Trusted by 1,000s of investors like you
+                                    Trusted by <Text style={[Styles.poppinsSemiBold]}>1,40,89,501 folios of investors</Text> like you
                                 </Text>
 
                                 <View style={[Styles.row, Styles.alignSelfCenter, Styles.marginTop12, Styles.paddingVertical4, Styles.paddingHorizontal8, Styles.borderRadius20, { backgroundColor: '#F4F4F4' }]}>
@@ -225,14 +239,81 @@ export default function MandatoryInvestmentInfo(props) {
                                         style={[Styles.marginRight4]} />
 
                                     <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
-                                        ARN-23433
+                                        ARN-272159
                                     </Text>
                                 </View>
+                            </View>
 
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, Styles.textAlignCenter, { color: '#151515' }]}>
-                                    Hear from our TEAM
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize10, Styles.lineHeight12, Styles.textAlignCenter, Styles.marginTop16, { color: '#151515' }]}>
+                                SEBI & AMFI registered firm
+                            </Text>
+
+                            <View style={[Styles.paddingHorizontal16, Styles.marginTop24, Styles.marginBottom16]}>
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight20, { color: '#151515' }, Styles.marginBottom16]}>
+                                    Indian Index Fund Industry Facts
+                                </Text>
+
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16, Styles.textAlignCenter, { color: '#151515' }]}>
+                                    Our customers invest <Text style={[Styles.poppinsSemiBold]}>exclusively in low-cost index funds</Text> and results speak for themeselves.
+                                </Text>
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16, Styles.textAlignCenter, { color: '#151515' }]}>
+                                    By <Text style={[Styles.poppinsSemiBold]}>avoiding costly active funds</Text> they consistently outperform 98% of mutual fund investors and so called "expert" fund managers
                                 </Text>
                             </View>
+
+                            <Image source={require('../../../Assets/images/mandatory-inv-graph.png')}
+                                resizeMode={'contain'}
+                                style={[Styles.width328, Styles.height194, Styles.alignSelfCenter]} />
+
+                            <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, { color: '#151515' }, Styles.marginBottom8]}>
+                                    Asset-wise Breakdown
+                                </Text>
+
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16, { color: '#151515' }]}>
+                                    As of October 2025, India's Index Fund & ETF industry has <Text style={[Styles.poppinsSemiBold]}>crossed ₹3.2 lakh crore in Assets Under Management</Text> a strong sign of how quickly investors are shifting to transparent, rules-based, market-linked investing.
+                                </Text>
+                            </View>
+
+                            <View style={[Styles.marginTop16, Styles.marginBottom24, Styles.marginHorizontal16, Styles.center, Styles.borderWidth2, { borderColor: '#E1E7FF' }]}>
+
+                                <View style={[Styles.row, Styles.alignItemsFlexEnd, Styles.borderBottomWidth1, { borderBottomColor: '#E1E7FF' }]}>
+                                    <View style={[Styles.width100, Styles.height36, Styles.center, Styles.borderLeft2, Styles.borderTopWidth1, Styles.borderTopLeftRadius16, { borderLeftColor: '#E1E7FF', borderTopColor: '#E1E7FF', backgroundColor: '#F9FAFF' }]}>
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                            Asset Class
+                                        </Text>
+                                    </View>
+                                    <View style={[Styles.width140, Styles.center, Styles.borderRight2, Styles.borderTopWidth1, Styles.borderLeft2, Styles.height48, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, { borderRightColor: '#E1E7FF', borderLeftColor: '#E1E7FF', borderTopColor: '#E1E7FF', backgroundColor: '#F0F5FF' }]}>
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                            Total Allocation
+                                        </Text>
+                                    </View>
+                                </View>
+
+                                {
+                                    INVESTMENTS_DATA.map((item, index) => {
+                                        return (
+                                            <View style={[Styles.row, Styles.alignItemsFlexStart]}
+                                                key={index}>
+                                                <View style={[Styles.width100, Styles.height36, Styles.center, Styles.borderLeft2, Styles.borderBottomWidth1, { borderLeftColor: '#E1E7FF', borderBottomColor: '#E1E7FF', backgroundColor: '#F9FAFF' }, index == INVESTMENTS_DATA.length - 1 && [Styles.borderBottomLeftRadius16]]}>
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight20, { color: '#151515' }]}>
+                                                        {item.state}
+                                                    </Text>
+                                                </View>
+                                                <View style={[Styles.width140, Styles.center, Styles.borderRight2, Styles.borderLeft2, { borderRightColor: '#E1E7FF', borderLeftColor: '#E1E7FF', borderBottomColor: '#E1E7FF', backgroundColor: '#F0F5FF' }, index == INVESTMENTS_DATA.length - 1 ? [Styles.height48, Styles.borderBottomLeftRadius16, Styles.borderBottomRightRadius16] : [Styles.height36, Styles.borderBottomWidth1]]}>
+                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight20, { color: '#151515' }]}>
+                                                        {item.daily}
+                                                    </Text>
+                                                </View>
+                                            </View>
+                                        )
+                                    })
+                                }
+                            </View>
+
+                            <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, Styles.textAlignCenter, { color: '#151515' }]}>
+                                Hear from our TEAM
+                            </Text>
 
                             <ScrollView bounces={false}
                                 overScrollMode={'never'}
@@ -246,12 +327,12 @@ export default function MandatoryInvestmentInfo(props) {
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                 key={index}
                                                 onPress={() => _handleYoutubePlayer(item)}
-                                                style={[Styles.borderRadius16, Styles.width258, Styles.marginRight16, { backgroundColor: '#F9FAFF', borderColor: '#E1E7FF' }, Styles.borderWidth1]}>
+                                                style={[Styles.borderRadius16, Styles.width156, Styles.marginRight16, { backgroundColor: '#F9FAFF', borderColor: '#E1E7FF' }, Styles.borderWidth2]}>
                                                 <Image source={{ uri: item?.thumbnail }}
                                                     resizeMode={'cover'}
-                                                    style={[Styles.width258, Styles.height116, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]} />
+                                                    style={[Styles.width156, Styles.height52, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]} />
 
-                                                <View style={[Styles.padding4, Styles.borderRadius100, Styles.rowCenter, Styles.position, { top: CONSTANTS.Width81, left: CONSTANTS.Width12, backgroundColor: '#FFFFFF80' }]}>
+                                                <View style={[Styles.padding4, Styles.borderRadius100, Styles.rowCenter, Styles.position, { top: CONSTANTS.Width22, left: CONSTANTS.Width12, backgroundColor: '#FFFFFF80' }]}>
                                                     <Icon name={'video-circle'}
                                                         size={CONSTANTS.Width16}
                                                         color={'#151515'}
@@ -262,17 +343,17 @@ export default function MandatoryInvestmentInfo(props) {
                                                     </Text>
                                                 </View>
 
-                                                <View style={[Styles.paddingHorizontal12, Styles.paddingTop12, Styles.paddingBottom16]}>
-                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, { color: '#151515' }]}>
+                                                <View style={[Styles.padding8, Styles.paddingBottom12]}>
+                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#000000' }]}>
                                                         {item?.title}
                                                     </Text>
 
                                                     <View style={[Styles.marginTop12, Styles.marginBottom2]}>
-                                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, { color: '#151515' }]}>
+                                                        <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
                                                             {item?.speaker_name}
                                                         </Text>
                                                     </View>
-                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, { color: '#151515' }]}>
                                                         {item?.designation}
                                                     </Text>
                                                 </View>
@@ -281,83 +362,6 @@ export default function MandatoryInvestmentInfo(props) {
                                     })
                                 }
                             </ScrollView>
-
-                            <View style={[Styles.paddingHorizontal16, Styles.marginTop24, Styles.marginBottom16]}>
-                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight20, { color: '#151515' }, Styles.marginBottom16]}>
-                                    Indian Mutual Fund Investment facts
-                                </Text>
-
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16, { color: '#151515' }]}>
-                                    Our platform features <Text style={[Styles.poppinsSemiBold]}>expert-backed</Text> allocation and is fully <Text style={[Styles.poppinsSemiBold]}>SEBI-regulated</Text> for your safety. We manage over <Text style={[Styles.poppinsSemiBold]}>₹10,000Cr</Text> in Assets, proving our commitment to long-term wealth creation.
-                                </Text>
-                            </View>
-
-                            <Image source={require('../../../Assets/images/mandatory-inv-graph.png')}
-                                resizeMode={'contain'}
-                                style={[Styles.width328, Styles.height194, Styles.alignSelfCenter]} />
-
-                            <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, { color: '#151515' }, Styles.marginBottom16]}>
-                                    Statewise breakdown
-                                </Text>
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16, { color: '#151515' }]}>
-                                    To offer complete transparency, we visualize the geographical distribution of funds on our platform. This table reflects the total volume of assets based on the investors' reported locations.
-                                </Text>
-
-                                <View style={[Styles.marginTop16, Styles.marginBottom24]}>
-
-                                    <View style={[Styles.row, Styles.alignItemsFlexEnd, Styles.borderBottomWidth1, { borderBottomColor: '#E1E7FF' }]}>
-                                        <View style={[Styles.width70, Styles.height36, Styles.center, Styles.borderLeft2, Styles.borderTopWidth1, Styles.borderTopLeftRadius16, { borderLeftColor: '#E1E7FF', borderTopColor: '#E1E7FF', backgroundColor: '#F9FAFF' }]}>
-                                            <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
-                                                States
-                                            </Text>
-                                        </View>
-                                        <View style={[Styles.flexOne, Styles.center, Styles.borderRight2, Styles.borderTopWidth1, Styles.borderLeft2, Styles.height48, Styles.borderTopLeftRadius16, { borderRightColor: '#E1E7FF', borderLeftColor: '#E1E7FF', borderTopColor: '#E1E7FF', backgroundColor: '#F0F5FF' }]}>
-                                            <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
-                                                daily Investments
-                                            </Text>
-                                        </View>
-                                        <View style={[Styles.flexOne, Styles.center, Styles.borderTopWidth1, Styles.borderRight2, Styles.height48, Styles.borderTopRightRadius16, { borderTopColor: '#E1E7FF', borderRightColor: '#E1E7FF', backgroundColor: '#F0F5FF' }]}>
-                                            <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
-                                                overall Investments
-                                            </Text>
-                                        </View>
-                                    </View>
-
-                                    <ScrollView bounces={false}
-                                        overScrollMode={'never'}
-                                        keyboardShouldPersistTaps={'always'}
-                                        nestedScrollEnabled={true}
-                                        showsVerticalScrollIndicator={false}
-                                        style={[Styles.height120]}>
-                                        {
-                                            INVESTMENTS_DATA.map((item, index) => {
-                                                return (
-                                                    <View style={[Styles.row, Styles.alignItemsFlexStart]}
-                                                        key={index}>
-                                                        <View style={[Styles.width70, Styles.height36, Styles.center, Styles.borderLeft2, Styles.borderBottomWidth1, { borderLeftColor: '#E1E7FF', borderBottomColor: '#E1E7FF', backgroundColor: '#F9FAFF' }, index == INVESTMENTS_DATA.length - 1 && [Styles.borderBottomLeftRadius16]]}>
-                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight20, { color: '#151515' }]}>
-                                                                {item.state}
-                                                            </Text>
-                                                        </View>
-                                                        <View style={[Styles.flexOne, Styles.center, Styles.borderRight2, Styles.borderBottomWidth1, Styles.borderLeft2, { borderRightColor: '#E1E7FF', borderLeftColor: '#E1E7FF', borderBottomColor: '#E1E7FF', backgroundColor: '#F0F5FF' }, index == INVESTMENTS_DATA.length - 1 ? [Styles.height48, Styles.borderBottomLeftRadius16] : [Styles.height36]]}>
-                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight20, { color: '#151515' }]}>
-                                                                {item.daily}
-                                                            </Text>
-                                                        </View>
-                                                        <View style={[Styles.flexOne, Styles.center, Styles.borderBottomWidth1, Styles.borderRight2, { borderBottomColor: '#E1E7FF', borderRightColor: '#E1E7FF', backgroundColor: '#F0F5FF' }, index == INVESTMENTS_DATA.length - 1 ? [Styles.height48, Styles.borderBottomRightRadius16] : [Styles.height36]]}>
-                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight20, { color: '#151515' }]}>
-                                                                {item.overall}
-                                                            </Text>
-                                                        </View>
-                                                    </View>
-                                                )
-                                            })
-                                        }
-                                    </ScrollView>
-                                </View>
-                            </View>
-
                             <Accordion
                                 activeSections={activeSection}
                                 touchableComponent={View}

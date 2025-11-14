@@ -309,7 +309,7 @@ export default function Login(props) {
 
             if (response.status_code == 200) {
 
-                _handleRedirection(response);
+                _handleRedirection(response, data);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
@@ -334,12 +334,14 @@ export default function Login(props) {
                     let response = await signInWithCredential(getAuth(), appleCredential);
                     let user = response?.user;
                     let idToken = await user?.getIdToken();
-
-                    let params = { idToken }
+                    
+                    let params = { 
+                        idToken,
+                        user: { email: user?.email }
+                     }
                     await _appleLogin(params);
                 } catch (error) {
                     console.error('Apple login error:', error);
-                    Alert.alert("error==>", error)
                 }
             } else {
                 Alert.alert('Apple Sign-In Not Supported', 'Apple login is only available on iOS 13 or later.');
@@ -351,18 +353,18 @@ export default function Login(props) {
     }
 
     // API - apple login
-    const _appleLogin = async (params) => {
+    const _appleLogin = async (data) => {
         let get = false;
         let api = 'auth/apple-signin';
         let token = null;
+        let params = data;
 
         try {
             let response = await Service(get, api, params, token, true);
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
-
-                _handleRedirection(response);
+                _handleRedirection(response, data);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
@@ -372,7 +374,7 @@ export default function Login(props) {
     }
 
     // Function - handling redirection
-    const _handleRedirection = async (response) => {
+    const _handleRedirection = async (response, data) => {
         if (response?.data?.flow === 'SIGNUP' || response?.data?.is_mobile_verified == false) {
             navigation.navigate('signup', { data: data });
         } else {

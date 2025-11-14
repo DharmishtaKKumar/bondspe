@@ -119,9 +119,9 @@ export default function InitialInvestOptions(props) {
             page_num: 1,
             page_size: 100,
             scheme_name: '',
-            amc_code: null,
+            onboarding: true,
             sort: 1,        // 1=> AUM , 2=> sort by returns
-            scheme_category: name == null ? null : [name],     // Array of category ["Debt", "Hybrid"]
+            fund_category: name,
         };
 
 
@@ -147,7 +147,8 @@ export default function InitialInvestOptions(props) {
         let params = {
             page_num: 1,
             page_size: 100,
-            scheme_name: searchQuery
+            scheme_name: searchQuery,
+            onboarding: true,
         };
 
         try {
@@ -227,7 +228,10 @@ export default function InitialInvestOptions(props) {
                                 </View>
 
                                 <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.textAlignCenter, { color: '#151515' }]}>
-                                    200K + users invested in our top picks and earning high returens
+                                    Index funds are already trusted with <Text style={[Styles.poppinsSemiBold]}>₹3.2 lakh crore in India.</Text>
+                                </Text>
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.textAlignCenter, Styles.marginTop4, { color: '#151515' }]}>
+                                    Your <Text style={[Styles.poppinsSemiBold]}>personalised portfolio</Text> follows the same disciplined, low-cost approach
                                 </Text>
 
                                 {/* categories */}
@@ -480,7 +484,7 @@ export default function InitialInvestOptions(props) {
                                                                         Min invest
                                                                     </Text>
                                                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                                                        -
+                                                                        {_formatToRupees(item?.min_investment?.lumpsum)}
                                                                     </Text>
                                                                 </View>
 
@@ -546,7 +550,8 @@ export default function InitialInvestOptions(props) {
 
                                 <View style={[Styles.marginBottom16]}>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
-                                        Please complete your first transaction to personalize your experience and proceed to the next step.
+                                        The initial investment is not just a payment, it is the <Text style={[Styles.poppinsSemiBold]}>final mandatory step in creating and activating your official investment portfolio</Text> on our regulated platform. Once this small investment is successfully processed, your investor account is officially registered with the Asset Management Company (AMC) and the platform, which then <Text style={[Styles.poppinsSemiBold]}>unlocks your personalized home screen and all portfolio tracking features.</Text>
+                                        {/* Please complete your first transaction to personalize your experience and proceed to the next step. */}
                                     </Text>
                                 </View>
                             </View>

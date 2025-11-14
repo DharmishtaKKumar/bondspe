@@ -35,12 +35,15 @@ export default function ExternalFundCard(props) {
             </View>
         )
     }
-    
+
     return (
         <View style={[Styles.backgroundColorSmokeWhite, Styles.padding16, Styles.marginTop16, Styles.borderRadius16]}>
-            <View style={[Styles.row]}>
-                <Image source={{uri : props.portfolio.icon}}
-                    style={[Styles.heightWidth38]} />
+            <View style={[Styles.row, Styles.alignItemsCenter]}>
+                <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                    <Image source={{ uri: props.portfolio.icon }}
+                        style={[Styles.heightWidth32]}
+                        resizeMode='contain' />
+                </View>
                 <View style={[Styles.paddingLeft8, Styles.marginRight32]}>
                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsSemiBold, Styles.colorBlack]}>
                         {props.portfolio.name}
@@ -52,7 +55,7 @@ export default function ExternalFundCard(props) {
                 <Details title={'Current'}
                     value={props.portfolio.current_amount_text} />
                 <Details title={'Invested'}
-                     value={props.portfolio.invested_amount_text} />
+                    value={props.portfolio.invested_amount_text} />
             </View>
 
             <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>

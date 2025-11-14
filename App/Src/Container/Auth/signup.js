@@ -274,7 +274,46 @@ export default function Signup(props) {
         }
     };
 
-    // API - auth login
+    //Function to handle the apple login
+    const _handleAppleLogin = async () => {
+        try {
+            setGoogleAppleLoading(true);
+            if (Platform.OS === 'ios') {
+                try {
+                    const appleAuthResponse = await appleAuth.performRequest({
+                        requestedOperation: appleAuth.Operation.LOGIN,
+                        requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
+                    });
+                    const { identityToken, nonce } = appleAuthResponse;
+                    const appleCredential = AppleAuthProvider.credential(identityToken, nonce);
+
+                    let response = await signInWithCredential(getAuth(), appleCredential);
+                    console.log('response |', response);
+                    
+                    let user = response?.user;
+                    let idToken = await user?.getIdToken();
+
+                    if (user?.email) {
+                        let params = {
+                            idToken,
+                            user: { email: user?.email }
+                        }
+                        await _appleLogin(params);
+                        setEmail(user?.email);
+                    }
+                } catch (error) {
+                    console.error('Apple login error:', error);
+                }
+            } else {
+                Alert.alert('Apple Sign-In Not Supported', 'Apple login is only available on iOS 13 or later.');
+            }
+            setGoogleAppleLoading(false);
+        } catch (error) {
+            console.log("error in _onAppleButtonPress", error);
+        }
+    }
+
+    // API - google login
     async function _googleLogin(data) {
         let get = false;
         let api = 'auth/google-signin';
@@ -285,53 +324,38 @@ export default function Signup(props) {
             let response = await Service(get, api, params, token, true);
             console.log(api, 'response |', response, params);
 
-
             if (response.status_code == 200) {
                 setSdkSignup(true);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
-
-
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
     };
 
-    //Function to handle the apple login
-    const _handleAppleLogin = async () => {
+    // API - apple login
+    async function _appleLogin(data) {
+        let get = false;
+        let api = 'auth/apple-signin';
+        let token = null;
+        let params = data;
+
         try {
-            if (Platform.OS === 'ios') {
-                try {
-                    const appleAuthResponse = await appleAuth.performRequest({
-                        requestedOperation: appleAuth.Operation.LOGIN,
-                        requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
-                    });
+            let response = await Service(get, api, params, token, true);
+            console.log(api, 'response |', response, params);
 
-                    console.log('appleAuthResponse', appleAuthResponse);
-
-                    console.log('Apple login response:', appleAuthResponse);
-
-                    const { identityToken, nonce } = appleAuthResponse;
-                    const appleCredential = AppleAuthProvider.credential(identityToken, nonce);
-
-                    let response = await signInWithCredential(getAuth(), appleCredential);
-                    let user = response?.user;
-                    let idToken = await user?.getIdToken();
-
-                    Alert.alert("==>", idToken)
-                } catch (error) {
-                    console.error('Apple login error:', error);
-                    Alert.alert("error==>", error)
-                }
+            if (response.status_code == 200) {
+                setSdkSignup(true);
             } else {
-                Alert.alert('Apple Sign-In Not Supported', 'Apple login is only available on iOS 13 or later.');
-            }
-        } catch (error) {
-            console.log("error in _onAppleButtonPress", error);
+                Toast.show({ type: 'failure', text1: response.message });
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
         }
-    }
+    };
 
     // API - auth login
     async function _login() {
@@ -598,14 +622,14 @@ export default function Signup(props) {
                     </LinearGradient>
                 </ScrollView>
 
-                                {
-                                    (googleAppleLoading == true) && (
-                                        <View style={[Styles.position, Styles.width, Styles.fullHeight, Styles.backgroundColorBlur, Styles.center]}>
-                                            <ActivityIndicator size={'large'}
-                                                color={COLORS.BLUE} />
-                                        </View>
-                                    )
-                                }
+                {
+                    (googleAppleLoading == true) && (
+                        <View style={[Styles.position, Styles.width, Styles.fullHeight, Styles.backgroundColorBlur, Styles.center]}>
+                            <ActivityIndicator size={'large'}
+                                color={COLORS.BLUE} />
+                        </View>
+                    )
+                }
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

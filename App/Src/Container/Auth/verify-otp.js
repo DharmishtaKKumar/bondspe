@@ -312,6 +312,7 @@ export default function VerifyOtp(props) {
                                     navigation.replace('confirmPan');
                                     break;
                                 case 'PHONE_OTP_VERIFIED':
+                                case 'OTP_VERIFIED':
                                     navigation.replace('confirmPan');
                                     break;
                                 case 'PAN_ADDED':
