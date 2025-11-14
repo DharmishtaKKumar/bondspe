@@ -59,6 +59,9 @@ export default function VerifyOTPModal(props) {
         };
     }, []);
 
+
+    // console.log("PHONE :: ",usePhoneNumber )
+
     //initial render
     useEffect(() => {
         if (type != 'ADD_FAM') {
@@ -257,7 +260,7 @@ export default function VerifyOTPModal(props) {
                                 <View style={[Styles.paddingVertical16, Styles.marginBottom16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                                     <View style={[Styles.marginBottom12, Styles.paddingHorizontal16]}>
                                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLightBlack]}>
-                                            An OTP has been sent to your registered mobile number. <Text style={[Styles.poppinsMedium, Styles.colorBlue]}>+91 7558 667 667</Text>
+                                            An OTP has been sent to your registered mobile number. <Text style={[Styles.poppinsMedium, Styles.colorBlue]}>{usePhoneNumber?.country_code ?? ''} {usePhoneNumber?.number ?? ''}</Text>
                                         </Text>
                                     </View>
 
