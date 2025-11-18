@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		00E356F31AD99517003FC87E /* IndexFundsSahiHaiTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* IndexFundsSahiHaiTests.m */; };
+		18EA12B92ECCD10700F43D75 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5852B048A56000193D8 /* Inter-Light.ttf */; };
 		35EAD58E2B048A57000193D8 /* icomoon.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5832B048A56000193D8 /* icomoon.ttf */; };
 		35EAD58F2B048A57000193D8 /* Inter-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5842B048A56000193D8 /* Inter-Medium.ttf */; };
 		35EAD5912B048A57000193D8 /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5862B048A56000193D8 /* Poppins-Medium.ttf */; };
@@ -440,6 +441,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				18EA12B92ECCD10700F43D75 /* Inter-Light.ttf in Resources */,
 				BF1BDD132CBE3E5000962CC8 /* GoogleService-Info.plist in Resources */,
 				35EAD58F2B048A57000193D8 /* Inter-Medium.ttf in Resources */,
 				35EAD58E2B048A57000193D8 /* icomoon.ttf in Resources */,
@@ -821,7 +823,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.32;
+				MARKETING_VERSION = 1.0.33;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -857,7 +859,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.32;
+				MARKETING_VERSION = 1.0.33;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -940,10 +942,7 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -1011,10 +1010,7 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;

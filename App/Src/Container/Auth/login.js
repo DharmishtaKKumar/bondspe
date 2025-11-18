@@ -147,7 +147,9 @@ export default function Login(props) {
             Store.dispatch({ type: 'SIGN_IN', payload: refresh_token });
             let signup_progress = await _getSignupProgress(refresh_token);
             console.log('signup_progress |', signup_progress);
-
+            if (signup_progress?.status_code === 401) {
+                await EncryptedStorage.clear();
+            }
             if (signup_progress?.data?.kyc_data?.status == 'ACCOUNT_CREATED') {
                 if (signup_progress?.data?.is_auth_configured == true) {
                     navigation.replace('mandatory-investments-info');
