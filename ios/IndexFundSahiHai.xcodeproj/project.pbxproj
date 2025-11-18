@@ -27,6 +27,8 @@
 		CEE469F40477C446FCED4AE9 /* libPods-IndexFundsSahiHai.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C7657DA426BDF63B9F3939F1 /* libPods-IndexFundsSahiHai.a */; };
 		D48CEBFF79801D44ADB80BD1 /* libPods-IndexFundsSahiHai-IndexFundsSahiHaiTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 95CAF8FE90B28451179CC54B /* libPods-IndexFundsSahiHai-IndexFundsSahiHaiTests.a */; };
 		F29AA45D2BC92E9D0070E339 /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = F29AA4562BC92E9D0070E339 /* AppDelegate.mm */; };
+		F29AA45E2BC92E9D0070E339 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F29AA4572BC92E9D0070E339 /* Images.xcassets */; };
+		F29AA45F2BC92E9D0070E339 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F29AA45A2BC92E9D0070E339 /* LaunchScreen.storyboard */; };
 		F29AA4612BC92E9D0070E339 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = F29AA45B2BC92E9D0070E339 /* main.m */; };
 /* End PBXBuildFile section */
 
@@ -446,6 +448,8 @@
 				35EAD5942B048A57000193D8 /* Poppins-Regular.ttf in Resources */,
 				35EAD5982B048A57000193D8 /* Inter-SemiBold.ttf in Resources */,
 				35EAD5922B048A57000193D8 /* Inter-Bold.ttf in Resources */,
+				F29AA45F2BC92E9D0070E339 /* LaunchScreen.storyboard in Resources */,
+				F29AA45E2BC92E9D0070E339 /* Images.xcassets in Resources */,
 				35EAD5912B048A57000193D8 /* Poppins-Medium.ttf in Resources */,
 				35EAD5962B048A57000193D8 /* Poppins-Bold.ttf in Resources */,
 				35EAD5932B048A57000193D8 /* Inter-Regular.ttf in Resources */,
