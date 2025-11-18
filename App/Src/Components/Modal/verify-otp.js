@@ -43,6 +43,7 @@ export default function VerifyOTPModal(props) {
     const [usePhoneNumber, setUserPhoneNumber] = useState(CUSTOMER_PHONE_NUMBER);
     const [type, setType] = useState(props.type);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
+    const [countryCode, setCountryCode] = useState(props.countryCode);
     const [phoneNumber, setPhoneNumber] = useState(props.phoneNumber);
 
 
@@ -165,11 +166,10 @@ export default function VerifyOTPModal(props) {
 
     // API - get the family otp 
     async function _famOtp() {
-        let country_code = '+91';
         let is_get = false;
         let api = 'family/verify-otp';
         let params = {
-            country_code: country_code,
+            country_code: countryCode,
             phone_number: phoneNumber,
             otp: otp,
         }
@@ -198,11 +198,10 @@ export default function VerifyOTPModal(props) {
 
     // API - to resend the family otp
     async function _resendFamilyOtp() {
-        let country_code = '+91';
         let is_get = false;
         let api = 'family/resend-otp';
         let params = {
-            country_code: country_code,
+            country_code: countryCode,
             phone_number: phoneNumber,
         }
         try {

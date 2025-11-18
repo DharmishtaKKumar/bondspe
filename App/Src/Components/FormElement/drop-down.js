@@ -81,9 +81,9 @@ function Dropdown(props) {
             setIncomeSource(props.selectedId);
         } else if (props.type == 'country') {
             setCountry(props.selectedId);
-        } else if (props.type == 'state') {
+        } else if (props.type == 'state' || props.type == 'search-state') {
             setState(props.selectedId);
-        } else if (props.type == 'city') {
+        } else if (props.type == 'city' || props.type == 'search-city') {
             setValue(props.selectedName);
             setCity(props.selectedId);
         } else if (props.type == 'bankAccountProof') {

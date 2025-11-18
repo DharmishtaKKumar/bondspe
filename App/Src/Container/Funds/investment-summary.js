@@ -993,15 +993,15 @@ export default function InvestmentSummary(props) {
                                 {/* investment card */}
                                 {
                                     (props.route.params?.authFlow == true) ? (
-                                        <View style={[Styles.flexOne, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, Styles.marginBottom16, Styles.marginHorizontal16, { borderColor: '#BFD8FE', backgroundColor: '#EFF5FF' }]}>
-                                            <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
-                                                <View style={[Styles.flexOne, Styles.rowCenter, Styles.paddingBottom8, Styles.borderBottomWidth1, { borderBottomColor: '#BFD8FE' }]}>
+                                        <View style={[Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, Styles.marginBottom16, Styles.marginHorizontal16, { borderColor: '#BFD8FE', backgroundColor: '#EFF5FF' }]}>
+                                            <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
+                                                <View style={[Styles.rowCenter, Styles.paddingBottom8, Styles.borderBottomWidth1, { borderBottomColor: '#BFD8FE' }]}>
                                                     <Image source={{ uri: props.route.params?.data?.image }}
                                                         resizeMode={'contain'}
                                                         style={[Styles.heightWidth32]} />
 
-                                                    <View style={[Styles.flexOne, Styles.marginLeft8]}>
-                                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.flexOne]}
+                                                    <View style={[Styles.marginLeft8, { width: '82%' }]}>
+                                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}
                                                             numberOfLines={1}
                                                             ellipsizeMode={'tail'}>
                                                             {props.route.params?.data?.amc_name}

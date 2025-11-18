@@ -70,7 +70,7 @@ export default function Login(props) {
     const [googleAppleLoading, setGoogleAppleLoading] = useState(false);
     const [tabSelected, setTabSelected] = useState(0);
     const [countryCode, setCountryCode] = useState(props.route.params?.country_code ? props.route.params?.country_code : '+91');
-    const [phone, setPhone] = useState(props.route.params?.phone ? props?.route.params?.phone : '');
+    const [phone, setPhone] = useState(props.route.params?.phone_number ?? '');
     const [phoneError, setPhoneError] = useState('');
     const [email, setEmail] = useState(props.route.params?.email ? props.route.params?.email : '');
     const [emailError, setEmailError] = useState('');
@@ -160,6 +160,8 @@ export default function Login(props) {
         } else {
             SplashScreen.hide();
             Store.dispatch({ type: 'CLEAR_DATA' });
+            if (props.route.params?.country_code) setCountryCode(props.route.params?.country_code);
+            if (props.route.params?.phone_number) setPhone(props.route.params?.phone_number);
             setTimeout(() => {
                 if (phoneRef.current) {
                     phoneRef.current.focus();
@@ -244,6 +246,7 @@ export default function Login(props) {
 
     // handling signup navigation
     const _signup = () => {
+        Keyboard.dismiss();
         navigation.navigate('signup');
     }
 
@@ -677,7 +680,7 @@ export default function Login(props) {
                                                 </TouchableOpacity>
                                             </View>
 
-                                            <View style={[Styles.rowCenter, Styles.marginVertical24]}>
+                                            {/* <View style={[Styles.rowCenter, Styles.marginVertical24]}>
                                                 <LinearGradient colors={['#FFFFFF', '#E4E4FF']}
                                                     useAngle={true}
                                                     style={[Styles.marginRight11, Styles.flexOne, Styles.height1]} />
@@ -717,7 +720,7 @@ export default function Login(props) {
                                                         </Text>
                                                     </TouchableOpacity>
                                                 }
-                                            </View>
+                                            </View> */}
                                         </View>
 
                                         {/* footer banner */}

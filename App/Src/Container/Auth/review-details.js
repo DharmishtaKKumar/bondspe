@@ -83,7 +83,7 @@ export default function ReviewDetails(props) {
     // API - getting details
     const _getDetails = async () => {
         let kyc_data = Store.getState().Reducer.SIGNUP_PROGRESS_DATA?.kyc_data;
-        console.log('kyc_data |', KYCData);
+        console.log('kyc_data |', kyc_data);
 
         setKYCData(kyc_data);
         setScreenLoading(false);

@@ -265,7 +265,7 @@ function NomineeCard(props) {
             }
             setNomineeName(props.data?.name ? props.data?.name : null);
             setNomineeId(props.data?.nominee_id ? props.data?.nominee_id : null);
-            setRelation(props.data?.relation_id ? props.data?.relation_id : null);
+            if (props.data?.relation_id) setRelation(props.data?.relation_id);
             setGuardianName(props.data?.guardian_name ? props.data?.guardian_name : null);
             setGuardianRelation(props.data?.guardian_relationship_id ? props.data?.guardian_relationship_id : null);
             // setGuardianPanNumber(props.data.guardian_pan ? props.data.guardian_pan : null);

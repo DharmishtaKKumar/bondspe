@@ -49,32 +49,30 @@ export default function AmountChip(props) {
     }
 
     return (
-        <Fragment>
-            <FlatList data={AMOUNT_DATA}
-                bounces={false}
-                showsVerticalScrollIndicator={false}
-                showsHorizontalScrollIndicator={false}
-                horizontal={true}
-                overScrollMode={'never'}
-                keyExtractor={(item, i) => `key-${i}`}
-                scrollEnabled={false}
-                keyboardShouldPersistTaps={'always'}
-                style={[Styles.paddingLeft16]}
-                renderItem={({ item }) => {
-                    return (
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} style={[Styles.marginBottom16]}
-                            onPress={() => { _handleSelectedAmount(item.amount) }}>
-                            <View style={[Styles.borderWidth2, Styles.borderRadius8, (item.amount == selectedAmt) ? Styles.borderColorBlue : Styles.borderColorLiteLightGrey, Styles.marginRight8, props.chipsViewStyle && props.chipsViewStyle]}>
-                                <Text style={[Styles.interMedium, Styles.fontSize14, Styles.lineHeight19, (item.amount == selectedAmt) ? Styles.colorBlue : Styles.colorLiteLightGrey, Styles.paddingHorizontal12, Styles.paddingVertical8, props.chipsTextStyle && props.chipsTextStyle]}>
-                                    ₹{' '}
-                                    <Text style={[Styles.poppinsRegular]}>
+        <FlatList data={AMOUNT_DATA}
+            bounces={false}
+            showsVerticalScrollIndicator={false}
+            showsHorizontalScrollIndicator={false}
+            horizontal={true}
+            overScrollMode={'never'}
+            keyExtractor={(item, i) => `key-${i}`}
+            keyboardShouldPersistTaps={'always'}
+            contentContainerStyle={Styles.paddingRight16}
+            style={[Styles.paddingLeft16]}
+            renderItem={({ item }) => {
+                return (
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} style={[Styles.marginBottom16]}
+                        onPress={() => { _handleSelectedAmount(item.amount) }}>
+                        <View style={[Styles.borderWidth2, Styles.borderRadius8, (item.amount == selectedAmt) ? Styles.borderColorBlue : Styles.borderColorLiteLightGrey, Styles.marginRight8, props.chipsViewStyle && props.chipsViewStyle]}>
+                            <Text style={[Styles.interMedium, Styles.fontSize14, Styles.lineHeight19, (item.amount == selectedAmt) ? Styles.colorBlue : Styles.colorLiteLightGrey, Styles.paddingHorizontal12, Styles.paddingVertical8, props.chipsTextStyle && props.chipsTextStyle]}>
+                                ₹{_amountInWords(item.amount)}
+                                {/* <Text style={[Styles.poppinsRegular]}>
                                         {_amountInWords(item.amount)}
-                                    </Text>
-                                </Text>
-                            </View>
-                        </TouchableOpacity>
-                    )
-                }} />
-        </Fragment>
+                                    </Text> */}
+                            </Text>
+                        </View>
+                    </TouchableOpacity>
+                )
+            }} />
     )
 }

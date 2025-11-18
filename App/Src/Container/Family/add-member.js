@@ -166,7 +166,10 @@ export default function AddMember(props) {
             phone_number: phoneNum,
         }
         try {
+            Keyboard.dismiss();
             let response = await Service(is_get, api, params);
+            console.log('response |', response, params);
+            
             if (response.status_code == 200) {
                 setShowOtpModal(true);
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
@@ -310,6 +313,7 @@ export default function AddMember(props) {
                 <VerifyOTPModal show={showOtpModal}
                     type={'ADD_FAM'}  // has to change according to type
                     toastMsg={toastMsg}
+                    countryCode={countryCode}
                     phoneNumber={phoneNum}
                     loadingStatus={apiLoading}
                     onClose={() => _handleCloseOtpModal(false)}

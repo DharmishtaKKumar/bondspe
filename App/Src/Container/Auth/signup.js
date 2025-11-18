@@ -68,7 +68,7 @@ export default function Signup(props) {
     const [googleAppleLoading, setGoogleAppleLoading] = useState(false);
     const [tabSelected, setTabSelected] = useState(0);
     const [countryCode, setCountryCode] = useState(props.route.params?.country_code ? props.route.params?.country_code : '+91');
-    const [phone, setPhone] = useState(props.route.params?.phone ? props?.route.params?.phone : '');
+    const [phone, setPhone] = useState(props.route.params?.phone_number ? props?.route.params?.phone_number : '');
     const [phoneError, setPhoneError] = useState('');
     const [email, setEmail] = useState(props.route.params?.email ? props.route.params?.email : '');
     const [emailError, setEmailError] = useState('');
@@ -82,7 +82,6 @@ export default function Signup(props) {
     useEffect(() => {
         if (props.route?.params?.data && props.route.params?.data?.user?.email) {
             //setEmail()
-            console.log("props.route.params.data", props.route.params.data.user.email)
             setSdkSignup(true);
             setEmail(props.route?.params?.data?.user?.email ?? '')
         }
@@ -387,7 +386,7 @@ export default function Signup(props) {
                 if (response.status_code == 400 && response?.data?.flow == 'LOGIN') {
                     Toast.show({ type: 'success', text1: response.message });
                     setTimeout(() => {
-                        navigation.goBack();
+                        navigation.navigate('login', params);
                     }, 1000);
                 } else if (response.status_code = 400) {
                     Toast.show({ type: 'failure', text1: response.message });
@@ -566,7 +565,7 @@ export default function Signup(props) {
                                                         </TouchableOpacity>
                                                     </View>
 
-                                                    <View style={[Styles.rowCenter, Styles.marginVertical24]}>
+                                                    {/* <View style={[Styles.rowCenter, Styles.marginVertical24]}>
                                                         <LinearGradient colors={['#FFFFFF', '#E4E4FF']}
                                                             useAngle={true}
                                                             style={[Styles.marginRight11, Styles.flexOne, Styles.height1]} />
@@ -606,7 +605,7 @@ export default function Signup(props) {
                                                                 </Text>
                                                             </TouchableOpacity>
                                                         }
-                                                    </View>
+                                                    </View> */}
                                                 </View>
                                             }
                                         </View>
