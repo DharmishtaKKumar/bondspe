@@ -288,7 +288,7 @@ export default function Signup(props) {
 
                     let response = await signInWithCredential(getAuth(), appleCredential);
                     console.log('response |', response);
-                    
+
                     let user = response?.user;
                     let idToken = await user?.getIdToken();
 
@@ -565,7 +565,7 @@ export default function Signup(props) {
                                                         </TouchableOpacity>
                                                     </View>
 
-                                                    {/* <View style={[Styles.rowCenter, Styles.marginVertical24]}>
+                                                    <View style={[Styles.rowCenter, Styles.marginVertical24]}>
                                                         <LinearGradient colors={['#FFFFFF', '#E4E4FF']}
                                                             useAngle={true}
                                                             style={[Styles.marginRight11, Styles.flexOne, Styles.height1]} />
@@ -605,7 +605,7 @@ export default function Signup(props) {
                                                                 </Text>
                                                             </TouchableOpacity>
                                                         }
-                                                    </View> */}
+                                                    </View>
                                                 </View>
                                             }
                                         </View>

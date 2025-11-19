@@ -339,11 +339,11 @@ export default function Login(props) {
                     let response = await signInWithCredential(getAuth(), appleCredential);
                     let user = response?.user;
                     let idToken = await user?.getIdToken();
-                    
-                    let params = { 
+
+                    let params = {
                         idToken,
                         user: { email: user?.email }
-                     }
+                    }
                     await _appleLogin(params);
                 } catch (error) {
                     console.error('Apple login error:', error);
@@ -422,9 +422,8 @@ export default function Login(props) {
 
                 switch (response.data?.signup_progress_text) {
                     case 'EMAIL_OTP_VERIFIED':
-                        navigation.navigate('confirmPan');
-                        break;
                     case 'PHONE_OTP_VERIFIED':
+                    case 'OTP_VERIFIED':
                         navigation.navigate('confirmPan');
                         break;
                     case 'PAN_ADDED':
@@ -682,7 +681,7 @@ export default function Login(props) {
                                                 </TouchableOpacity>
                                             </View>
 
-                                            {/* <View style={[Styles.rowCenter, Styles.marginVertical24]}>
+                                            <View style={[Styles.rowCenter, Styles.marginVertical24]}>
                                                 <LinearGradient colors={['#FFFFFF', '#E4E4FF']}
                                                     useAngle={true}
                                                     style={[Styles.marginRight11, Styles.flexOne, Styles.height1]} />
@@ -722,7 +721,7 @@ export default function Login(props) {
                                                         </Text>
                                                     </TouchableOpacity>
                                                 }
-                                            </View> */}
+                                            </View>
                                         </View>
 
                                         {/* footer banner */}
