@@ -304,7 +304,7 @@ function Calculator(props) {
         <View>
             {/* spi/ lumpsum calculator */}
             {
-                (props.type != 3) &&
+                (props.type != 3 && props.hideHeading != true) &&
                 <SectionTitle title={props.type == 1 ? 'SIP/Lumpsum calculator' : 'Return calculator'} />
             }
 

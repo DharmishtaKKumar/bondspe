@@ -7,11 +7,11 @@
 */
 
 import React, { Fragment, memo, useEffect, useState } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
 // manual import
-import { COLORS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { _formatToRupees } from '../../../Helper';
 import COLOUR from '../../../Theme/colors';
 
@@ -27,91 +27,79 @@ function InvestmentSummaryCard(props) {
     }, [props.data]);
 
     return (
-        <Fragment>
+        <View style={[Styles.backgroundColorBlue, Styles.borderRadius24, Styles.padding4]}>
+            <View style={[Styles.backgroundColorWhite, Styles.borderRadius24, Styles.padding12]}>
+                <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
 
-            <LinearGradient colors={['#1A2B75', '#1C359F']}
-                style={[Styles.borderRadius16]}
-                start={{ x: 0.1, y: 0.2 }}>
-                <View style={[Styles.row, Styles.spaceBetween, Styles.padding24]}>
-
-                    {/* invested amount */}
-                    {
-                        data?.invested_amount != null &&
-                        <View>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorWhite]}>
-                                Invested amount
-                            </Text>
-                            <Text style={[Styles.interSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite, Styles.textAlignCenter]}>
-                                ₹{_formatToRupees(data.invested_amount)}
-                            </Text>
-                        </View>
-                    }
-
-
-                    {/* border */}
-                    <View style={[Styles.width1, Styles.height34, Styles.backgroundColorWhite, Styles.alignSelfCenter]} />
-
-                    {/* current value */}
                     <View>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorWhite]}>
-                            Current value
+                        <Text style={[Styles.interSemiBold, Styles.fontSize8, Styles.colorLiteLightGrey, Styles.marginBottom8]}>
+                            Your portfolio summary
                         </Text>
-                        <Text style={[Styles.interSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite, Styles.textAlignCenter]}>
-                            ₹{_formatToRupees(data?.current_amount)}
-                            {/* {props.data.current_amount_text} */}
+                        <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight16, { color: '#1D1B20' }, Styles.marginBottom2]}>
+                            Current investment
                         </Text>
-                    </View>
-                </View>
 
-                <View style={[Styles.borderRadius16, Styles.backgroundColorWhite, Styles.padding16, Styles.marginHorizontal8, Styles.marginBottom8]}>
-                    {/* returns */}
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
-                        <View style={[Styles.row, Styles.alignItemsCenter]}>
-                            <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack,]}>
-                                Returns
+                        <View style={[Styles.rowCenter]}>
+                            <Text style={[Styles.interSemiBold, Styles.fontSize20, Styles.lineHeight28, data?.current_amount < 0 ? [Styles.colorTomatoRed] : [{ color: '#04B488' }]]}>
+                                ₹{_formatToRupees(data?.current_amount)}
                             </Text>
 
-                            {
-                                (Number(data?.returns_percentage) == 0) ?
-                                    null
-                                    :
-                                    (
-                                        (Number(data?.returns_percentage) > 0) ?
-
-                                            <Icon name={'returns-grow'}
-                                                color={COLORS.GREEN}
-                                                style={[Styles.fontSize24, Styles.paddingLeft2]} />
-                                            :
-                                            <Icon name={'returns-down'}
-                                                color={COLOUR.TOMATO_RED}
-                                                style={[Styles.fontSize24, Styles.paddingLeft2]} />
-                                    )
-
-                            }
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => null}>
+                                <Icon name={'eye'}
+                                    size={CONSTANTS.Width16}
+                                    color={'#414141'}
+                                    style={[Styles.marginLeft6]} />
+                            </TouchableOpacity>
                         </View>
-
-                        <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, { color: (data?.returns_amount >= 0) ? COLORS.GREEN : COLORS.TOMATO_RED }]}>
-                            {data?.returns_amount_text}
-                            <Text style={[(Number(data?.returns_percentage) >= 0) ? Styles.colorGreen : (Number(data?.returns_percentage) < 0) ? Styles.colorTomatoRed : Styles.colorBlack]}>
-                                {` (${data?.returns_percentage_text})`}
-                            </Text>
-                        </Text>
                     </View>
 
-                    {/* XIRR */}
-                    {
-                        props.portfolioType == 1 &&
-                            <View style={[Styles.row, Styles.spaceBetween, Styles.textAlignCenter, Styles.marginTop16]}>
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>
-                                    XIRR
-                                </Text>
-                                <Text style={[Styles.interSemiBold, Styles.fontSize16, (data?.xirr >= 0) ? Styles.colorGreen : Styles.colorTomatoRed]}>
-                                    {data?.xirr}%
-                                </Text>
-                            </View>
-                    }
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        style={[Styles.rowCenter, Styles.padding6, Styles.borderRadius20, Styles.borderWidth2, { backgroundColor: '#EEF8FF', borderColor: '#D8EFFF' }]}>
+                        <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorBlue, Styles.marginRight4]}>
+                            Internal
+                        </Text>
+                        <Icon name={'arrow-swap'}
+                            size={CONSTANTS.Width12}
+                            color={COLORS.BLUE} />
+                    </TouchableOpacity>
                 </View>
-            </LinearGradient>
-        </Fragment>
+
+                <View style={[Styles.marginTop16, Styles.marginBottom16, Styles.fullWidth, { height: CONSTANTS.Width1, backgroundColor: '#E6E6E6' }]} />
+
+                <View style={[Styles.rowCenter, Styles.spaceBetween]}>
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
+                        Invested
+                    </Text>
+                    <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, { color: '#1D1B20' }]}>
+                        ₹{_formatToRupees(data?.invested_amount)}
+                    </Text>
+                </View>
+
+                <View style={[Styles.rowCenter, Styles.spaceBetween]}>
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
+                        Total Returns
+                    </Text>
+                    <View style={[Styles.rowCenter]}>
+                        <Icon name={'arrow-up'}
+                            size={CONSTANTS.Width16}
+                            color={data?.returns_amount_text < 0 ? COLORS.TOAST_RED : '#04B488'} />
+                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, data?.returns_amount_text < 0 ? [Styles.colorTomatoRed] : { color: '#04B488' }]}>
+                            {data?.returns_amount_text < 0 ? '' : '+'}{data?.returns_amount_text}<Text style={[Styles.interMedium, Styles.fontSize10]}>({data?.returns_percentage_text})</Text>
+                        </Text>
+                    </View>
+                </View>
+
+                {/* XIRR */}
+                <View style={[Styles.row, Styles.spaceBetween]}>
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
+                        XIRR
+                    </Text>
+                    <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, { color: '#1D1B20' }]}>
+                        {data?.xirr}%
+                    </Text>
+                </View>
+            </View>
+        </View>
     )
 }

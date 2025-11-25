@@ -15,13 +15,14 @@ import { useNavigation, useIsFocused } from '@react-navigation/native';
 import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
 import Toast from 'react-native-toast-message';
 import { OneSignal } from 'react-native-onesignal';
+import Carousel, { Pagination } from 'react-native-snap-carousel';
 
 // manual import
 import { Store } from '../../../Store';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { SectionTitle } from '../../Components/FormElement';
 import { WelcomeModal, IndexFundModal, HowItWorksModal, AccountOpeningModal } from '../../Components/Modal';
-import { FundCard, GoalCard, MfCard, KYCCard, InvestmentSummaryCard, KYCStatusCard, ImportFundCard } from '../../Components/Cards';
+import { FundCard, GoalCard, MfCard, KYCCard, InvestmentSummaryCard, KYCStatusCard, ImportFundCard, FundCardV2 } from '../../Components/Cards';
 import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
@@ -33,6 +34,8 @@ export default function Home() {
     //useSelector variable
     const NOTIFICATION_COUNT = useSelector((state) => state.Reducer.NOTIFICATION_COUNT ? state.Reducer.NOTIFICATION_COUNT : null);
     const ACCOUNT_MODAL_STATUS = useSelector((state) => state.Reducer.ACCOUNT_STATUS)
+    // user-name from redux
+    const CUSTOMER_NAME = useSelector((state) => state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null);
 
     // navigation variable
     const navigation = useNavigation();
@@ -40,6 +43,9 @@ export default function Home() {
 
     // reference variables
     const onlineRef = useRef(true);
+    const scrollRef = useRef(null);
+    const targetRef = useRef(null);
+    const bannersRef = useRef();
     const appState = useRef(AppState.currentState);
     const { isConnected } = useNetInfo();
 
@@ -62,6 +68,9 @@ export default function Home() {
     const [accountModal, setAccountModal] = useState(false);
     const [homeData, setHomeData] = useState({});
     const [appStateVisible, setAppStateVisible] = useState(appState.current);
+    const [videosList, setVideosList] = useState([]);
+    const [showCalculator, setShowCalculator] = useState(false);
+    const [activeBanner, setActiveBanner] = useState(0);
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -234,6 +243,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
+            console.log(api, 'respose |', JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -266,6 +276,8 @@ export default function Home() {
                     payload: data.notification_count
                 });
 
+                let videos_data = await Service(true, 'videos/get', null, undefined, true);
+                setVideosList(videos_data?.data);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
@@ -329,47 +341,28 @@ export default function Home() {
         let background_colour = props.data.color;
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, { backgroundColor: background_colour }]}
+                style={[Styles.Width144, Styles.borderRadius20, Styles.padding4, { backgroundColor: background_colour }, props.index != basketData?.length - 1 && [Styles.marginRight16]]}
                 onPress={() => { _handleBasketNavigation(props.data) }}>
-                <View style={[Styles.heightWidth38, Styles.borderRadius38, Styles.backgroundColorBlur]}>
+
+                <View style={[Styles.padding8, Styles.borderRadius20, Styles.backgroundColorWhite]}>
                     <Image source={{ uri: props.data.icon }}
                         resizeMode='contain'
-                        style={[Styles.flexOne, Styles.center]} />
-                </View>
+                        style={[Styles.Width38, Styles.height28, Styles.marginBottom6]} />
 
-                <View style={[Styles.height38, Styles.Width90]}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.marginTop8]}>
-                        {props.data.name}
+                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorLightBlack, Styles.marginBottom14]}>
+                        {props.data.name?.replace(' ', '\n')}
+                    </Text>
+                    <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorLightBlack, Styles.marginBottom2]}>
+                        Avg Returns
+                    </Text>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize10, Styles.lineHeight14, { color: '#04B488' }]}>
+                        {props.data?.returns?.returns_percentage_text}
                     </Text>
                 </View>
 
-                <View style={[Styles.marginTop8, Styles.flexOne, Styles.row, Styles.alignItemsCenter]}>
-                    <View style={[Styles.column]}>
-                        <View style={[]}>
-                            {/* <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
-                                {props?.data?.returns?.tenure_text} returns
-                            </Text> */}
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
-                                Ideal for 10Y 
-                            </Text>
-                        </View>
-
-                        {/*
-                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkGreen]}>
-                            {props.data.returns.returns_percentage_text}
-                        </Text>
-                         */}
-                    </View>
-
-                    <View style={[Styles.column, Styles.center, Styles.alignItemsFlexEnd, Styles.flexOne]}>
-                        <View style={[Styles.heightWidth24]}>
-                            <Icon name={'child-arrow'}
-                                size={CONSTANTS.Width24}
-                                color={COLORS.WHITE}
-                                style={[Styles.transForm270]} />
-                        </View>
-                    </View>
-                </View>
+                <Text style={[Styles.poppinsSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.textAlignCenter, Styles.colorGrey, Styles.marginTop4]}>
+                    {props.data?.description}
+                </Text>
             </TouchableOpacity>
         )
     }
@@ -389,10 +382,21 @@ export default function Home() {
         }
     }
 
+    // handling calculator accordian
+    const _toggleCalculator = (status) => {
+        setShowCalculator(status);
+        if (status) {
+            setTimeout(() => {
+                targetRef.current?.measureLayout(scrollRef.current, (x, y) => {
+                    scrollRef.current.scrollTo({ y, animated: true });
+                });
+            }, 100);
+        }
+    }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            edges= {CONSTANTS.edges}>
+            edges={CONSTANTS.edges}>
 
             {/* status bar */}
             <Statusbar />
@@ -402,9 +406,43 @@ export default function Home() {
                 style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}>
 
                 {/* Header  - navigation tab =>  //? 'drawer-screen-button', 'user-name' and 'notification-button' */}
-                <TabHeader
-                    notificationCount={NOTIFICATION_COUNT} />
+                {/* <TabHeader
+                    notificationCount={NOTIFICATION_COUNT} /> */}
+                <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.padding16]}>
+                    <View style={[Styles.rowCenter]}>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => navigation.openDrawer()}>
+                            <Icon name={'profile-circle'}
+                                size={CONSTANTS.Width24}
+                                color={'#1D1B20'} />
+                        </TouchableOpacity>
 
+                        <View style={[Styles.marginLeft12]}>
+                            <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }, Styles.marginBottom2]}>
+                                Hi{CUSTOMER_NAME != null ? `, ${CUSTOMER_NAME}` : ''}
+                            </Text>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, { color: COLORS.LIVER }]}>
+                                Start planning for your future
+                            </Text>
+                        </View>
+                    </View>
+
+                    <View style={[Styles.rowCenter]}>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => null}>
+                            <Icon name={'whatsapp'}
+                                size={CONSTANTS.Width24}
+                                color={'#1D1B20'} />
+                        </TouchableOpacity>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => null}
+                            style={[Styles.marginLeft20]}>
+                            <Icon name={'notification'}
+                                size={CONSTANTS.Width24}
+                                color={'#1D1B20'} />
+                        </TouchableOpacity>
+                    </View>
+                </View>
 
                 {
                     (pageLoading) ?
@@ -415,6 +453,7 @@ export default function Home() {
                         :
                         <ScrollView bounces={false}
                             overScrollMode={'never'}
+                            ref={scrollRef}
                             keyboardShouldPersistTaps={'always'}
                             contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom120]}
                             showsVerticalScrollIndicator={false}>
@@ -433,17 +472,6 @@ export default function Home() {
 
                                             {/* investment summary card */}
                                             <InvestmentSummaryCard data={investmentData} />
-
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                onPress={_handleYourInvestment}
-                                                style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}>
-                                                <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                                                    See details
-                                                </Text>
-                                                <Icon name={'back-arrow'}
-                                                    color={COLORS.BLACK}
-                                                    style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
-                                            </TouchableOpacity>
                                         </View>
                                     </View>
                             }
@@ -459,75 +487,143 @@ export default function Home() {
                                 }
                             </Fragment>
 
-                            {/* basket card */}
-                            <View style={[Styles.marginTop24]}>
-                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorBlack, Styles.marginHorizontal16]}>
-                                    1 Click Investing
-                                </Text>
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack, Styles.marginHorizontal16]}>
-                                    Fastest Way to invest in index funds
+                            <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                                <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }]}>
+                                    Quick action
                                 </Text>
 
-                                <FlatList data={basketData}
-                                    bounces={false}
-                                    showsVerticalScrollIndicator={false}
-                                    showsHorizontalScrollIndicator={false}
-                                    keyboardShouldPersistTaps={'always'}
-                                    horizontal={true}
-                                    overScrollMode={'never'}
-                                    keyExtractor={(item, i) => `key-${i}`}
-                                    contentContainerStyle={[Styles.flexOne, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingTop4]}
+                                <View style={[Styles.rowCenter, Styles.marginVertical16]}>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => null}>
+                                        <Image source={require('../../../Assets/images/manage-sips.png')}
+                                            resizeMode={'contain'}
+                                            style={[Styles.width156, Styles.height144]} />
+                                    </TouchableOpacity>
+
+                                    <View style={[Styles.marginLeft16]}>
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            onPress={() => null}>
+                                            <Image source={require('../../../Assets/images/family-portfolio.png')}
+                                                resizeMode={'contain'}
+                                                style={[Styles.width156, Styles.height64, Styles.marginBottom16]} />
+                                        </TouchableOpacity>
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            onPress={() => null}>
+                                            <Image source={require('../../../Assets/images/download-reports.png')}
+                                                resizeMode={'contain'}
+                                                style={[Styles.width156, Styles.height64]} />
+                                        </TouchableOpacity>
+                                    </View>
+                                </View>
+
+                                <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }]}>
+                                    Fresh opportunities (NFOs)
+                                </Text>
+
+                                <View style={[Styles.rowCenter, Styles.flexWrap]}>
+                                    {
+                                        [1, 2].map((item, index) => {
+                                            return (
+                                                <TouchableOpacity key={index}
+                                                    activeOpacity={CONSTANTS.activeOpacity}
+                                                    onPress={() => null}
+                                                    style={[Styles.width156, Styles.marginBottom16, Styles.padding12, Styles.borderWidth2, Styles.borderRadius20, { borderColor: '#E3E3E3' }, index % 2 == 0 && [Styles.marginRight16]]}>
+                                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom8]}>
+                                                        <Image source={require('../../../Assets/images/axis-bank.png')}
+                                                            resizeMode={'contain'}
+                                                            style={[Styles.heightWidth24]} />
+                                                        <View style={[Styles.paddingVertical2, Styles.paddingHorizontal6, Styles.borderRadius24, { backgroundColor: '#EEF8FF' }]}>
+                                                            <Text style={[Styles.interMedium, Styles.fontSize8, Styles.lineHeight12, Styles.colorBlue]}>
+                                                                NFO
+                                                            </Text>
+                                                        </View>
+                                                    </View>
+
+                                                    <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#1D1B20' }, Styles.marginBottom12]}>
+                                                        Axis Income Plus Arbitrage Passive FoF Direct Growth
+                                                    </Text>
+                                                    <Text style={[Styles.interRegular, Styles.fontSize8, Styles.lineHeight14, { color: '#7C7E8C' }]}>
+                                                        End date: <Text style={[Styles.interMedium, { color: '#1D1B20' }]}>20 Nov 2025</Text>
+                                                    </Text>
+                                                </TouchableOpacity>
+                                            )
+                                        })
+                                    }
+                                </View>
+
+                                <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }, Styles.marginBottom2]}>
+                                    Curated investment basket
+                                </Text>
+                                <Text style={[Styles.interRegular, Styles.fontSize12, Styles.lineHeight14, { color: '#1D1B20' }, Styles.marginBottom16]}>
+                                    Curated investment basket
+                                </Text>
+                            </View>
+
+                            <FlatList data={basketData}
+                                bounces={false}
+                                showsVerticalScrollIndicator={false}
+                                showsHorizontalScrollIndicator={false}
+                                keyboardShouldPersistTaps={'always'}
+                                horizontal={true}
+                                overScrollMode={'never'}
+                                keyExtractor={(item, i) => `key-${i}`}
+                                contentContainerStyle={[Styles.paddingHorizontal16]}
+                                renderItem={({ item, index }) => {
+                                    return (
+                                        <BasketCard data={item}
+                                            index={index} />
+                                    )
+                                }} />
+
+                            <View style={[Styles.marginTop16]}>
+                                <Carousel ref={bannersRef}
+                                    data={[0, 1, 2]}
+                                    sliderWidth={CONSTANTS.Width}
+                                    itemWidth={CONSTANTS.Width}
+                                    onSnapToItem={(index) => setActiveBanner(index)}
                                     renderItem={({ item, index }) => {
                                         return (
-                                            <BasketCard data={item} />
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                style={[Styles.paddingLeft16]}>
+                                                <Image source={require('../../../Assets/images/home-banner.png')}
+                                                    resizeMode={'contain'}
+                                                    style={[Styles.width328, Styles.height144]} />
+                                            </TouchableOpacity>
                                         )
                                     }} />
 
-                                <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
-                                    <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorDavyGreySolid]}>
-                                        {homeData.returns_text}
-                                    </Text>
-                                </View>
-
-                            </View>
-
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                style={[Styles.paddingTop24, Styles.paddingHorizontal16]}
-                                onPress={() => _handleLearncard()}>
-                                <Image source={require("../../../Assets/images/learn_card.png")}
-                                    style={[Styles.height80, Styles.width328]} />
-                            </TouchableOpacity>
-
-                            {/* invest life goals */}
-                            <View style={[Styles.marginTop24]}>
-
-                                <SectionTitle title={'Invest in smart goals'} />
-
-                                <View style={[Styles.paddingHorizontal16]}>
-
-                                    {/* goal card */}
-                                    <GoalCard data={goalList}
-                                        type={2} />
-
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={_handleGoalNavigation}
-                                        style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter]}>
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                                            View all
-                                        </Text>
-                                        <Icon name={'back-arrow'}
-                                            color={COLORS.BLACK}
-                                            style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
-                                    </TouchableOpacity>
+                                <View style={[Styles.row, Styles.center, Styles.marginTop16]}>
+                                    {
+                                    [0, 1, 2].map((item, index) => <View style={[Styles.width6, Styles.height6, Styles.borderRadius10, (index == activeBanner) ? [Styles.backgroundColorBlue] : [{ backgroundColor: '#1C359F1A' }], index != 2 && [Styles.marginRight8]]} />)
+                                }
                                 </View>
                             </View>
 
                             {/* explore top funds */}
                             {
                                 (fundList) &&
-                                <View style={[Styles.marginTop24]}>
-                                    <SectionTitle title={'Explore funds'} />
-                                    <View style={[Styles.fullWidth]}>
+                                <View style={[Styles.marginTop24, Styles.paddingTop24, Styles.paddingBottom8, { backgroundColor: '#EEF8FF' }]}>
+
+                                    <View style={[Styles.paddingHorizontal16]}>
+                                        <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom2]}>
+                                            <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }]}>
+                                                Index in focus
+                                            </Text>
+
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={() => _handleExploreNavigation()}>
+                                                <Text style={[Styles.interMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorBlue]}>
+                                                    See all funds
+                                                </Text>
+                                            </TouchableOpacity>
+                                        </View>
+
+                                        <Text style={[Styles.interRegular, Styles.fontSize12, Styles.lineHeight14, { color: '#1D1B20' }]}>
+                                            Curated funds to invest in
+                                        </Text>
+                                    </View>
+
+                                    <View style={[Styles.marginTop16]}>
                                         <FlatList data={fundList}
                                             bounces={false}
                                             showsVerticalScrollIndicator={false}
@@ -538,89 +634,117 @@ export default function Home() {
                                             overScrollMode={'never'}
                                             keyExtractor={(item, i) => `key-${i}`}
                                             contentContainerStyle={[Styles.paddingHorizontal16]}
-                                            renderItem={({ item }) => {
+                                            renderItem={({ item, index }) => {
                                                 return (
-                                                    <FundCard data={item}
-                                                        type={2}
-                                                        lastItem={fundList.length == item.id} />
+                                                    <FundCardV2 data={item}
+                                                        cardStyle={[Styles.width270, index != fundList?.length - 1 && [Styles.marginRight16]]} />
                                                 )
                                             }} />
-
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}
-                                            onPress={_handleExploreNavigation}>
-                                            <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                                                View all
-                                            </Text>
-                                            <Icon name={'back-arrow'}
-                                                color={COLORS.BLACK}
-                                                style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
-                                        </TouchableOpacity>
                                     </View>
                                 </View>
-
                             }
 
-                            {/* learn card */}
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={_handleLearn}
-                                style={[Styles.borderRadius16, Styles.width328, Styles.marginHorizontal16, Styles.marginTop24, Styles.backgroundColorOrangeYellowLight]}>
-                                {/* <ImageBackground source={require('../../../Assets/images/learnbg.png')}> */}
-                                <ImageBackground source={{ uri: bannerData.banner_data?.image_url }}>
-                                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.padding16]}>
-                                        <Image source={require('../../../Assets/images/learnlogo.png')}
-                                            style={[Styles.heightWidth48]} />
-                                        <View>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
-                                                Learn how an index fund works.
-                                            </Text>
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.marginTop4]}>
-                                                Start your investment journey here
-                                            </Text>
-                                        </View>
-                                        <Icon name={'back-arrow'}
-                                            color={COLORS.BLACK}
-                                            style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
-                                    </View>
-                                </ImageBackground>
+                            <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, { color: '#151515' }]}>
+                                    Hear from our dedicated Investors / Experts
+                                </Text>
+                            </View>
+
+                            <ScrollView bounces={false}
+                                overScrollMode={'never'}
+                                horizontal={true}
+                                keyboardShouldPersistTaps={'always'}
+                                showsHorizontalScrollIndicator={false}
+                                contentContainerStyle={[Styles.marginTop8, Styles.paddingLeft16]}>
+                                {
+                                    videosList?.map((item, index) => {
+                                        return (
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                key={index}
+                                                onPress={() => _handleYoutubePlayer(item)}
+                                                style={[Styles.borderRadius16, Styles.width156, Styles.marginRight16, { backgroundColor: '#F9FAFF', borderColor: '#E1E7FF' }, Styles.borderWidth2]}>
+                                                <Image source={{ uri: item?.thumbnail }}
+                                                    resizeMode={'cover'}
+                                                    style={[Styles.width156, Styles.height52, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]} />
+
+                                                <View style={[Styles.padding4, Styles.borderRadius100, Styles.rowCenter, Styles.position, { top: CONSTANTS.Width22, left: CONSTANTS.Width12, backgroundColor: '#FFFFFF80' }]}>
+                                                    <Icon name={'video-circle'}
+                                                        size={CONSTANTS.Width16}
+                                                        color={'#151515'}
+                                                        style={[Styles.marginRight4]} />
+
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                        {item?.duration}
+                                                    </Text>
+                                                </View>
+
+                                                <View style={[Styles.padding8, Styles.paddingBottom12]}>
+                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#000000' }]}>
+                                                        {item?.title}
+                                                    </Text>
+
+                                                    <View style={[Styles.marginTop12, Styles.marginBottom2]}>
+                                                        <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                            {item?.speaker_name}
+                                                        </Text>
+                                                    </View>
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, { color: '#151515' }]}>
+                                                        {item?.designation}
+                                                    </Text>
+                                                </View>
+                                            </TouchableOpacity>
+                                        )
+                                    })
+                                }
+                            </ScrollView>
+
+                            <TouchableOpacity style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexStart, Styles.paddingHorizontal16, Styles.marginTop40, Styles.marginBottom16]}
+                                activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _toggleCalculator(!showCalculator)}>
+                                <View>
+                                    <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, Styles.width281, { color: '#1D1B20' }]}>
+                                        Return calculator
+                                    </Text>
+                                    <Text style={[Styles.interRegular, Styles.fontSize12, Styles.lineHeight14, Styles.width281, { color: '#1D1B20' }]}>
+                                        See how your money could grow
+                                    </Text>
+                                </View>
+
+                                <Icon name={'chevron-down'}
+                                    size={CONSTANTS.Width24}
+                                    style={showCalculator ? Styles.transForm180 : []}
+                                    color={'#151515'} />
                             </TouchableOpacity>
 
-                            {/* Index fund categories */}
-                            <View style={[Styles.marginTop24]}>
-
-                                <SectionTitle title={'Index fund categories'}
-                                    style={[Styles.marginBottomMinus4]} />
-
-                                <View style={[Styles.paddingHorizontal16]}>
-
-                                    {/* goal card */}
-                                    <MfCard data={mutualFundList}
-                                        type={2} />
-                                </View>
-                            </View>
-
-                            {/* kyc status */}
-                            {   // 0 : YET_TO_START   1: PENDING    2: E-sign    3:KYC_REJECTED     4: KYC-Submitted      5: Completed
-                                // (kycData.status == 0 || kycData.status == 1) &&
-                                (kycData.status == 0) &&
-                                <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                                    <KYCCard
-                                        onPress={_handleKyc} />
-                                </View>
+                            {
+                                (showCalculator) && (
+                                    <View ref={targetRef}>
+                                        <Calculator type={1}
+                                            hideHeading={true} />
+                                    </View>
+                                )
                             }
 
-
-                            {/* sip/ lumpsum calculator */}
-                            <View style={[Styles.marginTop24, Styles.marginBottom48]}>
-                                <Calculator type={1} />
+                            <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
+                                <Text style={[Styles.interSemiBold, Styles.fontSize18, Styles.lineHeight24, { color: '#1D1B2029' }]}>
+                                    Trusted by over a million{'\n'}investors across India
+                                </Text>
                             </View>
 
-                            {/* import fund card
-                            <ImportFundCard
-                                type={1}
-                                onPress={_handleImport} />
-                             */}
-
+                            <View style={[Styles.marginTop8, Styles.marginHorizontal16, Styles.padding8, Styles.borderRadius16, Styles.alignSelfFlexStart, Styles.marginBottom150, { backgroundColor: '#F4F4F4' }]}>
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, { color: '#151515' }]}>
+                                    AMFI & SEBI registered firm
+                                </Text>
+                                <View style={[Styles.rowCenter, Styles.marginTop4]}>
+                                    <Icon name={'shield-tick'}
+                                        size={CONSTANTS.Width16}
+                                        color={'#04B488'}
+                                        style={[Styles.marginRight4]} />
+                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, { color: '#23262F' }]}>
+                                        ARN-272159
+                                    </Text>
+                                </View>
+                            </View>
 
                             {/* welcome modal */}
                             {(showWelcomeModal) &&
@@ -656,6 +780,6 @@ export default function Home() {
                         </ScrollView>
                 }
             </KeyboardAvoidingView>
-        </SafeAreaView >
+        </SafeAreaView>
     )
 }

@@ -50,6 +50,21 @@ const RADIO_DATA = [{
     label: 'No'
 }];
 
+const MANDATES_DATA = [
+    {
+        id: 1,
+        icon: require('../../../Assets/images/upi.png'),
+        name: 'UPI Autopayy',
+        caption: 'Fast,instant approval via UPI apps'
+    },
+    {
+        id: 2,
+        icon: require('../../../Assets/images/arrow-swap.png'),
+        name: 'Bank eNACH',
+        caption: 'Approve using your bank login'
+    },
+];
+
 // information data
 const INFORMATION_DATA = [
     {
@@ -119,6 +134,7 @@ export default function InvestmentSummary(props) {
     const [isReInvest, setIsReInvestStatus] = useState(props.route.params.is_invest_more == true ? 'REINVEST' : null);
     const [showOrderSuccessModal, setOrderSuccessModalStatus] = useState(false);
     const [showOtpModal, setShowOtpModal] = useState(false);
+    const [selectedMandateId, setSelectedMandateId] = useState(1);
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -1184,10 +1200,48 @@ export default function InvestmentSummary(props) {
                                 </View>
 
                                 {
+                                    (selectedTab == 0 && mandate === false) && (
+                                        <View style={[Styles.marginTop16]}>
+                                            <SectionTitle title={'Manage Mandate'} />
+
+                                            {
+                                                MANDATES_DATA.map((item, index) => {
+                                                    return (
+                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                            style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginHorizontal16, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, { borderColor: '#BFD8FE' }, index == 0 && [Styles.marginBottom16]]}
+                                                            onPress={() => setSelectedMandateId(item.id)}>
+                                                            <View style={[Styles.rowCenter]}>
+                                                                <View style={[Styles.heightWidth32, Styles.center, Styles.borderRadius8, { backgroundColor: '#EFF5FF' }]}>
+                                                                    <Image source={item.icon}
+                                                                        resizeMode={'contain'}
+                                                                        style={[Styles.heightWidth24]} />
+                                                                </View>
+
+                                                                <View style={[Styles.marginLeft8]}>
+                                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.marginBottom4]}>
+                                                                        {item.name}
+                                                                    </Text>
+                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                                        {item.caption}
+                                                                    </Text>
+                                                                </View>
+                                                            </View>
+
+                                                            <Icon name={(item.id == selectedMandateId) ? 'active-radio' : 'radio'}
+                                                                color={(item.id == selectedMandateId) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                                                size={CONSTANTS.Width18} />
+                                                        </TouchableOpacity>
+                                                    )
+                                                })
+                                            }
+                                        </View>
+                                    )
+                                }
+
+                                {
                                     (selectedItem == 1) &&
                                     <View>
                                         {/* payment type card */}
-
                                         {
                                             (mandate && selectedTab == 0 && paymentMethodList || selectedTab == 1 && paymentMethodList) &&
                                             <View style={[Styles.marginTop16, Styles.marginBottom16]}>
@@ -1204,67 +1258,9 @@ export default function InvestmentSummary(props) {
                                     </View>
                                 }
 
-
-                                {/* otp input */}
                                 {
-                                    // ((mandate && selectedTab == 0) || (selectedTab == 1)) ?
-                                    //     <View style={[Styles.marginTop16, Styles.marginBottom16]}>
-                                    //         <SectionTitle title={'Purchase confirmation OTP'} />
-                                    //         <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
-                                    //             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorLightBlack, Styles.padding16]}>
-                                    //                 An OTP has been sent to your registered mobile number.{' '}
-                                    //                 <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                    //                     {usePhoneNumber.country_code} {usePhoneNumber.number}
-                                    //                 </Text>
-                                    //             </Text>
-
-                                    //             <OTPInput label={"Enter your OTP *"}
-                                    //                 reference={otpRef}
-                                    //                 error={otpError}
-                                    //                 onFocus={focus}
-                                    //                 onChangeOTP={_handleUpdateOtp} />
-
-                                    //             {/* Resend otp timer */}
-                                    //             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.marginBottom8]}>
-                                    //                 {
-                                    //                     (second > 0) ?
-                                    //                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack]}>
-                                    //                             Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
-                                    //                         </Text>
-                                    //                         :
-                                    //                         <View />
-                                    //                 }
-
-                                    //                 {/* request OTP after 30 seconds  */}
-                                    //                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    //                     disabled={second > 0}
-                                    //                     onPress={_handleResendOtp} >
-                                    //                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.underLine, (second > 0) ? Styles.colorLiteLightGrey : Styles.colorBlue]}>
-                                    //                         Re-send OTP
-                                    //                     </Text>
-                                    //                 </TouchableOpacity>
-                                    //             </View>
-
-                                    //             <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.paddingHorizontal16, Styles.colorLiteLightGrey]}>
-                                    //                 *In accordance with regulatory, 2FA verification is required in order to create an order.
-                                    //             </Text>
-                                    //         </View>
-                                    //         {
-                                    //             (createMandate == true && selectedTab == 0) &&
-                                    //             <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.borderRadius16, Styles.backgroundColorYellowWishGreen, Styles.marginTop16]}>
-                                    //                 <Icon name={"verify"}
-                                    //                     size={CONSTANTS.Width21}
-                                    //                     color={COLORS.DARK_MINT_GREEN} />
-                                    //                 <Text style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkMintGreen, Styles.paddingLeft8,]}>
-                                    //                     Your mandate has been successfully created. Now, you can proceed with the {`\n`}first instalment
-                                    //                 </Text>
-                                    //             </View>
-                                    //         }
-                                    //     </View>
-
-                                    //     :
                                     ((mandate == false && selectedTab == 0 || (selectedTab == 1))) &&
-                                    < Fragment >
+                                    <Fragment>
                                         {/* information card */}
                                         {
                                             (selectedTab == 0) &&

@@ -1965,6 +1965,9 @@ export default StyleSheet.create({
 	height130: {
 		height: CONSTANTS.Width130
 	},
+	height144: {
+		height: CONSTANTS.Width144
+	},
 	height164: {
 		height: CONSTANTS.Width164
 	},
