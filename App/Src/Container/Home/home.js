@@ -471,7 +471,8 @@ export default function Home() {
                                         <View style={[Styles.paddingHorizontal16]}>
 
                                             {/* investment summary card */}
-                                            <InvestmentSummaryCard data={investmentData} />
+                                            <InvestmentSummaryCard data={investmentData}
+                                                type={1} />
                                         </View>
                                     </View>
                             }

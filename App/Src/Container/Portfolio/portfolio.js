@@ -17,7 +17,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Service } from "../../../Service";
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { SectionTitle } from "../../Components/FormElement";
-import { ExternalFundCard, InvestmentSummaryCard, ImportFundCard } from "../../Components/Cards";
+import { ExternalFundCard, InvestmentSummaryCard, ImportFundCard, HoldingsCard } from "../../Components/Cards";
 import PortfolioCard from "../../Components/Cards/portfolio";
 import { HoldingsFilterModal, PortfolioModal } from "../../Components/Modal";
 import { TabHeader } from "../../Components/Header";
@@ -34,6 +34,45 @@ const PORTFOLIO_FILTER = [
     {
         id: 2,
         name: 'External Investment'
+    },
+];
+
+const HOLDINGS = [
+    {
+        image: require('../../../Assets/images/birla.png'),
+        name: 'ICICI Prudential Nifty 50 Index Direct Plan Growth t Growth',
+        invested_amount: 2400,
+        current_amount: 2418,
+        type: 'FUND',
+        investment_type: 'SIP',
+        is_external: false
+    },
+    {
+        image: require('../../../Assets/images/birla.png'),
+        name: 'ICICI Prudential Nifty 50 Index Direct Plan Growth t Growth',
+        invested_amount: 2400,
+        current_amount: 2418,
+        type: 'FUND',
+        investment_type: 'SIP',
+        is_external: false
+    },
+    {
+        image: require('../../../Assets/images/birla.png'),
+        name: 'ICICI Prudential Nifty 50 Index Direct Plan Growth t Growth',
+        invested_amount: 2400,
+        current_amount: 2418,
+        type: 'FUND',
+        investment_type: 'SIP',
+        is_external: false
+    },
+    {
+        image: require('../../../Assets/images/birla.png'),
+        name: 'ICICI Prudential Nifty 50 Index Direct Plan Growth t Growth',
+        invested_amount: 2400,
+        current_amount: 2418,
+        type: 'FUND',
+        investment_type: 'SIP',
+        is_external: false
     },
 ];
 
@@ -315,7 +354,7 @@ export default function Portfolio(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
-            edges= {CONSTANTS.edges}>
+            edges={CONSTANTS.edges}>
 
             <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
                 title={'Portfolio'} />
@@ -351,7 +390,7 @@ export default function Portfolio(props) {
                                 (dashboardSummary != null) &&
                                 <View style={[Styles.paddingHorizontal16]}>
                                     <InvestmentSummaryCard data={dashboardSummary}
-                                        portfolioType={selectedPortfolioType} />
+                                        type={2} />
                                 </View>
                             }
 
@@ -363,11 +402,57 @@ export default function Portfolio(props) {
                             }
 
                             {/* import fund card */}
-                            {
+                            {/* {
                                 (selectedPortfolioType == 2) &&
                                 <ImportFundCard data={previousImportDetails}
                                     onPress={_handleImport} />
-                            }
+                            } */}
+
+                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.margin16]}>
+                                <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.interMedium, { color: '#1D1B20' }]}>
+                                    Your holdings
+                                </Text>
+
+                                <View style={[Styles.rowCenter]}>
+                                    <Icon name={'chevron-down'}
+                                        size={CONSTANTS.Width12}
+                                        color={COLORS.BLUE}
+                                        style={[Styles.transForm90]} />
+                                    <Icon name={'chevron-down'}
+                                        size={CONSTANTS.Width12}
+                                        color={COLORS.BLUE}
+                                        style={[Styles.transForm270]} />
+
+                                    <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.interMedium, Styles.colorBlue, Styles.marginLeft4]}>
+                                        Current(invested)
+                                    </Text>
+                                </View>
+                            </View>
+
+                            <View style={[Styles.paddingHorizontal16]}>
+                                <FlatList data={HOLDINGS}
+                                    bounces={false}
+                                    overScrollMode={'never'}
+                                    initialNumToRender={5}
+                                    showsVerticalScrollIndicator={false}
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <HoldingsCard data={item}
+                                                cardStyle={[index != HOLDINGS.length - 1 && [Styles.marginBottom16]]} />
+                                        )
+                                    }}
+                                    ListEmptyComponent={() => {
+                                        return (
+                                            <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
+                                                <EmptyScreen
+                                                    image={require("../../../Assets/images/empty_screen.png")}
+                                                    title={'No result found'}
+                                                    message='There is nothing to show right now' />
+                                            </View>
+                                        )
+                                    }} />
+                            </View>
 
                             {
                                 (selectedPortfolioType == 1) ?
@@ -464,8 +549,6 @@ export default function Portfolio(props) {
 
                                     </View>
                             }
-
-
                         </ScrollView>
                 }
             </View>

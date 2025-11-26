@@ -837,6 +837,9 @@ export default StyleSheet.create({
 	marginHorizontal30: {
 		...BASE.marginHorizontal30
 	},
+	marginHorizontal32: {
+		...BASE.marginHorizontal32
+	},
 	marginHorizontal62: {
 		...BASE.marginHorizontal62
 	},
@@ -1823,6 +1826,9 @@ export default StyleSheet.create({
 	height15: {
 		...BASE.height15
 	},
+	height16: {
+		...BASE.height16
+	},
 	height17: {
 		...BASE.height17
 	},
@@ -2333,14 +2339,23 @@ export default StyleSheet.create({
 	borderTopRightRadius6: {
 		...BASE.borderTopRightRadius6
 	},
+	borderTopRightRadius4: {
+		...BASE.borderTopRightRadius4
+	},
 	borderTopLeftRadius6: {
 		...BASE.borderTopLeftRadius6
+	},
+	borderTopLeftRadius4: {
+		...BASE.borderTopLeftRadius4
 	},
 	borderTopLeftRadius8: {
 		...BASE.borderTopLeftRadius8
 	},
 	borderBottomLeftRadius8: {
 		...BASE.borderBottomLeftRadius8
+	},
+	borderBottomLeftRadius4: {
+		...BASE.borderBottomLeftRadius4
 	},
 	borderBottomLeftRadius12: {
 		...BASE.borderBottomLeftRadius12
@@ -2368,6 +2383,9 @@ export default StyleSheet.create({
 	},
 	borderBottomRightRadiu6: {
 		...BASE.borderBottomRightRadius6
+	},
+	borderBottomRightRadiu4: {
+		...BASE.borderBottomRightRadius4
 	},
 
 	// maxWidth

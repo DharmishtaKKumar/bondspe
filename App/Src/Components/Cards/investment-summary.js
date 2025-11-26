@@ -14,9 +14,13 @@ import LinearGradient from 'react-native-linear-gradient';
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { _formatToRupees } from '../../../Helper';
 import COLOUR from '../../../Theme/colors';
+import { useNavigation } from '@react-navigation/native';
 
 export default memo(InvestmentSummaryCard);
 function InvestmentSummaryCard(props) {
+
+    // navigation variables
+    const navigation = useNavigation();
 
     // useState variable
     const [data, setData] = useState('');
@@ -26,6 +30,10 @@ function InvestmentSummaryCard(props) {
         setData(props.data);
     }, [props.data]);
 
+    const _handleNavigation = () => {
+        navigation.navigate('portfolio-analysis');
+    }
+
     return (
         <View style={[Styles.backgroundColorBlue, Styles.borderRadius24, Styles.padding4]}>
             <View style={[Styles.backgroundColorWhite, Styles.borderRadius24, Styles.padding12]}>
@@ -33,7 +41,7 @@ function InvestmentSummaryCard(props) {
 
                     <View>
                         <Text style={[Styles.interSemiBold, Styles.fontSize8, Styles.colorLiteLightGrey, Styles.marginBottom8]}>
-                            Your portfolio summary
+                            {props.type == 1 ? 'Your portfolio summary' : 'Holdings(5)'}
                         </Text>
                         <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight16, { color: '#1D1B20' }, Styles.marginBottom2]}>
                             Current investment
@@ -67,6 +75,19 @@ function InvestmentSummaryCard(props) {
 
                 <View style={[Styles.marginTop16, Styles.marginBottom16, Styles.fullWidth, { height: CONSTANTS.Width1, backgroundColor: '#E6E6E6' }]} />
 
+                {
+                    (props.type == 2) && (
+                        <View style={[Styles.rowCenter, Styles.spaceBetween]}>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
+                                1 D returns
+                            </Text>
+                            <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, 30 < 0 ? [Styles.colorTomatoRed] : { color: '#04B488' }]}>
+                                {30 < 0 ? '' : '+'}{30}<Text style={[Styles.interMedium, Styles.fontSize10]}>({data?.returns_percentage_text})</Text>
+                            </Text>
+                        </View>
+                    )
+                }
+
                 <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
                         Invested
@@ -99,6 +120,18 @@ function InvestmentSummaryCard(props) {
                         {data?.xirr}%
                     </Text>
                 </View>
+
+                {
+                    (props.type == 2) && (
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.alignSelfCenter, Styles.marginTop16]}
+                            onPress={() => _handleNavigation()}>
+                            <Text style={[Styles.interRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlue]}>
+                                View portfolio analysis
+                            </Text>
+                        </TouchableOpacity>
+                    )
+                }
             </View>
         </View>
     )

@@ -829,6 +829,9 @@ export default StyleSheet.create({
 	marginHorizontal30: {
 		marginHorizontal: CONSTANTS.Width30
 	},
+	marginHorizontal32: {
+		marginHorizontal: CONSTANTS.Width32
+	},
 	marginHorizontal62: {
 		marginHorizontal: CONSTANTS.Width62
 	},
@@ -1842,6 +1845,9 @@ export default StyleSheet.create({
 	height15: {
 		height: CONSTANTS.Width15
 	},
+	height16: {
+		height: CONSTANTS.Width16
+	},
 	height17: {
 		height: CONSTANTS.Width17
 	},
@@ -2340,6 +2346,9 @@ export default StyleSheet.create({
 	borderTopRightRadius6: {
 		borderTopRightRadius: CONSTANTS.Width6
 	},
+	borderTopRightRadius4: {
+		borderTopRightRadius: CONSTANTS.Width4
+	},
 	borderTopRightRadius16: {
 		borderTopRightRadius: CONSTANTS.Width16
 	},
@@ -2352,11 +2361,17 @@ export default StyleSheet.create({
 	borderTopLeftRadius6: {
 		borderTopLeftRadius: CONSTANTS.Width6
 	},
+	borderTopLeftRadius4: {
+		borderTopLeftRadius: CONSTANTS.Width4
+	},
 	borderBottomLeftRadius6: {
 		borderBottomLeftRadius: CONSTANTS.Width6
 	},
 	borderBottomLeftRadius8: {
 		borderBottomLeftRadius: CONSTANTS.Width8
+	},
+	borderBottomLeftRadius4: {
+		borderBottomLeftRadius: CONSTANTS.Width4
 	},
 	borderBottomLeftRadius12: {
 		borderBottomLeftRadius: CONSTANTS.Width12
@@ -2366,6 +2381,9 @@ export default StyleSheet.create({
 	},
 	borderBottomRightRadius6: {
 		borderBottomRightRadius: CONSTANTS.Width6
+	},
+	borderBottomRightRadius4: {
+		borderBottomRightRadius: CONSTANTS.Width4
 	},
 	borderBottomRightRadius8: {
 		borderBottomRightRadius: CONSTANTS.Width8
