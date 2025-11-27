@@ -85,7 +85,7 @@ export default function Relation(props) {
                                     }
                                     <View style={[Styles.paddingTop6]}>
                                         <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.paddingHorizontal16, item.id == selectedId ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorLiteLightGrey, Styles.poppinsRegular, Styles.paddingLeft32]]}>
-                                            {item.name}
+                                            {item?.display_name ? item?.display_name : item?.name}
                                         </Text>
                                     </View>
                                 </TouchableOpacity>

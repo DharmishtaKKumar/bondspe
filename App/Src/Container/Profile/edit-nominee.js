@@ -500,9 +500,9 @@ export default function EditNominee(props) {
             console.log(api, 'response edit nominee', response, JSON.stringify(params));
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
-                // setNomineeOtpModal(false);
-                setSuccessModal(true);
                 const profile = await _getProfile();
+                setNomineeOtpModal(false);
+                setSuccessModal(true);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
