@@ -53,6 +53,7 @@ import InfoModal from "./info";
 import ActionModal from './action-modal';
 import MandateInfoModal from "./mandate-info";
 import ImagePreviewModal from './image-preview';
+import PortfolioFilterModal from "./portfolio-filter";
 
 export {
     WelcomeModal, UpdateNomineeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
@@ -60,6 +61,7 @@ export {
     , AccountProof, RelationModal, KYCStatusModal, TaxProofModal, VerifyOTPModal, PortfolioModal, ExternalFundOtp, BasketInfoModal,
     CancelSIPModal, CalculateCorpusModal, EditGoalModal, ManageEmailModal, LogoutModal, ImageSelector, DigiLockerModal, HowItWorksModal,
     FirstInvestmentModal, Bank, BankBranch, NRIWarningModal, AccountOpeningModal, FamilyList, RemoveFamMember, KycStatusCheckModal, 
-    CountriesModal, ExternalFundStatus, IdentityDocument, InfoModal, ActionModal, MandateInfoModal, ImagePreviewModal
+    CountriesModal, ExternalFundStatus, IdentityDocument, InfoModal, ActionModal, MandateInfoModal, ImagePreviewModal,
+    PortfolioFilterModal
 }
 

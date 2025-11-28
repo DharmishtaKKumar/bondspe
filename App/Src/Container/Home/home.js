@@ -148,6 +148,17 @@ export default function Home() {
         navigation.navigate('lifegoals');
     }
 
+    // handle goal navigation
+    function _handleQuickAction(navigation_id) {
+        navigation.navigate(navigation_id);
+    }
+
+    const _handleYoutubePlayer = (item) => {
+        navigation.navigate('youtube-player', {
+            id: item?.video_id
+        });
+    }
+
     function _handleExploreNavigation() {
         navigation.navigate('explorefund');
     }
@@ -495,7 +506,7 @@ export default function Home() {
 
                                 <View style={[Styles.rowCenter, Styles.marginVertical16]}>
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={() => null}>
+                                        onPress={() => _handleQuickAction('manageSip')}>
                                         <Image source={require('../../../Assets/images/manage-sips.png')}
                                             resizeMode={'contain'}
                                             style={[Styles.width156, Styles.height144]} />
@@ -503,13 +514,13 @@ export default function Home() {
 
                                     <View style={[Styles.marginLeft16]}>
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            onPress={() => null}>
+                                            onPress={() => _handleQuickAction('manage-family')}>
                                             <Image source={require('../../../Assets/images/family-portfolio.png')}
                                                 resizeMode={'contain'}
                                                 style={[Styles.width156, Styles.height64, Styles.marginBottom16]} />
                                         </TouchableOpacity>
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            onPress={() => null}>
+                                            onPress={() => _handleQuickAction('reports')}>
                                             <Image source={require('../../../Assets/images/download-reports.png')}
                                                 resizeMode={'contain'}
                                                 style={[Styles.width156, Styles.height64]} />
@@ -595,8 +606,8 @@ export default function Home() {
 
                                 <View style={[Styles.row, Styles.center, Styles.marginTop16]}>
                                     {
-                                    [0, 1, 2].map((item, index) => <View style={[Styles.width6, Styles.height6, Styles.borderRadius10, (index == activeBanner) ? [Styles.backgroundColorBlue] : [{ backgroundColor: '#1C359F1A' }], index != 2 && [Styles.marginRight8]]} />)
-                                }
+                                        [0, 1, 2].map((item, index) => <View style={[Styles.width6, Styles.height6, Styles.borderRadius10, (index == activeBanner) ? [Styles.backgroundColorBlue] : [{ backgroundColor: '#1C359F1A' }], index != 2 && [Styles.marginRight8]]} />)
+                                    }
                                 </View>
                             </View>
 

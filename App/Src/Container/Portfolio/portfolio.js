@@ -19,7 +19,7 @@ import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { SectionTitle } from "../../Components/FormElement";
 import { ExternalFundCard, InvestmentSummaryCard, ImportFundCard, HoldingsCard } from "../../Components/Cards";
 import PortfolioCard from "../../Components/Cards/portfolio";
-import { HoldingsFilterModal, PortfolioModal } from "../../Components/Modal";
+import { HoldingsFilterModal, PortfolioFilterModal, PortfolioModal } from "../../Components/Modal";
 import { TabHeader } from "../../Components/Header";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Store } from "../../../Store";
@@ -89,7 +89,7 @@ export default function Portfolio(props) {
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [holdingDataLoading, setHoldingDataLoadingStatus] = useState(false);
     const [dashboardSummary, setDashboardSummary] = useState(null);
-    const [holdingsModalVisible, setHoldingsModalVisible] = useState(false);
+    const [filterModalVisible, setFilterModalVisible] = useState(false);
     const [portfolioModalVisible, setPortfolioModalVisible] = useState(false);
     const [selectedId, setSelectedId] = useState(1);
     const [selectedPortfolioType, setSelectedPortfolioType] = useState(PORTFOLIO_FILTER[0].id);
@@ -99,6 +99,7 @@ export default function Portfolio(props) {
     const [externalHoldingsData, setExternalHoldingData] = useState([]);
     const [loadExternalHoldings, setExternalHoldingsStatus] = useState(false);
     const [previousImportDetails, setPreviousImportDetails] = useState({});
+    const [selectedHoldingsCardType, setSelectedHoldingsCardType] = useState(1);
 
     //initial call-back on screen called
     useEffect(() => {
@@ -137,7 +138,7 @@ export default function Portfolio(props) {
 
     //Function - to handle holding modal 
     const _handleHoldingModal = (status) => {
-        setHoldingsModalVisible(status);
+        setFilterModalVisible(status);
     }
 
     //Function to handle the investment filter modal 
@@ -147,7 +148,11 @@ export default function Portfolio(props) {
 
     //Function to handle the holding modal close
     const _closeModal = (status) => {
-        setHoldingsModalVisible(status);
+        setFilterModalVisible(status);
+    }
+
+    const _navigateToAnalysis = () => {
+        navigation.navigate('portfolio-analysis');
     }
 
     //Function to close the portfolio modal close
@@ -156,10 +161,11 @@ export default function Portfolio(props) {
     }
 
     // holding filter ID
-    const _handleChangeFilter = async (selected_option) => {
+    const _handleChangeFilter = async (selected_option, selected_type) => {
         setExternalHoldingsStatus(true);
         setTypeId(selected_option[0]);
-        setHoldingsModalVisible(false);
+        setSelectedPortfolioType(selected_type[0]);
+        setFilterModalVisible(false);
 
     }
 
@@ -356,8 +362,8 @@ export default function Portfolio(props) {
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             edges={CONSTANTS.edges}>
 
-            <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
-                title={'Portfolio'} />
+            {/* <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
+                title={'Portfolio'} /> */}
 
             <View style={[Styles.flexGrowOne]}>
                 {
@@ -374,15 +380,35 @@ export default function Portfolio(props) {
                             contentContainerStyle={Styles.flexGrowOne}
                             showsVerticalScrollIndicator={false}>
 
-                            <View>
+                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.padding16]}>
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorOrngoonGreen]}>
+                                    Portfolio
+                                </Text>
+
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    // disabled={PROFILE.phone.country_code != '+91'} // disable if the user is NRI. Since the click is not enabled, it will not show the second option "external funds"
-                                    onPress={() => _handleInvestmentFilter(true)}>
-                                    <SectionTitle title={activeName}
-                                        type={1} />
+                                    style={[Styles.rowCenter, Styles.paddingVertical4, Styles.paddingHorizontal6, Styles.borderWidth2, Styles.borderRadius15, { borderColor: '#E9E9EB' }]}
+                                    onPress={() => _handleHoldingModal(true)}>
+                                    <Icon name={'sort'}
+                                        size={CONSTANTS.Width16}
+                                        color={'#44475B'}
+                                        style={[Styles.marginRight4]} />
+
+                                    <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight18, { color: '#44475B' }]}>
+                                        Filter by: {selectedPortfolioType == 2 ? 'External' : typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Basket' : 'All'}
+                                    </Text>
+
+                                    <Icon name={'child-arrow'}
+                                        size={CONSTANTS.Width16}
+                                        color={'#44475B'} />
                                 </TouchableOpacity>
-                                <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} />
                             </View>
+                            {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                // disabled={PROFILE.phone.country_code != '+91'} // disable if the user is NRI. Since the click is not enabled, it will not show the second option "external funds"
+                                onPress={() => _handleInvestmentFilter(true)}>
+                                <SectionTitle title={activeName}
+                                    type={1} />
+                            </TouchableOpacity>
+                            <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} /> */}
 
 
                             {/* investment summary card */}
@@ -390,6 +416,7 @@ export default function Portfolio(props) {
                                 (dashboardSummary != null) &&
                                 <View style={[Styles.paddingHorizontal16]}>
                                     <InvestmentSummaryCard data={dashboardSummary}
+                                        onPressTag={_navigateToAnalysis}
                                         type={2} />
                                 </View>
                             }
@@ -413,34 +440,45 @@ export default function Portfolio(props) {
                                     Your holdings
                                 </Text>
 
-                                <View style={[Styles.rowCenter]}>
-                                    <Icon name={'chevron-down'}
-                                        size={CONSTANTS.Width12}
-                                        color={COLORS.BLUE}
-                                        style={[Styles.transForm90]} />
-                                    <Icon name={'chevron-down'}
-                                        size={CONSTANTS.Width12}
-                                        color={COLORS.BLUE}
-                                        style={[Styles.transForm270]} />
-
-                                    <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.interMedium, Styles.colorBlue, Styles.marginLeft4]}>
-                                        Current(invested)
-                                    </Text>
-                                </View>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => setSelectedHoldingsCardType(selectedHoldingsCardType == 1 ? 2 : 1)}>
+                                    <Icon name={selectedHoldingsCardType == 1 ? 'grids' : 'row-vertical'}
+                                        size={CONSTANTS.Width16}
+                                        color={COLORS.BLACK} />
+                                </TouchableOpacity>
                             </View>
 
                             <View style={[Styles.paddingHorizontal16]}>
-                                <FlatList data={HOLDINGS}
+                                <FlatList data={selectedPortfolioType == 1 ? internalHoldingsData : externalHoldingsData}
                                     bounces={false}
                                     overScrollMode={'never'}
                                     initialNumToRender={5}
                                     showsVerticalScrollIndicator={false}
                                     keyExtractor={(item, i) => `key-${i}`}
+                                    contentContainerStyle={[Styles.paddingBottom32]}
                                     renderItem={({ item, index }) => {
-                                        return (
-                                            <HoldingsCard data={item}
-                                                cardStyle={[index != HOLDINGS.length - 1 && [Styles.marginBottom16]]} />
-                                        )
+                                        if (selectedPortfolioType == 1) {
+
+                                            if (selectedHoldingsCardType == 1) {
+                                                return (
+                                                    <HoldingsCard data={item}
+                                                        cardStyle={[index != internalHoldingsData.length - 1 && [Styles.marginBottom16]]}
+                                                        onPress={_handlePortfolio} />
+                                                )
+                                            } else {
+                                                return (
+                                                    <View style={[Styles.paddingBottom16]}>
+                                                        <PortfolioCard portfolio={item}
+                                                            button={true}
+                                                            onPress={_handlePortfolio} />
+                                                    </View>
+                                                )
+                                            }
+                                        } else {
+                                            <ExternalFundCard portfolio={item}
+                                                button={true}
+                                                onPress={_handlePortfolio} />
+                                        }
                                     }}
                                     ListEmptyComponent={() => {
                                         return (
@@ -454,7 +492,7 @@ export default function Portfolio(props) {
                                     }} />
                             </View>
 
-                            {
+                            {/* {
                                 (selectedPortfolioType == 1) ?
                                     <View>
                                         <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
@@ -474,7 +512,6 @@ export default function Portfolio(props) {
 
                                         </View>
 
-                                        {/* portfolio card */}
                                         <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
                                             {
                                                 (holdingDataLoading) ?
@@ -548,7 +585,7 @@ export default function Portfolio(props) {
                                             }} />
 
                                     </View>
-                            }
+                            } */}
                         </ScrollView>
                 }
             </View>
@@ -563,9 +600,10 @@ export default function Portfolio(props) {
             }
 
             {
-                (holdingsModalVisible == true) &&
-                <HoldingsFilterModal show={holdingsModalVisible}
+                (filterModalVisible == true) &&
+                <PortfolioFilterModal show={filterModalVisible}
                     selectedId={[typeId]}
+                    selectedPortfolioType={[selectedPortfolioType]}
                     onClose={() => _closeModal()}
                     onChangeFilter={_handleChangeFilter} />
             }
