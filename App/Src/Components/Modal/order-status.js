@@ -68,7 +68,7 @@ export default function OrderStatusModal(props) {
                 break;
             case 4:
                 setTitle('Redeem request successful');
-                setDescription(`Redemptions will be processed in T+2 days`);
+                setDescription(`Will be Redeemed in T+2 Days`);
                 setImage(require('../../../Assets/images/success.png'));
                 break;
             case 5:
