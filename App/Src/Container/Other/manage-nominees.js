@@ -224,7 +224,7 @@ export default function ManageNominee(props) {
                                                                 Relation
                                                             </Text>
                                                             <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                                                {item.relation_name}
+                                                                {item.relation}
                                                             </Text>
                                                         </View>
                                                     </View>

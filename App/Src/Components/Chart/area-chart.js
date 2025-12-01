@@ -70,16 +70,17 @@ function AreaChart(props) {
 
     //the touching point on the graph
     const CustomToolTip = (tooltip_props) => {
-        let { x, y } = tooltip_props.position;
-        let selected_index = tooltip_props.value.x;
+        let x = tooltip_props?.position?.x ?? 0;
+        let y = tooltip_props?.position?.y ?? 0;
+        let selected_index = tooltip_props?.value?.x;
         let nav_date = labels[selected_index];
-        let nav = tooltip_props.value.y;
+        let nav = tooltip_props?.value?.y;
 
         return (
             <View>
                 <View style={[Styles.backgroundColorDarkestBlue, Styles.padding4, Styles.borderTopLeftRadius6, Styles.borderTopRightRadius6, Styles.borderBottomRightRadiu6, Styles.position, {
-                    top: tooltip_props.position.y - 30,
-                    left: (tooltip_props.position.x) > CONSTANTS.Width192 ? CONSTANTS.Width210 : tooltip_props.position.x + 22 + permissableX
+                    top: tooltip_props?.position?.y - 30,
+                    left: (tooltip_props?.position?.x) > CONSTANTS.Width192 ? CONSTANTS.Width210 : tooltip_props?.position?.x + 22 + permissableX
                 }
                 ]}>
                     <Text style={[Styles.fontSize10, Styles.interRegular, Styles.colorWhite]}>
@@ -87,11 +88,11 @@ function AreaChart(props) {
                     </Text>
                 </View>
 
-                <View style={[{ width: 6, height: 6, top: tooltip_props.position.y - 2, left: tooltip_props.position.x - 4 }]}>
+                <View style={[{ width: 6, height: 6, top: tooltip_props?.position?.y - 2, left: tooltip_props?.position?.x - 4 }]}>
                     <View style={[{ backgroundColor: 'transparent' }, Styles.solidBorder, Styles.borderTriangleWidth, Styles.borderTriangleColorTransparent, { transform: [{ rotate: '180deg' }] }]} />
                 </View>
                 <Image source={require('../../../Assets/images/graph_point.png')}
-                    style={[Styles.heightWidth16, Styles.position, { top: tooltip_props.position.y - 1, left: tooltip_props.position.x - -12 }]} />
+                    style={[Styles.heightWidth16, Styles.position, { top: tooltip_props?.position?.y - 1, left: tooltip_props?.position?.x - -12 }]} />
 
                 {/* <View style={[Styles.position, { borderLeftColor: COLORS.PRIMARY_COLOR, height: CONSTANTS.Width156, left: x + CONSTANTS.Width20, borderStyle: 'dashed' }, Styles.borderLeft1, Styles.position]} /> */}
                 <View style={[Styles.position, { height: CONSTANTS.Width156, width: StyleSheet.hairlineWidth, overflow: 'hidden', left: x + (Platform.OS == 'ios' ? CONSTANTS.Width19 : CONSTANTS.Width19) }]}>

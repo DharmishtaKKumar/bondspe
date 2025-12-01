@@ -1178,10 +1178,10 @@ export default function InvestmentSummary(props) {
                                                 activeOpacity={CONSTANTS.activeOpacity}
                                                 onPress={_handleSipCalender}
                                                 style={[Styles.row, Styles.paddingHorizontal16, Styles.paddingVertical4, Styles.backgroundColorPeriwinkle, Styles.borderRadius24, Styles.center]}>
-                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
                                                     SIP date {sipDate}{suffixes} of every month
                                                 </Text>
-                                                <Icon name={'child-arrow'}
+                                                <Icon name={'calendar'}
                                                     size={CONSTANTS.Width24}
                                                     color={COLORS.BLACK}
                                                     style={[Styles.marginLeft8]} />

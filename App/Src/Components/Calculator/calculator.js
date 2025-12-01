@@ -7,13 +7,13 @@
 */
 
 import React, { useRef, useState, useEffect, Fragment, memo } from "react";
-import { View, Text } from "react-native";
+import { View, Text, TextInput } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 
 //manual imports
-import { Styles, CONSTANTS } from "../../../Theme";
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { AmountTextInput, CustomerSlider, SectionTitle } from "../FormElement";
-import { CustomTab } from "../Header";
+import { CustomTab, CustomTabV2 } from "../Header";
 import { PrimaryButton } from "../Button";
 import { _amountInWords, _formatToRupees } from "../../../Helper/converter";
 
@@ -93,7 +93,7 @@ function Calculator(props) {
         let years = sipTenure; // Number of years
         let step_up_percent = stepSip; // Annual step-up rate
         let inflation_rate = 0; // Annual inflation rate
-        
+
         if (selectedTab == 0) {
             _calculateSip(monthly_investment, interest_rate, years, step_up_percent, inflation_rate);
             _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_percent, inflation_rate);
@@ -308,11 +308,12 @@ function Calculator(props) {
                 <SectionTitle title={props.type == 1 ? 'SIP/Lumpsum calculator' : 'Return calculator'} />
             }
 
-            <View style={[(props.type != 3) && [Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginHorizontal16]]} >
+            <View style={[]}>
 
                 {/* custom tab bar */}
-                <CustomTab data={TAB_DATA}
-                    selectedTab={selectTabRef.current}
+                <CustomTabV2 data={TAB_DATA}
+                    selectedTab={selectedTab}
+                    type={2}
                     onPress={_handleSelectTab} />
 
                 <View style={[Styles.paddingHorizontal16, Styles.marginTolp24]}>
@@ -348,10 +349,18 @@ function Calculator(props) {
                                     <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
                                         Expected return rate(p.a)
                                     </Text>
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+
+                                    <View style={[Styles.width89, Styles.height24, Styles.justifyCenter, Styles.borderRadius4, Styles.alignItemsFlexEnd, { backgroundColor: '#F0F3FF' }]}>
+                                        {/* <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
                                         {(selectedTab == 0) ? sipReturnRate : lumpsumReturnRate}%
-                                        {/* {sipReturnRate[0]} */}
-                                    </Text>
+                                    </Text> */}
+                                        <TextInput style={[Styles.justifyCenter, Styles.height24, Styles.fontSize12, Styles.lineHeight16, Styles.poppinsRegular, Styles.colorBlue, Styles.flexOne]}
+                                            value={(selectedTab == 0) ? sipReturnRate : lumpsumReturnRate}
+                                            returnKeyType={'done'}
+                                            maxLength={4}
+                                            onChangeText={() => null}
+                                            cursorColor={COLORS.PRIMARY_COLOR} />
+                                    </View>
                                 </View>
                                 <CustomerSlider
                                     showMinMaxLabel={true}
@@ -452,29 +461,29 @@ function Calculator(props) {
                     {
                         //selectedTab == 0 && props.type == 3 => calculator inside the drawer and calculating if it has sip
                         (selectedTab == 0 && props.type == 3) &&
-                            <Fragment>
-                                <View style={[Styles.row, Styles.spaceBetween, (selectedTab == 0) && Styles.marginTop16]}>
-                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                        Step up SIP(%)
-                                    </Text>
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                        {stepSip}%
-                                    </Text>
-                                </View>
-                                <CustomerSlider
-                                    showMinMaxLabel={true}
-                                    minSuffices={' %'}
-                                    maxSuffices={' %'}
-                                    min={0}
-                                    max={50}
-                                    values={[stepSip]}
-                                    type={2}
-                                    sliderLength={CONSTANTS.Width328}
-                                    extraFrontLine={true}
-                                    step={1}
-                                    onValuesChange={(value) => _handleSlider(value, 3)}
-                                    onValueVaries={(varies) => _handleChangeValue(varies, 3)} />
-                            </Fragment>
+                        <Fragment>
+                            <View style={[Styles.row, Styles.spaceBetween, (selectedTab == 0) && Styles.marginTop16]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                    Step up SIP(%)
+                                </Text>
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                                    {stepSip}%
+                                </Text>
+                            </View>
+                            <CustomerSlider
+                                showMinMaxLabel={true}
+                                minSuffices={' %'}
+                                maxSuffices={' %'}
+                                min={0}
+                                max={50}
+                                values={[stepSip]}
+                                type={2}
+                                sliderLength={CONSTANTS.Width328}
+                                extraFrontLine={true}
+                                step={1}
+                                onValuesChange={(value) => _handleSlider(value, 3)}
+                                onValueVaries={(varies) => _handleChangeValue(varies, 3)} />
+                        </Fragment>
                     }
 
                     {

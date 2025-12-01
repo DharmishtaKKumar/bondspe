@@ -7,7 +7,7 @@
 
 import React, { useState, useEffect, Fragment, useRef } from 'react';
 import { useSelector } from 'react-redux';
-import { View, AppState, Text, FlatList, ScrollView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform } from 'react-native';
+import { View, AppState, Text, FlatList, ScrollView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform, Linking } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
@@ -68,9 +68,11 @@ export default function Home() {
     const [accountModal, setAccountModal] = useState(false);
     const [homeData, setHomeData] = useState({});
     const [appStateVisible, setAppStateVisible] = useState(appState.current);
+    const [NFOList, setNFOList] = useState([]);
     const [videosList, setVideosList] = useState([]);
     const [showCalculator, setShowCalculator] = useState(false);
     const [activeBanner, setActiveBanner] = useState(0);
+    const [externalInvestmentData, setExternalInvestmentData] = useState(null);
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -188,9 +190,31 @@ export default function Home() {
         }
     }
 
-    // handle learn index fund
-    function _handleLearn() {
-        setShowIndexFundModal(true);
+    // navigation
+    function _navigateTo(nav_id, params) {
+        navigation.navigate(nav_id, params);
+    }
+
+    const _handleSummaryTag = () => {
+
+    }
+
+    // navigation
+    async function _openWhatsapp() {
+        let url = `whatsapp://send?phone=${+91987654321}&text=${''}`;
+        let indexFund_url = 'https://indexfundssahihai.com/contact-us'
+
+        try {
+            const supported = await Linking.canOpenURL(url);
+
+            if (supported == true) {
+                await Linking.openURL(url);
+            } else {
+                await Linking.openURL(indexFund_url);
+            }
+        } catch (error) {
+            console.log('error |', error);
+        }
     }
 
     // handel indexFund modal
@@ -267,10 +291,13 @@ export default function Home() {
                 setPendingGoalList(data.pending_goal);
                 setMutualFundList(data.mf_categories);
                 setBasketData(data.basket);
+                setNFOList(data?.nfo_list ?? []);
+                setVideosList(data?.videos ?? []);
 
                 if (data['signup_progress'] == "INVESTED") {
                     setInvestedStatus(true);
                     setInvestmentData(data.investment_data);
+                    setExternalInvestmentData(data?.external_investment_data);
                 }
 
                 // update kyc-status if it's not empty
@@ -286,16 +313,13 @@ export default function Home() {
                     type: 'NOTIFICATION',
                     payload: data.notification_count
                 });
-
-                let videos_data = await Service(true, 'videos/get', null, undefined, true);
-                setVideosList(videos_data?.data);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
             setPageLoadingStatus(false);
 
         } catch (error) {
-            Toast.show({ type: 'failure', text1: error });
+            Toast.show({ type: 'failure', text1: 'error' });
             setPageLoadingStatus(false);
         }
     };
@@ -440,13 +464,13 @@ export default function Home() {
 
                     <View style={[Styles.rowCenter]}>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => null}>
+                            onPress={() => _openWhatsapp()}>
                             <Icon name={'whatsapp'}
                                 size={CONSTANTS.Width24}
                                 color={'#1D1B20'} />
                         </TouchableOpacity>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => null}
+                            onPress={() => _navigateTo('notification', undefined)}
                             style={[Styles.marginLeft20]}>
                             <Icon name={'notification'}
                                 size={CONSTANTS.Width24}
@@ -483,7 +507,9 @@ export default function Home() {
 
                                             {/* investment summary card */}
                                             <InvestmentSummaryCard data={investmentData}
-                                                type={1} />
+                                                externalData={externalInvestmentData}
+                                                type={1}
+                                                onPressCard={() => _navigateTo('portfolio')} />
                                         </View>
                                     </View>
                             }
@@ -532,16 +558,23 @@ export default function Home() {
                                     Fresh opportunities (NFOs)
                                 </Text>
 
-                                <View style={[Styles.rowCenter, Styles.flexWrap]}>
-                                    {
-                                        [1, 2].map((item, index) => {
-                                            return (
-                                                <TouchableOpacity key={index}
-                                                    activeOpacity={CONSTANTS.activeOpacity}
-                                                    onPress={() => null}
-                                                    style={[Styles.width156, Styles.marginBottom16, Styles.padding12, Styles.borderWidth2, Styles.borderRadius20, { borderColor: '#E3E3E3' }, index % 2 == 0 && [Styles.marginRight16]]}>
+                                <FlatList data={NFOList}
+                                    bounces={false}
+                                    showsVerticalScrollIndicator={false}
+                                    keyboardShouldPersistTaps={'always'}
+                                    numColumns={2}
+                                    overScrollMode={'never'}
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    contentContainerStyle={[Styles.marginTop10, { width: '100%' }]}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <TouchableOpacity key={index}
+                                                activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={() => _navigateTo('fundDetail', { fundId: item.mf_id })}
+                                                style={[Styles.flexOne, Styles.spaceBetween, Styles.marginBottom16, Styles.padding12, Styles.borderWidth2, Styles.borderRadius20, { borderColor: '#E3E3E3' }, index % 2 == 0 && [Styles.marginRight16]]}>
+                                                <View>
                                                     <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom8]}>
-                                                        <Image source={require('../../../Assets/images/axis-bank.png')}
+                                                        <Image source={{ uri: item?.image }}
                                                             resizeMode={'contain'}
                                                             style={[Styles.heightWidth24]} />
                                                         <View style={[Styles.paddingVertical2, Styles.paddingHorizontal6, Styles.borderRadius24, { backgroundColor: '#EEF8FF' }]}>
@@ -552,16 +585,16 @@ export default function Home() {
                                                     </View>
 
                                                     <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#1D1B20' }, Styles.marginBottom12]}>
-                                                        Axis Income Plus Arbitrage Passive FoF Direct Growth
+                                                        {item?.fund_name}
                                                     </Text>
-                                                    <Text style={[Styles.interRegular, Styles.fontSize8, Styles.lineHeight14, { color: '#7C7E8C' }]}>
-                                                        End date: <Text style={[Styles.interMedium, { color: '#1D1B20' }]}>20 Nov 2025</Text>
-                                                    </Text>
-                                                </TouchableOpacity>
-                                            )
-                                        })
-                                    }
-                                </View>
+                                                </View>
+
+                                                <Text style={[Styles.interRegular, Styles.fontSize8, Styles.lineHeight14, { color: '#7C7E8C' }]}>
+                                                    End date: <Text style={[Styles.interMedium, { color: '#1D1B20' }]}>{item?.nfo_end_date}</Text>
+                                                </Text>
+                                            </TouchableOpacity>
+                                        )
+                                    }} />
 
                                 <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }, Styles.marginBottom2]}>
                                     Curated investment basket
@@ -587,29 +620,33 @@ export default function Home() {
                                     )
                                 }} />
 
-                            <View style={[Styles.marginTop16]}>
-                                <Carousel ref={bannersRef}
-                                    data={[0, 1, 2]}
-                                    sliderWidth={CONSTANTS.Width}
-                                    itemWidth={CONSTANTS.Width}
-                                    onSnapToItem={(index) => setActiveBanner(index)}
-                                    renderItem={({ item, index }) => {
-                                        return (
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                style={[Styles.paddingLeft16]}>
-                                                <Image source={require('../../../Assets/images/home-banner.png')}
-                                                    resizeMode={'contain'}
-                                                    style={[Styles.width328, Styles.height144]} />
-                                            </TouchableOpacity>
-                                        )
-                                    }} />
+                            {
+                                bannerData?.length > 0 && (
+                                    <View style={[Styles.marginTop16]}>
+                                        <Carousel ref={bannersRef}
+                                            data={bannerData}
+                                            sliderWidth={CONSTANTS.Width}
+                                            itemWidth={CONSTANTS.Width}
+                                            onSnapToItem={(index) => setActiveBanner(index)}
+                                            renderItem={({ item, index }) => {
+                                                return (
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        style={[Styles.paddingLeft16]}>
+                                                        <Image source={{ uri: item?.image_url }}
+                                                            resizeMode={'cover'}
+                                                            style={[Styles.width328, Styles.height144]} />
+                                                    </TouchableOpacity>
+                                                )
+                                            }} />
 
-                                <View style={[Styles.row, Styles.center, Styles.marginTop16]}>
-                                    {
-                                        [0, 1, 2].map((item, index) => <View style={[Styles.width6, Styles.height6, Styles.borderRadius10, (index == activeBanner) ? [Styles.backgroundColorBlue] : [{ backgroundColor: '#1C359F1A' }], index != 2 && [Styles.marginRight8]]} />)
-                                    }
-                                </View>
-                            </View>
+                                        <View style={[Styles.row, Styles.center, Styles.marginTop16]}>
+                                            {
+                                                bannerData.map((item, index) => <View style={[Styles.width6, Styles.height6, Styles.borderRadius10, (index == activeBanner) ? [Styles.backgroundColorBlue] : [{ backgroundColor: '#1C359F1A' }], index != 2 && [Styles.marginRight8]]} />)
+                                            }
+                                        </View>
+                                    </View>
+                                )
+                            }
 
                             {/* explore top funds */}
                             {

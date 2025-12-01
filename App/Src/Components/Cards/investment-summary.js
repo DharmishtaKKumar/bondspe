@@ -2,18 +2,16 @@
     File: investment-summary.js
     Description: investment summary card component
     Author URL: https://evoqins.com
-    Integration: react-native-linear-gradient
+    Integration: NA
     Version:V1.1
 */
 
 import React, { Fragment, memo, useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { _formatToRupees } from '../../../Helper';
-import COLOUR from '../../../Theme/colors';
 import { useNavigation } from '@react-navigation/native';
 
 export default memo(InvestmentSummaryCard);
@@ -24,14 +22,31 @@ function InvestmentSummaryCard(props) {
 
     // useState variable
     const [data, setData] = useState('');
+    const [isMasked, setIsMasked] = useState(false);
+    const [isInternal, setIsInternal] = useState(true);
+
+    const _handleTag = () => {
+        if (props.type == 1) {
+            setIsInternal(!isInternal);
+        } else {
+            props.onPressTag && props.onPressTag()
+        }
+    }
 
     // useEffect variable
     useEffect(() => {
-        setData(props.data);
-    }, [props.data]);
+        if (isInternal) {
+            setData(props.data);
+        } else {
+            setData(props?.externalData);
+        }
+    }, [props.data, isInternal]);
 
     return (
-        <View style={[Styles.backgroundColorBlue, Styles.borderRadius24, Styles.padding4]}>
+        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+            disabled={props.type != 1}
+            onPress={() => props.onPressCard && props.onPressCard()}
+            style={[Styles.backgroundColorBlue, Styles.borderRadius24, Styles.padding4]}>
             <View style={[Styles.backgroundColorWhite, Styles.borderRadius24, Styles.padding12]}>
                 <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
 
@@ -49,11 +64,11 @@ function InvestmentSummaryCard(props) {
 
                         <View style={[Styles.rowCenter]}>
                             <Text style={[Styles.interSemiBold, Styles.fontSize20, Styles.lineHeight28, props.type == 2 ? { color: '#1D1B20' } : data?.current_amount < 0 ? [Styles.colorTomatoRed] : [{ color: '#006048' }]]}>
-                                ₹{_formatToRupees(data?.current_amount)}
+                                ₹{isMasked ? data?.masked_current_amount : _formatToRupees(data?.current_amount)}
                             </Text>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => null}>
+                                onPress={() => setIsMasked(!isMasked)}>
                                 <Icon name={'eye'}
                                     size={CONSTANTS.Width16}
                                     color={'#414141'}
@@ -63,10 +78,10 @@ function InvestmentSummaryCard(props) {
                     </View>
 
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => props.onPressTag && props.onPressTag()}
+                        onPress={() => _handleTag()}
                         style={[Styles.rowCenter, Styles.paddingHorizontal8, Styles.paddingVertical6, Styles.borderRadius20, Styles.borderWidth2, props.type == 1 ? { backgroundColor: '#EEF8FF', borderColor: '#D8EFFF' } : [{ borderColor: '#D9D9DB' }]]}>
                         <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight12, Styles.marginRight4, props.type == 1 ? Styles.colorBlue : { color: '#44475B' }]}>
-                            {props.type == 1 ? 'Internal' : 'portfolio-analysis'}
+                            {props.type == 1 ? isInternal ? 'Internal' : 'External' : 'portfolio-analysis'}
                         </Text>
                         <Icon name={props.type == 1 ? 'arrow-swap' : 'analysis'}
                             size={CONSTANTS.Width12}
@@ -83,9 +98,9 @@ function InvestmentSummaryCard(props) {
                     <View style={[Styles.rowCenter]}>
                         <Icon name={'arrow-up'}
                             size={CONSTANTS.Width16}
-                            color={data?.returns_amount_text < 0 ? COLORS.TOAST_RED : '#006048'} />
-                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, data?.returns_amount_text < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>
-                            {data?.returns_amount_text < 0 ? '' : '+'}{data?.returns_amount_text}<Text style={[Styles.interMedium, Styles.fontSize10]}>({data?.returns_percentage_text})</Text>
+                            color={data?.one_day_returns < 0 ? COLORS.TOAST_RED : '#006048'} />
+                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, data?.one_day_returns < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>
+                            {data?.one_day_returns < 0 ? '' : '+'}{isMasked ? data?.masked_one_day_returns : data?.one_day_returns}<Text style={[Styles.interMedium, Styles.fontSize10]}>({isMasked ? data?.masked_one_day_returns_percentage : data?.one_day_returns_percentage})</Text>
                         </Text>
                     </View>
                 </View>
@@ -99,7 +114,7 @@ function InvestmentSummaryCard(props) {
                             size={CONSTANTS.Width16}
                             color={data?.returns_amount_text < 0 ? COLORS.TOAST_RED : '#006048'} />
                         <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, data?.returns_amount_text < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>
-                            {data?.returns_amount_text < 0 ? '' : '+'}{data?.returns_amount_text}<Text style={[Styles.interMedium, Styles.fontSize10]}>({data?.returns_percentage_text})</Text>
+                            {data?.returns_amount_text < 0 ? '' : '+'}{isMasked ? data?.masked_returns_amount : data?.returns_amount_text}<Text style={[Styles.interMedium, Styles.fontSize10]}>({ isMasked ? data?.masked_returns_percentage : data?.returns_percentage_text})</Text>
                         </Text>
                     </View>
                 </View>
@@ -109,7 +124,7 @@ function InvestmentSummaryCard(props) {
                         Invested
                     </Text>
                     <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, { color: '#1D1B20' }]}>
-                        ₹{_formatToRupees(data?.invested_amount)}
+                        {isMasked ? data?.masked_invested_amount : data?.invested_amount_text}
                     </Text>
                 </View>
 
@@ -119,10 +134,10 @@ function InvestmentSummaryCard(props) {
                         XIRR
                     </Text>
                     <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, { color: '#1D1B20' }]}>
-                        {data?.xirr}%
+                        {isMasked ? data?.masked_xirr : data?.xirr_text}
                     </Text>
                 </View>
             </View>
-        </View>
+        </TouchableOpacity>
     )
 }

@@ -47,10 +47,10 @@ function CustomTabV2(props) {
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             key={index}
                             disabled={selectedTab == item.id}
-                            style={[Styles.paddingVertical6, Styles.paddingHorizontal12, Styles.borderRadius16, Styles.marginRight8, is_selected ? [Styles.backgroundColorBlue] : [Styles.borderWidth1, { borderColor: '#CFD0D0'}]]}
+                            style={[Styles.marginRight8, props.type == 2 ? [Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.borderRadius8, { backgroundColor: '#E7ECFF' }] : [Styles.paddingVertical6, Styles.paddingHorizontal12, Styles.borderRadius16], is_selected ? [props.type == 2 ? [Styles.borderWidth2, Styles.borderColorBlue] : Styles.backgroundColorBlue] : [Styles.borderWidth1, { borderColor: '#CFD0D0' }]]}
                             hitSlop={{ top: CONSTANTS.Width16, bottom: CONSTANTS.Width16 }}
                             onPress={() => _onPressTab(item.id)}>
-                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, is_selected ? [Styles.colorWhite] : [{ color: '#262626'}]]}>
+                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, is_selected ? [Styles.colorWhite] : [{ color: '#262626' }], props.type == 2 && [{ color: '#1D1B20' }]]}>
                                 {item.label}
                             </Text>
                         </TouchableOpacity>

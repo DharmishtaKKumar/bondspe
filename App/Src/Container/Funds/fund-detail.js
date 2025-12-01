@@ -66,7 +66,7 @@ function FundDetail(props) {
     const [activeSection, setActiveSection] = useState([]);
     const [detailsData, setDetailsData] = useState([1]);
     const [fundMangerModalVisible, setFundMangerModalVisible] = useState(false);
-    const [chartFilterId, setChartFilterId] = useState(1);
+    const [chartFilterId, setChartFilterId] = useState(null);
     const [fundManagerData, setFundManagerData] = useState([]);
     const [chartData, setChartData] = useState(null);
     const [fundManger, setFundManager] = useState([fundData]);
@@ -101,7 +101,9 @@ function FundDetail(props) {
 
     // get initial fund performance data
     useEffect(() => {
-        _getFundPerformance();
+        if (chartFilterId != null) {
+            _getFundPerformance();
+        }
     }, [chartFilterId]);
 
     // clear sip error
@@ -291,9 +293,10 @@ function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
+            console.log(api, 'response', JSON.stringify(response), params);
+
             if (response.status_code == 200) {
                 setFundData(response.data);
-                // console.log('setFundData', fundData);
                 setFundManager(response.data.fund_manager);
                 setHoldingsData(response.data.portfolio.holdings);
                 setSectorData(response.data.portfolio.sector);
@@ -341,7 +344,7 @@ function FundDetail(props) {
         try {
             setChartLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            console.log(api, 'response |', JSON.stringify(response));
+            console.log(api, 'response |', JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 setChartData(response.data);

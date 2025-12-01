@@ -51,7 +51,7 @@ function Slider(props) {
                     sliderLength={props.sliderLength}
                     allowOverlap={true}
                     isMarkersSeparated={false}
-                    trackStyle={[Styles.height2]}
+                    trackStyle={[Styles.height4]}
                     selectedStyle={[Styles.backgroundColorBlue]}
                     unselectedStyle={[Styles.backgroundColorPeriwinkle]}
                     step={props.step}
