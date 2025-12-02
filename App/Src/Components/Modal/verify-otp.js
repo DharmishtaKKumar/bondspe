@@ -83,12 +83,6 @@ export default function VerifyOTPModal(props) {
         // }
     }, [props.show]);
 
-
-    useEffect(() => {
-        setApiLoading(props.loadingStatus);
-        console.log("API loading", props.loadingStatus)
-    }, [props.loadingStatus]);
-
     // Set timer
     useEffect(() => {
         if (second > 0) {
@@ -381,7 +375,7 @@ export default function VerifyOTPModal(props) {
                                     <View style={[Styles.flexOne]}>
                                         <PrimaryButton type={1}
                                             label={'Confirm'}
-                                            loading={false}
+                                            loading={props.loadingStatus ?? false}
                                             isDisabled={false}
                                             // onPress={() => _handleOtp(true, type)} />
                                             // isDisabled={false}

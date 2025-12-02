@@ -107,9 +107,9 @@ export default function CancelSIP(props) {
             cancellation_reason_id: reasonId
         }
         try {
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, undefined, true);
             if (response.status_code == 200) {
-                Toast.show({ type: 'success', text1: 'SIP cancelled successfully' });
+                Toast.show({ type: 'success', text1: 'SIP cancellation request submitted successfully.' });
                 navigation.goBack();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });

@@ -18,7 +18,7 @@ function PrimaryButton(props) {
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             style={[Styles.height48, Styles.borderRadius24, Styles.backgroundColorBlue, Styles.alignItemsCenter, Styles.justifyCenter, props.btnStyle && props.btnStyle, props.isDisabled && {opacity: 0.5}]}
             onPress={() => props.onPress()}
-            disabled={props.isDisabled}>
+            disabled={props.isDisabled || props.loading}>
             {(props.loading) ?
                 <View>
                     <ActivityIndicator color={COLORS.WHITE} size={'small'} />

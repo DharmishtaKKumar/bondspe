@@ -479,6 +479,9 @@ export default StyleSheet.create({
 	lineHeight9: {
 		...BASE.lineHeight9
 	},
+	lineHeight10: {
+		...BASE.lineHeight10
+	},
 	lineHeight12: {
 		...BASE.lineHeight12
 	},
@@ -1601,6 +1604,9 @@ export default StyleSheet.create({
 	},
 	Width78: {
 		...BASE.Width78
+	},
+	Width80: {
+		...BASE.Width80
 	},
 	width84: {
 		...BASE.Width84

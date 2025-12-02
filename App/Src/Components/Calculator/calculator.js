@@ -7,7 +7,7 @@
 */
 
 import React, { useRef, useState, useEffect, Fragment, memo } from "react";
-import { View, Text, TextInput } from "react-native";
+import { View, Text, TextInput, Image } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 
 //manual imports
@@ -52,6 +52,9 @@ function Calculator(props) {
     const [sipError, sipSetError] = useState('');
     const [lumpsumError, SetLumpsumError] = useState('');
     const [graphHeights, setGraphHeights] = useState({});
+    const [returnRateString, setReturnRateString] = useState('14.5');
+    const [tenureString, setTenureString] = useState('');
+    const [amountString, setAmountString] = useState('');
 
     // initial sip and lumpsum calculation
     useEffect(() => {
@@ -59,7 +62,19 @@ function Calculator(props) {
         setSipTenure(15);
         setLumpsum(props.minLumpsum != undefined ? props.minLumpsum : 25000);
         setLumpsumTenure(15);
+        setTenureString(15);
+        setAmountString(_formatToRupees(props.minSIP != undefined ? props.minSIP : 5000))
     }, []);
+
+    useEffect(() => {
+        if (sip != '' && lumpsum != '') {
+            if (selectedTab == 0) {
+                setAmountString(_formatToRupees(sip));
+            } else {
+                setAmountString(_formatToRupees(lumpsum));
+            }
+        }
+    }, [selectedTab]);
 
     useEffect(() => {
         setReturnYr(props.returnYrData)
@@ -76,14 +91,6 @@ function Calculator(props) {
             SetLumpsumError(props.errorLumpsum);
         }
     }, [props.errorLumpsum])
-
-    useEffect(() => {
-        let max_returns = Math.max(...[indexFund, otherFund]);
-        setGraphHeights({
-            index_fund: _getGraphHeight(indexFund, max_returns),
-            other_fund: _getGraphHeight(otherFund, max_returns)
-        })
-    }, [indexFund, otherFund]);
 
     // sip calculation
     useEffect(() => {
@@ -221,6 +228,7 @@ function Calculator(props) {
                 } else {
                     setLumpsumReturnRate(step);
                 }
+                setReturnRateString(step);
             } else {
                 setStepSip(step);
             }
@@ -234,6 +242,7 @@ function Calculator(props) {
             } else {
                 setLumpsumTenure(step);
             }
+            setTenureString(step);
         } else {
             setStepSip(step);
             if (props.onChangeStepSip != undefined) {
@@ -250,6 +259,7 @@ function Calculator(props) {
                 } else {
                     setLumpsumReturnRate(step);
                 }
+                setReturnRateString(step);
             } else {
                 setStepSip(step);
             }
@@ -263,6 +273,7 @@ function Calculator(props) {
             } else {
                 setLumpsumTenure(step);
             }
+            setTenureString(step);
         } else {
             setStepSip(step);
             if (props.onChangeStepSip != undefined) {
@@ -308,7 +319,7 @@ function Calculator(props) {
                 <SectionTitle title={props.type == 1 ? 'SIP/Lumpsum calculator' : 'Return calculator'} />
             }
 
-            <View style={[]}>
+            <View style={[(props.type == 2) && [Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginHorizontal16]]} >
 
                 {/* custom tab bar */}
                 <CustomTabV2 data={TAB_DATA}
@@ -319,30 +330,97 @@ function Calculator(props) {
                 <View style={[Styles.paddingHorizontal16, Styles.marginTolp24]}>
 
                     {/* sip input */}
-                    <AmountTextInput id={(selectedTab == 0) ? 'sip' : 'lumpsum'}
-                        type={1}
-                        label={(selectedTab == 0) ? 'Monthly investment amount' : 'Total investment amount'}
-                        placeHolder={props.placeholder ? String(props.placeholder) : '50,000'}
-                        value={(selectedTab == 0) ? sip : lumpsum}
-                        focusId={focusId}
-                        error={(selectedTab == 0) ? sipError : lumpsumError}
-                        inputRef={selectedTab == 0 ? props.sipRef : props.lumpsumRef}
-                        keyboardType={'number-pad'}
-                        maxLength={8}
-                        returnKeyType={'done'}
-                        onFocus={() => _onFocusAnimation((selectedTab == 0) ? 'sip' : 'lumpsum')}
-                        onEndEditing={() => _onBlurAnimation()}
-                        onChangeText={(value) => {
-                            if (selectedTab == 0) {
-                                _handleSIP(value)
-                            } else {
-                                _handleLumpsum(value);
-                            }
-                        }} />
+                    {
+                        (props.type == 1) ? (
+                            <Fragment>
+                                <View style={[Styles.row, Styles.spaceBetween]}>
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                        {(selectedTab == 0) ? 'Monthly investment amount' : 'Total investment amount'}
+                                    </Text>
+
+                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.width89, Styles.height24, Styles.paddingHorizontal4, Styles.borderRadius4, { backgroundColor: '#F0F3FF' }]}>
+                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorBlue]}>
+                                            ₹
+                                        </Text>
+                                        <TextInput value={amountString?.toString()}
+                                            selectionColor={COLORS.LAVENDER_GREY}
+                                            placeholderTextColor={COLORS.LAVENDER_GREY}
+                                            cursorColor={COLORS.PRIMARY_COLOR}
+                                            style={[Styles.flexOne, Styles.borderRadius4, Styles.padding0, Styles.textAlignRight, Styles.poppinsRegular, Styles.fontSize12, Styles.colorBlue]}
+                                            keyboardType={'decimal-pad'}
+                                            maxLength={11}
+                                            onChangeText={(input) => {
+                                                input = input?.replaceAll(',', '');
+                                                setAmountString(_formatToRupees(input == '' ? 0 : input));
+                                                console.log('input |', input);
+
+                                                if (input != NaN) {
+                                                    let val = Number(input);
+                                                    if (val > 999999) val = 999999;
+                                                    if (selectedTab == 0) {
+                                                        setSip(val);
+                                                    } else {
+                                                        setLumpsum(val);
+                                                    }
+                                                }
+                                            }} />
+                                    </View>
+                                </View>
+                                <CustomerSlider showMinMaxLabel={props.type == 3}
+                                    minSuffices={'%'}
+                                    maxSuffices={'%'}
+                                    min={0}
+                                    max={999999}
+                                    values={[(selectedTab == 0) ? sip : lumpsum]}
+                                    type={1}
+                                    sliderLength={CONSTANTS.Width328}
+                                    extraFrontLine={true}
+                                    step={1000}
+                                    onValuesChange={(value) => {
+                                        if (selectedTab == 0) {
+                                            setSip(value);
+                                        } else {
+                                            setLumpsum(value);
+                                        }
+                                        setAmountString(_formatToRupees(value));
+                                    }}
+                                    onValueVaries={(varies) => {
+                                        if (selectedTab == 0) {
+                                            setSip(varies);
+                                        } else {
+                                            setLumpsum(varies);
+                                        }
+                                        setAmountString(_formatToRupees(varies));
+                                    }}
+                                />
+                            </Fragment>
+                        ) : (
+                            <AmountTextInput id={(selectedTab == 0) ? 'sip' : 'lumpsum'}
+                                type={1}
+                                label={(selectedTab == 0) ? 'Monthly investment amount' : 'Total investment amount'}
+                                placeHolder={props.placeholder ? String(props.placeholder) : '50,000'}
+                                value={(selectedTab == 0) ? sip : lumpsum}
+                                focusId={focusId}
+                                error={(selectedTab == 0) ? sipError : lumpsumError}
+                                inputRef={selectedTab == 0 ? props.sipRef : props.lumpsumRef}
+                                keyboardType={'number-pad'}
+                                maxLength={8}
+                                returnKeyType={'done'}
+                                onFocus={() => _onFocusAnimation((selectedTab == 0) ? 'sip' : 'lumpsum')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onChangeText={(value) => {
+                                    if (selectedTab == 0) {
+                                        _handleSIP(value)
+                                    } else {
+                                        _handleLumpsum(value);
+                                    }
+                                }} />
+                        )
+                    }
 
                     {/* annual step up slider */}
                     <Fragment>
-                        {(props.type == 3) ?
+                        {(props.type == 1 || props.type == 3) ?
                             //expected return rate calculator 
                             <Fragment>
                                 <View style={[Styles.row, Styles.spaceBetween]}>
@@ -350,20 +428,40 @@ function Calculator(props) {
                                         Expected return rate(p.a)
                                     </Text>
 
-                                    <View style={[Styles.width89, Styles.height24, Styles.justifyCenter, Styles.borderRadius4, Styles.alignItemsFlexEnd, { backgroundColor: '#F0F3FF' }]}>
-                                        {/* <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                        {(selectedTab == 0) ? sipReturnRate : lumpsumReturnRate}%
-                                    </Text> */}
-                                        <TextInput style={[Styles.justifyCenter, Styles.height24, Styles.fontSize12, Styles.lineHeight16, Styles.poppinsRegular, Styles.colorBlue, Styles.flexOne]}
-                                            value={(selectedTab == 0) ? sipReturnRate : lumpsumReturnRate}
-                                            returnKeyType={'done'}
-                                            maxLength={4}
-                                            onChangeText={() => null}
-                                            cursorColor={COLORS.PRIMARY_COLOR} />
-                                    </View>
+                                    {
+                                        (props.type == 1) ? (
+                                            <View style={[Styles.rowCenter, Styles.justifyFlexEnd, Styles.width89, Styles.height24, Styles.borderRadius4, Styles.paddingHorizontal4, { backgroundColor: '#F0F3FF' }]}>
+                                                <TextInput value={returnRateString?.toString()}
+                                                    selectionColor={COLORS.LAVENDER_GREY}
+                                                    placeholderTextColor={COLORS.LAVENDER_GREY}
+                                                    cursorColor={COLORS.PRIMARY_COLOR}
+                                                    style={[Styles.flexOne, Styles.borderRadius4, Styles.padding0, Styles.textAlignRight, Styles.poppinsRegular, Styles.fontSize12, Styles.colorBlue]}
+                                                    keyboardType={'decimal-pad'}
+                                                    maxLength={4}
+                                                    onChangeText={(input) => {
+                                                        setReturnRateString(input == '' ? 0 : input);
+                                                        if (input != NaN) {
+                                                            let val = Number(input);
+                                                            if (val > 30) val = 30;
+                                                            if (selectedTab == 0) {
+                                                                setSipReturnRate(val);
+                                                            } else {
+                                                                setLumpsumReturnRate(val);
+                                                            }
+                                                        }
+                                                    }} />
+                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorBlue]}>
+                                                    {' '}%
+                                                </Text>
+                                            </View>
+                                        ) : (
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                                                {(selectedTab == 0) ? sipReturnRate : lumpsumReturnRate}%
+                                            </Text>
+                                        )
+                                    }
                                 </View>
-                                <CustomerSlider
-                                    showMinMaxLabel={true}
+                                <CustomerSlider showMinMaxLabel={props.type == 3}
                                     minSuffices={'%'}
                                     maxSuffices={'%'}
                                     min={0}
@@ -374,16 +472,20 @@ function Calculator(props) {
                                     extraFrontLine={true}
                                     step={0.5}
                                     onValuesChange={(value) => {
-                                        (props.type == 1) ?
-                                            _handleSlider(value, 3)
-                                            :
-                                            _handleSlider(value, 1)
+                                        if (selectedTab == 0) {
+                                            setSipReturnRate(value);
+                                        } else {
+                                            setLumpsumReturnRate(value);
+                                        }
+                                        setReturnRateString(value);
                                     }}
                                     onValueVaries={(varies) => {
-                                        (props.type == 1) ?
-                                            _handleChangeValue(varies, 3)
-                                            :
-                                            _handleChangeValue(varies, 1)
+                                        if (selectedTab == 0) {
+                                            setSipReturnRate(varies);
+                                        } else {
+                                            setLumpsumReturnRate(varies);
+                                        }
+                                        setReturnRateString(varies);
                                     }}
                                 />
                             </Fragment>
@@ -433,23 +535,53 @@ function Calculator(props) {
 
                     {/* tenure slider*/}
                     <Fragment>
-                        <View style={[Styles.row, Styles.spaceBetween, (selectedTab == 0 || props.type == 3) && Styles.marginTop16]}>
+                        <View style={[Styles.row, Styles.spaceBetween, (selectedTab == 0 || props.type == 3 || props.type == 1) && Styles.marginTop16]}>
                             <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                {(props.type == 3) ? 'Time period' : 'Tenure'}
+                                {(props.type == 1 || props.type == 3) ? 'Time period' : 'Tenure'}
                             </Text>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                {(selectedTab == 0) ? ((sipTenure == 1) ? sipTenure + ' Y' : sipTenure + ' Yrs') : ((lumpsumTenure == 1) ? lumpsumTenure + ' Y' : lumpsumTenure + ' Yrs')}
-                            </Text>
+
+                            {
+                                (props.type == 1) ? (
+                                    <View style={[Styles.rowCenter, Styles.justifyFlexEnd, Styles.width89, Styles.height24, Styles.borderRadius4, Styles.paddingHorizontal4, { backgroundColor: '#F0F3FF' }]}>
+                                        <TextInput value={tenureString?.toString()}
+                                            selectionColor={COLORS.LAVENDER_GREY}
+                                            placeholderTextColor={COLORS.LAVENDER_GREY}
+                                            cursorColor={COLORS.PRIMARY_COLOR}
+                                            style={[Styles.flexOne, Styles.borderRadius4, Styles.padding0, Styles.textAlignRight, Styles.poppinsRegular, Styles.fontSize12, Styles.colorBlue]}
+                                            keyboardType={'decimal-pad'}
+                                            maxLength={2}
+                                            onChangeText={(input) => {
+                                                setTenureString(input == '' ? 0 : input);
+                                                if (input != NaN) {
+                                                    let val = Number(input);
+                                                    if (val > 40) val = 40;
+                                                    if (selectedTab == 0) {
+                                                        setSipTenure(val);
+                                                    } else {
+                                                        setLumpsumTenure(val);
+                                                    }
+                                                }
+                                            }} />
+                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorBlue]}>
+                                            {selectedTab == 0 ? sipTenure == 1 ? ' Yr' : ' Yrs' : lumpsumTenure == 1 ? ' Yr' : ' Yrs'}
+                                        </Text>
+                                    </View>
+                                ) : (
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                                        {(selectedTab == 0) ? ((sipTenure == 1) ? sipTenure + ' Y' : sipTenure + ' Yrs') : ((lumpsumTenure == 1) ? lumpsumTenure + ' Y' : lumpsumTenure + ' Yrs')}
+                                    </Text>
+                                )
+                            }
                         </View>
                         <CustomerSlider
-                            showMinMaxLabel={true}
+                            showMinMaxLabel={props.type != 1}
                             minSuffices={' Yr'}
                             maxSuffices={' Yrs'}
                             min={1}
                             max={40}
                             values={(selectedTab == 0) ? [sipTenure] : [lumpsumTenure]}
                             type={2}
-                            sliderLength={((props.type == 3)) ? CONSTANTS.Width328 : CONSTANTS.Width298}
+                            sliderLength={((props.type == 1 || props.type == 3)) ? CONSTANTS.Width328 : CONSTANTS.Width298}
                             extraFrontLine={(props.type == (3) || (props.type == 2) || (props.type == 1)) && true}
                             // extraBackLine={(props.type != 3) && true}
                             step={1}
@@ -496,111 +628,101 @@ function Calculator(props) {
                         </Fragment>
                     }
 
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginTop16, Styles.marginVertical16]}>
-                        <View>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                Invested amount
-                            </Text>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.marginTop16]}>
-                                Est. returns
-                            </Text>
-                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlue, Styles.marginTop16]}>
-                                Total value
-                            </Text>
-                        </View>
-                        <View>
-                            <Text style={[Styles.interMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>₹
-                                <Text style={[Styles.poppinsMedium,]}>
-                                    {_formatToRupees(totalAmount)}
-                                </Text>
-                            </Text>
-                            <Text style={[Styles.interMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack, Styles.marginTop16]}>
-                                ₹
-                                <Text style={[Styles.poppinsMedium,]}>
-                                    {_formatToRupees(totalReturn)}
-                                </Text>
-                            </Text>
-                            <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight18, Styles.colorBlue, Styles.marginTop16]}>
-                                ₹
-                                <Text style={[Styles.poppinsMedium,]}>
-                                    {_formatToRupees(indexFund)}
-                                </Text>
-                            </Text>
-                        </View>
-                    </View>
+                    {
+                        props.type != 1 && (
+                            <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginTop16, Styles.marginVertical16]}>
+                                <View>
+                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                        Invested amount
+                                    </Text>
+                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.marginTop16]}>
+                                        Est. returns
+                                    </Text>
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlue, Styles.marginTop16]}>
+                                        Total value
+                                    </Text>
+                                </View>
+                                <View>
+                                    <Text style={[Styles.interMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>₹
+                                        <Text style={[Styles.poppinsMedium,]}>
+                                            {_formatToRupees(totalAmount)}
+                                        </Text>
+                                    </Text>
+                                    <Text style={[Styles.interMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack, Styles.marginTop16]}>
+                                        ₹
+                                        <Text style={[Styles.poppinsMedium,]}>
+                                            {_formatToRupees(totalReturn)}
+                                        </Text>
+                                    </Text>
+                                    <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight18, Styles.colorBlue, Styles.marginTop16]}>
+                                        ₹
+                                        <Text style={[Styles.poppinsMedium,]}>
+                                            {_formatToRupees(indexFund)}
+                                        </Text>
+                                    </Text>
+                                </View>
+                            </View>
+                        )
+                    }
                 </View>
 
                 {
                     // calculator details for the home screen
                     (props.type == 1) &&
-                    <Fragment>
-                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight18, Styles.marginTop16, Styles.paddingHorizontal16]}>
+                    <View style={[Styles.paddingHorizontal16]}>
+                        <Text style={[Styles.interMedium, Styles.fontSize16, { color: '#1D1B20' }, Styles.lineHeight24, Styles.marginTop16]}>
                             Returns comparison
                         </Text>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.marginTop8, Styles.colorLiteLightGrey, Styles.paddingLeft16]}>
-                            *The estimated returns are determined by analyzing {'\n'} the historical returns of the index funds.
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, { color: '#151515' }]}>
+                            *The estimated returns are based on the historical performance of the mutual funds.
                         </Text>
 
                         {/* return caparison chart */}
 
-                        <View style={[Styles.justifyFlexEnd, Styles.marginTop24]}>
-                            <View style={[Styles.row, Styles.spaceAround, Styles.alignItemsFlexEnd, Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop24]}>
-                                <View style={[Styles.height109, Styles.center, Styles.justifyFlexEnd]}>
-                                    <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                        <View style={[Styles.marginTop20, Styles.paddingHorizontal16]}>
+                            <View style={[Styles.row, Styles.spaceAround, Styles.alignItemsFlexEnd, Styles.borderBottomWidth1, Styles.borderColorLightGrey]}>
+                                <View style={[Styles.center]}>
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#626262' }]}>
                                         ₹ <Text style={[Styles.poppinsMedium]}>{indexFund < 100000 ? _formatToRupees(indexFund) : _amountInWords(indexFund)}</Text>
                                     </Text>
-                                    <Fragment>
-                                        {   // (indexFund > 0) &&
-                                            (true) &&  //? statically showing avg returns as per client request
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorSeeGreen, Styles.marginTop4]}>
-                                                Avg. 14.5% returns
-                                            </Text>
-                                        }
-                                    </Fragment>
-                                    <View style={[Styles.Width35, Styles.backgroundColorGreen, Styles.marginTop4, { height: (graphHeights.index_fund > 0) ? `${graphHeights.index_fund} %` : '20%' }]} />
+                                    <View style={[Styles.Width80, Styles.height95, Styles.borderTopLeftRadius8, Styles.borderTopRightRadius8, Styles.marginTop8]}>
+                                        <Image source={require('../../../Assets/images/ifsh-returns-bar.png')}
+                                            resizeMode={'cover'}
+                                            style={[Styles.Width80, Styles.height95, Styles.borderTopLeftRadius8, Styles.borderTopRightRadius8]} />
+                                    </View>
                                 </View>
-                                <View style={[Styles.height109, Styles.center, Styles.justifyFlexEnd]}>
-                                    <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                        ₹ <Text style={[Styles.poppinsMedium]}>{otherFund < 100000 ? _formatToRupees(otherFund) : _amountInWords(otherFund)}</Text>
+                                <View style={[Styles.center]}>
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#626262' }]}>
+                                        ₹ <Text style={[Styles.poppinsMedium]}>{totalAmount < 100000 ? _formatToRupees(totalAmount) : _amountInWords(totalAmount)}</Text>
                                     </Text>
 
-                                    <Fragment>
-                                        {   // (otherFund > 0) &&
-                                            (true) &&  //? statically showing avg returns as per client request
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorSeeGreen, Styles.marginTop4]}>
-                                                Avg. 11.5% returns
-                                            </Text>
-                                        }
-                                    </Fragment>
-                                    <View style={[Styles.Width35, Styles.backgroundColorLevenderMist, Styles.marginTop4, { height: (graphHeights.other_fund > 0) ? `${graphHeights.other_fund} %` : '20%' }]} />
+                                    <View style={[Styles.Width80, { height: (totalAmount != 0 && indexFund != 0) ? CONSTANTS.Width95 * (totalAmount / indexFund) : 10 }, Styles.borderTopLeftRadius8, Styles.borderTopRightRadius8, Styles.marginTop8]}>
+                                        <Image source={require('../../../Assets/images/invested-bar.png')}
+                                            resizeMode={'cover'}
+                                            style={[Styles.Width80, { height: (totalAmount != 0 && indexFund != 0) ? CONSTANTS.Width95 * (totalAmount / indexFund) : 10 }, Styles.borderTopLeftRadius8, Styles.borderTopRightRadius8]} />
+                                    </View>
                                 </View>
                             </View>
                             <View style={[Styles.row, Styles.spaceAround, Styles.paddingLeft8, Styles.marginTop8]}>
                                 <View style={[Styles.Wikdth59]}>
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlue, Styles.textAlignCenter]}>
-                                        Alpha on
-                                    </Text>
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlue, Styles.textAlignCenter]}>
-                                        Index
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize8, { color: '#1D1D1B' }, Styles.textAlignCenter]}>
+                                        Est. returns
                                     </Text>
                                 </View>
                                 <View style={[Styles.Widtjh59]}>
-                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack, Styles.textAlignCenter]}>
-                                        Other
-                                    </Text>
-                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack, Styles.textAlignCenter]}>
-                                        mutual funds
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize8, { color: '#1D1D1B' }, Styles.textAlignCenter]}>
+                                        Invested
                                     </Text>
                                 </View>
                             </View>
                         </View>
 
-                        <View style={[Styles.marginTop32, Styles.paddingHorizontal16, Styles.marginBottom16]}>
+                        {/* <View style={[Styles.marginTop32, Styles.paddingHorizontal16, Styles.marginBottom16]}>
                             <PrimaryButton label={"Explore funds"}
                                 isDisabled={false}
                                 onPress={() => _handleExploreFund()} />
-                        </View>
-                    </Fragment>
+                        </View> */}
+                    </View>
                 }
 
                 {

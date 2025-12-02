@@ -2,12 +2,13 @@
     File: investment-summary.js
     Description: investment summary card component
     Author URL: https://evoqins.com
-    Integration: NA
+    Integration: react-native-encrypted-storage
     Version:V1.1
 */
 
 import React, { Fragment, memo, useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -22,7 +23,7 @@ function InvestmentSummaryCard(props) {
 
     // useState variable
     const [data, setData] = useState('');
-    const [isMasked, setIsMasked] = useState(false);
+    const [isMasked, setIsMasked] = useState(props.isMasked ?? false);
     const [isInternal, setIsInternal] = useState(true);
 
     const _handleTag = () => {
@@ -30,6 +31,15 @@ function InvestmentSummaryCard(props) {
             setIsInternal(!isInternal);
         } else {
             props.onPressTag && props.onPressTag()
+        }
+    }
+
+    const _handleMask = async () => {
+        setIsMasked(!isMasked);
+        if (isMasked) {
+            await EncryptedStorage.removeItem('@MASKED_STATUS');
+        } else {
+            await EncryptedStorage.setItem('@MASKED_STATUS', 'TRUE');
         }
     }
 
@@ -64,12 +74,12 @@ function InvestmentSummaryCard(props) {
 
                         <View style={[Styles.rowCenter]}>
                             <Text style={[Styles.interSemiBold, Styles.fontSize20, Styles.lineHeight28, props.type == 2 ? { color: '#1D1B20' } : data?.current_amount < 0 ? [Styles.colorTomatoRed] : [{ color: '#006048' }]]}>
-                                ₹{isMasked ? data?.masked_current_amount : _formatToRupees(data?.current_amount)}
+                                {isMasked ? data?.masked_current_amount : data?.current_amount_text}
                             </Text>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => setIsMasked(!isMasked)}>
-                                <Icon name={'eye'}
+                                onPress={() => _handleMask()}>
+                                <Icon name={isMasked ? 'eye-slash' : 'eye'}
                                     size={CONSTANTS.Width16}
                                     color={'#414141'}
                                     style={[Styles.marginLeft6]} />
@@ -100,7 +110,7 @@ function InvestmentSummaryCard(props) {
                             size={CONSTANTS.Width16}
                             color={data?.one_day_returns < 0 ? COLORS.TOAST_RED : '#006048'} />
                         <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, data?.one_day_returns < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>
-                            {data?.one_day_returns < 0 ? '' : '+'}{isMasked ? data?.masked_one_day_returns : data?.one_day_returns}<Text style={[Styles.interMedium, Styles.fontSize10]}>({isMasked ? data?.masked_one_day_returns_percentage : data?.one_day_returns_percentage})</Text>
+                            {data?.one_day_returns < 0 ? '' : '+'}{isMasked ? data?.masked_one_day_returns : data?.one_day_returns_text}<Text style={[Styles.interMedium, Styles.fontSize10]}>({isMasked ? data?.masked_one_day_returns_percentage : data?.one_day_returns_percentage})</Text>
                         </Text>
                     </View>
                 </View>
