@@ -124,7 +124,7 @@ function InvestmentSummaryCard(props) {
                             size={CONSTANTS.Width16}
                             color={data?.returns_amount_text < 0 ? COLORS.TOAST_RED : '#006048'} />
                         <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, data?.returns_amount_text < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>
-                            {data?.returns_amount_text < 0 ? '' : '+'}{isMasked ? data?.masked_returns_amount : data?.returns_amount_text}<Text style={[Styles.interMedium, Styles.fontSize10]}>({ isMasked ? data?.masked_returns_percentage : data?.returns_percentage_text})</Text>
+                            {data?.returns_amount_text < 0 ? '' : '+'}{isMasked ? data?.masked_returns_amount : data?.returns_amount_text}<Text style={[Styles.interMedium, Styles.fontSize10]}>({isMasked ? data?.masked_returns_percentage : data?.returns_percentage_text})</Text>
                         </Text>
                     </View>
                 </View>
@@ -139,14 +139,18 @@ function InvestmentSummaryCard(props) {
                 </View>
 
                 {/* XIRR */}
-                <View style={[Styles.row, Styles.spaceBetween]}>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
-                        XIRR
-                    </Text>
-                    <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, { color: '#1D1B20' }]}>
-                        {isMasked ? data?.masked_xirr : data?.xirr_text}
-                    </Text>
-                </View>
+                {
+                    (isInternal) && (
+                        <View style={[Styles.row, Styles.spaceBetween]}>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
+                                XIRR
+                            </Text>
+                            <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, { color: '#1D1B20' }]}>
+                                {isMasked ? data?.masked_xirr : data?.xirr_text}
+                            </Text>
+                        </View>
+                    )
+                }
             </View>
         </TouchableOpacity>
     )
