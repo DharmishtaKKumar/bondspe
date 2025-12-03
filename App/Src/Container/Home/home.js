@@ -311,7 +311,6 @@ export default function Home() {
 
                 if (data['signup_progress'] == "INVESTED") {
                     let masked_status = await EncryptedStorage.getItem('@MASKED_STATUS');
-                    console.log('masked_status from storage |===================', masked_status);
                     if (masked_status === 'TRUE') {
                         setIsMasked(true);
                     } else {
