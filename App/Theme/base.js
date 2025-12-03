@@ -416,6 +416,9 @@ export default StyleSheet.create({
 	lineHeight9: {
 		lineHeight: CONSTANTS.Width9
 	},
+	lineHeight10: {
+		lineHeight: CONSTANTS.Width10
+	},
 	lineHeight12: {
 		lineHeight: CONSTANTS.Width12
 	},
@@ -1631,6 +1634,9 @@ export default StyleSheet.create({
 	},
 	Width78: {
 		width: CONSTANTS.Width78
+	},
+	Width80: {
+		width: CONSTANTS.Width80
 	},
 	Width84: {
 		width: CONSTANTS.Width84

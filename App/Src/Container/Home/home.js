@@ -29,6 +29,17 @@ import { Calculator } from '../../Components/Calculator';
 import { Service } from '../../../Service';
 import { _getSignupProgress, _getGeneralData, _getNotificationCount } from '../../../Helper';
 
+const BANNER_LIST = [
+    {
+        type: 1,
+        image_url: require('../../../Assets/images/import-banner.png'),
+    },
+    {
+        type: 2,
+        image_url: require('../../../Assets/images/start-sip-banner.png'),
+    },
+];
+
 export default function Home() {
 
     //useSelector variable
@@ -73,6 +84,7 @@ export default function Home() {
     const [showCalculator, setShowCalculator] = useState(false);
     const [activeBanner, setActiveBanner] = useState(0);
     const [externalInvestmentData, setExternalInvestmentData] = useState(null);
+    const [isMasked, setIsMasked] = useState(false);
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -169,6 +181,13 @@ export default function Home() {
         setHowItWorkModal(true);
     }
 
+    const _handleBanners = (banner) => {
+        if (banner.type == 1) {
+            navigation.navigate('portfolio', { external: true })
+        } else if (banner.type == 2) {
+            navigation.navigate('explorefund');
+        }
+    }
 
     // handle kyc card navigation
     async function _handleKyc() {
@@ -193,10 +212,6 @@ export default function Home() {
     // navigation
     function _navigateTo(nav_id, params) {
         navigation.navigate(nav_id, params);
-    }
-
-    const _handleSummaryTag = () => {
-
     }
 
     // navigation
@@ -295,6 +310,12 @@ export default function Home() {
                 setVideosList(data?.videos ?? []);
 
                 if (data['signup_progress'] == "INVESTED") {
+                    let masked_status = await EncryptedStorage.getItem('@MASKED_STATUS');
+                    if (masked_status === 'TRUE') {
+                        setIsMasked(true);
+                    } else {
+                        setIsMasked(false);
+                    }
                     setInvestedStatus(true);
                     setInvestmentData(data.investment_data);
                     setExternalInvestmentData(data?.external_investment_data);
@@ -490,7 +511,7 @@ export default function Home() {
                             overScrollMode={'never'}
                             ref={scrollRef}
                             keyboardShouldPersistTaps={'always'}
-                            contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom120]}
+                            contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom48]}
                             showsVerticalScrollIndicator={false}>
 
 
@@ -509,6 +530,7 @@ export default function Home() {
                                             <InvestmentSummaryCard data={investmentData}
                                                 externalData={externalInvestmentData}
                                                 type={1}
+                                                isMasked={isMasked}
                                                 onPressCard={() => _navigateTo('portfolio')} />
                                         </View>
                                     </View>
@@ -554,47 +576,53 @@ export default function Home() {
                                     </View>
                                 </View>
 
-                                <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }]}>
-                                    Fresh opportunities (NFOs)
-                                </Text>
+                                {
+                                    (NFOList?.length > 0) && (
+                                        <Fragment>
+                                            <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }]}>
+                                                Fresh opportunities (NFOs)
+                                            </Text>
 
-                                <FlatList data={NFOList}
-                                    bounces={false}
-                                    showsVerticalScrollIndicator={false}
-                                    keyboardShouldPersistTaps={'always'}
-                                    numColumns={2}
-                                    overScrollMode={'never'}
-                                    keyExtractor={(item, i) => `key-${i}`}
-                                    contentContainerStyle={[Styles.marginTop10, { width: '100%' }]}
-                                    renderItem={({ item, index }) => {
-                                        return (
-                                            <TouchableOpacity key={index}
-                                                activeOpacity={CONSTANTS.activeOpacity}
-                                                onPress={() => _navigateTo('fundDetail', { fundId: item.mf_id })}
-                                                style={[Styles.flexOne, Styles.spaceBetween, Styles.marginBottom16, Styles.padding12, Styles.borderWidth2, Styles.borderRadius20, { borderColor: '#E3E3E3' }, index % 2 == 0 && [Styles.marginRight16]]}>
-                                                <View>
-                                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom8]}>
-                                                        <Image source={{ uri: item?.image }}
-                                                            resizeMode={'contain'}
-                                                            style={[Styles.heightWidth24]} />
-                                                        <View style={[Styles.paddingVertical2, Styles.paddingHorizontal6, Styles.borderRadius24, { backgroundColor: '#EEF8FF' }]}>
-                                                            <Text style={[Styles.interMedium, Styles.fontSize8, Styles.lineHeight12, Styles.colorBlue]}>
-                                                                NFO
+                                            <FlatList data={NFOList}
+                                                bounces={false}
+                                                showsVerticalScrollIndicator={false}
+                                                keyboardShouldPersistTaps={'always'}
+                                                numColumns={2}
+                                                overScrollMode={'never'}
+                                                keyExtractor={(item, i) => `key-${i}`}
+                                                contentContainerStyle={[Styles.marginTop10, { width: '100%' }]}
+                                                renderItem={({ item, index }) => {
+                                                    return (
+                                                        <TouchableOpacity key={index}
+                                                            activeOpacity={CONSTANTS.activeOpacity}
+                                                            onPress={() => _navigateTo('fundDetail', { fundId: item.mf_id })}
+                                                            style={[Styles.flexOne, Styles.spaceBetween, Styles.marginBottom16, Styles.padding12, Styles.borderWidth2, Styles.borderRadius20, { borderColor: '#E3E3E3' }, index % 2 == 0 && [Styles.marginRight16]]}>
+                                                            <View>
+                                                                <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom8]}>
+                                                                    <Image source={{ uri: item?.image }}
+                                                                        resizeMode={'contain'}
+                                                                        style={[Styles.heightWidth24]} />
+                                                                    <View style={[Styles.paddingVertical2, Styles.paddingHorizontal6, Styles.borderRadius24, { backgroundColor: '#EEF8FF' }]}>
+                                                                        <Text style={[Styles.interMedium, Styles.fontSize8, Styles.lineHeight12, Styles.colorBlue]}>
+                                                                            NFO
+                                                                        </Text>
+                                                                    </View>
+                                                                </View>
+
+                                                                <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#1D1B20' }, Styles.marginBottom12]}>
+                                                                    {item?.fund_name}
+                                                                </Text>
+                                                            </View>
+
+                                                            <Text style={[Styles.interRegular, Styles.fontSize8, Styles.lineHeight14, { color: '#7C7E8C' }]}>
+                                                                End date: <Text style={[Styles.interMedium, { color: '#1D1B20' }]}>{item?.nfo_end_date}</Text>
                                                             </Text>
-                                                        </View>
-                                                    </View>
-
-                                                    <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#1D1B20' }, Styles.marginBottom12]}>
-                                                        {item?.fund_name}
-                                                    </Text>
-                                                </View>
-
-                                                <Text style={[Styles.interRegular, Styles.fontSize8, Styles.lineHeight14, { color: '#7C7E8C' }]}>
-                                                    End date: <Text style={[Styles.interMedium, { color: '#1D1B20' }]}>{item?.nfo_end_date}</Text>
-                                                </Text>
-                                            </TouchableOpacity>
-                                        )
-                                    }} />
+                                                        </TouchableOpacity>
+                                                    )
+                                                }} />
+                                        </Fragment>
+                                    )
+                                }
 
                                 <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }, Styles.marginBottom2]}>
                                     Curated investment basket
@@ -621,18 +649,19 @@ export default function Home() {
                                 }} />
 
                             {
-                                bannerData?.length > 0 && (
+                                BANNER_LIST?.length > 0 && (
                                     <View style={[Styles.marginTop16]}>
                                         <Carousel ref={bannersRef}
-                                            data={bannerData}
+                                            data={BANNER_LIST}
                                             sliderWidth={CONSTANTS.Width}
                                             itemWidth={CONSTANTS.Width}
                                             onSnapToItem={(index) => setActiveBanner(index)}
                                             renderItem={({ item, index }) => {
                                                 return (
                                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                        style={[Styles.paddingLeft16]}>
-                                                        <Image source={{ uri: item?.image_url }}
+                                                        style={[Styles.paddingLeft16]}
+                                                        onPress={() => _handleBanners(item)}>
+                                                        <Image source={item?.image_url}
                                                             resizeMode={'cover'}
                                                             style={[Styles.width328, Styles.height144]} />
                                                     </TouchableOpacity>
@@ -641,7 +670,7 @@ export default function Home() {
 
                                         <View style={[Styles.row, Styles.center, Styles.marginTop16]}>
                                             {
-                                                bannerData.map((item, index) => <View style={[Styles.width6, Styles.height6, Styles.borderRadius10, (index == activeBanner) ? [Styles.backgroundColorBlue] : [{ backgroundColor: '#1C359F1A' }], index != 2 && [Styles.marginRight8]]} />)
+                                                BANNER_LIST.map((item, index) => <View style={[Styles.width6, Styles.height6, Styles.borderRadius10, (index == activeBanner) ? [Styles.backgroundColorBlue] : [{ backgroundColor: '#1C359F1A' }], index != 2 && [Styles.marginRight8]]} />)
                                             }
                                         </View>
                                     </View>

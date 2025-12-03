@@ -295,13 +295,13 @@ export default function Listing() {
             sip_id: id
         }
         try {
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, undefined, true);
             if (response.status_code == 200) {
                 activeSipData.length = 0;
                 setSelectedTabs(2);
                 setCancelledSipData([]);
                 _getCancelledSipList();
-                Toast.show({ type: 'success', text1: 'SIP cancelled successfully' });
+                Toast.show({ type: 'success', text1: 'SIP cancellation request submitted successfully.' });
             } else {
                 setPageLoadingStatus(false);
                 Toast.show({ type: 'failure', text1: response.message });

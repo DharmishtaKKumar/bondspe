@@ -98,6 +98,16 @@ export function _isValidDate(dateString) {
     return true;
 }
 
+export function _maskNumber(number) {
+  if (!number) return "";
+
+  const str = number.toString();
+  const last4 = str.slice(-4);
+  const masked = str.slice(0, -4).replace(/./g, "X");
+
+  return masked + last4;
+}
+
 // function _isValidDate(year, month, _date) {
 //     var d = new Date(year, month, _date);
 //     console.log('date |', d);

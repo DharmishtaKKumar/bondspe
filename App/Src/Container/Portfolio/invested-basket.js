@@ -178,7 +178,7 @@ export default function InvestedGoalDetail(props) {
                     <Text style={[Styles.fontSize18, Styles.lineHeight22, Styles.interMedium, Styles.colorBlue]}>
                         {processing_data.total_text}
                         <Text style={[Styles.fontSize10, Styles.lineHeight21, Styles.ItalicRegular, Styles.colorLiteLightGrey]}>
-                            {' '}(Will get invested in T+3 days)
+                            {' '}(Will be processed in T+3 Days)
                         </Text>
                     </Text>
 

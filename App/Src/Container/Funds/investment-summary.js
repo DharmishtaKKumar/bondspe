@@ -24,7 +24,7 @@ import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { SIPDatesModal, OrderStatusModal, VerifyOTPModal } from '../../Components/Modal';
 import { _get2FAOtp, _setGoal } from '../../../Helper/api';
-import { _getSignupProgress } from '../../../Helper';
+import { _getSignupProgress, _maskNumber } from '../../../Helper';
 
 // tab bar data 
 const TAB_DATA = [
@@ -122,7 +122,8 @@ export default function InvestmentSummary(props) {
     const [resend, setResend] = useState(null);
     const [sipCalendarVisible, setSipCalendarVisible] = useState(false);
     const [paymentMethodList, setPaymentMethodList] = useState([]);
-    const [paymentMethod, setPaymentMethod] = useState(0);
+    const [payingViaBank, setPayingViaBank] = useState(null);
+    const [paymentMethod, setPaymentMethod] = useState(1);
     const [minLumpsumValue, setMinLumpsumValue] = useState('0');
     const [minSipValue, setMinSipValue] = useState('0');
 
@@ -511,6 +512,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(is_get, api, params);
+            console.log(api, 'response |', JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -518,6 +520,8 @@ export default function InvestmentSummary(props) {
                 setMandate(data.mandate_status); // getting the mandate status for SIP
                 setPaymentMethodList(data.payment_types);
                 setPaymentMethod(data.payment_types[0].id); // default item in the payment method
+                setPayingViaBank(data?.bank_detail ?? null);
+
                 if (selectedTab == 0) {
                     setSip(data.sip != null && data.sip.amount);
                 } else {
@@ -564,14 +568,15 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(is_get, api, params);
+            console.log(api, 'response |', JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
-                console.log('basket summary data', data);
                 setMandate(data.mandate_status); // getting the mandate status for SIP
                 setPaymentMethodList(data.payment_types);
                 setPaymentMethod(data.payment_types[0].id); // default item in the payment method
+                setPayingViaBank(data?.bank_detail ?? null);
 
                 setSip(data.min_investment.min_invest_sip); // setting min value as SIP and Lumpsum
                 setLumpsum(data.min_investment.min_invest);
@@ -613,12 +618,15 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log("data ... ", JSON.stringify(response))
+            console.log(api, 'response |', JSON.stringify(response), params);
+
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
                 setMandate(data.mandate_status); // getting the mandate status for SIP
                 setPaymentMethodList(data.payment_types);
+                setPaymentMethod(data.payment_types[0].id); // default item in the payment method
+                setPayingViaBank(data?.bank_detail ?? null);
 
                 if (props.route.params.sip == undefined) {
                     setSip(data.min_investment.sip);
@@ -632,16 +640,18 @@ export default function InvestmentSummary(props) {
                     setLumpsum(lumpsum);
                 }
 
-                setMinInvest(data.min_investment);
-                setMinLumpsumValue(data.min_investment.lumpsum);
+                setMinInvest(data?.min_investment);
+                setMinLumpsumValue(data?.min_investment?.lumpsum);
 
-                setMinSipValue(data.min_investment.sip);
+                setMinSipValue(data?.min_investment?.sip);
                 // setSipDatesAllowed(sip_date_array);
 
                 // convert SIP to array of strings
                 let sip_date = data.sip_dates;
-                let sip_date_array = sip_date.split(",").map(Number);
-                setSipDatesAllowed(sip_date_array);
+                if (sip_date) {
+                    let sip_date_array = sip_date.split(",").map(Number);
+                    setSipDatesAllowed(sip_date_array);
+                }
                 // sip_date_array = [4, 5, 6, 7, 8, 9, 10];
 
                 let today = new Date();
@@ -657,9 +667,6 @@ export default function InvestmentSummary(props) {
                 //         setSipDate(sip_date_array[0]);
                 //     }
                 // }
-
-
-                setPaymentMethod(data.payment_types[0].id); // default item in the payment method
 
                 // setMinInvest(data.min_investment);
                 // setMinLumpsumValue(data.min_investment.lumpsum);
@@ -969,9 +976,7 @@ export default function InvestmentSummary(props) {
                     <Icon name={(paymentMethod == item.id) ? 'active-radio' : 'radio'}
                         color={(paymentMethod == item.id) ? COLORS.BLUE : COLORS.LITE_GREY}
                         size={CONSTANTS.Width24} />
-
-
-                </TouchableOpacity >
+                </TouchableOpacity>
             </View>
 
 
@@ -1200,7 +1205,7 @@ export default function InvestmentSummary(props) {
                                 </View>
 
                                 {
-                                    (selectedTab == 0 && mandate === false) && (
+                                    (selectedTab == 0 && mandate === false && false) && (
                                         <View style={[Styles.marginTop16]}>
                                             <SectionTitle title={'Manage Mandate'} />
 
@@ -1239,7 +1244,7 @@ export default function InvestmentSummary(props) {
                                 }
 
                                 {
-                                    (selectedItem == 1) &&
+                                    (selectedTab == 1 || (selectedTab == 0 && selectedItem == 1)) &&
                                     <View>
                                         {/* payment type card */}
                                         {
@@ -1254,6 +1259,42 @@ export default function InvestmentSummary(props) {
                                                     ))}
                                                 </View>
                                             </View>
+                                        }
+
+                                        {
+                                            (payingViaBank != null) && (
+                                                <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                                    <SectionTitle title={'paying via'} />
+
+                                                    <View style={[Styles.marginHorizontal16, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, { borderColor: '#BFD8FE' }]}>
+                                                        <View style={[Styles.rowCenter]}>
+                                                            {/* <Image source={require('../../../Assets/images/birla.png')}
+                                                        resizeMode={'contain'}
+                                                        style={[Styles.heightWidth32, Styles.borderRadius8]} /> */}
+
+                                                            <View style={[]}>
+                                                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.marginBottom4]}>
+                                                                    {payingViaBank?.bank_name}
+                                                                </Text>
+                                                                <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                                    {_maskNumber(payingViaBank?.account_number)}
+                                                                </Text>
+                                                            </View>
+                                                        </View>
+
+                                                        <View style={[Styles.padding8, Styles.borderRadius8, Styles.row, Styles.alignItemsFlexStart, Styles.marginTop12, { backgroundColor: '#F8F9FF' }]}>
+                                                            <Icon name={'info-circle'}
+                                                                size={CONSTANTS.Width16}
+                                                                color={'#151515'}
+                                                                style={[Styles.marginRight4]} />
+
+                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight10, { color: '#000000' }]}>
+                                                                To change your primary bank, open Menu → Manage Bank and add or select a new primary bank.
+                                                            </Text>
+                                                        </View>
+                                                    </View>
+                                                </View>
+                                            )
                                         }
                                     </View>
                                 }
