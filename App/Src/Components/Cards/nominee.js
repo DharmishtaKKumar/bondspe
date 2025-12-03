@@ -142,7 +142,7 @@ function NomineeCard(props) {
     const [defaultDate, setDefaultDate] = useState('');
     const [cityData, setCityData] = useState([]);
     const [accountCreationStatus, setAccountCreationStatus] = useState(null);
-    const [hideNomineeAddress, setHideNomineeAddress] = useState(false);
+    const [isValidUserAddress, setIsValidUserAddress] = useState(false);
 
     // nominee address
     const [sameAsMyAddress, setSameAsMyAddress] = useState(true);
@@ -157,7 +157,10 @@ function NomineeCard(props) {
     useEffect(() => {
         let data = SIGNUP_PROGRESS_DATA?.kyc_data;
         let has_valid_address = _validateAddress(data?.address?.permanent_address);
-        setHideNomineeAddress(has_valid_address);
+        setIsValidUserAddress(has_valid_address);
+        if (!has_valid_address) {
+            _handleSameAsMyAddress(false);
+        }
 
         if (sameAsMyAddress) {
             if (showGuardianSection) {
@@ -177,23 +180,8 @@ function NomineeCard(props) {
                 setNomineeCity(data?.address?.permanent_address?.city ?? '');
                 setNomineeCityId(data?.address?.permanent_address?.city_id ?? '');
             }
-        } else {
-            setGuardianAddressOne('');
-            setGuardianPincode('');
-            setSelectedGuardianCountryId('');
-            setGuardianState('');
-            setGuardianStateId('');
-            setGuardianCity('');
-            setGuardianCityId('');
-            setNomineeAddressOne('');
-            setNomineePincode('');
-            setSelectedNomineeCountryId(251);
-            setNomineeState('');
-            setNomineeStateId('');
-            setNomineeCity('');
-            setNomineeCityId('');
         }
-    }, [sameAsMyAddress, showGuardianSection]);
+    }, [showGuardianSection]);
 
     function _findAadhaarId() {
         let id = 104;
@@ -292,6 +280,7 @@ function NomineeCard(props) {
             //setSelectedGuardianCountryId(props.data?.guardian_address?.country_id? props.data?.guardian_address?.country_id: null);
             if (props.data?.nominee_address?.state_id) setNomineeStateId(props.data?.nominee_address?.state_id);
             if (props.data?.guardian_address?.state_id) setGuardianStateId(props.data?.guardian_address?.state_id);
+            console.log('222 |', props.data.nominee_address?.address_line1);
             if (props.data.nominee_address?.address_line1) setNomineeAddressOne(props.data.nominee_address?.address_line1);
             if (props.data?.guardian_address?.address_line1) setGuardianAddressOne(props.data?.guardian_address?.address_line1);
             if (props.data?.nominee_address?.city_id) setNomineeCityId(props.data?.nominee_address?.city_id);
@@ -801,6 +790,46 @@ function NomineeCard(props) {
         console.log("nomineeErrors", nomineeErrors)
     }, [nomineeErrors]);
 
+    // Function - handling same as my address check box
+    const _handleSameAsMyAddress = (status) => {
+        setSameAsMyAddress(status);
+        if (!status) {
+            setGuardianAddressOne('');
+            setGuardianPincode('');
+            setSelectedGuardianCountryId('');
+            setGuardianState('');
+            setGuardianStateId('');
+            setGuardianCity('');
+            setGuardianCityId('');
+            setNomineeAddressOne('');
+            setNomineePincode('');
+            setSelectedNomineeCountryId(251);
+            setNomineeState('');
+            setNomineeStateId('');
+            setNomineeCity('');
+            setNomineeCityId('');
+        } else {
+            let data = SIGNUP_PROGRESS_DATA?.kyc_data;
+            if (showGuardianSection) {
+                setGuardianAddressOne(data?.address?.permanent_address?.address_line1 ?? '');
+                setGuardianPincode(data?.address?.permanent_address?.pincode ?? '')
+                setSelectedGuardianCountryId(data?.address?.permanent_address?.country_id ?? 251);
+                setGuardianState(data?.address?.permanent_address?.state ?? '');
+                setGuardianStateId(data?.address?.permanent_address?.state_id ?? '');
+                setGuardianCity(data?.address?.permanent_address?.city ?? '')
+                setGuardianCityId(data?.address?.permanent_address?.city_id ?? '');
+            } else {
+                setNomineeAddressOne(data?.address?.permanent_address?.address_line1 ?? '');
+                setNomineePincode(data?.address?.permanent_address?.pincode ?? '')
+                setSelectedNomineeCountryId(data?.address?.permanent_address?.country_id ?? 251);
+                setNomineeState(data?.address?.permanent_address?.state ?? '');
+                setNomineeStateId(data?.address?.permanent_address?.state_id ?? '');
+                setNomineeCity(data?.address?.permanent_address?.city ?? '');
+                setNomineeCityId(data?.address?.permanent_address?.city_id ?? '');
+            }
+        }
+    }
+
     // handle dob
     function _handleDOBDate(date) {
         let age = _getAge(date.date);
@@ -1260,19 +1289,23 @@ function NomineeCard(props) {
                             }} /> */}
 
                             {/* <View style={[Styles.paddingHorizontal16]}> */}
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => setSameAsMyAddress(!sameAsMyAddress)}
-                                style={[Styles.rowCenter, Styles.marginBottom24]}>
-                                <Icon name={sameAsMyAddress == true ? 'box-check' : 'box-uncheck'}
-                                    size={CONSTANTS.Width24}
-                                    color={COLORS.BLUE}
-                                    style={[Styles.marginRight8]} />
-                                <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, { color: '#212121CC' }]}>
-                                    Same as my address
-                                </Text>
-                            </TouchableOpacity>
                             {
-                                (!sameAsMyAddress && hideNomineeAddress) &&
+                                (isValidUserAddress) && (
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _handleSameAsMyAddress(!sameAsMyAddress)}
+                                        style={[Styles.rowCenter, Styles.marginBottom24]}>
+                                        <Icon name={sameAsMyAddress == true ? 'box-check' : 'box-uncheck'}
+                                            size={CONSTANTS.Width24}
+                                            color={COLORS.BLUE}
+                                            style={[Styles.marginRight8]} />
+                                        <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, { color: '#212121CC' }]}>
+                                            Same as my address
+                                        </Text>
+                                    </TouchableOpacity>
+                                )
+                            }
+                            {
+                                (!sameAsMyAddress) &&
                                 <View>
                                     <Dropdown label={'Country*'}
                                         isV2={true}
@@ -1499,19 +1532,23 @@ function NomineeCard(props) {
                                     setNomineeEmail(text);
                                 }} />
 
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => setSameAsMyAddress(!sameAsMyAddress)}
-                                style={[Styles.rowCenter, Styles.marginBottom24]}>
-                                <Icon name={sameAsMyAddress == true ? 'box-check' : 'box-uncheck'}
-                                    size={CONSTANTS.Width24}
-                                    color={COLORS.BLUE}
-                                    style={[Styles.marginRight8]} />
-                                <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, { color: '#212121CC' }]}>
-                                    Same as my address
-                                </Text>
-                            </TouchableOpacity>
                             {
-                                (!sameAsMyAddress && hideNomineeAddress) &&
+                                (isValidUserAddress) && (
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _handleSameAsMyAddress(!sameAsMyAddress)}
+                                        style={[Styles.rowCenter, Styles.marginBottom24]}>
+                                        <Icon name={sameAsMyAddress == true ? 'box-check' : 'box-uncheck'}
+                                            size={CONSTANTS.Width24}
+                                            color={COLORS.BLUE}
+                                            style={[Styles.marginRight8]} />
+                                        <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, { color: '#212121CC' }]}>
+                                            Same as my address
+                                        </Text>
+                                    </TouchableOpacity>
+                                )
+                            }
+                            {
+                                (!sameAsMyAddress) &&
                                 <View>
                                     {/* <View style={[Styles.paddingHorizontal16]}> */}
                                     <Dropdown label={'Country*'}

@@ -681,7 +681,7 @@ export default function Login(props) {
                                                 </TouchableOpacity>
                                             </View>
 
-                                            <View style={[Styles.rowCenter, Styles.marginVertical24]}>
+                                            {/* <View style={[Styles.rowCenter, Styles.marginVertical24]}>
                                                 <LinearGradient colors={['#FFFFFF', '#E4E4FF']}
                                                     useAngle={true}
                                                     style={[Styles.marginRight11, Styles.flexOne, Styles.height1]} />
@@ -692,9 +692,9 @@ export default function Login(props) {
                                                 <LinearGradient colors={['#E4E4FF', '#FFFFFF']}
                                                     useAngle={true}
                                                     style={[Styles.marginLeft12, Styles.flexOne, Styles.height1]} />
-                                            </View>
+                                            </View> */}
 
-                                            <View style={[Styles.rowCenter, Styles.marginBottom66]}>
+                                            {/* <View style={[Styles.rowCenter, Styles.marginBottom66]}>
                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                     style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, Styles.marginRight8, { backgroundColor: '#F6F6FF' }]}
                                                     onPress={() => _handleOnGoogleLogin()}>
@@ -721,7 +721,7 @@ export default function Login(props) {
                                                         </Text>
                                                     </TouchableOpacity>
                                                 }
-                                            </View>
+                                            </View> */}
                                         </View>
 
                                         {/* footer banner */}

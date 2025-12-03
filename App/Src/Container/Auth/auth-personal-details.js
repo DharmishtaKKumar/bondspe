@@ -702,6 +702,7 @@ export default function AuthPersonalDetails(props) {
             let is_get = false;
             let api = 'kyc/update-details';
             let personal_data = {
+                name: name,
                 dob: dateOfBirth,
                 gender_id: gender,
                 is_indian_citizen: indianCitizen == 1 ? true : false,
