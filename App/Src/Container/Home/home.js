@@ -216,7 +216,7 @@ export default function Home() {
 
     // navigation
     async function _openWhatsapp() {
-        let url = `whatsapp://send?phone=${+91987654321}&text=${''}`;
+        let url = `whatsapp://send?phone=${+919324878598}&text=${''}`;
         let indexFund_url = 'https://indexfundssahihai.com/contact-us'
 
         try {

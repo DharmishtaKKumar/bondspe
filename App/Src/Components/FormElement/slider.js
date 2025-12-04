@@ -29,7 +29,7 @@ function Slider(props) {
     // custom marker of slider
     const CustomMarker = () => {
         return (
-            <View style={[Styles.heightWidth24]}>
+            <View style={[{ height: 24, width: 24 }]}>
                 <Image source={require('../../../Assets/images/knob.png')}
                     defaultSource={require('../../../Assets/images/knob.png')}
                     style={[{ height: '100%', width: '100%' }]}
@@ -51,14 +51,14 @@ function Slider(props) {
                     sliderLength={props.sliderLength}
                     allowOverlap={true}
                     isMarkersSeparated={false}
-                    trackStyle={[Styles.height4]}
+                    trackStyle={[{ height: 4 }]}
                     selectedStyle={[Styles.backgroundColorBlue]}
                     unselectedStyle={[Styles.backgroundColorPeriwinkle]}
                     step={props.step}
                     markerOffsetY={Platform.OS == 'android' ? CONSTANTS.Width12 : CONSTANTS.Width10}
                     markerOffsetX={Platform.OS == 'android' ? CONSTANTS.Width12 : CONSTANTS.Width10}
                     containerStyle={[Styles.height34]}
-                    markerContainerStyle={[Styles.heightWidth24]}
+                    markerContainerStyle={[{ height: 24, width: 24 }]}
                     customMarker={CustomMarker}
                     onValuesChangeFinish={_handleSlider}
                     onValuesChange={_handleOnChange} />
