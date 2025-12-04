@@ -108,7 +108,8 @@ function InvestmentSummaryCard(props) {
                     <View style={[Styles.rowCenter]}>
                         <Icon name={'arrow-up'}
                             size={CONSTANTS.Width16}
-                            color={data?.one_day_returns < 0 ? COLORS.TOAST_RED : '#006048'} />
+                            color={data?.one_day_returns < 0 ? COLORS.TOAST_RED : '#006048'}
+                            style={data?.one_day_returns < 0 && Styles.transForm180} />
                         <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, data?.one_day_returns < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>
                             {data?.one_day_returns < 0 ? '' : '+'}{isMasked ? data?.masked_one_day_returns : data?.one_day_returns_text}<Text style={[Styles.interMedium, Styles.fontSize10]}>({isMasked ? data?.masked_one_day_returns_percentage : data?.one_day_returns_percentage})</Text>
                         </Text>
@@ -122,7 +123,8 @@ function InvestmentSummaryCard(props) {
                     <View style={[Styles.rowCenter]}>
                         <Icon name={'arrow-up'}
                             size={CONSTANTS.Width16}
-                            color={data?.returns_amount_text < 0 ? COLORS.TOAST_RED : '#006048'} />
+                            color={data?.returns_amount_text < 0 ? COLORS.TOAST_RED : '#006048'}
+                            style={data?.returns_amount_text < 0 && Styles.transForm180} />
                         <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, data?.returns_amount_text < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>
                             {data?.returns_amount_text < 0 ? '' : '+'}{isMasked ? data?.masked_returns_amount : data?.returns_amount_text}<Text style={[Styles.interMedium, Styles.fontSize10]}>({isMasked ? data?.masked_returns_percentage : data?.returns_percentage_text})</Text>
                         </Text>

@@ -43,29 +43,6 @@ const DATA = [
     },
 ];
 
-const ASSET_ALLOCATION = [
-    {
-        name: 'Financial',
-        color: '#2E8B57',
-        allocation: 32
-    },
-    {
-        name: 'Industrials',
-        color: '#8A2BE2',
-        allocation: 40
-    },
-    {
-        name: 'Energy',
-        color: '#FF7F50',
-        allocation: 10
-    },
-    {
-        name: 'Other sectors',
-        color: '#708090',
-        allocation: 20
-    },
-];
-
 const HOLDINGS = [
     {
         image: require('../../../Assets/images/birla.png'),
@@ -89,11 +66,27 @@ const HOLDINGS = [
 
 const data1 = [
     { x: 0, y: 0 },
-    { x: 25, y: 23 },
-    { x: 40, y: 27 },
-    { x: 75, y: 50 },
-    { x: 100, y: 79 }
-]
+    { x: 5, y: 5 },
+    { x: 10, y: 10 },
+    { x: 15, y: 15 },
+    { x: 20, y: 20 },
+    { x: 25, y: 25 },
+    { x: 30, y: 30 },
+    { x: 35, y: 35 },
+    { x: 40, y: 40 },
+    { x: 45, y: 45 },
+    { x: 50, y: 50 },
+    { x: 55, y: 55 },
+    { x: 60, y: 60 },
+    { x: 65, y: 65 },
+    { x: 70, y: 70 },
+    { x: 75, y: 75 },
+    { x: 80, y: 80 },
+    { x: 85, y: 85 },
+    { x: 90, y: 90 },
+    { x: 95, y: 95 },
+    { x: 100, y: 100 },
+];
 
 export default function PortfolioAnalysis(props) {
 
@@ -184,6 +177,32 @@ export default function PortfolioAnalysis(props) {
         )
     }
 
+    //the touching point on the graph
+    const CustomToolTip = (tooltip_props) => {
+        console.log('tooltip_props |', tooltip_props);
+
+        let x = tooltip_props?.position?.x ?? 0;
+        let y = tooltip_props?.position?.y ?? 0;
+        let nav = tooltip_props?.value?.y;
+
+        return (
+            <View>
+                <View style={[Styles.position, {
+                    top: CONSTANTS.Width4,
+                    left: (x) > CONSTANTS.Width154 ? x - CONSTANTS.Width150 : x + 10
+                }]}>
+                    <Text style={[Styles.interMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#586274' }]}>
+                        Return <Text style={[true ? [{ color: '#04B488' }] : [{ color: COLORS.TOAST_RED }]]}>+100</Text> | on 13 Oct 2025
+                    </Text>
+                </View>
+
+                <View style={[{ width: CONSTANTS.Width1, height: CONSTANTS.Width210, backgroundColor: '#E3E9FF', left: x }, Styles.position]} />
+                <Image source={require('../../../Assets/images/graph_point.png')}
+                    style={[Styles.heightWidth16, Styles.position, { top: y - CONSTANTS.Width8, left: x - CONSTANTS.Width8 }]} />
+            </View>
+        )
+    }
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             edges={CONSTANTS.edges}>
@@ -226,13 +245,29 @@ export default function PortfolioAnalysis(props) {
                                         </View>
                                     </View>
 
-                                    <Chart style={{ height: CONSTANTS.Width210, width: '100%' }}
+                                    <Chart style={{ height: CONSTANTS.Width210, marginHorizontal: CONSTANTS.Width8 }}
                                         xDomain={{ min: 0, max: 100 }}
                                         yDomain={{ min: 0, max: 100 }}>
-                                        <Line data={data1} smoothing={'cubic-spline'} theme={{ stroke: { color: COLORS.BLUE, width: CONSTANTS.Width2 } }} />
+
+                                        <VerticalAxis theme={{ axis: { stroke: { color: '#E3E9FF', width: CONSTANTS.Width1 } } }} />
+                                        <HorizontalAxis theme={{ axis: { stroke: { color: '#E3E9FF', width: CONSTANTS.Width1 } } }} />
+
+                                        <Line data={data1}
+                                            smoothing={'cubic-spline'}
+                                            theme={{ stroke: { color: COLORS.BLUE, width: CONSTANTS.Width2 } }}
+                                            tooltipComponent={<CustomToolTip />} />
                                     </Chart>
 
-                                    <View style={[Styles.rowCenter, Styles.marginTop8, Styles.marginHorizontal32, Styles.spaceBetween, Styles.borderRadius16, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingVertical8]}>
+                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop2]}>
+                                        <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight12, { color: '#000000' }]}>
+                                            Jun,2024
+                                        </Text>
+                                        <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight12, { color: '#000000' }]}>
+                                            Nov,2025
+                                        </Text>
+                                    </View>
+
+                                    <View style={[Styles.rowCenter, Styles.marginTop12, Styles.marginHorizontal32, Styles.spaceBetween, Styles.borderRadius16, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingVertical8]}>
                                         {
                                             ['1M', '6M', '1Y', 'All'].map((item, index) => {
 
@@ -267,36 +302,6 @@ export default function PortfolioAnalysis(props) {
                                     containerStyle={[Styles.marginBottom16]}
                                     renderHeader={_renderHeader}
                                     renderContent={_renderContent} />
-
-                                <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }]}>
-                                    Asset allocation
-                                </Text>
-
-                                <View style={[Styles.rowCenter, Styles.height16, Styles.borderRadius4, Styles.width328, Styles.marginBottom8, Styles.marginTop10]}>
-                                    {
-                                        ASSET_ALLOCATION.map((item, index) => <View key={index} style={[Styles.height16, index == 0 && [Styles.borderTopLeftRadius4, Styles.borderBottomLeftRadius4], index == DATA.length - 1 && [Styles.borderTopRightRadius4, Styles.borderBottomRightRadiu4], { width: CONSTANTS.Width328 * (item.allocation / 100), backgroundColor: item.color }]} />)
-                                    }
-                                </View>
-
-                                {
-                                    ASSET_ALLOCATION.map((item, index) => {
-                                        return (
-                                            <View key={index}
-                                                style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingVertical8, Styles.marginBottom8, Styles.borderBottomWidth1, { borderBottomColor: '#EBEBEB' }]}>
-                                                <View style={[Styles.rowCenter]}>
-                                                    <View style={[Styles.heightWidth16, Styles.borderRadius4, Styles.marginRight8, { backgroundColor: item.color }]} />
-                                                    <Text style={[Styles.interRegular, Styles.fontSize14, Styles.lineHeight24, { color: '#000000' }]}>
-                                                        {item.name}
-                                                    </Text>
-                                                </View>
-
-                                                <Text style={[Styles.interRegular, Styles.fontSize14, Styles.lineHeight24, { color: '#000000' }]}>
-                                                    {item.allocation}
-                                                </Text>
-                                            </View>
-                                        )
-                                    })
-                                }
                             </View>
                         </ScrollView>
                     </View>
