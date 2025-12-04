@@ -75,41 +75,39 @@ export default function CreateMandate(props) {
 
     // API - creating mandate
     const _createMandate = async () => {
-        let is_valid = _validateFields();
+       // let is_valid = _validateFields();
 
-        if (is_valid) {
-            let get = false;
-            let api = 'mandate/check';
-            let params = {
-                create: true,
-                Platform: 'mobile',
-                amount: amount,
-            };
+        let get = false;
+        let api = 'mandate/check';
+        let params = {
+            create: true,
+            Platform: 'mobile',
+            // amount: amount,
+        };
 
-            try {
-                Keyboard.dismiss();
-                setApiLoading(true);
-                let response = await Service(get, api, params, undefined, true);
-                console.log(api, 'response |', response, params);
-                
-                if (response.status_code == 200) {
-                    if (response.data.mandate_url != null) {
-                        navigation.navigate("webview", {
-                            type: 2,
-                            url: response.data.mandate_url,
-                            title: 'Create Bank Mandate for SIP',
-                            navigateId: "create-mandate",
-                            isAuthflow: false
-                        });
-                    }
-                    setApiLoading(false);
-                } else {
-                    setApiLoading(false);
-                    Toast.show({ type: 'failure', text1: response.message });
+        try {
+            Keyboard.dismiss();
+            setApiLoading(true);
+            let response = await Service(get, api, params, undefined, true);
+            console.log(api, 'response |', response, params);
+            
+            if (response.status_code == 200) {
+                if (response.data.mandate_url != null) {
+                    navigation.navigate("webview", {
+                        type: 2,
+                        url: response.data.mandate_url,
+                        title: 'Create Bank Mandate for SIP',
+                        navigateId: "create-mandate",
+                        isAuthflow: false
+                    });
                 }
-            } catch (err) {
-                console.log(api, 'catch error |', err);
+                setApiLoading(false);
+            } else {
+                setApiLoading(false);
+                Toast.show({ type: 'failure', text1: response.message });
             }
+        } catch (err) {
+            console.log(api, 'catch error |', err);
         }
     }
 
@@ -139,7 +137,7 @@ export default function CreateMandate(props) {
 
                     <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
 
-                        <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, { minHeight: CONSTANTS.Width328 }]}>
+                        <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, { maxHeight: CONSTANTS.Width328 }]}>
                             <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginBottom16]}>
                                 <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
                                     Create Mandate
@@ -154,7 +152,7 @@ export default function CreateMandate(props) {
                             </View>
 
                             <View style={[Styles.paddingHorizontal16]}>
-                                <AmountTextInput id={'amount'}
+                                {/* <AmountTextInput id={'amount'}
                                     label={'Mandate amount upto*'}
                                     placeHolder={'50,00,000'}
                                     isV2={true}
@@ -177,9 +175,9 @@ export default function CreateMandate(props) {
                                     onSubmitEditing={() => amountRef.current?.blur()}
                                     onChangeText={value => {
                                         setAmount(value);
-                                    }} />
+                                    }} /> */}
 
-                                <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.padding8, Styles.borderRadius16, Styles.backgroundColorLightOrange]}>
+                                <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.padding8, Styles.borderRadius16, Styles.backgroundColorLightOrange, Styles.marginBottom32]}>
                                     <Icon name={'info-circle'}
                                         size={CONSTANTS.Width12}
                                         color={COLORS.GOLDEN_ORANGE}
