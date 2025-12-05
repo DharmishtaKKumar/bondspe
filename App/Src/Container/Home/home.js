@@ -628,7 +628,7 @@ export default function Home() {
                                     Curated investment basket
                                 </Text>
                                 <Text style={[Styles.interRegular, Styles.fontSize12, Styles.lineHeight14, { color: '#1D1B20' }, Styles.marginBottom16]}>
-                                    Curated investment basket
+                                    With curated funds using CRISP insights
                                 </Text>
                             </View>
 
@@ -656,13 +656,15 @@ export default function Home() {
                                             sliderWidth={CONSTANTS.Width}
                                             itemWidth={CONSTANTS.Width}
                                             onSnapToItem={(index) => setActiveBanner(index)}
+                                            autoplay={true}
+                                            loop={true}
                                             renderItem={({ item, index }) => {
                                                 return (
                                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                         style={[Styles.paddingLeft16]}
                                                         onPress={() => _handleBanners(item)}>
                                                         <Image source={item?.image_url}
-                                                            resizeMode={'cover'}
+                                                            resizeMode={'contain'}
                                                             style={[Styles.width328, Styles.height144]} />
                                                     </TouchableOpacity>
                                                 )
