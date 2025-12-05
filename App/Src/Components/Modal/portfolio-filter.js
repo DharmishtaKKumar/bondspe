@@ -38,6 +38,10 @@ const TYPES = [
 
 const INVESTMENT_TYPES = [
     {
+        id: null,
+        name: 'All'
+    },
+    {
         id: 1,
         name: 'IFSH investment'
     },
@@ -52,11 +56,21 @@ export default function PortfolioFilterModal(props) {
     //useState variables
     const [visible, setVisible] = useState(props.show);
     const [filterSelect, setFilterSelect] = useState(null);
-    const [selectedInvestmentType, setSelectedInvestmentType] = useState(null);
+    const [investmentType, setInvestmentType] = useState(null);
+    const [familyMembersList, setFamilyMembersList] = useState(props.familyList);
+    const [familyId, setFamilyId] = useState(props.familyId);
 
     useEffect(() => {
-        setSelectedInvestmentType(props.selectedPortfolioType);
-    }, [props.selectedPortfolioType]);
+        setFamilyMembersList(props.familyList);
+    }, [props.familyList]);
+
+    useEffect(() => {
+        setFamilyId(props.familyId);
+    }, [props.familyId]);
+
+    useEffect(() => {
+        setInvestmentType(props.investmentType);
+    }, [props.investmentType]);
 
     useEffect(() => {
         setFilterSelect(props.selectedId);
@@ -68,12 +82,12 @@ export default function PortfolioFilterModal(props) {
     }
 
     const _onSelectPortfolioType = (id, is_active) => {
-        setSelectedInvestmentType([id]);
+        setInvestmentType([id]);
     }
 
     // handling selections
-    const _onSelect = (id, is_active) => {
-        setFilterSelect([id]);
+    const _onSelectFamily = (id, is_active) => {
+        setFamilyId([id]);
     }
 
     //handle cancel 
@@ -83,7 +97,7 @@ export default function PortfolioFilterModal(props) {
 
     //applying filter
     const _handleApply = () => {
-        props.onChangeFilter(filterSelect, selectedInvestmentType);
+        props.onChangeFilter(familyId, investmentType);
     }
 
     return (
@@ -116,12 +130,12 @@ export default function PortfolioFilterModal(props) {
 
                     <View style={[Styles.paddingTop12, Styles.paddingHorizontal16]}>
                         <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
-                            Sort investment level by
+                            Portfolio for
                         </Text>
                     </View>
 
                     <View style={[Styles.paddingHorizontal16, Styles.paddingTop4]}>
-                        <FlatList data={TYPES}
+                        <FlatList data={familyMembersList}
                             horizontal={true}
                             bounces={false}
                             overScrollMode={'never'}
@@ -134,10 +148,9 @@ export default function PortfolioFilterModal(props) {
                                         <FilterChip
                                             // type={1}
                                             chip={item}
-                                            selections={filterSelect}
-                                            onSelect={_onSelect}
-                                            textStyle={[Styles.fontSize12]}
-                                        />
+                                            selections={familyId}
+                                            onSelect={_onSelectFamily}
+                                            textStyle={[Styles.fontSize12]} />
                                     </View>
                                 )
                             }} />
@@ -163,7 +176,7 @@ export default function PortfolioFilterModal(props) {
                                         <FilterChip
                                             // type={1}
                                             chip={item}
-                                            selections={selectedInvestmentType}
+                                            selections={investmentType}
                                             onSelect={_onSelectPortfolioType}
                                             textStyle={[Styles.fontSize12]}
                                         />

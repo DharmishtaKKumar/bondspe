@@ -9,7 +9,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { View, Text, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
-import { useNavigation } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useSelector } from "react-redux";
 import { SafeAreaView } from "react-native-safe-area-context";
 import EncryptedStorage from 'react-native-encrypted-storage';
@@ -29,6 +29,10 @@ import { _formatToRupees, _getProfile } from "../../../Helper";
 // portfolio filter
 const PORTFOLIO_FILTER = [
     {
+        id: null,
+        name: 'All'
+    },
+    {
         id: 1,
         name: 'Your Investment'
     },
@@ -38,10 +42,22 @@ const PORTFOLIO_FILTER = [
     },
 ];
 
+const FAMILY_LIST = [
+    {
+        id: null,
+        name: 'All'
+    },
+    {
+        id: -1,
+        name: 'My portfolio'
+    },
+];
+
 export default function Portfolio(props) {
 
     // navigation variables
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
 
     const renderRef = useRef(true);
     const selectedPortfolioTypeRef = useRef(PORTFOLIO_FILTER[0].id);
@@ -49,12 +65,15 @@ export default function Portfolio(props) {
 
     // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
+    const [holdingsList, setHoldingsList] = useState([]);
+    const [familyMembersList, setFamilyMembersList] = useState(FAMILY_LIST);
+    const [familyId, setFamilyId] = useState(-1);
     const [holdingDataLoading, setHoldingDataLoadingStatus] = useState(false);
     const [dashboardSummary, setDashboardSummary] = useState(null);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
     const [portfolioModalVisible, setPortfolioModalVisible] = useState(false);
     const [selectedId, setSelectedId] = useState(1);
-    const [selectedPortfolioType, setSelectedPortfolioType] = useState(PORTFOLIO_FILTER[0].id);
+    const [investmentType, setInvestmentType] = useState(PORTFOLIO_FILTER[0].id);
     const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].name);
     const [typeId, setTypeId] = useState(null);
     const [internalHoldingsData, setInternalHoldingData] = useState([]);
@@ -67,37 +86,17 @@ export default function Portfolio(props) {
     //initial call-back on screen called
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
-            setPageLoadingStatus(true);
-            // setTypeId(null);
             _getProfile();   // update the profile data
-            if (Store.getState().Reducer.USER_TOKEN != null) {
-                console.log('selectedId :: ', selectedPortfolioType);
-                if (selectedPortfolioTypeRef.current == 1) {
-                    _getDashboard();
-                } else {
-                    _getExternalHoldings();
-                }
-            }
+            _getDashboard();
         })
         return subscribe;
     }, [navigation]);
 
     useEffect(() => {
-        internalHoldingsData.length = 0;
-        setInternalHoldingData([]);
-        _getHoldingData(typeId);
-    }, [typeId]);
-
-    useEffect(() => {
-        if (renderRef.current == false) {
-            setExternalHoldingsStatus(true);
-            if (selectedPortfolioType == 1) {
-                _getDashboard();
-            } else {
-                _getExternalHoldings();
-            }
+        if (isFocused) {
+            _getDashboardHoldings();
         }
-    }, [selectedId, selectedPortfolioType]);
+    }, [isFocused, familyId, investmentType]);
 
     //Function - to handle holding modal 
     const _handleHoldingModal = (status) => {
@@ -124,12 +123,10 @@ export default function Portfolio(props) {
     }
 
     // holding filter ID
-    const _handleChangeFilter = async (selected_option, selected_type) => {
-        setExternalHoldingsStatus(true);
-        setTypeId(selected_option[0]);
-        setSelectedPortfolioType(selected_type[0]);
+    const _handleChangeFilter = async (selected_family, selected_investment_type) => {
+        setFamilyId(selected_family[0]);
+        setInvestmentType(selected_investment_type[0]);
         setFilterModalVisible(false);
-
     }
 
     //Function to navigate to orders
@@ -140,7 +137,7 @@ export default function Portfolio(props) {
     //Function to handle the selection 
     const _handleSelection = (item) => {
         setActiveName(item.name);
-        setSelectedPortfolioType(item.id);
+        setInvestmentType(item.id);
         selectedPortfolioTypeRef.current = item.id;
         setPortfolioModalVisible(false);
     }
@@ -161,9 +158,8 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log("Response :: ", api, response)
+            console.log("Response :: ", api, JSON.stringify(response))
             if (response.status_code == 200) {
-                _getHoldingData(typeId);
                 let data = response.data;
                 setDashboardSummary(data.summary);
                 let masked_status = await EncryptedStorage.getItem('@MASKED_STATUS');
@@ -174,39 +170,9 @@ export default function Portfolio(props) {
                 }
             } else {
                 setDashboardSummary(null);
-                // if (response.status_code != 400) {
-                //     Toast.show({ type: 'failure', text1: response.message });
-                // }
             }
-            setPageLoadingStatus(false);
-            renderRef.current = false;
         } catch (err) {
-            setPageLoadingStatus(false);
-        }
-    };
-
-    // API - Dashboard Holdings
-    async function _getHoldingData(type) {
-        setExternalHoldingsStatus(true);
-
-        let get = false;
-        let api = 'dashboard/holdings';
-        let params = {
-            investment_type: type,     // null => All  ||  1=> Fund level  ||  2=> Goal level  ||  3=> Basket
-        };
-
-        try {
-            let response = await Service(get, api, params);
-            console.log(api, 'Holdings data :: ', response)
-            if (response.status_code == 200) {
-                let data = response.data;
-                setInternalHoldingData(data)
-            } else {
-                setInternalHoldingData([]);
-            }
-            setExternalHoldingsStatus(false);
-        } catch (err) {
-            setExternalHoldingsStatus(false);
+            console.log(api, 'catch error |', err);
         }
     };
 
@@ -237,6 +203,51 @@ export default function Portfolio(props) {
             setExternalHoldingsStatus(false);
         }
     };
+
+    // API - family members list for filter
+    async function _getFamilyMembersList() {
+        let is_get = true;
+        let api = 'family/get';
+        let params = null;
+
+        try {
+            let response = await Service(is_get, api, params);
+            console.log(api, 'response |', response, params);
+
+            if (response.status_code == 200) {
+                // setFamilyMembersList(response.data);
+            }
+        } catch (error) {
+            setApiLoading(false);
+        }
+    }
+
+    // API - dashboard holdings
+    const _getDashboardHoldings = async () => {
+        let api = 'dashboard/holdings';
+        let is_get = false;
+        let params = {
+            investment_type: null,
+            investment_type_filter: investmentType,
+            filter: null,
+            portfolio_for: familyId
+        }
+
+        try {
+            setPageLoadingStatus(true);
+            await _getFamilyMembersList();
+
+            let response = await Service(is_get, api, params);
+            console.log(api, 'response |', response, params);
+
+            if (response.status_code == 200) {
+                setHoldingsList(response.data);
+            }
+            setPageLoadingStatus(false);
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+    }
 
     //handling the portfolio card 
     const _handlePortfolio = (type, data) => {
@@ -364,7 +375,7 @@ export default function Portfolio(props) {
                                         style={[Styles.marginRight4]} />
 
                                     <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight18, { color: '#44475B' }]}>
-                                        Filter by: {selectedPortfolioType == 2 ? 'External' : typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Basket' : 'All'}
+                                        Filter by: {investmentType == 2 ? 'External' : typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Basket' : 'All'}
                                     </Text>
 
                                     <Icon name={'child-arrow'}
@@ -382,7 +393,7 @@ export default function Portfolio(props) {
 
 
                             {/* investment summary card */}
-                            {
+                            {/* {
                                 (dashboardSummary != null) &&
                                 <View style={[Styles.paddingHorizontal16]}>
                                     <InvestmentSummaryCard data={dashboardSummary}
@@ -391,7 +402,7 @@ export default function Portfolio(props) {
                                         isMasked={isMasked}
                                         type={2} />
                                 </View>
-                            }
+                            } */}
 
                             {
                                 ((dashboardSummary != null) && (dashboardSummary.processing_amount != undefined) && (dashboardSummary.processing_amount?.total > 0)) &&
@@ -402,7 +413,7 @@ export default function Portfolio(props) {
 
                             {/* import fund card */}
                             {/* {
-                                (selectedPortfolioType == 2) &&
+                                (investmentType == 2) &&
                                 <ImportFundCard data={previousImportDetails}
                                     onPress={_handleImport} />
                             } */}
@@ -421,7 +432,7 @@ export default function Portfolio(props) {
                             </View>
 
                             <View style={[Styles.paddingHorizontal16]}>
-                                <FlatList data={selectedPortfolioType == 1 ? internalHoldingsData : externalHoldingsData}
+                                <FlatList data={holdingsList}
                                     bounces={false}
                                     overScrollMode={'never'}
                                     initialNumToRender={5}
@@ -429,7 +440,7 @@ export default function Portfolio(props) {
                                     keyExtractor={(item, i) => `key-${i}`}
                                     contentContainerStyle={[Styles.paddingBottom32]}
                                     renderItem={({ item, index }) => {
-                                        if (selectedPortfolioType == 1) {
+                                        if (investmentType == 1) {
 
                                             if (selectedHoldingsCardType == 1) {
                                                 return (
@@ -481,8 +492,10 @@ export default function Portfolio(props) {
             {
                 (filterModalVisible == true) &&
                 <PortfolioFilterModal show={filterModalVisible}
+                    familyList={familyMembersList}
+                    familyId={[familyId]}
                     selectedId={[typeId]}
-                    selectedPortfolioType={[selectedPortfolioType]}
+                    investmentType={[investmentType]}
                     onClose={() => _closeModal()}
                     onChangeFilter={_handleChangeFilter} />
             }
@@ -491,7 +504,7 @@ export default function Portfolio(props) {
                 (portfolioModalVisible == true) &&
                 <PortfolioModal show={portfolioModalVisible}
                     data={PORTFOLIO_FILTER}
-                    selectedId={selectedPortfolioType}
+                    selectedId={investmentType}
                     onClose={() => _portfolioClose()}
                     onSelect={_handleSelection} />
             }
