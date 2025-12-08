@@ -90,7 +90,7 @@ target 'IndexFundsSahiHai' do
   end
 end
 
-# --- OneSignal Extension pinned explicitly ---
-target 'OneSignalNotificationServiceExtension' do
-  pod 'OneSignalXCFramework', '5.2.14'
-end
+# # --- OneSignal Extension pinned explicitly ---
+# target 'OneSignalNotificationServiceExtension' do
+#   pod 'OneSignalXCFramework', '5.2.14'
+# end
