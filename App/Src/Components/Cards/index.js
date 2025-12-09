@@ -33,10 +33,11 @@ import AuthNomineeCard from './auth-nominee';
 import FundCardV2 from './fund-v2';
 import HoldingsCard from "./holdings";
 import InvestmentSummaryOldCard from './investment-summary-old';
+import OrderCardV2 from './order-v2';
 
 export {
     FundCard, GoalCard, MfCard, FundCategoryCard, KYCCard, KYCStatusCard, InvestmentSummaryCard, KYCStepProgressCard, RateCard,
     PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard, OrderCard, FundOrderCard, NotificationCard, TicketCard,
     ExternalFundCard, ImportFundCard, FundAllocationCard,InvestmentDetailCard, FamilyCard, SwitchOrderDetail, AuthNomineeCard,
-    FundCardV2, HoldingsCard, InvestmentSummaryOldCard
+    FundCardV2, HoldingsCard, InvestmentSummaryOldCard, OrderCardV2
 }

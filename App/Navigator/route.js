@@ -31,7 +31,7 @@ import * as Clarity from '@microsoft/react-native-clarity';
 import { Home, Goals } from '../Src/Container/Home';
 import { FundDetail, Funds, InvestmentSummary } from '../Src/Container/Funds';
 import { CancelSIP, EditSip, Listing } from '../Src/Container/SIP';
-import { OrderDetail, OrdersListing } from '../Src/Container/Order';
+import { OrderDetail, OrdersListing, OrdersListingV2 } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
 import { AddEditBank, ConnectivityError, CreateMandate, CreateTicket, ManageBank, ManageBankDetails, ManageFamily, ManageNominee, Refer, Reports, Support, YoutubeVideoPlayer } from '../Src/Container/Other';
 import { ExternalFundsModal, Portfolio, Redeem, InvestedMf, InvestedGoal, InvestedBasket, PortfolioAnalysis } from '../Src/Container/Portfolio';
@@ -611,7 +611,8 @@ function SingIn() {
                             ...TransitionPresets.SlideFromRightIOS
                         }} />
                     <Stack.Screen name='orders'
-                        component={OrdersListing}
+                        // component={OrdersListing}
+                        component={OrdersListingV2}
                         options={{
                             headerShown: false,
                             ...TransitionPresets.SlideFromRightIOS

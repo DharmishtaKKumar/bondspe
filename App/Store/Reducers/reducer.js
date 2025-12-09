@@ -8,7 +8,8 @@ const initialState = {
     COUNTRY_LIST: [],
     USER_KYC_DATA: {},
     SIGNUP_PROGRESS_DATA: {},
-    ACCOUNT_STATUS: false
+    ACCOUNT_STATUS: false,
+    FAMILY_MEMBERS_LIST: [],
 };
 
 // Redux: Reducer
@@ -70,6 +71,12 @@ const Reducer = (state = initialState, action) => {
                 ACCOUNT_STATUS: action.data
             };
         }
+        case 'UPDATE_FAMILY_MEMBERS': {
+            return {
+                ...state,
+                FAMILY_MEMBERS_LIST: action.payload
+            };
+        }
         case 'CLEAR_DATA': {
             return {
                 USER_DATA: {},
@@ -80,7 +87,8 @@ const Reducer = (state = initialState, action) => {
                 COUNTRY_LIST: [],
                 USER_KYC_DATA: {},
                 SIGNUP_PROGRESS_DATA: {},
-                ACCOUNT_STATUS: false
+                ACCOUNT_STATUS: false,
+                FAMILY_MEMBERS_LIST: [],
             };
         }
         default: {

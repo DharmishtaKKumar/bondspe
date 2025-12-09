@@ -44,10 +44,6 @@ const PORTFOLIO_FILTER = [
 
 const FAMILY_LIST = [
     {
-        id: null,
-        name: 'All'
-    },
-    {
         id: -1,
         name: 'My portfolio'
     },
@@ -73,7 +69,7 @@ export default function Portfolio(props) {
     const [filterModalVisible, setFilterModalVisible] = useState(false);
     const [portfolioModalVisible, setPortfolioModalVisible] = useState(false);
     const [selectedId, setSelectedId] = useState(1);
-    const [investmentType, setInvestmentType] = useState(PORTFOLIO_FILTER[0].id);
+    const [investmentType, setInvestmentType] = useState(PORTFOLIO_FILTER[1].id);
     const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].name);
     const [typeId, setTypeId] = useState(null);
     const [internalHoldingsData, setInternalHoldingData] = useState([]);
@@ -82,15 +78,6 @@ export default function Portfolio(props) {
     const [previousImportDetails, setPreviousImportDetails] = useState({});
     const [selectedHoldingsCardType, setSelectedHoldingsCardType] = useState(1);
     const [isMasked, setIsMasked] = useState(false);
-
-    //initial call-back on screen called
-    useEffect(() => {
-        const subscribe = navigation.addListener('focus', () => {
-            _getProfile();   // update the profile data
-            _getDashboard();
-        })
-        return subscribe;
-    }, [navigation]);
 
     useEffect(() => {
         if (isFocused) {
@@ -150,32 +137,6 @@ export default function Portfolio(props) {
         );
     }
 
-    // API - Get Dashboard details
-    async function _getDashboard() {
-        let get = true;
-        let api = 'dashboard/get';
-        let params = null
-
-        try {
-            let response = await Service(get, api, params);
-            console.log("Response :: ", api, JSON.stringify(response))
-            if (response.status_code == 200) {
-                let data = response.data;
-                setDashboardSummary(data.summary);
-                let masked_status = await EncryptedStorage.getItem('@MASKED_STATUS');
-                if (masked_status === 'TRUE') {
-                    setIsMasked(true);
-                } else {
-                    setIsMasked(false);
-                }
-            } else {
-                setDashboardSummary(null);
-            }
-        } catch (err) {
-            console.log(api, 'catch error |', err);
-        }
-    };
-
     // API - Get external holdings
     async function _getExternalHoldings() {
         let get = true;
@@ -204,24 +165,6 @@ export default function Portfolio(props) {
         }
     };
 
-    // API - family members list for filter
-    async function _getFamilyMembersList() {
-        let is_get = true;
-        let api = 'family/get';
-        let params = null;
-
-        try {
-            let response = await Service(is_get, api, params);
-            console.log(api, 'response |', response, params);
-
-            if (response.status_code == 200) {
-                // setFamilyMembersList(response.data);
-            }
-        } catch (error) {
-            setApiLoading(false);
-        }
-    }
-
     // API - dashboard holdings
     const _getDashboardHoldings = async () => {
         let api = 'dashboard/holdings';
@@ -235,14 +178,22 @@ export default function Portfolio(props) {
 
         try {
             setPageLoadingStatus(true);
-            await _getFamilyMembersList();
 
-            let response = await Service(is_get, api, params);
+            let response = await Service(is_get, api, params, undefined, true);
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
-                setHoldingsList(response.data);
+                let masked_status = await EncryptedStorage.getItem('@MASKED_STATUS');
+                if (masked_status === 'TRUE') {
+                    setIsMasked(true);
+                } else {
+                    setIsMasked(false);
+                }
+                setDashboardSummary(response?.data?.summary ?? null);
+                setHoldingsList(response?.data?.holdings ?? []);
             }
+            let family_list = Store.getState().Reducer.FAMILY_MEMBERS_LIST;
+            if (family_list?.length != 0) setFamilyMembersList(family_list);
             setPageLoadingStatus(false);
         } catch (error) {
             console.log(api, 'catch error |', error);
@@ -393,7 +344,7 @@ export default function Portfolio(props) {
 
 
                             {/* investment summary card */}
-                            {/* {
+                            {
                                 (dashboardSummary != null) &&
                                 <View style={[Styles.paddingHorizontal16]}>
                                     <InvestmentSummaryCard data={dashboardSummary}
@@ -402,7 +353,7 @@ export default function Portfolio(props) {
                                         isMasked={isMasked}
                                         type={2} />
                                 </View>
-                            } */}
+                            }
 
                             {
                                 ((dashboardSummary != null) && (dashboardSummary.processing_amount != undefined) && (dashboardSummary.processing_amount?.total > 0)) &&

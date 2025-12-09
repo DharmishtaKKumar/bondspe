@@ -687,7 +687,8 @@ export default function InvestmentSummary(props) {
         let api = 'mandate/check';
         let params = {
             create: true,
-            Platform: 'mobile'
+            Platform: 'mobile',
+            mandate_type: selectedMandateId == 1 ? 'UPI' : 'E_MANDATE'
         };
 
         try {
@@ -850,7 +851,7 @@ export default function InvestmentSummary(props) {
             params.sip = sip_amount
         }
         try {
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, undefined, true);
             console.log('response', response)
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
@@ -1205,7 +1206,7 @@ export default function InvestmentSummary(props) {
                                 </View>
 
                                 {
-                                    (selectedTab == 0 && mandate === false && false) && (
+                                    (selectedTab == 0 && mandate === false) && (
                                         <View style={[Styles.marginTop16]}>
                                             <SectionTitle title={'Manage Mandate'} />
 

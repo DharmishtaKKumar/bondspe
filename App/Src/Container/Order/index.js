@@ -7,5 +7,6 @@
 
 import OrdersListing from "./order-listing";
 import OrderDetail from "./order-detail";
+import OrdersListingV2 from "./order-listing-v2";
 
-export { OrdersListing, OrderDetail };
+export { OrdersListing, OrderDetail, OrdersListingV2 };

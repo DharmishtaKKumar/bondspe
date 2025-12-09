@@ -93,6 +93,7 @@ export default function Home() {
             _getInitialHomeData();
             _signupProgress();      // initial get signup progress data
             _getNotificationId();
+            _getFamilyMembersList();
         })
         return subscribe;
     }, [isFocused]);
@@ -284,6 +285,24 @@ export default function Home() {
     const _getUserData = async () => {
         await _getGeneralData();
     };
+
+    // API - family members list for filter
+    async function _getFamilyMembersList() {
+        let is_get = true;
+        let api = 'family/get';
+        let params = null;
+
+        try {
+            let response = await Service(is_get, api, params);
+            console.log(api, 'response |', response, params);
+
+            if (response.status_code == 200) {
+                Store.dispatch({ type: 'UPDATE_FAMILY_MEMBERS', payload: response?.data ?? [] });
+            }
+        } catch (error) {
+            setApiLoading(false);
+        }
+    }
 
     // API  - GET: home_screen default_data
     async function _getInitialHomeData() {
