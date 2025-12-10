@@ -13,13 +13,14 @@ import { Service } from "../../../Service";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader, CustomTab } from "../../Components/Header";
 import { OrderCard, OrderCardV2 } from "../../Components/Cards";
-import { FamilyList, OrderFilterModal, PortfolioModal } from "../../Components/Modal";
+import { FamilyList, OrderFilterModal, OrderFilterModalV2, PortfolioModal } from "../../Components/Modal";
 import { Statusbar } from "../../Components/Banner";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { Dropdown } from "../../Components/FormElement";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
+import { Store } from "../../../Store";
 
 // tab data
 const TABS = [
@@ -41,6 +42,12 @@ const TABS = [
     },
 ];
 
+const FAMILY_LIST = [
+    {
+        id: -1,
+        name: 'My portfolio'
+    },
+];
 
 export default function OrdersListingV2(props) {
 
@@ -52,8 +59,12 @@ export default function OrdersListingV2(props) {
     const navigation = useNavigation();
 
     // useState variable
-    const [pageLoading, setPageLoadingStatus] = useState(false);
+    const [pageLoading, setPageLoading] = useState(true);
     const [showOrdersFilter, setShowOrdersFilter] = useState(false);
+    const [familyMembersList, setFamilyMembersList] = useState(FAMILY_LIST);
+    const [familyId, setFamilyId] = useState(-1);
+    const [typeId, setTypeId] = useState(null);
+    const [orderStatusId, setOrderStatusId] = useState(null);
     const [selectedtab, setSelectedtab] = useState(null);
     const [orderCardType, setOrderCardType] = useState(1);
     const [ordersList, setOrdersList] = useState([]);
@@ -72,8 +83,16 @@ export default function OrdersListingV2(props) {
         navigation.goBack();
     }
 
+
+    // holding filter ID
+    const _handleChangeFilter = async (selected_family) => {
+        setFamilyId(selected_family[0]);
+        setShowOrdersFilter(false);
+    }
+
     // API - get orders list
     const _getOrdersList = async () => {
+        setPageLoading(true);
         let api = 'order/list';
         let is_get = false;
         let params = {
@@ -90,6 +109,9 @@ export default function OrdersListingV2(props) {
             if (response.status_code == 200) {
                 setOrdersList(response.data.orders);
             }
+            let family_list = Store.getState().Reducer.FAMILY_MEMBERS_LIST;
+            if (family_list?.length != 0) setFamilyMembersList(family_list);
+            setPageLoading(false);
         } catch (error) {
             console.log(api, 'catch error |', error);
         }
@@ -166,55 +188,65 @@ export default function OrdersListingV2(props) {
                                 size={CONSTANTS.Width24} />
                         </View>
                     ) : (
-                        <View style={[Styles.flexOne]}>
-                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop12, Styles.paddingHorizontal16]}>
-                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, Styles.colorOrngoonGreen]}>
-                                    All orders
-                                </Text>
+                        <FlatList data={ordersList}
+                            bounces={false}
+                            overScrollMode={'never'}
+                            initialNumToRender={5}
+                            showsVerticalScrollIndicator={false}
+                            keyExtractor={(item, i) => `key-${i}`}
+                            contentContainerStyle={[Styles.paddingBottom32]}
+                            renderItem={({ item, index }) => {
+                                if (orderCardType == 1) {
+                                    return (
+                                        <OrderCardV2 data={item} />
+                                    )
+                                } else {
+                                    return (
+                                        <OrderCard data={item}
+                                            icon={true} />
+                                    )
+                                }
+                            }}
+                            ListHeaderComponent={() => {
+                                return (
+                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop12, Styles.marginBottom12, Styles.paddingHorizontal16]}>
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, Styles.colorOrngoonGreen]}>
+                                            All orders
+                                        </Text>
 
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => setOrderCardType(orderCardType == 1 ? 2 : 1)}>
-                                    <Icon name={orderCardType == 1 ? 'grids' : 'row-vertical'}
-                                        size={CONSTANTS.Width16}
-                                        color={COLORS.BLACK} />
-                                </TouchableOpacity>
-                            </View>
-
-                            <View style={[Styles.marginTop12]}>
-                                <FlatList data={ordersList}
-                                    bounces={false}
-                                    overScrollMode={'never'}
-                                    initialNumToRender={5}
-                                    showsVerticalScrollIndicator={false}
-                                    keyExtractor={(item, i) => `key-${i}`}
-                                    contentContainerStyle={[Styles.paddingBottom32]}
-                                    renderItem={({ item, index }) => {
-                                        if (orderCardType == 1) {
-                                            return (
-                                                <OrderCardV2 data={item} />
-                                            )
-                                        } else {
-                                            return (
-                                                <OrderCard data={item}
-                                                    icon={true} />
-                                            )
-                                        }
-                                    }}
-                                    ListEmptyComponent={() => {
-                                        return (
-                                            <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
-                                                <EmptyScreen
-                                                    image={require("../../../Assets/images/empty_screen.png")}
-                                                    title={'No result found'}
-                                                    message='There is nothing to show right now' />
-                                            </View>
-                                        )
-                                    }} />
-                            </View>
-                        </View>
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            onPress={() => setOrderCardType(orderCardType == 1 ? 2 : 1)}>
+                                            <Icon name={orderCardType == 1 ? 'grids' : 'row-vertical'}
+                                                size={CONSTANTS.Width16}
+                                                color={COLORS.BLACK} />
+                                        </TouchableOpacity>
+                                    </View>
+                                )
+                            }}
+                            ListEmptyComponent={() => {
+                                return (
+                                    <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
+                                        <EmptyScreen
+                                            image={require("../../../Assets/images/empty_screen.png")}
+                                            title={'No result found'}
+                                            message='There is nothing to show right now' />
+                                    </View>
+                                )
+                            }} />
                     )
                 }
             </View>
+
+            {
+                (showOrdersFilter) && (
+                    <OrderFilterModalV2 show={showOrdersFilter}
+                        familyList={familyMembersList}
+                        familyId={[familyId]}
+                        selectedId={[typeId]}
+                        onClose={() => _toggleFilter(false)}
+                        onChangeFilter={_handleChangeFilter} />
+                )
+            }
         </SafeAreaView>
     )
 }
