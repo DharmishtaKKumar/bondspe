@@ -52,7 +52,7 @@ export default function UpdateNomineeModal(props) {
 
                         <View style={[Styles.paddingTop4, Styles.paddingHorizontal16]}>
                             <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                            As per SEBI regulations, you are required to update your nominee details before making any additional investments. Please update your nominee to proceed.
+                                According to the new SEBI guidelines, it is mandatory to provide a nominee along with the following details for all nominees: proof of identity (Aadhaar, PAN, driver's license, or passport), as well as contact and address information. Please ensure that the details provided match the official documents.
                             </Text>
                         </View>
 
