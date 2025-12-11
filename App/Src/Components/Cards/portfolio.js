@@ -98,86 +98,105 @@ export default function PortfolioCard(props) {
         <View style={[Styles.flexOne]}>
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 hitSlop={CONSTANTS.normalHitSlop}
-                style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}
+                style={[Styles.flexOne, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.padding16]}
                 onPress={() => _handlePortfolioCard(1, portfolio)}>
-                <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
+                <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween, Styles.flexOne]}>
 
-                    {/* image */}
-                    {
-                        (portfolio.type !== 'Basket') ?
-                            <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
-                                <Image source={{ uri: portfolio.icon }}
-                                    style={[Styles.heightWidth32]}
-                                    resizeMode='contain' />
-                            </View>
-                            :
-                            <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
-                                <Image source={{ uri: portfolio.icon }}
-                                    style={[Styles.heightWidth32]}
-                                    resizeMode='contain' />
-                            </View>
-
-                    }
-
-
-                    {/* title */}
-                    <View style={[Styles.width210, Styles.paddingLeft8]}>
-                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width224]}>
-                            {portfolio.name}
-                        </Text>
-                    </View>
-                    {
-                        (portfolio.current_amount != 0) &&
-                        <View style={[Styles.paddingLeft32]}>
-                            <Icon name={'back-arrow'}
-                                style={[Styles.transForm180, Styles.colorBlack]} />
+                    <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.flexOne]}>
+                        {/* image */}
+                        <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                            <Image source={{ uri: portfolio.icon }}
+                                style={[Styles.heightWidth32]}
+                                resizeMode='contain' />
                         </View>
-                    }
 
-                </View>
-
-                {/* portfolio type */}
-                <View style={[Styles.paddingHorizontal16, Styles.flexOne, Styles.alignItemsFlexStart, Styles.marginTop8]}>
-                    <View style={[Styles.borderRadius12, Styles.paddingHorizontal12, Styles.backgroundColorMixedBlue]}>
-                        <Text style={[Styles.fontSize12, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorWhite]}>
-                            {portfolio.type}
-                        </Text>
+                        {/* title */}
+                        <View style={[Styles.flexOne, Styles.paddingLeft8]}>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.flexOne]}>
+                                {portfolio.name}
+                            </Text>
+                        </View>
                     </View>
+
+                    {
+                        (portfolio?.sip_available == true) && (
+                            <View style={[Styles.borderWidth2, Styles.borderColorBlue, Styles.marginLeft16, Styles.borderRadius4, Styles.paddingHorizontal4, Styles.paddingVertical2, { backgroundColor: '#E4E9FF' }]}>
+                                <Text style={[Styles.fontSize9, Styles.lineHeight12, Styles.interMedium, Styles.colorBlack]}>
+                                    SIP
+                                </Text>
+                            </View>
+                        )
+                    }
                 </View>
+
+                {
+                    (portfolio?.tags?.length > 0) && (
+                        <View style={[Styles.rowCenter, Styles.marginTop8]}>
+                            {
+                                portfolio?.tags?.map((item, index) => {
+                                    return (
+                                        <View key={index}
+                                            style={[Styles.marginRight8, Styles.borderRadius20, Styles.paddingHorizontal8, { backgroundColor: '#E9E9EB' }]}>
+                                            <Text style={[Styles.fontSize12, Styles.lineHeight18, Styles.interRegular, { color: '#7C7E8C' }]}>
+                                                {item}
+                                            </Text>
+                                        </View>
+                                    )
+                                })
+                            }
+                        </View>
+                    )
+                }
 
                 {/* current and invested  */}
-                <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
-                    <Details title={'Current'}
-                        value={portfolio.current_amount_text} />
-                    <Details title={'Invested'}
-                        value={portfolio.invested_amount_text} />
+                <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop16]}>
+                    <View>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }]}>
+                            Current
+                        </Text>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, portfolio?.returns_amount < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>
+                            {portfolio?.current_amount_text}
+                        </Text>
+                    </View>
+                    <View>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }, Styles.textAlignRight]}>
+                            Invested
+                        </Text>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack, Styles.textAlignRight]}>
+                            {portfolio?.invested_amount_text}
+                        </Text>
+                    </View>
                 </View>
+
                 {/* return and xirr */}
-                <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
-                    <Details title={'Returns'}
-                        value={portfolio.returns_amount_text}
-                        textColor={true}
-                        sub_value={(portfolio.returns_percentage != 0) ? portfolio.returns_percentage : '0'} />
-                    {
-                        (portfolio?.xirr != null && portfolio.xirr !== '') && 
-                            <Details title={'XIRR'}
-                                textColor={true}
-                                value={portfolio.xirr}
-                                percentage={true} />
-                        
-                    }
-
-
+                <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop16]}>
+                    <View>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }]}>
+                            Returns
+                        </Text>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, portfolio?.returns_amount < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>
+                            {portfolio?.returns_amount_text}{`  ${portfolio?.returns_percentage > 0 ? '+' : ''}`}{portfolio?.returns_percentage_text}
+                        </Text>
+                    </View>
+                    <View>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }, Styles.textAlignRight]}>
+                            XIRR
+                        </Text>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack, Styles.textAlignRight]}>
+                            {portfolio.xirr_text}
+                        </Text>
+                    </View>
                 </View>
 
                 {/* redeem and invest buttons */}
                 {
                     (props.button == true) ?
-                        <View style={[Styles.row, Styles.alignSelfFlexEnd, Styles.justifyFlexEnd, Styles.marginTop24, Styles.paddingBottom16, Styles.marginRight16]}>
+                        <View style={[Styles.row, Styles.alignSelfFlexEnd, Styles.justifyFlexEnd, Styles.marginTop16]}>
                             <View style={[Styles.paddingRight8, Styles.width118, (portfolio.current_amount < 1) && Styles.opacity48]}>
                                 <SecondaryButton type={1}
                                     label={'Redeem'}
                                     loading={apiLoading}
+                                    btnStyle={[Styles.height40]}
                                     isDisabled={(portfolio.current_amount < 1)}     // Redeem button disabled if "current_amount" is less than 1
                                     onPress={() => _handlePortfolioCard(2, portfolio)} />
                             </View>
@@ -187,6 +206,7 @@ export default function PortfolioCard(props) {
                                     label={"Invest more"}
                                     loading={apiLoading}
                                     isDisabled={false}
+                                    btnStyle={[Styles.height40]}
                                     onPress={() => _handlePortfolioCard(3, portfolio)} />
                             </View>
                         </View>
@@ -195,7 +215,7 @@ export default function PortfolioCard(props) {
                 }
 
             </TouchableOpacity>
-        </View >
+        </View>
     )
 };
 

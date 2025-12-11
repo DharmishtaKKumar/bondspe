@@ -21,7 +21,7 @@ import Carousel, { Pagination } from 'react-native-snap-carousel';
 import { Store } from '../../../Store';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { SectionTitle } from '../../Components/FormElement';
-import { WelcomeModal, IndexFundModal, HowItWorksModal, AccountOpeningModal } from '../../Components/Modal';
+import { WelcomeModal, IndexFundModal, HowItWorksModal, AccountOpeningModal, UpdateNomineeModal } from '../../Components/Modal';
 import { FundCard, GoalCard, MfCard, KYCCard, InvestmentSummaryCard, KYCStatusCard, ImportFundCard, FundCardV2 } from '../../Components/Cards';
 import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
@@ -47,6 +47,8 @@ export default function Home() {
     const ACCOUNT_MODAL_STATUS = useSelector((state) => state.Reducer.ACCOUNT_STATUS)
     // user-name from redux
     const CUSTOMER_NAME = useSelector((state) => state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null);
+    const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
     // navigation variable
     const navigation = useNavigation();
@@ -85,6 +87,7 @@ export default function Home() {
     const [activeBanner, setActiveBanner] = useState(0);
     const [externalInvestmentData, setExternalInvestmentData] = useState(null);
     const [isMasked, setIsMasked] = useState(false);
+    const [showUpdateNomineeModal, setShowUpdateNomineeModal] = useState(false);
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -233,6 +236,15 @@ export default function Home() {
         }
     }
 
+    const _handleUpdateNominee = (status) => {
+        if (status) {
+            navigation.navigate('edit-nominee', {
+                nomineeData: SIGNUP_PROGRESS_DATA?.kyc_data?.nominee ?? []
+            });
+        }
+        setShowUpdateNomineeModal(false);
+    }
+
     // handel indexFund modal
     function _handleIndexFundModal(status) {
         setShowIndexFundModal(false);
@@ -297,7 +309,18 @@ export default function Home() {
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
-                Store.dispatch({ type: 'UPDATE_FAMILY_MEMBERS', payload: response?.data ?? [] });
+                if (response?.data?.length != 0) {
+                    let list = response?.data;
+                    list = list?.map((item, index) => {
+                        return {
+                            ...item,
+                            id: item.family_detail_id
+                        }
+                    });
+
+                    let family_list = [{ id: null, name: 'ALl' }, { id: -1, name: 'My portfolio' }].concat(list);
+                    Store.dispatch({ type: 'UPDATE_FAMILY_MEMBERS', payload: family_list ?? [] });
+                }
             }
         } catch (error) {
             setApiLoading(false);
@@ -356,6 +379,10 @@ export default function Home() {
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
+
+            if (!PROFILE?.nominee_updated) {
+                setShowUpdateNomineeModal(true);
+            }
             setPageLoadingStatus(false);
 
         } catch (error) {
@@ -516,6 +543,19 @@ export default function Home() {
                                 size={CONSTANTS.Width24}
                                 color={'#1D1B20'} />
                         </TouchableOpacity>
+
+                        {
+                            (NOTIFICATION_COUNT > 0) &&
+                            <View style={[Styles.position, { top: -8, right: -8 }]}>
+                                <View style={[Styles.borderRadius10, Styles.heightWidth20, Styles.backgroundColorBlue, Styles.justifyCenter]}>
+                                    <Text style={[Styles.fontSize10, Styles.lineHeight17, Styles.interRegular, Styles.alignSelfCenter, Styles.colorWhite]}>
+                                        {
+                                            (NOTIFICATION_COUNT <= 99) ? (NOTIFICATION_COUNT) : '99+'
+                                        }
+                                    </Text>
+                                </View>
+                            </View>
+                        }
                     </View>
                 </View>
 
@@ -599,7 +639,7 @@ export default function Home() {
                                     (NFOList?.length > 0) && (
                                         <Fragment>
                                             <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }]}>
-                                                Fresh opportunities (NFOs)
+                                                Fresh opportunities (NFO's)
                                             </Text>
 
                                             <FlatList data={NFOList}
@@ -675,13 +715,15 @@ export default function Home() {
                                             sliderWidth={CONSTANTS.Width}
                                             itemWidth={CONSTANTS.Width}
                                             onSnapToItem={(index) => setActiveBanner(index)}
+                                            autoplay={true}
+                                            loop={true}
                                             renderItem={({ item, index }) => {
                                                 return (
                                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                         style={[Styles.paddingLeft16]}
                                                         onPress={() => _handleBanners(item)}>
                                                         <Image source={item?.image_url}
-                                                            resizeMode={'cover'}
+                                                            resizeMode={'contain'}
                                                             style={[Styles.width328, Styles.height144]} />
                                                     </TouchableOpacity>
                                                 )
@@ -875,6 +917,12 @@ export default function Home() {
                             }
 
                         </ScrollView>
+                }
+
+                {
+                    (showUpdateNomineeModal) &&
+                    <UpdateNomineeModal show={showUpdateNomineeModal}
+                        handleClose={_handleUpdateNominee} />
                 }
             </KeyboardAvoidingView>
         </SafeAreaView>

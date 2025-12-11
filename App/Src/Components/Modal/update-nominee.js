@@ -28,7 +28,8 @@ export default function UpdateNomineeModal(props) {
         <Modal animationType={'fade'}
             statusBarTranslucent
             transparent
-            visible={visible}>
+            visible={visible}
+            onRequestClose={() => null}>
 
             {/* close modal */}
             <TouchableWithoutFeedback>
@@ -58,12 +59,12 @@ export default function UpdateNomineeModal(props) {
 
 
                         <View style={[Styles.row, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
-                            <View style={[Styles.flexOne, Styles.paddingRight8]}>
+                            {/* <View style={[Styles.flexOne, Styles.paddingRight8]}>
                                 <SecondaryButton
                                     label={'Cancel'}
                                     isDisabled={false}
                                     onPress={() => _handleClose(false)} />
-                            </View>
+                            </View> */}
 
                             <View style={[Styles.flexOne]}>
                                 <PrimaryButton

@@ -44,6 +44,10 @@ const PORTFOLIO_FILTER = [
 
 const FAMILY_LIST = [
     {
+        id: null,
+        name: 'ALl'
+    },
+    {
         id: -1,
         name: 'My portfolio'
     },
@@ -55,29 +59,21 @@ export default function Portfolio(props) {
     const navigation = useNavigation();
     const isFocused = useIsFocused();
 
-    const renderRef = useRef(true);
-    const selectedPortfolioTypeRef = useRef(PORTFOLIO_FILTER[0].id);
     const PROFILE = useSelector((state) => state.Reducer.USER_DATA);
 
     // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [holdingsList, setHoldingsList] = useState([]);
     const [familyMembersList, setFamilyMembersList] = useState(FAMILY_LIST);
-    const [familyId, setFamilyId] = useState(-1);
-    const [holdingDataLoading, setHoldingDataLoadingStatus] = useState(false);
+    const [familyId, setFamilyId] = useState(null);
     const [dashboardSummary, setDashboardSummary] = useState(null);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
-    const [portfolioModalVisible, setPortfolioModalVisible] = useState(false);
-    const [selectedId, setSelectedId] = useState(1);
-    const [investmentType, setInvestmentType] = useState(PORTFOLIO_FILTER[1].id);
-    const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].name);
+    const [investmentType, setInvestmentType] = useState(PORTFOLIO_FILTER[0].id);
     const [typeId, setTypeId] = useState(null);
-    const [internalHoldingsData, setInternalHoldingData] = useState([]);
-    const [externalHoldingsData, setExternalHoldingData] = useState([]);
-    const [loadExternalHoldings, setExternalHoldingsStatus] = useState(false);
-    const [previousImportDetails, setPreviousImportDetails] = useState({});
     const [selectedHoldingsCardType, setSelectedHoldingsCardType] = useState(1);
     const [isMasked, setIsMasked] = useState(false);
+    const [loadExternalHoldings, setExternalHoldingsStatus] = useState(false);
+    const [previousImportDetails, setPreviousImportDetails] = useState({});
 
     useEffect(() => {
         if (isFocused) {
@@ -90,11 +86,6 @@ export default function Portfolio(props) {
         setFilterModalVisible(status);
     }
 
-    //Function to handle the investment filter modal 
-    const _handleInvestmentFilter = (status) => {
-        setPortfolioModalVisible(status);
-    }
-
     //Function to handle the holding modal close
     const _closeModal = (status) => {
         setFilterModalVisible(status);
@@ -102,11 +93,6 @@ export default function Portfolio(props) {
 
     const _navigateToAnalysis = () => {
         navigation.navigate('portfolio-analysis');
-    }
-
-    //Function to close the portfolio modal close
-    const _portfolioClose = () => {
-        setPortfolioModalVisible(false);
     }
 
     // holding filter ID
@@ -138,35 +124,38 @@ export default function Portfolio(props) {
     }
 
     // API - Get external holdings
-    async function _getExternalHoldings() {
+    async function _getExternalImportDetails() {
         let get = true;
         let api = 'external-portfolio/dashboard';
         let params = null;
 
         try {
+            setExternalHoldingsStatus(true);
             let response = await Service(get, api, params);
-            console.log(api, 'External Folio :: ', JSON.stringify(response), params);
+            console.log(api, 'response |', JSON.stringify(response), params);
+
             if (response.status_code == 200) {
-                setExternalHoldingData(response.data.holdings);
-                setDashboardSummary(response.data.summary);
                 setPreviousImportDetails({
                     "external_portfolio_imported": response.data.external_portfolio_imported,
                     "external_portfolio_imported_on": response.data.external_portfolio_imported_on
                 });
-            } else {
-                setExternalHoldingData([]);
-                setDashboardSummary(null);
             }
             setExternalHoldingsStatus(false);
-            setPageLoadingStatus(false); // full screen re-load 
-            renderRef.current = false;
         } catch (err) {
-            setExternalHoldingsStatus(false);
+            console.log(api, 'catch error |', error);
         }
     };
 
     // API - dashboard holdings
     const _getDashboardHoldings = async () => {
+
+        // kill api and relead if params available
+        if (props.route.params?.external == true && investmentType != 2) {
+            navigation.setParams({ external: undefined });
+            setInvestmentType(2);
+            return;
+        }
+
         let api = 'dashboard/holdings';
         let is_get = false;
         let params = {
@@ -178,9 +167,8 @@ export default function Portfolio(props) {
 
         try {
             setPageLoadingStatus(true);
-
             let response = await Service(is_get, api, params, undefined, true);
-            console.log(api, 'response |', response, params);
+            console.log(api, 'response |', params);
 
             if (response.status_code == 200) {
                 let masked_status = await EncryptedStorage.getItem('@MASKED_STATUS');
@@ -194,6 +182,10 @@ export default function Portfolio(props) {
             }
             let family_list = Store.getState().Reducer.FAMILY_MEMBERS_LIST;
             if (family_list?.length != 0) setFamilyMembersList(family_list);
+
+            if (investmentType == 2) {
+                _getExternalImportDetails();
+            }
             setPageLoadingStatus(false);
         } catch (error) {
             console.log(api, 'catch error |', error);
@@ -277,6 +269,7 @@ export default function Portfolio(props) {
                         style={[Styles.transForm270]} />
 
                 </View>
+
                 <View style={[Styles.paddingTop8, Styles.paddingLeft2]}>
                     <Text style={[Styles.fontSize18, Styles.lineHeight22, Styles.interMedium, Styles.colorBlue]}>
                         ₹{_formatToRupees(processing_data.total)}
@@ -284,7 +277,6 @@ export default function Portfolio(props) {
                             {' '}(Will get invested in T+3 days)
                         </Text>
                     </Text>
-
                 </View>
             </TouchableOpacity >
         )
@@ -326,7 +318,7 @@ export default function Portfolio(props) {
                                         style={[Styles.marginRight4]} />
 
                                     <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight18, { color: '#44475B' }]}>
-                                        Filter by: {investmentType == 2 ? 'External' : typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Basket' : 'All'}
+                                        Filter by: {investmentType == 2 ? 'External' : familyId != null ? familyMembersList?.filter((item) => item?.id == familyId)[0]?.name : 'All'}
                                     </Text>
 
                                     <Icon name={'child-arrow'}
@@ -334,14 +326,6 @@ export default function Portfolio(props) {
                                         color={'#44475B'} />
                                 </TouchableOpacity>
                             </View>
-                            {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                // disabled={PROFILE.phone.country_code != '+91'} // disable if the user is NRI. Since the click is not enabled, it will not show the second option "external funds"
-                                onPress={() => _handleInvestmentFilter(true)}>
-                                <SectionTitle title={activeName}
-                                    type={1} />
-                            </TouchableOpacity>
-                            <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} /> */}
-
 
                             {/* investment summary card */}
                             {
@@ -357,17 +341,15 @@ export default function Portfolio(props) {
 
                             {
                                 ((dashboardSummary != null) && (dashboardSummary.processing_amount != undefined) && (dashboardSummary.processing_amount?.total > 0)) &&
-                                <View>
-                                    <ProcessingCard data={dashboardSummary.processing_amount} />
-                                </View>
+                                <ProcessingCard data={dashboardSummary.processing_amount} />
                             }
 
                             {/* import fund card */}
-                            {/* {
+                            {
                                 (investmentType == 2) &&
                                 <ImportFundCard data={previousImportDetails}
                                     onPress={_handleImport} />
-                            } */}
+                            }
 
                             <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.margin16]}>
                                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.interMedium, { color: '#1D1B20' }]}>
@@ -391,28 +373,19 @@ export default function Portfolio(props) {
                                     keyExtractor={(item, i) => `key-${i}`}
                                     contentContainerStyle={[Styles.paddingBottom32]}
                                     renderItem={({ item, index }) => {
-                                        if (investmentType == 1) {
-
-                                            if (selectedHoldingsCardType == 1) {
-                                                return (
-                                                    <HoldingsCard data={item}
-                                                        cardStyle={[index != internalHoldingsData.length - 1 && [Styles.marginBottom16]]}
-                                                        onPress={_handlePortfolio} />
-                                                )
-                                            } else {
-                                                return (
-                                                    <View style={[Styles.paddingBottom16]}>
-                                                        <PortfolioCard portfolio={item}
-                                                            button={true}
-                                                            onPress={_handlePortfolio} />
-                                                    </View>
-                                                )
-                                            }
+                                        if (selectedHoldingsCardType == 1) {
+                                            return (
+                                                <HoldingsCard data={item}
+                                                    cardStyle={[index != holdingsList.length - 1 && [Styles.marginBottom4]]}
+                                                    onPress={_handlePortfolio} />
+                                            )
                                         } else {
                                             return (
-                                                <ExternalFundCard portfolio={item}
-                                                    button={true}
-                                                    onPress={_handlePortfolio} />
+                                                <View style={[Styles.paddingBottom16]}>
+                                                    <PortfolioCard portfolio={item}
+                                                        button={true}
+                                                        onPress={_handlePortfolio} />
+                                                </View>
                                             )
                                         }
                                     }}
@@ -445,21 +418,10 @@ export default function Portfolio(props) {
                 <PortfolioFilterModal show={filterModalVisible}
                     familyList={familyMembersList}
                     familyId={[familyId]}
-                    selectedId={[typeId]}
                     investmentType={[investmentType]}
                     onClose={() => _closeModal()}
                     onChangeFilter={_handleChangeFilter} />
             }
-
-            {
-                (portfolioModalVisible == true) &&
-                <PortfolioModal show={portfolioModalVisible}
-                    data={PORTFOLIO_FILTER}
-                    selectedId={investmentType}
-                    onClose={() => _portfolioClose()}
-                    onSelect={_handleSelection} />
-            }
-
         </SafeAreaView>
     )
 }

@@ -1026,7 +1026,7 @@ export default function InvestmentSummary(props) {
                                                         <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}
                                                             numberOfLines={1}
                                                             ellipsizeMode={'tail'}>
-                                                            {props.route.params?.data?.amc_name}
+                                                            {props.route.params?.data?.scheme_name}
                                                         </Text>
 
                                                         <View style={[Styles.rowCenter]}>

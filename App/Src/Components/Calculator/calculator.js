@@ -348,6 +348,7 @@ function Calculator(props) {
                                             cursorColor={COLORS.PRIMARY_COLOR}
                                             style={[Styles.flexOne, Styles.borderRadius4, Styles.padding0, Styles.textAlignRight, Styles.poppinsRegular, Styles.fontSize12, Styles.colorBlue]}
                                             keyboardType={'decimal-pad'}
+                                            returnKeyType={'done'}
                                             maxLength={11}
                                             onChangeText={(input) => {
                                                 input = input?.replaceAll(',', '');
@@ -437,6 +438,7 @@ function Calculator(props) {
                                                     cursorColor={COLORS.PRIMARY_COLOR}
                                                     style={[Styles.flexOne, Styles.borderRadius4, Styles.padding0, Styles.textAlignRight, Styles.poppinsRegular, Styles.fontSize12, Styles.colorBlue]}
                                                     keyboardType={'decimal-pad'}
+                                                    returnKeyType={'done'}
                                                     maxLength={4}
                                                     onChangeText={(input) => {
                                                         setReturnRateString(input == '' ? 0 : input);
@@ -549,6 +551,7 @@ function Calculator(props) {
                                             cursorColor={COLORS.PRIMARY_COLOR}
                                             style={[Styles.flexOne, Styles.borderRadius4, Styles.padding0, Styles.textAlignRight, Styles.poppinsRegular, Styles.fontSize12, Styles.colorBlue]}
                                             keyboardType={'decimal-pad'}
+                                            returnKeyType={'done'}
                                             maxLength={2}
                                             onChangeText={(input) => {
                                                 setTenureString(input == '' ? 0 : input);

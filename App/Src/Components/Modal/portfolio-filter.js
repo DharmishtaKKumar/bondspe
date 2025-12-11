@@ -54,10 +54,8 @@ const INVESTMENT_TYPES = [
 export default function PortfolioFilterModal(props) {
 
     //useState variables
-    const [visible, setVisible] = useState(props.show);
-    const [filterSelect, setFilterSelect] = useState(null);
-    const [investmentType, setInvestmentType] = useState(null);
     const [familyMembersList, setFamilyMembersList] = useState(props.familyList);
+    const [investmentType, setInvestmentType] = useState(props.investmentType);
     const [familyId, setFamilyId] = useState(props.familyId);
 
     useEffect(() => {
@@ -72,10 +70,6 @@ export default function PortfolioFilterModal(props) {
         setInvestmentType(props.investmentType);
     }, [props.investmentType]);
 
-    useEffect(() => {
-        setFilterSelect(props.selectedId);
-    }, [props.selectedId]);
-
     //handling go back
     const _goBack = () => {
         props.onClose();
@@ -88,6 +82,11 @@ export default function PortfolioFilterModal(props) {
     // handling selections
     const _onSelectFamily = (id, is_active) => {
         setFamilyId([id]);
+    }
+
+    const _clearAll = () => {
+        setInvestmentType([null]);
+        setFamilyId([null]);
     }
 
     //handle cancel 
@@ -104,7 +103,7 @@ export default function PortfolioFilterModal(props) {
         <Modal animationType={'fade'}
             statusBarTranslucent
             transparent
-            visible={visible}
+            visible={props.show}
             onRequestClose={() => _goBack()}>
 
             {/* close modal */}
@@ -120,11 +119,10 @@ export default function PortfolioFilterModal(props) {
                             Filter
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding4]}
-                            onPress={() => _goBack()}>
-                            <Icon name={'close'}
-                                size={CONSTANTS.Width20}
-                                color={COLORS.BLACK} />
+                            onPress={() => _clearAll()}>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlue]}>
+                                Clear all
+                            </Text>
                         </TouchableOpacity>
                     </View>
 
