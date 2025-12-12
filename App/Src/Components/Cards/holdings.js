@@ -7,10 +7,10 @@
 */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, Image } from "react-native";
+import { View, Text, Image, TouchableOpacity } from "react-native";
 
 //manual imports
-import { Styles } from "../../../Theme";
+import { CONSTANTS, Styles } from "../../../Theme";
 import { _formatToRupees } from "../../../Helper";
 
 export default function HoldingsCard(props) {
@@ -21,8 +21,17 @@ export default function HoldingsCard(props) {
         setData(props.data);
     }, [props.data]);
 
+    
+    // handle fund card
+    function _handlePortfolioCard(type, data) {
+        // (data.current_amount != 0) &&
+        props.onPress(type, data);
+    }
+
     return (
-        <View style={[Styles.flexOne, Styles.padding12, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.alignItemsFlexStart, { backgroundColor: '#F4F6F9' }, props.cardStyle && props.cardStyle]}>
+        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+            onPress={() => _handlePortfolioCard(1, data)}
+            style={[Styles.flexOne, Styles.padding12, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.alignItemsFlexStart, { backgroundColor: '#F4F6F9' }, props.cardStyle && props.cardStyle]}>
             <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.flexOne]}>
                 <View style={[Styles.heightWidth32, Styles.borderRadius8, Styles.backgroundColorWhite, Styles.center]}>
                     <Image source={{ uri: data.icon }}
@@ -56,9 +65,9 @@ export default function HoldingsCard(props) {
             </View>
 
             <View>
-                <View style={[Styles.rowCenter, Styles.marginBottom6]}>
+                <View style={[Styles.rowCenter, Styles.justifyFlexEnd, Styles.marginBottom6]}>
                     {
-                        (data?.sip_available == true) && (
+                        (data?.is_sip == true) && (
                             <View style={[Styles.borderWidth2, Styles.borderColorBlue, Styles.marginRight8, Styles.marginLeft16, Styles.borderRadius4, Styles.paddingHorizontal4, Styles.paddingVertical2, { backgroundColor: '#E4E9FF' }]}>
                                 <Text style={[Styles.fontSize9, Styles.lineHeight12, Styles.interMedium, Styles.colorBlack]}>
                                     SIP
@@ -75,6 +84,6 @@ export default function HoldingsCard(props) {
                     ({data?.returns_percentage < 0 ? '' : '+'}{data?.returns_percentage}%)
                 </Text>
             </View>
-        </View>
+        </TouchableOpacity>
     )
 }

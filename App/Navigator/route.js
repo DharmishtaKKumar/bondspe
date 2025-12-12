@@ -617,8 +617,8 @@ function SingIn() {
                             ...TransitionPresets.SlideFromRightIOS
                         }} />
                     <Stack.Screen name='orders'
-                        component={OrdersListing}
-                        // component={OrdersListingV2}
+                        // component={OrdersListing}
+                        component={OrdersListingV2}
                         options={{
                             headerShown: false,
                             ...TransitionPresets.SlideFromRightIOS

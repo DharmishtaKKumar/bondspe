@@ -45,7 +45,7 @@ const PORTFOLIO_FILTER = [
 const FAMILY_LIST = [
     {
         id: null,
-        name: 'ALl'
+        name: 'All'
     },
     {
         id: -1,
@@ -168,7 +168,7 @@ export default function Portfolio(props) {
         try {
             setPageLoadingStatus(true);
             let response = await Service(is_get, api, params, undefined, true);
-            console.log(api, 'response |', params);
+            console.log(api, 'response |', JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 let masked_status = await EncryptedStorage.getItem('@MASKED_STATUS');

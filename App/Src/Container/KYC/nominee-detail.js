@@ -139,9 +139,9 @@ function NomineeDetail(props) {
                 // nomineeRef.current = [...EMPTY_NOMINEE]
             }
 
-            if (NOMINEE_DATA.length == 0) {
-                setOptInNominee(2);
-            }
+            // if (NOMINEE_DATA.length == 0) {
+            //     setOptInNominee(2);
+            // }
         };
     }, [])
 
@@ -475,11 +475,11 @@ function NomineeDetail(props) {
     };
 
     const _handleGoBack = () => {
-        if (optInNominee == 1) {
-            setOptInNominee(2);
-        } else {
+        // if (optInNominee == 1) {
+            // setOptInNominee(2);
+        // } else {
             navigation.replace('authBankDetails');
-        }
+        // }
     }
 
     // API - get country data
@@ -626,7 +626,7 @@ function NomineeDetail(props) {
                         </Text>
                     </View>
 
-                    <View style={[Styles.marginTop20]}>
+                    {/* <View style={[Styles.marginTop20]}>
                         <RadioGroup data={ADD_NOMINEE}
                             type={1}
                             wrapperStyle={[Styles.marginBottom16]}
@@ -634,7 +634,7 @@ function NomineeDetail(props) {
                             addMargin={true}
                             selectedItem={optInNominee}
                             onSelectItem={(id, type) => setOptInNominee(id)} />
-                    </View>
+                    </View> */}
 
                     {
                         (optInNominee == 1) &&

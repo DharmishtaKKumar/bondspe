@@ -101,9 +101,9 @@ export default function ManageNominee(props) {
         let response = await _getSignupProgress();
         let nominee_data = response?.data?.kyc_data?.nominee ?? [];
         if (nominee_data.length == 0) {
-            setNomineeOption(2);
+            // setNomineeOption(2);
         } else {
-            setNomineeOption(1);
+            // setNomineeOption(1);
             setNomineeData(nominee_data);
         }
         setScreenLoading(false);
@@ -182,14 +182,14 @@ export default function ManageNominee(props) {
                             </Text>
                         </View>
 
-                        <View style={[Styles.marginTop16]}>
+                        {/* <View style={[Styles.marginTop16]}>
                             <RadioGroup
                                 data={NOMINEE_OPTION}
                                 type={1}
                                 label={"Do you want to add a nominee to your investment account?"}
                                 selectedItem={nomineeOpition}
                                 onSelectItem={_handleSelect} />
-                        </View>
+                        </View> */}
 
                         {/* {
                             (nomineeData.length == 0 && nomineeOpition == 1) &&

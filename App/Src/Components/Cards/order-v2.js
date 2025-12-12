@@ -55,7 +55,7 @@ function OrderCardV2(props) {
                     (data?.icon != null) &&
                     <Image source={{ uri: data.icon }}
                         resizeMode={'contain'}
-                        style={[Styles.heightWidth32]} />
+                        style={[Styles.heightWidth32, Styles.borderRadius8]} />
                 }
             </View>
 

@@ -17,18 +17,37 @@ import { PrimaryButton, SecondaryButton } from "../Button";
 import { toastConfig } from "../../../Navigator/route";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const INVESTMENT_TYPES = [
+const ORDER_TYPES = [
     {
         id: null,
         name: 'All'
     },
     {
         id: 1,
-        name: 'IFSH investment'
+        name: 'Investment'
     },
     {
         id: 2,
-        name: 'Outside investment'
+        name: 'Redemption'
+    },
+];
+
+const ORDER_STATUS = [
+    {
+        id: null,
+        name: 'All'
+    },
+    {
+        id: 1,
+        name: 'Pending'
+    },
+    {
+        id: 2,
+        name: 'Success'
+    },
+    {
+        id: 3,
+        name: 'Failed'
     },
 ];
 
@@ -36,9 +55,10 @@ export default function OrderFilterModalV2(props) {
 
     //useState variables
     const [visible, setVisible] = useState(props.show);
-    const [filterSelect, setFilterSelect] = useState(null);
     const [familyMembersList, setFamilyMembersList] = useState(props.familyList);
     const [familyId, setFamilyId] = useState(props.familyId);
+    const [orderType, setOrderType] = useState(props.orderType);
+    const [orderStatus, setOrderStatus] = useState(props.orderStatus);
 
     useEffect(() => {
         setFamilyMembersList(props.familyList);
@@ -49,8 +69,12 @@ export default function OrderFilterModalV2(props) {
     }, [props.familyId]);
 
     useEffect(() => {
-        setFilterSelect(props.selectedId);
-    }, [props.selectedId]);
+        setOrderType(props.orderType);
+    }, [props.orderType]);
+
+    useEffect(() => {
+        setOrderStatus(props.orderStatus);
+    }, [props.orderStatus]);
 
     //handling go back
     const _goBack = () => {
@@ -62,6 +86,16 @@ export default function OrderFilterModalV2(props) {
         setFamilyId([id]);
     }
 
+    // handling selections
+    const _onSelectOrderType = (id, is_active) => {
+        setOrderType([id]);
+    }
+
+    // handling selections
+    const _onSelectOrderStatus = (id, is_active) => {
+        setOrderStatus([id]);
+    }
+
     //handle cancel 
     const _handleCancel = () => {
         props.onClose();
@@ -69,7 +103,7 @@ export default function OrderFilterModalV2(props) {
 
     //applying filter
     const _handleApply = () => {
-        props.onChangeFilter(familyId);
+        props.onChangeFilter(familyId, orderType, orderStatus);
     }
 
     return (
@@ -122,6 +156,62 @@ export default function OrderFilterModalV2(props) {
                                             chip={item}
                                             selections={familyId}
                                             onSelect={_onSelectFamily}
+                                            textStyle={[Styles.fontSize12]} />
+                                    </View>
+                                )
+                            }} />
+                    </View>
+
+                    <View style={[Styles.paddingTop12, Styles.paddingHorizontal16]}>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
+                            Order types
+                        </Text>
+                    </View>
+
+                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop4]}>
+                        <FlatList data={ORDER_TYPES}
+                            horizontal={true}
+                            bounces={false}
+                            overScrollMode={'never'}
+                            keyExtractor={(item, i) => `key-${i}`}
+                            showsHorizontalScrollIndicator={false}
+                            contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
+                            renderItem={({ item, index }) => {
+                                return (
+                                    <View style={[Styles.marginBottom8]}>
+                                        <FilterChip
+                                            // type={1}
+                                            chip={item}
+                                            selections={orderType}
+                                            onSelect={_onSelectOrderType}
+                                            textStyle={[Styles.fontSize12]} />
+                                    </View>
+                                )
+                            }} />
+                    </View>
+
+                    <View style={[Styles.paddingTop12, Styles.paddingHorizontal16]}>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
+                            Order status
+                        </Text>
+                    </View>
+
+                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop4]}>
+                        <FlatList data={ORDER_STATUS}
+                            horizontal={true}
+                            bounces={false}
+                            overScrollMode={'never'}
+                            keyExtractor={(item, i) => `key-${i}`}
+                            showsHorizontalScrollIndicator={false}
+                            contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
+                            renderItem={({ item, index }) => {
+                                return (
+                                    <View style={[Styles.marginBottom8]}>
+                                        <FilterChip
+                                            // type={1}
+                                            chip={item}
+                                            selections={orderStatus}
+                                            onSelect={_onSelectOrderStatus}
                                             textStyle={[Styles.fontSize12]} />
                                     </View>
                                 )

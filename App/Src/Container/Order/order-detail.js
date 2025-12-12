@@ -56,6 +56,8 @@ export default function OrderDetail(props) {
 
         try {
             let response = await Service(is_get, api, params);
+            console.log(api, 'response |', JSON.stringify(response), params);
+
             if (response.status_code == 200) {
                 let data = response.data;
                 let order_summary = data.summary;
@@ -203,8 +205,19 @@ export default function OrderDetail(props) {
         )
     }
 
+    // Inline component - status timeline
+    const StatusTimeline = (s_props) => {
+        return (
+            <View style={[Styles.padding16, { borderTopWidth: CONSTANTS.Width1, borderTopColor: '#E4E9F1' }]}>
+                <Text style={[Styles.interRegular, Styles.fontSize16, Styles.lineHeight24, { color: '#151515'}]}>
+                    {s_props.title}
+                </Text>
+            </View>
+        )
+    }
+
     return (
-        <SafeAreaView edges= {CONSTANTS.edges}
+        <SafeAreaView edges={CONSTANTS.edges}
             style={[Styles.container]}>
 
             {/* order detail title */}
@@ -228,35 +241,54 @@ export default function OrderDetail(props) {
                                 (props.route.params.is_switch_fund == true) ?
                                     <SwitchOrderDetail data={fundData} />
                                     :
-                                    <OrderCard data={orderDetail} />
+                                    <OrderCard data={orderDetail}
+                                        isDetail={true} />
                             }
                         </View>
 
                         {/* invest card */}
-                        {
-                            orderDetail.is_goal == true &&
-                            <View style={[Styles.paddingHorizontal16, Styles.paddingBottom162]}>
-                                <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    {
-                                        fundData.length > 1 ?
-                                            `Funds (${fundData.length})`
-                                            :
-                                            `Fund(${fundData.length})`
-                                    }
-                                </Text>
 
-                                <FlatList data={fundData}
-                                    bounces={false}
-                                    showsHorizontalScrollIndicator={false}
-                                    showsVerticalScrollIndicator={false}
-                                    overScrollMode="never"
-                                    keyExtractor={(item, i) => `key-${i}`}
-                                    renderItem={({ item, index }) => {
-                                        return (
-                                            <Funds data={item} />
-                                        )
-                                    }} />
-                            </View>
+                        {
+                            (orderDetail?.is_goal == true || orderDetail?.basket_order == true) ? (
+                                <View>
+                                    <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack]}>
+                                        {
+                                            fundData.length > 1 ?
+                                                `Funds details`
+                                                :
+                                                `Fund details`
+                                        }
+                                    </Text>
+                                </View>
+                            ) : (
+                                <View>
+                                    <StatusTimeline title={'Transaction Status'} />
+                                </View>
+                            )
+                        }
+                        {
+                            // <View style={[Styles.paddingHorizontal16, { borderTopWidth: CONSTANTS.Width1, borderTopColor: '#E4E9F1'}]}>
+                            //     <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack]}>
+                            //         {
+                            //             fundData.length > 1 ?
+                            //                 `Funds (${fundData.length})`
+                            //                 :
+                            //                 `Fund(${fundData.length})`
+                            //         }
+                            //     </Text>
+
+                            //     <FlatList data={fundData}
+                            //         bounces={false}
+                            //         showsHorizontalScrollIndicator={false}
+                            //         showsVerticalScrollIndicator={false}
+                            //         overScrollMode="never"
+                            //         keyExtractor={(item, i) => `key-${i}`}
+                            //         renderItem={({ item, index }) => {
+                            //             return (
+                            //                 <Funds data={item} />
+                            //             )
+                            //         }} />
+                            // </View>
                         }
                     </ScrollView>
             }
