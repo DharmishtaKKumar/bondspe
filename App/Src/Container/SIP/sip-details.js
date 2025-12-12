@@ -21,7 +21,7 @@ import { useSelector } from "react-redux";
 
 
 
-export default function SipDetails() {
+export default function SipDetails(props) {
 
     //navigation variables
     const navigation = useNavigation();
@@ -35,12 +35,14 @@ export default function SipDetails() {
     const [showOptionModal, setShowOptionModal] = useState(false);
     const [apiLoading, setApiLoading] = useState(false);
     const [showUpdateNomineeModal, setShowUpdateNomineeModal] = useState(false);
+    const [sipData, setSipData] = useState({})
 
 
     useEffect(()=> {
-        setTimeout(()=> {
-            setScreenLoading(false);
-        }, 500)
+        // setTimeout(()=> {
+        //     setScreenLoading(false);
+        // }, 500)
+        _sipDetails();
     }, [])
 
     const _handleSIP = (id) => {
@@ -73,13 +75,12 @@ export default function SipDetails() {
     }
 
     // API - Cancel sip
-    async function _cancelSip(id) {
-        console.log('id', id);
+    async function _cancelSip() {
         // setPageLoadingStatus(true);
         let get = false;
         let api = 'sip/cancel';
         let params = {
-            sip_id: id
+            sip_id: props?.route?.params?.id 
         }
 
         try {
@@ -96,6 +97,33 @@ export default function SipDetails() {
                 }, 0)
             }
             setApiLoading(false)
+        } catch (err) {
+            setApiLoading(false);
+            console.log('err', err);  
+        }
+    };
+
+    // API - Cancel sip
+    async function _sipDetails() {
+        // setPageLoadingStatus(true);
+        let get = false;
+        let api = 'sip/detail';
+        let params = {
+            sip_id: props?.route?.params?.id
+        }
+
+        try {
+            let response = await Service(get, api, params, undefined, true);
+            console.log("response :: ", JSON.stringify(response), params)
+            if (response.status_code == 200) {
+                setSipData(response.data);
+                setScreenLoading(false);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                // setTimeout(()=>{
+                //     navigation.goBack();
+                // }, 500)
+            }   
         } catch (err) {
             setApiLoading(false);
             console.log('err', err);  
@@ -155,25 +183,25 @@ export default function SipDetails() {
                     :
                     <View style= {[Styles.flexOne]}>
                         <View style= {[Styles.row, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
-                            <Image source={{ uri: 'https://index-funds-dev-static-assets.s3.ap-south-1.amazonaws.com/amc_images/kotak_groww.png' }}
+                            <Image source={{ uri: sipData?.icon ?? '' }}
                                 style={[Styles.heightWidth30]}
                                 resizeMode={'contain'} />
 
                             <View style= {[Styles.flexOne, Styles.paddingLeft8]}>
                                 <View style={[Styles.spaceBetween, Styles.row]}>
                                     <Text style={[Styles.fontSize10, Styles.width210, Styles.poppinsRegular, Styles.lineHeight14, {color: 'rgba(35, 38, 47, 1)'}]}>
-                                        Kotak Nifty SDL Apr  2027 Top 12 Equal Weight Index Fund-Regular Plan- Growth
+                                        {sipData?.name ?? '-'}
                                     </Text>
                                     <View style= {[Styles.marginLeft4]}>
                                         <Text style={[Styles.fontSize10, Styles.interSemiBold, Styles.lineHeight14, {color: 'rgba(35, 38, 47, 1)'}]}>
-                                            4567k
+                                            {sipData?.amount_text ?? '-'}
                                         </Text>
                                     </View>
                                 </View>
                                 <View style= {[Styles.row, Styles.marginTop4]}>
-                                    <View style={[Styles.borderWidth2, {borderColor: '#04B488'}, Styles.borderRadius100, Styles.paddingHorizontal4, Styles.paddingVertical2]}>
-                                        <Text style={[Styles.fontSize9, Styles.interMedium, {color: '#04B488'}]}>
-                                            Active
+                                    <View style={[Styles.borderWidth2, {borderColor: sipData.is_active ? '#04B488' : 'grey'}, Styles.borderRadius100, Styles.paddingHorizontal4, Styles.paddingVertical2]}>
+                                        <Text style={[Styles.fontSize9, Styles.interMedium, {color: sipData.is_active ? '#04B488' : 'grey'}]}>
+                                            {sipData?.status ?? '-'}
                                         </Text>
                                     </View>
                                 </View>
@@ -190,17 +218,17 @@ export default function SipDetails() {
                                 </Text>
                             </View>
                             {
-                                [1,2,3,4].map(()=> {
+                                (sipData?.fund_details || [])?.map((item)=> {
                                     return(
                                         <View style= {[Styles.row, Styles.marginTop16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.borderBottomWidth1, {borderColor: '#E4E9F1'}, Styles.fullWidth]}>
-                                            <Image source={{ uri: 'https://index-funds-dev-static-assets.s3.ap-south-1.amazonaws.com/amc_images/kotak_groww.png' }}
+                                            <Image source={{ uri: item?.icon ?? '' }}
                                                 style={[Styles.heightWidth30]}
                                                 resizeMode={'contain'} />
 
                                             <View style= {[Styles.flexOne, Styles.paddingLeft8]}>
                                                 
                                                     <Text style={[Styles.fontSize10, Styles.width210, Styles.poppinsRegular, Styles.lineHeight14, {color: 'rgba(35, 38, 47, 1)'}]}>
-                                                        Kotak Nifty SDL Apr  2027 Top 12 Equal Weight Index Fund-Regular Plan- Growth
+                                                        {item?.name ?? '-'}
                                                     </Text>
                                             </View>
                                         </View>
@@ -223,7 +251,7 @@ export default function SipDetails() {
                                     style={[Styles.marginRight4]} />
 
                                 <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, {color: '#151515'}]}>
-                                    02 Dec 2025
+                                    {sipData?.upcoming_sip?.full_date ?? '-'}
                                 </Text>
                             </View>
                         </View>

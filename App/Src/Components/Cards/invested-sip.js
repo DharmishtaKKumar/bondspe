@@ -52,7 +52,8 @@ export default function InvestedSipCard(props) {
     }
 
     const _handleNavigaton = () => {
-        navigation.navigate('sipDetails');
+        console.log('ID :; ', data.sip_id)
+        navigation.navigate('sipDetails', {id: data.sip_id});
     }
 
 
@@ -63,7 +64,7 @@ export default function InvestedSipCard(props) {
                 <Text style={[Styles.fontSize14, Styles.interRegular, Styles.lineHeight22, Styles.colorLiteLightGrey, props.titleStyle && props.titleStyle]}>
                     {props.title}
                 </Text>
-                <Text style={[Styles.fontSize14, Styles.interMedium, Styles.lineHeight22, Styles.colorBlack]}>
+                <Text style={[Styles.fontSize14, Styles.interMedium, Styles.lineHeight22, props.title === 'Status' ? {color: '#006048'} : Styles.colorBlack]}>
                     {props.value}
                 </Text>
 
@@ -101,7 +102,7 @@ export default function InvestedSipCard(props) {
                                 <View style= {[Styles.row, Styles.flexOne, Styles.spaceBetween, Styles.paddingLeft8, Styles.marginTop6]}>
                                     <View style={[Styles.borderRadius10, Styles.paddingHorizontal8, Styles.paddingVertical2, { backgroundColor: 'rgba(233, 233, 235, 1)' }]}>
                                         <Text style={[Styles.fontSize9, Styles.lineHeight12, Styles.interMedium, {color: '#7C7E8C'}]}>
-                                            Fund
+                                            {data?.type ?? ''}
                                         </Text>
                                     </View>
 
@@ -148,8 +149,8 @@ export default function InvestedSipCard(props) {
 
                                 <Details
                                     isLast
-                                    title={'SIPs Completed'}
-                                    value={'12'} />
+                                    title={'Status'}
+                                    value={'Active'} />
                             </View>
                         </View>
                 }

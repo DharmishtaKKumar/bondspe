@@ -21,7 +21,7 @@ export default function CancelledSIPCard(props) {
     const [data, setData] = useState(props.data);
 
     const _handleNavigaton = () => {
-        navigation.navigate('sipDetails');
+        navigation.navigate('sipDetails', {id: data.sip_id});
     }
 
     // INLINE COMPONENT for the cancelled card details
@@ -69,17 +69,21 @@ export default function CancelledSIPCard(props) {
                         </View>
 
                         <View style= {[Styles.row, Styles.flexOne, Styles.spaceBetween, Styles.paddingLeft8, Styles.marginTop6]}>
-                            <View style={[Styles.borderRadius10, Styles.paddingHorizontal8, Styles.paddingVertical2, { backgroundColor: 'rgba(233, 233, 235, 1)' }]}>
-                                <Text style={[Styles.fontSize9, Styles.lineHeight12, Styles.interMedium, {color: '#7C7E8C'}]}>
-                                    Lorem ipsum
-                                </Text>
-                            </View>
+                            {
+                                (data?.type) ? 
+                                    <View style={[Styles.borderRadius10, Styles.paddingHorizontal8, Styles.paddingVertical2, { backgroundColor: 'rgba(233, 233, 235, 1)' }]}>
+                                        <Text style={[Styles.fontSize9, Styles.lineHeight12, Styles.interMedium, {color: '#7C7E8C'}]}>
+                                            {data?.type ?? '-'}
+                                        </Text>
+                                    </View>
+                                :   <View/>
+                            }                           
 
                             { 
-                                (true) ?
+                                (data?.cancel_status != 'Cancelled') ?
                                     <View style={[Styles.borderWidth2, Styles.borderRadius4, Styles.paddingHorizontal4, Styles.paddingVertical2, { backgroundColor: '#FFEBE7', borderColor: '#A52306' }]}>
                                         <Text style={[Styles.fontSize9, Styles.lineHeight12, Styles.interMedium, {color: '#A52306'}]}>
-                                            Cancelled Inprogress
+                                            Cancellation in progress
                                         </Text>
                                     </View>
                                 :
@@ -132,7 +136,7 @@ export default function CancelledSIPCard(props) {
                         <Details
                             isLast
                             title={'Status'}
-                            value={data.cancelled} />
+                            value={data?.cancel_status != 'Cancelled' ? 'Cancellation in progress' : 'Cancelled'} />
                     </View>
                 </View>
             }

@@ -64,6 +64,7 @@ export default function Listing() {
 
     const [cardStyle, setCardStyle] = useState(1); // 1 for small and 2 for big;
     const [showFilter, setShowFilter] = useState(false);
+    const [totalAmount, setTotalAmount] = useState('');
 
     useEffect(() => {
         if (!pageLoading && executedPageNum > 0) {
@@ -185,11 +186,12 @@ export default function Listing() {
             page_size: PAGE_NUM
         }
         try {
-            let response = await Service(get, api, params);
-
+            let response = await Service(get, api, params, null, true);
+            console.log("DAATA :: ", JSON.stringify(response))
             if (response.status_code == 200) {
                 let active_data = response.data.sips;
                 let merged_active_data = activeSipData.concat(...active_data);
+                setTotalAmount(response?.data?.total_amount_text ?? '')
                 setActiveSipData(merged_active_data);
                 setEndReachedActive(false);
                 setFooterLoaderActiveStatus(false);
@@ -222,7 +224,7 @@ export default function Listing() {
         }
 
         try {
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, null, true);
             if (response.status_code == 200) {
                 let executed_data = response.data.sips;
                 let merged_executed_data = executedSipData.concat(...executed_data);
@@ -258,7 +260,7 @@ export default function Listing() {
         }
         console.log('params...', params);
         try {
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, null, true);
             if (response.status_code == 200) {
                 if (response.data.sips.length == 0) {
                     // setCancelledSipData([]);
@@ -381,7 +383,7 @@ export default function Listing() {
 
                                     <View style= {[Styles.marginTop8]}>
                                         <Text style= {[Styles.fontSize20, Styles.interSemiBold, {color: '#1D1B20'}]}>
-                                           ₹8500
+                                           {totalAmount}
                                         </Text>
                                     </View>
                                 </View>

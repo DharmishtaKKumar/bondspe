@@ -21,7 +21,7 @@ export default function ExecutedSIPCard(props) {
     const [data, setData] = useState(props.data);
 
     const _handleNavigaton = () => {
-        navigation.navigate('sipDetails');
+        navigation.navigate('sipDetails', {id: data.sip_id});
     }
 
     // INLINE COMPONENT for the card details
@@ -69,10 +69,10 @@ export default function ExecutedSIPCard(props) {
 
                             <View style= {[Styles.row, Styles.flexOne, Styles.spaceBetween, Styles.paddingLeft8, Styles.marginTop6]}>
                                 {
-                                    (true) &&
+                                    (data?.type) &&
                                         <View style={[Styles.borderRadius10, Styles.paddingHorizontal8, Styles.paddingVertical2, { backgroundColor: 'rgba(233, 233, 235, 1)' }]}>
                                             <Text style={[Styles.fontSize9, Styles.interMedium, {color: '#7C7E8C'}]}>
-                                                Lorem ipsum
+                                                {data?.type ?? '-'}
                                             </Text>
                                         </View>
                                 }
