@@ -38,7 +38,7 @@ export const _amountInWords = (val) => {
     // console.log('value for amount fix :;=>', val);
     if (val >= 10000000) {
         val = (val / 10000000);
-        val = round(val, 2) + ' crore';
+        val = round(val, 2) + ' Cr';
     } else if (val >= 100000) {
         val = (val / 100000);
         val = round(val, 2) + 'L';

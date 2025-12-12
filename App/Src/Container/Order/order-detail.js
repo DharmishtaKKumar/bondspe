@@ -222,7 +222,7 @@ export default function OrderDetail(props) {
     // Inline component - status timeline
     const StatusTimeline = (s_props) => {
         return (
-            <View style={[Styles.padding16, { borderTopWidth: CONSTANTS.Width1, borderTopColor: '#E4E9F1' }]}>
+            <View style={[Styles.paddingVertical16, { borderTopWidth: CONSTANTS.Width1, borderTopColor: '#E4E9F1' }]}>
                 <Text style={[Styles.interRegular, Styles.fontSize16, Styles.lineHeight24, Styles.marginBottom16, { color: '#151515' }]}>
                     {s_props.title}
                 </Text>
@@ -266,7 +266,7 @@ export default function OrderDetail(props) {
     const _renderHeader = (content, index, is_active, section) => {
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexStart, Styles.flexOne, Styles.paddingHorizontal16, Styles.paddingTop6, Styles.paddingBottom12]}
+                style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexStart, Styles.flexOne, Styles.paddingHorizontal16, Styles.paddingTop6, Styles.paddingBottom12, !is_active && { borderBottomWidth: CONSTANTS.Width1, borderBottomColor: '#E4E9F1' }]}
                 onPress={() => _handleFunds(index, is_active)}>
                 <View style={[Styles.rowCenter, Styles.flexOne]}>
                     <Image source={{ uri: content?.icon }}
@@ -286,9 +286,9 @@ export default function OrderDetail(props) {
     }
 
     // Inline component render content
-    const _renderContent = data => {
+    const _renderContent = (data, index, is_active) => {
         return (
-            <View style={[Styles.paddingHorizontal16]}>
+            <View style={[Styles.paddingHorizontal16, is_active && { borderBottomWidth: CONSTANTS.Width1, borderBottomColor: '#E4E9F1' }]}>
 
                 {/* amount and units */}
                 <View style={[Styles.rowCenter, Styles.spaceBetween]}>
@@ -342,8 +342,10 @@ export default function OrderDetail(props) {
                     </View>
                 </View>
 
-                <StatusTimeline title={'Transaction Status'}
-                    data={orderDetail?.order_timeline} />
+                <View style={[Styles.marginTop8]}>
+                    <StatusTimeline title={'Transaction Status'}
+                        data={data?.order_timeline} />
+                </View>
             </View>
         )
     }
@@ -399,7 +401,7 @@ export default function OrderDetail(props) {
                                         renderContent={_renderContent} />
                                 </View>
                             ) : (
-                                <View>
+                                <View style={[Styles.paddingHorizontal16]}>
                                     <StatusTimeline title={'Transaction Status'}
                                         data={orderDetail?.order_timeline} />
                                 </View>

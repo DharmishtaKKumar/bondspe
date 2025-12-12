@@ -12,6 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { _amountInWords } from "../../../Helper";
 
 export default memo(OrderCard);
 function OrderCard(props) {
@@ -127,7 +128,7 @@ function OrderCard(props) {
                         </Text>
 
                         <Text style={[Styles.fontSize10, Styles.interSemiBold, Styles.lineHeight14, Styles.colorBlack, Styles.textAlignRight]}>
-                            {data?.amount_text}
+                            {_amountInWords(data?.amount)}
                         </Text>
                     </View>
 
@@ -221,7 +222,7 @@ function OrderCard(props) {
 
             {
                 (props.isDetail != true || (props.isDetail == true && (data?.basket_order == true || data?.is_goal == true))) && (
-                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingTop12, Styles.paddingHorizontal16, { borderTopWidth: CONSTANTS.Width1, borderTopColor: '#E4E9F1' }]}>
+                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingTop12, Styles.paddingHorizontal16, props.isDetail != true && [{ borderTopWidth: CONSTANTS.Width1, borderTopColor: '#E4E9F1' }]]}>
                         {
                             (data?.type != 'Switch') && (
                                 <View>

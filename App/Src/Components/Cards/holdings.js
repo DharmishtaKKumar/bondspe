@@ -11,7 +11,7 @@ import { View, Text, Image, TouchableOpacity } from "react-native";
 
 //manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
-import { _formatToRupees } from "../../../Helper";
+import { _amountInWords, _formatToRupees } from "../../../Helper";
 
 export default function HoldingsCard(props) {
 
@@ -77,7 +77,7 @@ export default function HoldingsCard(props) {
                     }
 
                     <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.interSemiBold, Styles.textAlignRight, data?.returns_amount < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>
-                        ₹{_formatToRupees(data?.current_amount)}
+                        ₹{_amountInWords(data?.current_amount)}
                     </Text>
                 </View>
                 <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.interRegular, Styles.textAlignRight, data?.returns_amount < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>

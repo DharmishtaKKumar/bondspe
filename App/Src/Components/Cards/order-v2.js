@@ -12,6 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { _amountInWords } from "../../../Helper";
 
 export default memo(OrderCardV2);
 function OrderCardV2(props) {
@@ -65,7 +66,7 @@ function OrderCardV2(props) {
                         {data?.name}
                     </Text>
                     <Text style={[Styles.fontSize10, Styles.interSemiBold, Styles.lineHeight14, Styles.colorBlack, Styles.textAlignRight]}>
-                        {data?.amount_text}
+                        {_amountInWords(data?.amount)}
                     </Text>
                 </View>
 

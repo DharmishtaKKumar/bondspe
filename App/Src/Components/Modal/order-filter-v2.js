@@ -24,11 +24,15 @@ const ORDER_TYPES = [
     },
     {
         id: 1,
-        name: 'Investment'
+        name: 'Purchase'
     },
     {
-        id: 2,
+        id: 3,
         name: 'Redemption'
+    },
+    {
+        id: 4,
+        name: 'Switch'
     },
 ];
 
