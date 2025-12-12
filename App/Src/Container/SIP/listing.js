@@ -66,6 +66,8 @@ export default function Listing() {
     const [showFilter, setShowFilter] = useState(false);
     const [totalAmount, setTotalAmount] = useState('');
 
+    const [filterData, setFilterData] = useState('');
+
     useEffect(() => {
         if (!pageLoading && executedPageNum > 0) {
             setPageLoadingStatus(true);
@@ -81,6 +83,7 @@ export default function Listing() {
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
+            setFilterData('');
             if (selectedTabs === 0) {
                 activeSipData.length = 0;
                 setActiveSipData([]);
@@ -125,6 +128,35 @@ export default function Listing() {
             _getCancelledSipList();
         }
     }, [cancelledPageNum]);
+
+    const _handleFilter = (id) => {
+        setShowFilter(false);
+        console.log("ID :: ", id[0], selectedTabs)
+        setFilterData(id[0]);
+        setPageLoadingStatus(true);
+    }
+
+    useEffect(()=> {
+        if (filterData?.length !== 0 || filterData === null) {
+            if (selectedTabs === 0) {
+                activeSipData.length = 0;
+                setActiveSipData([]);
+                setActivePageNum(1);
+                _getActiveSipList();
+            } else if (selectedTabs === 1) {
+                executedSipData.length = 0;
+                setExecutedSipData([]);
+                setExecutedPageNum(1);
+                _getExecutedSipList();
+            } else {
+                cancelledSipData.length = 0;
+                setCancelledSipData([]);
+                setCancelledPageNum(1)
+                _getCancelledSipList();
+                setPageLoadingStatus(false);
+            }
+        }
+    }, [filterData] )
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
@@ -183,11 +215,12 @@ export default function Listing() {
         let api = 'sip/active-list';
         let params = {
             page_num: activePageNum,
-            page_size: PAGE_NUM
+            page_size: PAGE_NUM,
+            filter_type: filterData?.length == 0 ? null : filterData
         }
         try {
             let response = await Service(get, api, params, null, true);
-            console.log("DAATA :: ", JSON.stringify(response))
+            console.log("DAATA :: ", params)
             if (response.status_code == 200) {
                 let active_data = response.data.sips;
                 let merged_active_data = activeSipData.concat(...active_data);
@@ -221,6 +254,7 @@ export default function Listing() {
         let params = {
             page_num: executedPageNum,
             page_size: PAGE_NUM,
+            filter_type: filterData?.length == 0 ? null : filterData
         }
 
         try {
@@ -256,7 +290,8 @@ export default function Listing() {
         let api = 'sip/cancelled-list';
         let params = {
             page_num: cancelledPageNum, // cancelledPageNum
-            page_size: PAGE_NUM
+            page_size: PAGE_NUM,
+            filter_type: filterData?.length == 0 ? null : filterData
         }
         console.log('params...', params);
         try {
@@ -350,7 +385,7 @@ export default function Listing() {
                         style={[Styles.marginRight4]} />
 
                     <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight18, { color: '#44475B' }]}>
-                        Filter by: {'All'}
+                        Filter by: {filterData?.length == 0 || filterData == null ? 'All' : filterData}
                     </Text>
 
                     <Icon name={'child-arrow'}
@@ -546,7 +581,7 @@ export default function Listing() {
                     familyId={[]}
                     investmentType={[]}
                     onClose={() => {setShowFilter(false)}}
-                    onChangeFilter={()=> {setShowFilter(false)}} />
+                    onChangeFilter={_handleFilter} />
             }
 
         </SafeAreaView>

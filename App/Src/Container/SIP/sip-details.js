@@ -120,9 +120,9 @@ export default function SipDetails(props) {
                 setScreenLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
-                // setTimeout(()=>{
-                //     navigation.goBack();
-                // }, 500)
+                setTimeout(()=>{
+                    navigation.goBack();
+                }, 500)
             }   
         } catch (err) {
             setApiLoading(false);
@@ -199,8 +199,8 @@ export default function SipDetails(props) {
                                     </View>
                                 </View>
                                 <View style= {[Styles.row, Styles.marginTop4]}>
-                                    <View style={[Styles.borderWidth2, {borderColor: sipData.is_active ? '#04B488' : 'grey'}, Styles.borderRadius100, Styles.paddingHorizontal4, Styles.paddingVertical2]}>
-                                        <Text style={[Styles.fontSize9, Styles.interMedium, {color: sipData.is_active ? '#04B488' : 'grey'}]}>
+                                    <View style={[Styles.borderWidth2, {borderColor: sipData.is_active ? '#04B488' : sipData?.status === 'Cancelled' ?  '#A52306': 'grey'}, Styles.borderRadius100, Styles.paddingHorizontal4, Styles.paddingVertical2]}>
+                                        <Text style={[Styles.fontSize9, Styles.interMedium, {color: sipData.is_active ? '#04B488' : sipData?.status === 'Cancelled' ?  '#A52306': 'grey'}]}>
                                             {sipData?.status ?? '-'}
                                         </Text>
                                     </View>
@@ -211,32 +211,35 @@ export default function SipDetails(props) {
                         
                         <View style= {[Styles.borderBottomWidth1, {borderColor: '#E4E9F1'}, Styles.fullWidth]}/>
 
-                        <View style= {[Styles.paddingTop16]}>
-                            <View style= {[Styles.paddingHorizontal16]}>
-                                <Text style={[Styles.poppinsRegular, Styles.marginLeft4, Styles.fontSize16, Styles.lineHeight22, Styles.colorOrngoonGreen]}>
-                                    Fund Details
-                                </Text>
-                            </View>
-                            {
-                                (sipData?.fund_details || [])?.map((item)=> {
-                                    return(
-                                        <View style= {[Styles.row, Styles.marginTop16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.borderBottomWidth1, {borderColor: '#E4E9F1'}, Styles.fullWidth]}>
-                                            <Image source={{ uri: item?.icon ?? '' }}
-                                                style={[Styles.heightWidth30]}
-                                                resizeMode={'contain'} />
+                        {
+                            (sipData?.fund_details?.length || []) > 0 &&
+                            <View style= {[Styles.paddingTop16]}>
+                                <View style= {[Styles.paddingHorizontal16]}>
+                                    <Text style={[Styles.poppinsRegular, Styles.marginLeft4, Styles.fontSize16, Styles.lineHeight22, Styles.colorOrngoonGreen]}>
+                                        Fund Details
+                                    </Text>
+                                </View>
+                                {
+                                    (sipData?.fund_details || [])?.map((item)=> {
+                                        return(
+                                            <View style= {[Styles.row, Styles.marginTop16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.borderBottomWidth1, {borderColor: '#E4E9F1'}, Styles.fullWidth]}>
+                                                <Image source={{ uri: item?.icon ?? '' }}
+                                                    style={[Styles.heightWidth30]}
+                                                    resizeMode={'contain'} />
 
-                                            <View style= {[Styles.flexOne, Styles.paddingLeft8]}>
-                                                
-                                                    <Text style={[Styles.fontSize10, Styles.width210, Styles.poppinsRegular, Styles.lineHeight14, {color: 'rgba(35, 38, 47, 1)'}]}>
-                                                        {item?.name ?? '-'}
-                                                    </Text>
+                                                <View style= {[Styles.flexOne, Styles.paddingLeft8]}>
+                                                    
+                                                        <Text style={[Styles.fontSize10, Styles.width210, Styles.poppinsRegular, Styles.lineHeight14, {color: 'rgba(35, 38, 47, 1)'}]}>
+                                                            {item?.name ?? '-'}
+                                                        </Text>
+                                                </View>
                                             </View>
-                                        </View>
-                                    )
-                                })
-                            }
+                                        )
+                                    })
+                                }
 
-                        </View>
+                            </View>
+                        }
 
 
                         <View style= {[Styles.padding16]}>
@@ -257,6 +260,47 @@ export default function SipDetails(props) {
                         </View>
 
                         <View style= {[Styles.borderBottomWidth1, {borderColor: '#E4E9F1'}, Styles.fullWidth]}/>
+                        {
+                            (false) &&
+                            <View style= {[Styles.padding16]}>
+                                <Text style={[Styles.poppinsRegular, Styles.marginLeft4, Styles.fontSize16, Styles.lineHeight22, Styles.colorOrngoonGreen]}>
+                                    Previous SIP instalment
+                                </Text>
+                                <View style= {[Styles.marginTop16]}>
+                                    {
+                                        ([1,2,3]).map((item, index)=> {
+                                            return(
+                                            <View style= {[Styles.row]}>
+                                                    <View style= {(index != 2) && [Styles.center]}>
+                                                        <Image source= {index != 2 ? require('../../../Assets/images/tick.png'): require('../../../Assets/images/info.png')}
+                                                            style= {[index != 2 ? Styles.heightWidth20 : {width: 28, height: 28, marginLeft: -3}]}/>
+                                                        {
+                                                            (index != 2) &&
+                                                                <Image source= {require('../../../Assets/images/line.png')}
+                                                                    style= {{height: 32, width: 2}}/>
+                                                        }
+                                                    </View>
+                                                    <View style= {Styles.marginLeft4}>
+                                                        <View style= {[Styles.row, Styles.alignItemsCenter]}>
+                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorOrngoonGreen]}>
+                                                            02 Dec 25
+                                                            </Text>
+                                                            <Icon name={'chevron-down'}
+                                                                size={CONSTANTS.Width16}
+                                                                color={COLORS.BLACK}
+                                                                style={Styles.transForm270} />
+                                                        </View>
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, {color: '#1C359F'}]}>
+                                                        View Order
+                                                        </Text>
+                                                    </View>
+                                                </View>
+                                            )
+                                        })
+                                    }
+                                </View>
+                            </View>
+                        }
                         
                     </View>
                 }

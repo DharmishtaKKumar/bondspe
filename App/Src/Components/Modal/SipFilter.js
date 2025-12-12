@@ -23,16 +23,20 @@ const TYPES = [
         name: 'All'
     },
     {
-        id: 1,
+        id: 'fund',
         name: 'Fund'
     },
     {
-        id: 2,
-        name: 'Goal'
+        id: 'basket',
+        name: 'Basket'
     },
     {
-        id: 3,
-        name: 'Growth Basket'
+        id: 'internal',
+        name: 'Internal'
+    },
+    {
+        id: 'external',
+        name: 'External'
     },
 ];
 
@@ -96,7 +100,7 @@ export default function SipFilterModal(props) {
 
     //applying filter
     const _handleApply = () => {
-        props.onChangeFilter(familyId, investmentType);
+        props.onChangeFilter(familyId);
     }
 
     return (
@@ -154,7 +158,7 @@ export default function SipFilterModal(props) {
                             }} />
                     </View>
 
-                    <View style={[Styles.marginTop20, Styles.paddingHorizontal16]}>
+                    {/* <View style={[Styles.marginTop20, Styles.paddingHorizontal16]}>
                         <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
                             Investment types
                         </Text>
@@ -181,7 +185,7 @@ export default function SipFilterModal(props) {
                                     </View>
                                 )
                             }} />
-                    </View>
+                    </View> */}
 
                     {/* buttons */}
                     <View style={[Styles.row, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.marginTop20, Styles.justifyFlexEnd]}>
