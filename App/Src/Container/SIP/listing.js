@@ -6,7 +6,7 @@
 */
 
 import React, { useState, useEffect, Fragment, useRef } from "react";
-import { View, FlatList, ActivityIndicator } from "react-native";
+import { View, FlatList, ActivityIndicator, TouchableOpacity, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
@@ -19,6 +19,7 @@ import { CancelledSIPCard, ExecutedSIPCard, InvestedSipCard } from "../../Compon
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Statusbar } from "../../Components/Banner";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { SipFilterModal } from "../../Components/Modal";
 
 // tab data
 const TAB_DATA = [{
@@ -60,6 +61,9 @@ export default function Listing() {
     const [cancelledPageNum, setCancelledPageNum] = useState(1);
     const [footerLoaderCancel, setFooterLoaderCancelStatus] = useState(false);
     const [endReachedCancel, setEndReachedCancel] = useState(false);
+
+    const [cardStyle, setCardStyle] = useState(1); // 1 for small and 2 for big;
+    const [showFilter, setShowFilter] = useState(false);
 
     useEffect(() => {
         if (!pageLoading && executedPageNum > 0) {
@@ -321,17 +325,43 @@ export default function Listing() {
             <Statusbar />
 
             {/* custom header */}
-            <CustomHeader
-                type={1}
-                label={"Manage SIP"} />
+            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.padding16]}>
+                <View style= {[Styles.row, Styles.alignItemsCenter]}>
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={()=> navigation.goBack()}>
+                        <Icon name={'chevron-down'}
+                            size={CONSTANTS.Width20}
+                            color={COLORS.BLACK}
+                            style={Styles.transForm90} />
+                    </TouchableOpacity>
+                    <Text style={[Styles.poppinsRegular, Styles.marginLeft4, Styles.fontSize14, Styles.lineHeight22, Styles.colorOrngoonGreen]}>
+                        Manage Sip
+                    </Text>
+                </View>
+
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    style={[Styles.rowCenter, Styles.paddingVertical4, Styles.paddingHorizontal6, Styles.borderWidth2, Styles.borderRadius15, { borderColor: '#E9E9EB' }]}
+                    onPress={() => setShowFilter(true)}>
+                    <Icon name={'sort'}
+                        size={CONSTANTS.Width16}
+                        color={'#44475B'}
+                        style={[Styles.marginRight4]} />
+
+                    <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight18, { color: '#44475B' }]}>
+                        Filter by: {'All'}
+                    </Text>
+
+                    <Icon name={'child-arrow'}
+                        size={CONSTANTS.Width16}
+                        color={'#44475B'} />
+                </TouchableOpacity>
+            </View>
 
             {/* custom tab */}
-            <View style={[ Styles.height72]}>
-                <CustomTab data={TAB_DATA}
-                 spaceAround={true}
-                    selectedTab={selectedTabs}
-                    onPress={_handleSelectTab} />
-            </View>
+            <CustomTab data={TAB_DATA}
+                type= {3}
+                selectedTab={selectedTabs}
+                onPress={_handleSelectTab} />
             {
                 (pageLoading) ?
                     <View style={[Styles.flexGrowOne, Styles.center]}>
@@ -340,6 +370,37 @@ export default function Listing() {
                     </View>
                     :
                     <View style={[Styles.flexGrowOne, Styles.marginTopMinus4]}>
+                        <View style= {[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                // onPress={() => props.onPressCard && props.onPressCard()}
+                                style={[Styles.backgroundColorBlue, Styles.borderRadius24, Styles.padding4]}>
+                                <View style={[Styles.backgroundColorWhite, Styles.borderRadius24, Styles.padding12]}>
+                                    <Text style= {[Styles.interSemiBold, Styles.fontSize8, {color: '#757575'}]}>
+                                        Total Monthly SIP Amount
+                                    </Text>
+
+                                    <View style= {[Styles.marginTop8]}>
+                                        <Text style= {[Styles.fontSize20, Styles.interSemiBold, {color: '#1D1B20'}]}>
+                                           ₹8500
+                                        </Text>
+                                    </View>
+                                </View>
+                            </TouchableOpacity>
+                        </View>
+
+                        <View style= {[Styles.padding16, Styles.rowCenter, Styles.spaceBetween]}>
+                            <View>
+                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#1D1B20' }]}>
+                                    {TAB_DATA[selectedTabs]?.label} SIPs
+                                </Text>
+                            </View>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => setCardStyle(cardStyle == 1 ? 2 : 1)}>
+                                <Icon name={cardStyle == 1 ? 'grids' : 'row-vertical'}
+                                    size={CONSTANTS.Width16}
+                                    color={COLORS.BLACK} />
+                            </TouchableOpacity>
+                        </View>
                         {
                             (selectedTabs == 0) ?
                                 // active sip list
@@ -358,6 +419,7 @@ export default function Listing() {
                                     renderItem={({ item }) => {
                                         return (
                                             <InvestedSipCard data={item}
+                                                cardStyle={cardStyle}
                                                 onCancelSip={_cancelSip} />
                                         )
                                     }}
@@ -400,7 +462,8 @@ export default function Listing() {
                                         }}
                                         renderItem={({ item }) => {
                                             return (
-                                                <ExecutedSIPCard data={item} />
+                                                <ExecutedSIPCard data={item} 
+                                                    cardStyle={cardStyle}/>
                                             )
                                         }}
                                         ListEmptyComponent={() => {
@@ -442,7 +505,8 @@ export default function Listing() {
                                             }}
                                             renderItem={({ item }) => {
                                                 return (
-                                                    <CancelledSIPCard data={item} />
+                                                    <CancelledSIPCard data={item}
+                                                        cardStyle={cardStyle} />
                                                 )
                                             }}
                                             ListEmptyComponent={() => {
@@ -471,6 +535,16 @@ export default function Listing() {
                                         null
                         }
                     </View>
+            }
+
+            {
+                (showFilter == true) &&
+                <SipFilterModal show={showFilter}
+                    familyList={[]}
+                    familyId={[]}
+                    investmentType={[]}
+                    onClose={() => {setShowFilter(false)}}
+                    onChangeFilter={()=> {setShowFilter(false)}} />
             }
 
         </SafeAreaView>

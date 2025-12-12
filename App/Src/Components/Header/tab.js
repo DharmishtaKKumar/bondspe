@@ -69,33 +69,63 @@ function CustomTab(props) {
                         </View>
                     )
                 }} /> */}
+            { 
+                (props.type === 3) ?
+                <View style={[Styles.fullWidth,  Styles.row, Styles.marginBottom14, Styles.paddingTop12, Styles.alignItemsCenter]}>
 
-            <View style={[Styles.fullWidth, Styles.height56, Styles.row, Styles.justifyFlexStart, Styles.marginBottom14, Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16, Styles.paddingHorizontal16, Styles.alignItemsCenter]}>
+                    {
+                        tabData.map((item, index) => {
+                            return (
+                                <View key={index}
+                                    style={[Styles.flexOne]} >
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        disabled={selectedTab == item.id}
+                                        style= {Styles.center}
+                                        hitSlop={{ top: CONSTANTS.Width16, bottom: CONSTANTS.Width16 }}
+                                        onPress={() => _onPressTab(item.id)}>
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight22, (item.id != selectedTab) ? Styles.colorDarkishGrey : Styles.colorBlue]}>
+                                            {item.label}
+                                        </Text>
+                                    </TouchableOpacity>
 
-                {
-                    tabData.map((item, index) => {
-                        return (
-                            <View key={index}
-                                style={[props.type != 2 && [Styles.marginRight24]]} >
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    disabled={selectedTab == item.id}
-                                    style={[Styles.column, Styles.fullHeight, Styles.spaceBetween]}
-                                    hitSlop={{ top: CONSTANTS.Width16, bottom: CONSTANTS.Width16 }}
-                                    onPress={() => _onPressTab(item.id)}>
-                                    <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight22, (item.id != selectedTab) ? Styles.colorDarkishGrey : Styles.colorBlue]}>
-                                        {item.label}
-                                    </Text>
                                     {
                                         (item.id == selectedTab) &&
                                         <View style={[Styles.backgroundColorBlue, Styles.fullWidth, Styles.height2, Styles.borderRadius15]} />
                                     }
-                                </TouchableOpacity>
 
-                            </View>
-                        )
-                    })
-                }
-            </View>
+                                </View>
+                            )
+                        })
+                    }
+                </View>
+            :
+                <View style={[Styles.fullWidth, Styles.height56, Styles.row, Styles.justifyFlexStart, Styles.marginBottom14, Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16, Styles.paddingHorizontal16, Styles.alignItemsCenter]}>
+
+                    {
+                        tabData.map((item, index) => {
+                            return (
+                                <View key={index}
+                                    style={[props.type != 2 && [Styles.marginRight24]]} >
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        disabled={selectedTab == item.id}
+                                        style={[Styles.column, Styles.fullHeight, Styles.spaceBetween]}
+                                        hitSlop={{ top: CONSTANTS.Width16, bottom: CONSTANTS.Width16 }}
+                                        onPress={() => _onPressTab(item.id)}>
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight22, (item.id != selectedTab) ? Styles.colorDarkishGrey : Styles.colorBlue]}>
+                                            {item.label}
+                                        </Text>
+                                        {
+                                            (item.id == selectedTab) &&
+                                            <View style={[Styles.backgroundColorBlue, Styles.fullWidth, Styles.height2, Styles.borderRadius15]} />
+                                        }
+                                    </TouchableOpacity>
+
+                                </View>
+                            )
+                        })
+                    }
+                </View>
+            }
             {/* line */}
             {/* <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, props.spaceAround == true ? { top: -17 } : { bottom: 36.2 }]}></View> */}
         </Fragment >

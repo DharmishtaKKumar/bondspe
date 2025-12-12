@@ -55,13 +55,15 @@ import MandateInfoModal from "./mandate-info";
 import ImagePreviewModal from './image-preview';
 import PortfolioFilterModal from "./portfolio-filter";
 import OrderFilterModalV2 from './order-filter-v2';
+import SipFilterModal from "./SipFilter";
+import ManageSipModal from "./manage-sip";
 
 export {
     WelcomeModal, UpdateNomineeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
     CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State, AddressProof
     , AccountProof, RelationModal, KYCStatusModal, TaxProofModal, VerifyOTPModal, PortfolioModal, ExternalFundOtp, BasketInfoModal,
     CancelSIPModal, CalculateCorpusModal, EditGoalModal, ManageEmailModal, LogoutModal, ImageSelector, DigiLockerModal, HowItWorksModal,
-    FirstInvestmentModal, Bank, BankBranch, NRIWarningModal, AccountOpeningModal, FamilyList, RemoveFamMember, KycStatusCheckModal, 
+    FirstInvestmentModal, ManageSipModal, SipFilterModal, Bank, BankBranch, NRIWarningModal, AccountOpeningModal, FamilyList, RemoveFamMember, KycStatusCheckModal, 
     CountriesModal, ExternalFundStatus, IdentityDocument, InfoModal, ActionModal, MandateInfoModal, ImagePreviewModal,
     PortfolioFilterModal, OrderFilterModalV2
 }

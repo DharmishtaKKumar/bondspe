@@ -7,7 +7,7 @@
 */
 
 import React, { useState, Fragment } from "react";
-import { View, Text, Image } from "react-native";
+import { View, Text, Image, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
@@ -51,15 +51,19 @@ export default function InvestedSipCard(props) {
         setShowUpdateNomineeModal(false);
     }
 
+    const _handleNavigaton = () => {
+        navigation.navigate('sipDetails');
+    }
+
 
     //  INLINE COMPONENT for the card details
     const Details = (props) => {
         return (
-            <View>
-                <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.lineHeight26, Styles.colorLiteLightGrey, props.titleStyle && props.titleStyle]}>
+            <View style={props.isLast && [Styles.alignItemsFlexEnd]}>
+                <Text style={[Styles.fontSize14, Styles.interRegular, Styles.lineHeight22, Styles.colorLiteLightGrey, props.titleStyle && props.titleStyle]}>
                     {props.title}
                 </Text>
-                <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, Styles.colorBlack]}>
+                <Text style={[Styles.fontSize14, Styles.interMedium, Styles.lineHeight22, Styles.colorBlack]}>
                     {props.value}
                 </Text>
 
@@ -69,66 +73,87 @@ export default function InvestedSipCard(props) {
 
     return (
         <Fragment>
-            <View style={[Styles.borderRadius16, Styles.marginHorizontal16, Styles.marginBottom8, Styles.backgroundColorSmokeWhite]}>
-                <View style={[Styles.row, Styles.paddingTop16, Styles.paddingHorizontal16, (data.name.length < 35) ? Styles.alignItemsCenter : null]}>
-                    {/* fund or goal image */}
-                    <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
-                        <Image source={{ uri: data.icon }}
-                            style={[Styles.heightWidth30]}
-                            resizeMode={'contain'} />
-                    </View>
+            <TouchableOpacity activeOpacity={0.8}
+                onPress={()=> _handleNavigaton()}>
+                {
+                    (props.cardStyle == 1) ?
+                        <View View style={[Styles.borderRadius16, Styles.row, Styles.marginHorizontal16, Styles.marginBottom8, Styles.padding8, Styles.backgroundColorSmokeWhite]}>
+                            <View>
+                                <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                                    <Image source={{ uri: data.icon }}
+                                        style={[Styles.heightWidth30]}
+                                        resizeMode={'contain'} />
+                                </View>
+                            </View>
 
-                    {/* fund or goal name */}
-                    <View style={[Styles.flexOne, Styles.paddingLeft8]}>
-                        <Text style={[Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>
-                            {data.name}
-                        </Text>
-                    </View>
-                </View>
+                            <View style= {[Styles.flexOne]}>
+                                <View style={[Styles.flexOne, Styles.spaceBetween, Styles.row, Styles.paddingLeft8]}>
+                                    <Text style={[Styles.fontSize10, Styles.width210, Styles.poppinsRegular, Styles.lineHeight14, {color: 'rgba(35, 38, 47, 1)'}]}>
+                                        {data.name}
+                                    </Text>
+                                    <View style= {[Styles.marginLeft4]}>
+                                        <Text style={[Styles.fontSize10, Styles.interSemiBold, Styles.lineHeight14, {color: 'rgba(35, 38, 47, 1)'}]}>
+                                            {data.amount_text}
+                                        </Text>
+                                    </View>
+                                </View>
 
-                <View style={[Styles.row, Styles.spaceBetween, Styles.justifyContainCenter, Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                    <Details title={'Created on'}   //TODO: created_date to be updated
-                        value={data.created} />
+                                <View style= {[Styles.row, Styles.flexOne, Styles.spaceBetween, Styles.paddingLeft8, Styles.marginTop6]}>
+                                    <View style={[Styles.borderRadius10, Styles.paddingHorizontal8, Styles.paddingVertical2, { backgroundColor: 'rgba(233, 233, 235, 1)' }]}>
+                                        <Text style={[Styles.fontSize9, Styles.lineHeight12, Styles.interMedium, {color: '#7C7E8C'}]}>
+                                            Fund
+                                        </Text>
+                                    </View>
 
-                    <View style={[Styles.width1, Styles.backgroundColorLightGrey, Styles.height18, Styles.marginTop16]} />
 
-                    <Details title={'Next SIP date'}
-                        titleStyle={[Styles.colorGreen]}
-                        value={data.next_sip_date} />
-                </View>
+                                    <View style={[Styles.borderWidth2, Styles.borderColorBlue, Styles.borderRadius4, Styles.paddingHorizontal4, Styles.paddingVertical2, { backgroundColor: '#E4E9FF' }]}>
+                                        <Text style={[Styles.fontSize9, Styles.lineHeight12, Styles.interMedium, Styles.colorBlack]}>
+                                            Next SIP on: {data.next_sip_date}
+                                        </Text>
+                                    </View>
+                                </View>
+                            </View>
+                        </View>
+                    :
+                        <View style={[Styles.borderRadius16, Styles.marginHorizontal16, Styles.marginBottom8, Styles.backgroundColorSmokeWhite]}>
+                            <View style={[Styles.row, Styles.paddingTop16, Styles.paddingHorizontal16, (data.name.length < 35) ? Styles.alignItemsCenter : null]}>
+                                {/* fund or goal image */}
+                                <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                                    <Image source={{ uri: data.icon }}
+                                        style={[Styles.heightWidth30]}
+                                        resizeMode={'contain'} />
+                                </View>
 
-                {/* line */}
-                <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
+                                {/* fund or goal name */}
+                                <View style={[Styles.flexOne, Styles.paddingLeft8]}>
+                                    <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.lineHeight24, {color: '#23262F'}]}>
+                                        {data.name}
+                                    </Text>
+                                </View>
+                            </View>
 
-                {/* amount */}
-                <View style={[Styles.row, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingTop16]}>
-                    <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.lineHeight26, Styles.colorLiteLightGrey]}>
-                        Amount
-                    </Text>
-                    <Text style={[Styles.fontSize16, Styles.interSemiBold, Styles.lineHeight26, Styles.colorBlack]}>
-                        {data.amount_text}
-                    </Text>
-                </View>
+                            <View style={[Styles.row, Styles.spaceBetween, Styles.justifyContainCenter, Styles.paddingBottom16, Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                <Details title={'Created on'}   //TODO: created_date to be updated
+                                    value={data.created} />
 
-                {/* buttons for cancel and edit the SIPs */}
-                <View style={[Styles.row, Styles.paddingTop24, Styles.paddingBottom24, Styles.paddingLeft82, Styles.paddingRight16]}>
-                    <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                        <SecondaryButton type={1}
-                            label={'Cancel SIP'}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={_onCancelSip} />
-                    </View>
+                                <Details title={'Next SIP date'}
+                                    isLast
+                                    value={data.next_sip_date} />
+                            </View>
 
-                    <View style={[Styles.flexOne]}>
-                        <PrimaryButton type={1}
-                            label={"Edit SIP"}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={_editSip} />
-                    </View>
-                </View>
-            </View>
+                            <View style={[Styles.row, Styles.paddingBottom16, Styles.paddingHorizontal16, Styles.spaceBetween]}>
+                                <Details
+                                    title={'SIP amount'}
+                                    value={data.amount_text} />
+
+                                <Details
+                                    isLast
+                                    title={'SIPs Completed'}
+                                    value={'12'} />
+                            </View>
+                        </View>
+                }
+            </TouchableOpacity>
             {
                 (showUpdateNomineeModal) &&
                 <UpdateNomineeModal show= {showUpdateNomineeModal}

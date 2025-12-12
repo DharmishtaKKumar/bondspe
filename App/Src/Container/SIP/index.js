@@ -9,5 +9,6 @@
 import EditSip from "./edit-sip";
 import Listing from "./listing";
 import CancelSIP from "./cancel-sip";
+import SipDetails from "./sip-details";
 
-export { Listing , EditSip, CancelSIP};
+export { Listing , EditSip, CancelSIP, SipDetails};
