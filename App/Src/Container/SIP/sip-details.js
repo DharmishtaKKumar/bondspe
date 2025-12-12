@@ -273,8 +273,8 @@ export default function SipDetails(props) {
                                             return(
                                             <View style= {[Styles.row]}>
                                                     <View style= {(index != sipData?.previous_installments.length -1) && [Styles.center]}>
-                                                        <Image source= {index != 2 ? require('../../../Assets/images/tick.png'): require('../../../Assets/images/info.png')}
-                                                            style= {[index != 2 ? Styles.heightWidth20 : {width: 28, height: 28, marginLeft: -3}, Styles.marginTop4]}/>
+                                                        <Image source= {item.status === 'Processed' ? require('../../../Assets/images/tick.png'): require('../../../Assets/images/info.png')}
+                                                            style= {[item.status === 'Processed' ? Styles.heightWidth20 : {width: 28, height: 28, marginLeft: -3}, Styles.marginTop4]}/>
                                                         {
                                                             (index != sipData?.previous_installments.length -1) &&
                                                                 <Image source= {require('../../../Assets/images/line.png')}
