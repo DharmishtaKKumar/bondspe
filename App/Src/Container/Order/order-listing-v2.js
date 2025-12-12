@@ -97,7 +97,7 @@ export default function OrdersListingV2(props) {
         let api = 'order/list';
         let is_get = false;
         let params = {
-            type: orderType == null ? null : [orderType],
+            type: orderType,
             investment_type: selectedTab,
             payment_status: orderStatus,
             family_detail_id: familyId

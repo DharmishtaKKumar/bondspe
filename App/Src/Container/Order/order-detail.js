@@ -1,7 +1,7 @@
 /* File : order-detail.js
  * Description : order detail file
  *  Author URI : https://evoqins.com
- * Integrations :@react-navigation/native
+ * Integrations :@react-navigation/native, react-native-collapsible
  * Version : v1.1
 */
 
@@ -9,6 +9,7 @@ import React, { useEffect, useState } from "react";
 import { View, Text, Image, FlatList, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Accordion from 'react-native-collapsible/Accordion';
 
 //manual imports
 import { Service } from "../../../Service";
@@ -25,6 +26,7 @@ export default function OrderDetail(props) {
     const [orderDetail, setOrderDetail] = useState(props.route?.params?.data ? props.route.params?.data : null);
     const [fundData, setFundData] = useState(null);
     const [pageLoading, setPageLoadingStatus] = useState(true);
+    const [activeSection, setActiveSection] = useState([]);
 
     // initial set order detail
     useEffect(() => {
@@ -43,6 +45,14 @@ export default function OrderDetail(props) {
             fundId: mf_id,
             status: false
         });
+    }
+
+    const _handleFunds = (index, is_active) => {
+        if (is_active) {
+            setActiveSection([]);
+        } else {
+            setActiveSection([index]);
+        }
     }
 
     // API : get order-List
@@ -68,9 +78,13 @@ export default function OrderDetail(props) {
                     setOrderDetail(order_summary);
                 };
 
-                if (Object.keys(fund_list).length != 0) {
+                if (order_summary?.basket_order == true || order_summary?.is_goal == true) {
                     setFundData(fund_list);
-                };
+                } else {
+                    if (Object.keys(fund_list).length != 0) {
+                        setFundData(fund_list);
+                    };
+                }
 
                 setPageLoadingStatus(false);
             } else if (response.status_code == 400) {
@@ -209,9 +223,127 @@ export default function OrderDetail(props) {
     const StatusTimeline = (s_props) => {
         return (
             <View style={[Styles.padding16, { borderTopWidth: CONSTANTS.Width1, borderTopColor: '#E4E9F1' }]}>
-                <Text style={[Styles.interRegular, Styles.fontSize16, Styles.lineHeight24, { color: '#151515'}]}>
+                <Text style={[Styles.interRegular, Styles.fontSize16, Styles.lineHeight24, Styles.marginBottom16, { color: '#151515' }]}>
                     {s_props.title}
                 </Text>
+
+                {
+                    s_props.data?.map((item, index) => {
+                        return (
+                            <View key={index} style={[Styles.height56]}>
+                                <View style={[Styles.rowCenter]}>
+                                    <Icon name={item?.status == 'SUCCESS' ? 'tick-circle' : 'reverted-info-fill'}
+                                        size={CONSTANTS.Width20}
+                                        color={item?.status == 'SUCCESS' ? '#04B488' : '#ED5533'}
+                                        style={[Styles.activeZindex]} />
+                                    <View style={[Styles.marginLeft10]}>
+                                        <Text style={[Styles.interRegular, Styles.fontSize12, Styles.lineHeight14, { color: '#151515' }]}>
+                                            {item?.label}
+                                        </Text>
+                                        {
+                                            (item?.value != null) && (
+                                                <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight14, Styles.marginTop2, { color: '#666666' }]}>
+                                                    {item?.value}
+                                                </Text>
+                                            )
+                                        }
+                                    </View>
+                                </View>
+                                {
+                                    (index != s_props.data?.length - 1) && (
+                                        <View style={[Styles.height52, Styles.position, Styles.negativeZindex, Styles.borderLeft1, { borderLeftColor: '#C3C3C3', left: CONSTANTS.Width10, top: CONSTANTS.Width20 }]} />
+                                    )
+                                }
+                            </View>
+                        )
+                    })
+                }
+            </View>
+        )
+    }
+
+    // Inline component render content
+    const _renderHeader = (content, index, is_active, section) => {
+        return (
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexStart, Styles.flexOne, Styles.paddingHorizontal16, Styles.paddingTop6, Styles.paddingBottom12]}
+                onPress={() => _handleFunds(index, is_active)}>
+                <View style={[Styles.rowCenter, Styles.flexOne]}>
+                    <Image source={{ uri: content?.icon }}
+                        resizeMode={'contain'}
+                        style={[Styles.heightWidth32, Styles.borderRadius8, Styles.marginRight8]} />
+                    <Text style={[Styles.interRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.flexOne]}>
+                        {content?.fund_name}
+                    </Text>
+                </View>
+
+                <Icon name={'child-arrow'}
+                    size={CONSTANTS.Width24}
+                    color={COLORS.BLACK}
+                    style={[is_active && Styles.transForm180]} />
+            </TouchableOpacity>
+        )
+    }
+
+    // Inline component render content
+    const _renderContent = data => {
+        return (
+            <View style={[Styles.paddingHorizontal16]}>
+
+                {/* amount and units */}
+                <View style={[Styles.rowCenter, Styles.spaceBetween]}>
+                    <View>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }]}>
+                            Amount
+                        </Text>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack]}>
+                            {data?.amount_text}
+                        </Text>
+                    </View>
+                    <View>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }, Styles.textAlignRight]}>
+                            Units
+                        </Text>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack, Styles.textAlignRight]}>
+                            {data?.units ?? '-'}
+                        </Text>
+                    </View>
+                </View>
+
+                {/* amount and units */}
+                <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
+                    <View>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }]}>
+                            NAV
+                        </Text>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack]}>
+                            {data?.nav_value_text ?? '-'}
+                        </Text>
+                    </View>
+                    <View>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }, Styles.textAlignRight]}>
+                            Allocation date
+                        </Text>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack, Styles.textAlignRight]}>
+                            {data?.nav_date ?? '-'}
+                        </Text>
+                    </View>
+                </View>
+
+                {/* transaction id */}
+                <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
+                    <View>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }]}>
+                            Transaction ID
+                        </Text>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack]}>
+                            {data?.transaction_id ?? '-'}
+                        </Text>
+                    </View>
+                </View>
+
+                <StatusTimeline title={'Transaction Status'}
+                    data={orderDetail?.order_timeline} />
             </View>
         )
     }
@@ -250,8 +382,8 @@ export default function OrderDetail(props) {
 
                         {
                             (orderDetail?.is_goal == true || orderDetail?.basket_order == true) ? (
-                                <View>
-                                    <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack]}>
+                                <View style={[{ borderTopWidth: CONSTANTS.Width1, borderTopColor: '#E4E9F1' }, Styles.paddingTop16]}>
+                                    <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingHorizontal16]}>
                                         {
                                             fundData.length > 1 ?
                                                 `Funds details`
@@ -259,10 +391,17 @@ export default function OrderDetail(props) {
                                                 `Fund details`
                                         }
                                     </Text>
+
+                                    <Accordion activeSections={activeSection}
+                                        touchableComponent={View}
+                                        sections={fundData}
+                                        renderHeader={_renderHeader}
+                                        renderContent={_renderContent} />
                                 </View>
                             ) : (
                                 <View>
-                                    <StatusTimeline title={'Transaction Status'} />
+                                    <StatusTimeline title={'Transaction Status'}
+                                        data={orderDetail?.order_timeline} />
                                 </View>
                             )
                         }
