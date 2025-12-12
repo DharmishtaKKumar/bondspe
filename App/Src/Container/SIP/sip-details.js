@@ -18,6 +18,7 @@ import { Statusbar } from "../../Components/Banner";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { ManageSipModal, UpdateNomineeModal } from "../../Components/Modal";
 import { useSelector } from "react-redux";
+import { _amountInWords } from "../../../Helper";
 
 
 
@@ -194,7 +195,7 @@ export default function SipDetails(props) {
                                     </Text>
                                     <View style= {[Styles.marginLeft4]}>
                                         <Text style={[Styles.fontSize10, Styles.interSemiBold, Styles.lineHeight14, {color: 'rgba(35, 38, 47, 1)'}]}>
-                                            {sipData?.amount_text ?? '-'}
+                                            ₹{_amountInWords(sipData.amount)}
                                         </Text>
                                     </View>
                                 </View>
@@ -261,39 +262,52 @@ export default function SipDetails(props) {
 
                         <View style= {[Styles.borderBottomWidth1, {borderColor: '#E4E9F1'}, Styles.fullWidth]}/>
                         {
-                            (false) &&
+                            (sipData?.previous_installments?.length > 0) &&
                             <View style= {[Styles.padding16]}>
                                 <Text style={[Styles.poppinsRegular, Styles.marginLeft4, Styles.fontSize16, Styles.lineHeight22, Styles.colorOrngoonGreen]}>
                                     Previous SIP instalment
                                 </Text>
                                 <View style= {[Styles.marginTop16]}>
                                     {
-                                        ([1,2,3]).map((item, index)=> {
+                                        (sipData?.previous_installments || []).map((item, index)=> {
                                             return(
                                             <View style= {[Styles.row]}>
-                                                    <View style= {(index != 2) && [Styles.center]}>
+                                                    <View style= {(index != sipData?.previous_installments.length -1) && [Styles.center]}>
                                                         <Image source= {index != 2 ? require('../../../Assets/images/tick.png'): require('../../../Assets/images/info.png')}
-                                                            style= {[index != 2 ? Styles.heightWidth20 : {width: 28, height: 28, marginLeft: -3}]}/>
+                                                            style= {[index != 2 ? Styles.heightWidth20 : {width: 28, height: 28, marginLeft: -3}, Styles.marginTop4]}/>
                                                         {
-                                                            (index != 2) &&
+                                                            (index != sipData?.previous_installments.length -1) &&
                                                                 <Image source= {require('../../../Assets/images/line.png')}
                                                                     style= {{height: 32, width: 2}}/>
                                                         }
                                                     </View>
-                                                    <View style= {Styles.marginLeft4}>
+                                                    <TouchableOpacity activeOpacity={0.8}
+                                                        disabled= {item?.view_order_available == false}
+                                                        onPress={()=> {
+                                                            navigation.navigate('orderDetail', {
+                                                                data: item,
+                                                            })
+                                                        }}
+                                                        style= {Styles.marginLeft4}>
                                                         <View style= {[Styles.row, Styles.alignItemsCenter]}>
                                                             <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorOrngoonGreen]}>
-                                                            02 Dec 25
+                                                            {item?.full_date ?? '-'}
                                                             </Text>
-                                                            <Icon name={'chevron-down'}
-                                                                size={CONSTANTS.Width16}
-                                                                color={COLORS.BLACK}
-                                                                style={Styles.transForm270} />
+                                                            {
+                                                                (item?.view_order_available) &&
+                                                                <Icon name={'chevron-down'}
+                                                                    size={CONSTANTS.Width16}
+                                                                    color={COLORS.BLACK}
+                                                                    style={Styles.transForm270} />
+                                                            }
                                                         </View>
-                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, {color: '#1C359F'}]}>
-                                                        View Order
-                                                        </Text>
-                                                    </View>
+                                                        {
+                                                            (item?.view_order_available) &&
+                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, {color: '#1C359F'}]}>
+                                                                View Order
+                                                            </Text>
+                                                        }
+                                                    </TouchableOpacity>
                                                 </View>
                                             )
                                         })

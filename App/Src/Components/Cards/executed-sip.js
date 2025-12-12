@@ -12,6 +12,7 @@ import { View, Text, Image, TouchableOpacity } from "react-native";
 //manual imports 
 import { Styles } from "../../../Theme";
 import { useNavigation } from "@react-navigation/native";
+import { _amountInWords } from "../../../Helper";
 
 export default function ExecutedSIPCard(props) {
 
@@ -62,7 +63,7 @@ export default function ExecutedSIPCard(props) {
                                 </Text>
                                 <View style= {[Styles.marginLeft4]}>
                                     <Text style={[Styles.fontSize10, Styles.interSemiBold, Styles.lineHeight14, {color: 'rgba(35, 38, 47, 1)'}]}>
-                                        {data.amount_text}
+                                        ₹{_amountInWords(data.amount)}
                                     </Text>
                                 </View>
                             </View>
@@ -120,7 +121,7 @@ export default function ExecutedSIPCard(props) {
                          <View style={[Styles.row, Styles.paddingBottom16, Styles.paddingHorizontal16, Styles.spaceBetween]}>
                             <Details
                                 title={'SIP amount'}
-                                value={data.amount_text} />
+                                value={'₹'+_amountInWords(data.amount)} />
 
                             <Details
                                 isLast
