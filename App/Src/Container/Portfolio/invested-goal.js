@@ -20,6 +20,7 @@ import { MfActiveSip } from '../../Components/Table';
 import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
 import { UpdateNomineeModal } from '../../Components/Modal';
+import { useSelector } from 'react-redux';
 
 export default function InvestedGoalDetail(props) {
 

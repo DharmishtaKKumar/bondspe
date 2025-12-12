@@ -14,7 +14,7 @@ import { useNavigation } from "@react-navigation/native";
 //manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
-import { _formatToRupees } from "../../../Helper";
+import { _amountInWords, _formatToRupees } from "../../../Helper";
 import { useSelector } from "react-redux";
 
 export default function PortfolioCard(props) {
@@ -155,7 +155,7 @@ export default function PortfolioCard(props) {
                             Current
                         </Text>
                         <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, portfolio?.returns_amount < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>
-                            {portfolio?.current_amount_text}
+                            {_amountInWords(portfolio?.current_amount)}
                         </Text>
                     </View>
                     <View>
@@ -163,7 +163,7 @@ export default function PortfolioCard(props) {
                             Invested
                         </Text>
                         <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack, Styles.textAlignRight]}>
-                            {portfolio?.invested_amount_text}
+                            {_amountInWords(portfolio?.invested_amount)}
                         </Text>
                     </View>
                 </View>
