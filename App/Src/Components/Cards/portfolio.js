@@ -119,7 +119,7 @@ export default function PortfolioCard(props) {
                     </View>
 
                     {
-                        (portfolio?.sip_available == true) && (
+                        (portfolio?.is_sip == true) && (
                             <View style={[Styles.borderWidth2, Styles.borderColorBlue, Styles.marginLeft16, Styles.borderRadius4, Styles.paddingHorizontal4, Styles.paddingVertical2, { backgroundColor: '#E4E9FF' }]}>
                                 <Text style={[Styles.fontSize9, Styles.lineHeight12, Styles.interMedium, Styles.colorBlack]}>
                                     SIP
@@ -178,14 +178,19 @@ export default function PortfolioCard(props) {
                             {portfolio?.returns_amount_text}{`  ${portfolio?.returns_percentage > 0 ? '+' : ''}`}{portfolio?.returns_percentage_text}
                         </Text>
                     </View>
-                    <View>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }, Styles.textAlignRight]}>
-                            XIRR
-                        </Text>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack, Styles.textAlignRight]}>
-                            {portfolio.xirr_text}
-                        </Text>
-                    </View>
+
+                    {
+                        (portfolio?.xirr_status == true) && (
+                            <View>
+                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }, Styles.textAlignRight]}>
+                                    XIRR
+                                </Text>
+                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack, Styles.textAlignRight]}>
+                                    {portfolio.xirr_text}
+                                </Text>
+                            </View>
+                        )
+                    }
                 </View>
 
                 {/* redeem and invest buttons */}

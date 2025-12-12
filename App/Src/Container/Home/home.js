@@ -318,7 +318,7 @@ export default function Home() {
                         }
                     });
 
-                    let family_list = [{ id: null, name: 'ALl' }, { id: -1, name: 'My portfolio' }].concat(list);
+                    let family_list = [{ id: null, name: 'All' }, { id: -1, name: 'My portfolio' }].concat(list);
                     Store.dispatch({ type: 'UPDATE_FAMILY_MEMBERS', payload: family_list ?? [] });
                 }
             }

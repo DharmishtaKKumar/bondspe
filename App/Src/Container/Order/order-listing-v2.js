@@ -26,18 +26,18 @@ import { Store } from "../../../Store";
 const TABS = [
     {
         id: null,
-        label: 'ALl'
-    },
-    {
-        id: 0,
-        label: 'Funds'
+        label: 'All'
     },
     {
         id: 1,
-        label: 'Goals'
+        label: 'Funds'
     },
     {
         id: 2,
+        label: 'Goals'
+    },
+    {
+        id: 3,
         label: 'Basket'
     },
 ];
@@ -63,9 +63,9 @@ export default function OrdersListingV2(props) {
     const [showOrdersFilter, setShowOrdersFilter] = useState(false);
     const [familyMembersList, setFamilyMembersList] = useState(FAMILY_LIST);
     const [familyId, setFamilyId] = useState(-1);
-    const [typeId, setTypeId] = useState(null);
-    const [orderStatusId, setOrderStatusId] = useState(null);
-    const [selectedtab, setSelectedtab] = useState(null);
+    const [orderType, setOrderType] = useState(null);
+    const [orderStatus, setOrderStatus] = useState(null);
+    const [selectedTab, setSelectedTab] = useState(null);
     const [orderCardType, setOrderCardType] = useState(1);
     const [ordersList, setOrdersList] = useState([]);
 
@@ -73,7 +73,7 @@ export default function OrdersListingV2(props) {
         if (isFocused) {
             _getOrdersList();
         }
-    }, [isFocused]);
+    }, [isFocused, selectedTab, familyId, orderType, orderStatus]);
 
     const _toggleFilter = (status) => {
         setShowOrdersFilter(status);
@@ -83,10 +83,11 @@ export default function OrdersListingV2(props) {
         navigation.goBack();
     }
 
-
     // holding filter ID
-    const _handleChangeFilter = async (selected_family) => {
+    const _handleChangeFilter = async (selected_family, selected_order_type, selected_order_status) => {
         setFamilyId(selected_family[0]);
+        setOrderType(selected_order_type[0]);
+        setOrderStatus(selected_order_status[0]);
         setShowOrdersFilter(false);
     }
 
@@ -96,10 +97,10 @@ export default function OrdersListingV2(props) {
         let api = 'order/list';
         let is_get = false;
         let params = {
-            type: [1],
-            investment_type: 1,
-            page_num: 1,
-            family_member_id: -1
+            type: orderType == null ? null : [orderType],
+            investment_type: selectedTab,
+            payment_status: orderStatus,
+            family_detail_id: familyId
         }
 
         try {
@@ -108,6 +109,8 @@ export default function OrdersListingV2(props) {
 
             if (response.status_code == 200) {
                 setOrdersList(response.data.orders);
+            } else {
+                setOrdersList([]);
             }
             let family_list = Store.getState().Reducer.FAMILY_MEMBERS_LIST;
             if (family_list?.length != 0) setFamilyMembersList(family_list);
@@ -151,7 +154,7 @@ export default function OrdersListingV2(props) {
                             style={[Styles.marginRight4]} />
 
                         <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight18, { color: '#44475B' }]}>
-                            Filter by: My portfolio
+                            Filter by: {familyMembersList.filter((item) => item.id == familyId)[0].name}
                         </Text>
 
                         <Icon name={'child-arrow'}
@@ -164,12 +167,13 @@ export default function OrdersListingV2(props) {
                     {
                         TABS.map((item, index) => {
 
-                            let is_selected = item.id == selectedtab;
+                            let is_selected = item.id == selectedTab;
                             return (
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     style={[Styles.flexOne]}
                                     key={index}
-                                    onPress={() => setSelectedtab(item.id)}>
+                                    disabled={pageLoading}
+                                    onPress={() => setSelectedTab(item.id)}>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.textAlignCenter, (is_selected == true) ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorDarkishGrey, Styles.poppinsMedium]]}>
                                         {item.label}
                                     </Text>
@@ -242,7 +246,8 @@ export default function OrdersListingV2(props) {
                     <OrderFilterModalV2 show={showOrdersFilter}
                         familyList={familyMembersList}
                         familyId={[familyId]}
-                        selectedId={[typeId]}
+                        orderType={[orderType]}
+                        orderStatus={[orderStatus]}
                         onClose={() => _toggleFilter(false)}
                         onChangeFilter={_handleChangeFilter} />
                 )
