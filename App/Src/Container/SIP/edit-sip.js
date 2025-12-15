@@ -57,7 +57,7 @@ export default function EditSip(props) {
         setSip(data.amount);
         setSipDate(data.date);
 
-        const sip_Date_array = data.sip_date.split(',').map(Number); // Split the string and convert to numbers
+        const sip_Date_array = data?.sip_date?.split(',').map(Number); // Split the string and convert to numbers
         setSipDatesAllowed(sip_Date_array);
         setPageLoadingStatus(false);
     }, []);
@@ -445,7 +445,7 @@ export default function EditSip(props) {
             </KeyboardAvoidingView >
 
             {/* sip calender modal */}
-            < SIPDatesModal show={sipCalendarVisible}
+            <SIPDatesModal show={sipCalendarVisible}
                 datesAllowed={sipDatesAllowed}
                 defaultDate={sipDate}
                 isEdit={true}

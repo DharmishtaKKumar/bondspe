@@ -22,18 +22,42 @@ import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { SipFilterModal } from "../../Components/Modal";
 
 // tab data
-const TAB_DATA = [{
-    id: 0,
-    label: 'Active'
-},
-{
-    id: 1,
-    label: 'Executed'
-},
-{
-    id: 2,
-    label: 'Cancelled'
-},
+const TAB_DATA = [
+    {
+        id: 0,
+        label: 'Active'
+    },
+    {
+        id: 1,
+        label: 'Executed'
+    },
+    {
+        id: 2,
+        label: 'Cancelled'
+    },
+];
+
+const TYPES = [
+    {
+        id: null,
+        name: 'All'
+    },
+    {
+        id: 'fund',
+        name: 'Fund'
+    },
+    {
+        id: 'basket',
+        name: 'Basket'
+    },
+    {
+        id: 'internal',
+        name: 'Internal'
+    },
+    {
+        id: 'external',
+        name: 'External'
+    },
 ];
 
 const PAGE_NUM = 10;
@@ -66,7 +90,7 @@ export default function Listing() {
     const [showFilter, setShowFilter] = useState(false);
     const [totalAmount, setTotalAmount] = useState('');
 
-    const [filterData, setFilterData] = useState('');
+    const [selectedType, setSelectedType] = useState(null);
 
     useEffect(() => {
         if (!pageLoading && executedPageNum > 0) {
@@ -83,7 +107,7 @@ export default function Listing() {
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
-            setFilterData('');
+            setSelectedType(null);
             if (selectedTabs === 0) {
                 activeSipData.length = 0;
                 setActiveSipData([]);
@@ -131,13 +155,12 @@ export default function Listing() {
 
     const _handleFilter = (id) => {
         setShowFilter(false);
-        console.log("ID :: ", id[0], selectedTabs)
-        setFilterData(id[0]);
+        setSelectedType(id[0]);
         setPageLoadingStatus(true);
     }
 
-    useEffect(()=> {
-        if (filterData?.length !== 0 || filterData === null) {
+    useEffect(() => {
+        if (selectedType?.length !== 0 || selectedType === null) {
             if (selectedTabs === 0) {
                 activeSipData.length = 0;
                 setActiveSipData([]);
@@ -156,7 +179,7 @@ export default function Listing() {
                 setPageLoadingStatus(false);
             }
         }
-    }, [filterData] )
+    }, [selectedType])
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
@@ -216,11 +239,12 @@ export default function Listing() {
         let params = {
             page_num: activePageNum,
             page_size: PAGE_NUM,
-            filter_type: filterData?.length == 0 ? null : filterData
+            filter_type: selectedType
         }
         try {
             let response = await Service(get, api, params, null, true);
-            console.log("DAATA :: ", params)
+            console.log(api, "response |", JSON.stringify(response));
+
             if (response.status_code == 200) {
                 let active_data = response.data.sips;
                 let merged_active_data = activeSipData.concat(...active_data);
@@ -254,11 +278,13 @@ export default function Listing() {
         let params = {
             page_num: executedPageNum,
             page_size: PAGE_NUM,
-            filter_type: filterData?.length == 0 ? null : filterData
+            filter_type: selectedType
         }
 
         try {
             let response = await Service(get, api, params, null, true);
+            console.log(api, "response |", JSON.stringify(response));
+
             if (response.status_code == 200) {
                 let executed_data = response.data.sips;
                 let merged_executed_data = executedSipData.concat(...executed_data);
@@ -291,11 +317,13 @@ export default function Listing() {
         let params = {
             page_num: cancelledPageNum, // cancelledPageNum
             page_size: PAGE_NUM,
-            filter_type: filterData?.length == 0 ? null : filterData
+            filter_type: selectedType
         }
         console.log('params...', params);
         try {
             let response = await Service(get, api, params, null, true);
+            console.log(api, "response |", JSON.stringify(response));
+
             if (response.status_code == 200) {
                 if (response.data.sips.length == 0) {
                     // setCancelledSipData([]);
@@ -355,7 +383,7 @@ export default function Listing() {
     };
 
     return (
-        <SafeAreaView edges= {CONSTANTS.edges}
+        <SafeAreaView edges={CONSTANTS.edges}
             style={[Styles.container]}>
 
             {/* status bar */}
@@ -363,9 +391,9 @@ export default function Listing() {
 
             {/* custom header */}
             <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.padding16]}>
-                <View style= {[Styles.row, Styles.alignItemsCenter]}>
+                <View style={[Styles.row, Styles.alignItemsCenter]}>
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={()=> navigation.goBack()}>
+                        onPress={() => navigation.goBack()}>
                         <Icon name={'chevron-down'}
                             size={CONSTANTS.Width20}
                             color={COLORS.BLACK}
@@ -385,7 +413,7 @@ export default function Listing() {
                         style={[Styles.marginRight4]} />
 
                     <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight18, { color: '#44475B' }]}>
-                        Filter by: {filterData?.length == 0 || filterData == null ? 'All' : filterData}
+                        Filter by: {selectedType == null ? 'All' : selectedType}
                     </Text>
 
                     <Icon name={'child-arrow'}
@@ -396,7 +424,7 @@ export default function Listing() {
 
             {/* custom tab */}
             <CustomTab data={TAB_DATA}
-                type= {3}
+                type={3}
                 selectedTab={selectedTabs}
                 onPress={_handleSelectTab} />
             {
@@ -407,25 +435,25 @@ export default function Listing() {
                     </View>
                     :
                     <View style={[Styles.flexGrowOne, Styles.marginTopMinus4]}>
-                        <View style= {[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                        <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 // onPress={() => props.onPressCard && props.onPressCard()}
                                 style={[Styles.backgroundColorBlue, Styles.borderRadius24, Styles.padding4]}>
                                 <View style={[Styles.backgroundColorWhite, Styles.borderRadius24, Styles.padding12]}>
-                                    <Text style= {[Styles.interSemiBold, Styles.fontSize8, {color: '#757575'}]}>
+                                    <Text style={[Styles.interSemiBold, Styles.fontSize8, { color: '#757575' }]}>
                                         Total Monthly SIP Amount
                                     </Text>
 
-                                    <View style= {[Styles.marginTop8]}>
-                                        <Text style= {[Styles.fontSize20, Styles.interSemiBold, {color: '#1D1B20'}]}>
-                                           {totalAmount}
+                                    <View style={[Styles.marginTop8]}>
+                                        <Text style={[Styles.fontSize20, Styles.interSemiBold, { color: '#1D1B20' }]}>
+                                            {totalAmount}
                                         </Text>
                                     </View>
                                 </View>
                             </TouchableOpacity>
                         </View>
 
-                        <View style= {[Styles.padding16, Styles.rowCenter, Styles.spaceBetween]}>
+                        <View style={[Styles.padding16, Styles.rowCenter, Styles.spaceBetween]}>
                             <View>
                                 <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#1D1B20' }]}>
                                     {TAB_DATA[selectedTabs]?.label} SIPs
@@ -499,8 +527,8 @@ export default function Listing() {
                                         }}
                                         renderItem={({ item }) => {
                                             return (
-                                                <ExecutedSIPCard data={item} 
-                                                    cardStyle={cardStyle}/>
+                                                <ExecutedSIPCard data={item}
+                                                    cardStyle={cardStyle} />
                                             )
                                         }}
                                         ListEmptyComponent={() => {
@@ -577,10 +605,9 @@ export default function Listing() {
             {
                 (showFilter == true) &&
                 <SipFilterModal show={showFilter}
-                    familyList={[]}
-                    familyId={[]}
-                    investmentType={[]}
-                    onClose={() => {setShowFilter(false)}}
+                    types={TYPES}
+                    selectedType={[selectedType]}
+                    onClose={() => { setShowFilter(false) }}
                     onChangeFilter={_handleFilter} />
             }
 

@@ -59,8 +59,9 @@ export default function SipDetails(props) {
                 }, 500)
                 return;
             }
-            const data = {"amount": 5000, "amount_text": "₹5,000.0", "cancelled": "08 Jan 24", "created": "12 Dec 23", "icon": "https://index-funds-dev-static-assets.s3.ap-south-1.amazonaws.com/amc_images/kotak_groww.png", "name": "Kotak Nifty SDL Apr  2027 Top 12 Equal Weight Index Fund-Regular Plan- Growth", "sip_date": "13th of every month", "sip_id": 644}
-            navigation.navigate('editSip', { data: data });   // navigate to edit-sip-modal with sip-data
+            console.log('props?.route?.params?.data |', props?.route?.params?.data);
+            
+            navigation.navigate('editSip', { data: props?.route?.params?.data });   // navigate to edit-sip-modal with sip-data
         } else {
              setShowOptionModal(false);
         }
@@ -81,7 +82,7 @@ export default function SipDetails(props) {
         let get = false;
         let api = 'sip/cancel';
         let params = {
-            sip_id: props?.route?.params?.id 
+            sip_id: props?.route?.params?.data?.sip_id 
         }
 
         try {
@@ -110,12 +111,13 @@ export default function SipDetails(props) {
         let get = false;
         let api = 'sip/detail';
         let params = {
-            sip_id: props?.route?.params?.id
+            sip_id: props?.route?.params?.data?.sip_id
         }
 
         try {
             let response = await Service(get, api, params, undefined, true);
             console.log("response :: ", JSON.stringify(response), params)
+
             if (response.status_code == 200) {
                 setSipData(response.data);
                 setScreenLoading(false);

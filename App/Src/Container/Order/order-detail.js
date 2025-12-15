@@ -27,6 +27,7 @@ export default function OrderDetail(props) {
     const [fundData, setFundData] = useState(null);
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [activeSection, setActiveSection] = useState([]);
+    const [orderData, setOrderData] = useState(null);
 
     // initial set order detail
     useEffect(() => {
@@ -73,7 +74,7 @@ export default function OrderDetail(props) {
                 let order_summary = data.summary;
                 let fund_list = data.funds;
 
-
+                setOrderData(response?.data);
                 if (Object.keys(order_summary).length != 0) {
                     setOrderDetail(order_summary);
                 };
@@ -222,7 +223,7 @@ export default function OrderDetail(props) {
     // Inline component - status timeline
     const StatusTimeline = (s_props) => {
         return (
-            <View style={[Styles.paddingVertical16, { borderTopWidth: CONSTANTS.Width1, borderTopColor: '#E4E9F1' }]}>
+            <View style={[Styles.paddingVertical16, { borderTopWidth: CONSTANTS.Width1, borderTopColor: '#E4E9F1' }, s_props.viewStyle && s_props.viewStyle]}>
                 <Text style={[Styles.interRegular, Styles.fontSize16, Styles.lineHeight24, Styles.marginBottom16, { color: '#151515' }]}>
                     {s_props.title}
                 </Text>
@@ -230,16 +231,16 @@ export default function OrderDetail(props) {
                 {
                     s_props.data?.map((item, index) => {
                         return (
-                            <View key={index} style={[Styles.height56]}>
+                            <View key={index} style={[index != s_props.data?.length - 1 ? [Styles.height56] : [Styles.height30]]}>
                                 <View style={[Styles.rowCenter]}>
-                                    { (item?.status) == 'SUCCESS' ?
+                                    {(item?.status) == 'SUCCESS' ?
                                         <Icon name={item?.status == 'SUCCESS' ? 'tick-circle' : 'reverted-info-fill'}
                                             size={CONSTANTS.Width20}
                                             color={item?.status == 'SUCCESS' ? '#04B488' : '#ED5533'}
                                             style={[Styles.activeZindex]} />
-                                    :
+                                        :
                                         <Image source={require('../../../Assets/images/info.png')}
-                                            style= {{width: 25, height: 25, marginLeft: -2}}/>
+                                            style={{ width: 25, height: 25, marginLeft: -2 }} />
                                     }
                                     <View style={[Styles.marginLeft10]}>
                                         <Text style={[Styles.interRegular, Styles.fontSize12, Styles.lineHeight14, { color: '#151515' }]}>
@@ -249,6 +250,54 @@ export default function OrderDetail(props) {
                                             (item?.value != null) && (
                                                 <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight14, Styles.marginTop2, { color: '#666666' }]}>
                                                     {item?.value}
+                                                </Text>
+                                            )
+                                        }
+                                    </View>
+                                </View>
+                                {
+                                    (index != s_props.data?.length - 1) && (
+                                        <View style={[Styles.height52, Styles.position, Styles.negativeZindex, Styles.borderLeft1, { borderLeftColor: '#C3C3C3', left: CONSTANTS.Width10, top: CONSTANTS.Width20 }]} />
+                                    )
+                                }
+                            </View>
+                        )
+                    })
+                }
+            </View>
+        )
+    }
+
+    // Inline component - status timeline
+    const InstallmentsTinline = (s_props) => {
+        return (
+            <View style={[Styles.padding16, { borderTopWidth: CONSTANTS.Width1, borderTopColor: '#E4E9F1' }]}>
+                <Text style={[Styles.interRegular, Styles.fontSize16, Styles.lineHeight24, Styles.marginBottom16, { color: '#151515' }]}>
+                    {s_props.title}
+                </Text>
+
+                {
+                    s_props.data?.map((item, index) => {
+                        return (
+                            <View key={index} style={[Styles.height56]}>
+                                <View style={[Styles.rowCenter]}>
+                                    {(item?.status_type) == 'success' ?
+                                        <Icon name={item?.status_type == 'success' ? 'tick-circle' : 'reverted-info-fill'}
+                                            size={CONSTANTS.Width20}
+                                            color={item?.status_type == 'success' ? '#04B488' : '#ED5533'}
+                                            style={[Styles.activeZindex]} />
+                                        :
+                                        <Image source={require('../../../Assets/images/info.png')}
+                                            style={{ width: 25, height: 25, marginLeft: -2 }} />
+                                    }
+                                    <View style={[Styles.marginLeft10]}>
+                                        <Text style={[Styles.interRegular, Styles.fontSize12, Styles.lineHeight14, { color: '#151515' }]}>
+                                            {item?.instalment_label}
+                                        </Text>
+                                        {
+                                            (item?.date != null) && (
+                                                <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight14, Styles.marginTop2, { color: '#666666' }]}>
+                                                    {item?.date}
                                                 </Text>
                                             )
                                         }
@@ -293,57 +342,59 @@ export default function OrderDetail(props) {
     // Inline component render content
     const _renderContent = (data, index, is_active) => {
         return (
-            <View style={[Styles.paddingHorizontal16, is_active && { borderBottomWidth: CONSTANTS.Width1, borderBottomColor: '#E4E9F1' }]}>
+            <View style={[Styles.paddingHorizontal16, is_active && [{ borderBottomWidth: CONSTANTS.Width1, borderBottomColor: '#E4E9F1' }]]}>
 
-                {/* amount and units */}
-                <View style={[Styles.rowCenter, Styles.spaceBetween]}>
-                    <View>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }]}>
-                            Amount
-                        </Text>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack]}>
-                            {data?.amount_text}
-                        </Text>
+                <View style={[Styles.padding16]}>
+                    {/* amount and units */}
+                    <View style={[Styles.rowCenter, Styles.spaceBetween]}>
+                        <View>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }]}>
+                                Amount
+                            </Text>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack]}>
+                                {data?.amount_text}
+                            </Text>
+                        </View>
+                        <View>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }, Styles.textAlignRight]}>
+                                Units
+                            </Text>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack, Styles.textAlignRight]}>
+                                {data?.units ?? '-'}
+                            </Text>
+                        </View>
                     </View>
-                    <View>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }, Styles.textAlignRight]}>
-                            Units
-                        </Text>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack, Styles.textAlignRight]}>
-                            {data?.units ?? '-'}
-                        </Text>
-                    </View>
-                </View>
 
-                {/* amount and units */}
-                <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
-                    <View>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }]}>
-                            NAV
-                        </Text>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack]}>
-                            {data?.nav_value_text ?? '-'}
-                        </Text>
+                    {/* amount and units */}
+                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
+                        <View>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }]}>
+                                NAV
+                            </Text>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack]}>
+                                {data?.nav_value_text ?? '-'}
+                            </Text>
+                        </View>
+                        <View>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }, Styles.textAlignRight]}>
+                                Allocation date
+                            </Text>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack, Styles.textAlignRight]}>
+                                {data?.nav_date ?? '-'}
+                            </Text>
+                        </View>
                     </View>
-                    <View>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }, Styles.textAlignRight]}>
-                            Allocation date
-                        </Text>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack, Styles.textAlignRight]}>
-                            {data?.nav_date ?? '-'}
-                        </Text>
-                    </View>
-                </View>
 
-                {/* transaction id */}
-                <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
-                    <View>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }]}>
-                            Transaction ID
-                        </Text>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack]}>
-                            {data?.transaction_id ?? '-'}
-                        </Text>
+                    {/* transaction id */}
+                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
+                        <View>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }]}>
+                                Transaction ID
+                            </Text>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack]}>
+                                {data?.transaction_id ?? '-'}
+                            </Text>
+                        </View>
                     </View>
                 </View>
 
@@ -364,9 +415,9 @@ export default function OrderDetail(props) {
                 type={1}
                 label={"Order details"} /> */}
 
-            <View style= {[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.paddingTop16]}>
+            <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.paddingTop16]}>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={()=> navigation.goBack()}>
+                    onPress={() => navigation.goBack()}>
                     <Icon name={'chevron-down'}
                         size={CONSTANTS.Width20}
                         color={COLORS.BLACK}
@@ -404,7 +455,7 @@ export default function OrderDetail(props) {
                         {
                             (orderDetail?.is_goal == true || orderDetail?.basket_order == true) ? (
                                 <View style={[{ borderTopWidth: CONSTANTS.Width1, borderTopColor: '#E4E9F1' }, Styles.paddingTop16]}>
-                                    <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingHorizontal16]}>
+                                    <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingHorizontal16, Styles.marginBottom16]}>
                                         {
                                             fundData.length > 1 ?
                                                 `Funds details`
@@ -420,12 +471,19 @@ export default function OrderDetail(props) {
                                         renderContent={_renderContent} />
                                 </View>
                             ) : (
-                                <View style={[Styles.paddingHorizontal16]}>
-                                    <StatusTimeline title={'Transaction Status'}
-                                        data={orderDetail?.order_timeline} />
-                                </View>
+                                <StatusTimeline title={'Transaction Status'}
+                                    data={fundData?.order_timeline}
+                                    viewStyle={[Styles.paddingHorizontal16]} />
                             )
                         }
+
+                        {
+                            (orderData?.sip_instalments?.length > 0) && (
+                                <InstallmentsTinline title={'Previous SIP instalment'}
+                                    data={orderData?.sip_instalments} />
+                            )
+                        }
+
                         {
                             // <View style={[Styles.paddingHorizontal16, { borderTopWidth: CONSTANTS.Width1, borderTopColor: '#E4E9F1'}]}>
                             //     <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack]}>

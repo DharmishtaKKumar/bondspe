@@ -17,80 +17,34 @@ import { PrimaryButton, SecondaryButton } from "../Button";
 import { toastConfig } from "../../../Navigator/route";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const TYPES = [
-    {
-        id: null,
-        name: 'All'
-    },
-    {
-        id: 'fund',
-        name: 'Fund'
-    },
-    {
-        id: 'basket',
-        name: 'Basket'
-    },
-    {
-        id: 'internal',
-        name: 'Internal'
-    },
-    {
-        id: 'external',
-        name: 'External'
-    },
-];
-
-const INVESTMENT_TYPES = [
-    {
-        id: null,
-        name: 'All'
-    },
-    {
-        id: 1,
-        name: 'IFSH investment'
-    },
-    {
-        id: 2,
-        name: 'Outside investment'
-    },
-];
-
 export default function SipFilterModal(props) {
 
     //useState variables
-    const [familyMembersList, setFamilyMembersList] = useState(props.familyList);
-    const [investmentType, setInvestmentType] = useState(props.investmentType);
-    const [familyId, setFamilyId] = useState(props.familyId);
+    const [types, setTypes] = useState(props.types);
+    const [selectedType, setSelectedType] = useState(props.selectedType);
 
     useEffect(() => {
-        setFamilyMembersList(props.familyList);
-    }, [props.familyList]);
+        setTypes(props.types);
+    }, [props.types]);
 
     useEffect(() => {
-        setFamilyId(props.familyId);
-    }, [props.familyId]);
-
-    useEffect(() => {
-        setInvestmentType(props.investmentType);
-    }, [props.investmentType]);
+        console.log('props.selectedType |', props.selectedType);
+        
+        setSelectedType(props.selectedType);
+    }, [props.selectedType]);
 
     //handling go back
     const _goBack = () => {
         props.onClose();
     }
 
-    const _onSelectPortfolioType = (id, is_active) => {
-        setInvestmentType([id]);
-    }
-
     // handling selections
     const _onSelectFamily = (id, is_active) => {
-        setFamilyId([id]);
+        setSelectedType([id]);
     }
 
     const _clearAll = () => {
-        setInvestmentType([null]);
-        setFamilyId([null]);
+        setSelectedType([null]);
     }
 
     //handle cancel 
@@ -100,7 +54,7 @@ export default function SipFilterModal(props) {
 
     //applying filter
     const _handleApply = () => {
-        props.onChangeFilter(familyId);
+        props.onChangeFilter(selectedType);
     }
 
     return (
@@ -137,7 +91,7 @@ export default function SipFilterModal(props) {
                     </View>
 
                     <View style={[Styles.paddingHorizontal16, Styles.paddingTop4]}>
-                        <FlatList data={TYPES}
+                        <FlatList data={types}
                             horizontal={true}
                             bounces={false}
                             overScrollMode={'never'}
@@ -150,7 +104,7 @@ export default function SipFilterModal(props) {
                                         <FilterChip
                                             // type={1}
                                             chip={item}
-                                            selections={familyId}
+                                            selections={selectedType}
                                             onSelect={_onSelectFamily}
                                             textStyle={[Styles.fontSize12]} />
                                     </View>
