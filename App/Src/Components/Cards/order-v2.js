@@ -66,17 +66,25 @@ function OrderCardV2(props) {
                         {data?.name}
                     </Text>
                     <Text style={[Styles.fontSize10, Styles.interSemiBold, Styles.lineHeight14, Styles.colorBlack, Styles.textAlignRight]}>
-                        {_amountInWords(data?.amount)}
+                        ₹{_amountInWords(data?.amount)}
                     </Text>
                 </View>
 
                 <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop6]}>
                     <View style={[Styles.rowCenter]}>
-                        <Tag label={data?.type} />
-
                         {
-                            (data?.basket_order == true) && <Tag label={'Basket'} />
+                            (data?.tags || [])?.map((item, index)=> {
+                                const count= `+${data?.tags?.length -2}`;
+                                if (index > 1) return (<Tag label={count}/>);
+                                return(
+                                     <Tag label={item} />
+                                )
+                            })
                         }
+
+                        {/* {
+                            (data?.basket_order == true) && false && <Tag label={'Basket'} />
+                        } */}
                     </View>
 
                     {/* date and status */}

@@ -128,17 +128,25 @@ function OrderCard(props) {
                         </Text>
 
                         <Text style={[Styles.fontSize10, Styles.interSemiBold, Styles.lineHeight14, Styles.colorBlack, Styles.textAlignRight]}>
-                            {_amountInWords(data?.amount)}
+                            ₹{_amountInWords(data?.amount)}
                         </Text>
                     </View>
 
                     <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop6]}>
                         <View style={[Styles.rowCenter]}>
-                            <Tag label={data?.type} />
-
                             {
-                                (data?.basket_order == true) && <Tag label={'Basket'} />
+                                (data?.tags || [])?.map((item, index)=> {
+                                    const count= `+${data?.tags?.length -2}`;
+                                    if (index > 1) return (<Tag label={count}/>);
+                                    return(
+                                        <Tag label={item} />
+                                    )
+                                })
                             }
+
+                            {/* {
+                                (data?.basket_order == true) && <Tag label={'Basket'} />
+                            } */}
                         </View>
 
                         {
@@ -229,7 +237,7 @@ function OrderCard(props) {
                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }]}>
                                         Payment status
                                     </Text>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, data?.payment_status == 'Failed' ? [Styles.colorTomatoRed] : ((props.status == 'Processing') || (props.status == 'Partially Success') || (props.status == 'Pending')) ? [Styles.colorOrangeYellow] : [Styles.colorGreen]]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, data?.payment_status == 'Failed' ? [{color: '#A52306'}] : ((props.status == 'Processing') || (props.status == 'Partially Success') || (props.status == 'Pending')) ? [{color: '#DCAF06'}] : [{color: '#006048'}]]}>
                                         {data?.payment_status}
                                     </Text>
                                 </View>
@@ -240,7 +248,7 @@ function OrderCard(props) {
                             <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }, Styles.textAlignRight]}>
                                 Order status
                             </Text>
-                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, data?.order_status == 'Failed' ? [Styles.colorTomatoRed] : ((props.status == 'Processing') || (props.status == 'Partially Success') || (props.status == 'Pending')) ? [Styles.colorOrangeYellow] : [Styles.colorGreen], Styles.textAlignRight]}>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, data?.order_status == 'Failed' ? [{color: '#A52306'}] : ((props.status == 'Processing') || (props.status == 'Partially Success') || (props.status == 'Pending')) ? [{color: '#DCAF06'}] : [{color: '#006048'}], Styles.textAlignRight]}>
                                 {data?.order_status}
                             </Text>
                         </View>

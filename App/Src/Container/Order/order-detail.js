@@ -232,10 +232,15 @@ export default function OrderDetail(props) {
                         return (
                             <View key={index} style={[Styles.height56]}>
                                 <View style={[Styles.rowCenter]}>
-                                    <Icon name={item?.status == 'SUCCESS' ? 'tick-circle' : 'reverted-info-fill'}
-                                        size={CONSTANTS.Width20}
-                                        color={item?.status == 'SUCCESS' ? '#04B488' : '#ED5533'}
-                                        style={[Styles.activeZindex]} />
+                                    { (item?.status) == 'SUCCESS' ?
+                                        <Icon name={item?.status == 'SUCCESS' ? 'tick-circle' : 'reverted-info-fill'}
+                                            size={CONSTANTS.Width20}
+                                            color={item?.status == 'SUCCESS' ? '#04B488' : '#ED5533'}
+                                            style={[Styles.activeZindex]} />
+                                    :
+                                        <Image source={require('../../../Assets/images/info.png')}
+                                            style= {{width: 25, height: 25, marginLeft: -2}}/>
+                                    }
                                     <View style={[Styles.marginLeft10]}>
                                         <Text style={[Styles.interRegular, Styles.fontSize12, Styles.lineHeight14, { color: '#151515' }]}>
                                             {item?.label}
@@ -355,9 +360,23 @@ export default function OrderDetail(props) {
             style={[Styles.container]}>
 
             {/* order detail title */}
-            <CustomHeader
+            {/* <CustomHeader
                 type={1}
-                label={"Order details"} />
+                label={"Order details"} /> */}
+
+            <View style= {[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    onPress={()=> navigation.goBack()}>
+                    <Icon name={'chevron-down'}
+                        size={CONSTANTS.Width20}
+                        color={COLORS.BLACK}
+                        style={Styles.transForm90} />
+                </TouchableOpacity>
+                <Text style={[Styles.poppinsRegular, Styles.marginLeft4, Styles.fontSize14, Styles.lineHeight22, Styles.colorOrngoonGreen]}>
+                    Order detail
+                </Text>
+            </View>
+
             {
                 (pageLoading) ?
                     <View style={[Styles.flexOne, Styles.center]}>
