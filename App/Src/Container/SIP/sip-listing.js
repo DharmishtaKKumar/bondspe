@@ -20,6 +20,7 @@ import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Statusbar } from "../../Components/Banner";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { SipFilterModal } from "../../Components/Modal";
+import { Store } from "../../../Store";
 
 // tab data
 const TAB_DATA = [
@@ -62,7 +63,14 @@ const TYPES = [
 
 const PAGE_NUM = 10;
 
-export default function Listing() {
+const FAMILY_LIST = [
+    {
+        id: -1,
+        name: 'My portfolio'
+    },
+];
+
+export default function SIPListing() {
 
     //navigation variables
     const navigation = useNavigation();
@@ -91,6 +99,8 @@ export default function Listing() {
     const [totalAmount, setTotalAmount] = useState('');
 
     const [selectedType, setSelectedType] = useState(null);
+    const [familyMembersList, setFamilyMembersList] = useState(FAMILY_LIST);
+    const [familyId, setFamilyId] = useState(-1);
 
     useEffect(() => {
         if (!pageLoading && executedPageNum > 0) {
@@ -107,6 +117,9 @@ export default function Listing() {
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
+            let family_list = Store.getState().Reducer.FAMILY_MEMBERS_LIST;
+            if (family_list?.length != 0) setFamilyMembersList(family_list);
+
             setSelectedType(null);
             if (selectedTabs === 0) {
                 activeSipData.length = 0;
@@ -153,9 +166,10 @@ export default function Listing() {
         }
     }, [cancelledPageNum]);
 
-    const _handleFilter = (id) => {
+    const _handleFilter = (selected_type, family_id) => {
         setShowFilter(false);
-        setSelectedType(id[0]);
+        setSelectedType(selected_type[0]);
+        setFamilyId(family_id[0]);
         setPageLoadingStatus(true);
     }
 
@@ -179,7 +193,7 @@ export default function Listing() {
                 setPageLoadingStatus(false);
             }
         }
-    }, [selectedType])
+    }, [selectedType, familyId]);
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
@@ -239,11 +253,12 @@ export default function Listing() {
         let params = {
             page_num: activePageNum,
             page_size: PAGE_NUM,
-            filter_type: selectedType
+            filter_type: selectedType,
+            family_detail_id: familyId,
         }
         try {
             let response = await Service(get, api, params, null, true);
-            console.log(api, "response |", JSON.stringify(response));
+            console.log(api, "response |", JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 let active_data = response.data.sips;
@@ -278,12 +293,13 @@ export default function Listing() {
         let params = {
             page_num: executedPageNum,
             page_size: PAGE_NUM,
-            filter_type: selectedType
+            filter_type: selectedType,
+            family_detail_id: familyId,
         }
 
         try {
             let response = await Service(get, api, params, null, true);
-            console.log(api, "response |", JSON.stringify(response));
+            console.log(api, "response |", JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 let executed_data = response.data.sips;
@@ -317,12 +333,13 @@ export default function Listing() {
         let params = {
             page_num: cancelledPageNum, // cancelledPageNum
             page_size: PAGE_NUM,
-            filter_type: selectedType
+            filter_type: selectedType,
+            family_detail_id: familyId,
         }
         console.log('params...', params);
         try {
             let response = await Service(get, api, params, null, true);
-            console.log(api, "response |", JSON.stringify(response));
+            console.log(api, "response |", JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 if (response.data.sips.length == 0) {
@@ -605,6 +622,8 @@ export default function Listing() {
             {
                 (showFilter == true) &&
                 <SipFilterModal show={showFilter}
+                    familyList={familyMembersList}
+                    familyId={[familyId]}
                     types={TYPES}
                     selectedType={[selectedType]}
                     onClose={() => { setShowFilter(false) }}

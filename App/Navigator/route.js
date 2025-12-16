@@ -30,7 +30,7 @@ import * as Clarity from '@microsoft/react-native-clarity';
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
 import { FundDetail, Funds, InvestmentSummary } from '../Src/Container/Funds';
-import { CancelSIP, EditSip, Listing, SipDetails } from '../Src/Container/SIP';
+import { CancelSIP, EditSip, SIPListing, SipDetails } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing, OrdersListingV2 } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
 import { AddEditBank, ConnectivityError, CreateMandate, CreateTicket, ManageBank, ManageBankDetails, ManageFamily, ManageNominee, Refer, Reports, Support, YoutubeVideoPlayer } from '../Src/Container/Other';
@@ -605,7 +605,7 @@ function SingIn() {
                         }} />
 
                     <Stack.Screen name='manageSip'
-                        component={Listing}
+                        component={SIPListing}
                         options={{
                             headerShown: false,
                             ...TransitionPresets.SlideFromRightIOS

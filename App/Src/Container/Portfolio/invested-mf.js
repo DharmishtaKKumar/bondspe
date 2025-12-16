@@ -17,7 +17,7 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { PrimaryButton, SecondaryButton } from '../../Components/Button';
 import { Chip } from '../../Components/Chip';
 import { CustomHeader } from '../../Components/Header';
-import { MfActiveSip } from '../../Components/Table';
+import { ActiveSip } from '../../Components/Table';
 import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
 import { useSelector } from 'react-redux';
@@ -29,7 +29,7 @@ export default function InvestedMf(props) {
     const navigation = useNavigation();
     const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
-    
+
     // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [fundSummary, setFundSummary] = useState('');
@@ -63,7 +63,11 @@ export default function InvestedMf(props) {
         });
     }
 
-    const  _handleUpdateNominee = (status) => {
+    const _handleManageSIP = () => {
+        navigation.navigate('manageSip');
+    }
+
+    const _handleUpdateNominee = (status) => {
         if (status) {
             navigation.navigate('edit-nominee', {
                 nomineeData: SIGNUP_PROGRESS_DATA?.kyc_data?.nominee ?? []
@@ -82,12 +86,16 @@ export default function InvestedMf(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log("dash-details ||", { params }, JSON.stringify(response));
+            console.log(api, "response |", { params }, JSON.stringify(response));
+
             if (response.status_code == 200) {
                 setFundSummary(response.data);
                 setPageLoadingStatus(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
+                setTimeout(() => {
+                    navigation.goBack();
+                }, 2000);
             }
         } catch (err) {
             setPageLoadingStatus(false);
@@ -162,25 +170,23 @@ export default function InvestedMf(props) {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            edges= {CONSTANTS.edges}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
+            edges={CONSTANTS.edges}>
 
             <CustomHeader type={1}
                 label={"Invested fund details"} />
 
             {
                 (pageLoading) ?
-                    <View style={[Styles.flexGrowOne, Styles.center]}>
+                    <View style={[Styles.flexOne, Styles.center]}>
                         <ActivityIndicator color={COLORS.BLUE}
                             size={CONSTANTS.Width24} />
                     </View>
                     :
-                    <>
+                    <View style={[Styles.flexOne]}>
                         <ScrollView bounces={false}
                             overScrollMode={'never'}
                             keyboardShouldPersistTaps={'always'}
-                            contentContainerStyle={Styles.flexGrowOne}
-                            // style={[Styles.flexOne]}
                             showsVerticalScrollIndicator={false}>
 
                             <View style={[Styles.paddingHorizontal16]}>
@@ -306,24 +312,41 @@ export default function InvestedMf(props) {
                                 </View>
 
                                 {
-                                    (fundSummary.active_sip == true) &&
-                                    <>
-                                        <View style={[Styles.paddingVertical16]}>
+                                    (fundSummary?.summary?.active_sip == true) &&
+                                    <View style={[Styles.marginBottom16]}>
+                                        <View style={[Styles.marginTop16, Styles.marginBottom4]}>
                                             <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
                                                 Active SIP's
                                             </Text>
                                         </View>
 
                                         <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16]}>
-                                            <MfActiveSip />
+                                            <ActiveSip data={fundSummary?.summary?.active_sips} />
                                         </View>
-                                    </>
+
+                                        <View style={[Styles.marginTop18]}>
+                                            <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom14]} />
+
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingRight16]}
+                                                onPress={_handleManageSIP}>
+                                                <Text style={[Styles.fontSize14, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                                    Manage SIP
+                                                </Text>
+                                                <Icon name={'back-arrow'}
+                                                    size={CONSTANTS.Width12}
+                                                    style={[Styles.transForm180, Styles.colorBlack]} />
+                                            </TouchableOpacity>
+
+                                            <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop14]} />
+                                        </View>
+                                    </View>
                                 }
                             </View>
                         </ScrollView>
 
                         {/* redeem and invest button */}
-                        <View style={[Styles.row, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+                        <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
                             <View style={[Styles.flexOne, Styles.paddingRight8]}>
                                 <SecondaryButton
                                     label={'Redeem'}
@@ -338,13 +361,13 @@ export default function InvestedMf(props) {
                                     onPress={() => _handleInvest()} />
                             </View>
                         </View>
-                    </>
+                    </View>
             }
 
             {
                 (showUpdateNomineeModal) &&
-                <UpdateNomineeModal show= {showUpdateNomineeModal}
-                    handleClose= {_handleUpdateNominee}/>
+                <UpdateNomineeModal show={showUpdateNomineeModal}
+                    handleClose={_handleUpdateNominee} />
             }
         </SafeAreaView >
     )

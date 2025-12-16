@@ -17,7 +17,7 @@ import constants from "../../../Theme/constants";
 export default function ImportFundCard(props) {
 
     return (
-        <View style={[Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginHorizontal16, Styles.marginBottom16, Styles.backgroundColorHawkesBlue]}>
+        <View style={[Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.padding16, Styles.margin16, Styles.backgroundColorHawkesBlue]}>
 
             <View style={[Styles.Width194]}>
                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight18, Styles.colorBlack]}>

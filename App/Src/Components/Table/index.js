@@ -10,6 +10,6 @@
 */
 
 import MFTable from "./mf-list";
-// import MfActiveSip from "./mf-active-sip";
+import ActiveSip from "./active-sip";
 
-export { MFTable }
+export { MFTable, ActiveSip };

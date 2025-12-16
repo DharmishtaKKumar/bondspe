@@ -22,16 +22,24 @@ export default function SipFilterModal(props) {
     //useState variables
     const [types, setTypes] = useState(props.types);
     const [selectedType, setSelectedType] = useState(props.selectedType);
+    const [familyMembersList, setFamilyMembersList] = useState(props.familyList);
+    const [familyId, setFamilyId] = useState(props.familyId);
 
     useEffect(() => {
         setTypes(props.types);
     }, [props.types]);
 
     useEffect(() => {
-        console.log('props.selectedType |', props.selectedType);
-        
         setSelectedType(props.selectedType);
     }, [props.selectedType]);
+
+    useEffect(() => {
+        setFamilyMembersList(props.familyList);
+    }, [props.familyList]);
+
+    useEffect(() => {
+        setFamilyId(props.familyId);
+    }, [props.familyId]);
 
     //handling go back
     const _goBack = () => {
@@ -40,10 +48,16 @@ export default function SipFilterModal(props) {
 
     // handling selections
     const _onSelectFamily = (id, is_active) => {
+        setFamilyId([id]);
+    }
+
+    // handling selections
+    const _onSelectPortfolioType = (id, is_active) => {
         setSelectedType([id]);
     }
 
     const _clearAll = () => {
+        setFamilyId([null]);
         setSelectedType([null]);
     }
 
@@ -54,7 +68,7 @@ export default function SipFilterModal(props) {
 
     //applying filter
     const _handleApply = () => {
-        props.onChangeFilter(selectedType);
+        props.onChangeFilter(selectedType, familyId);
     }
 
     return (
@@ -91,6 +105,34 @@ export default function SipFilterModal(props) {
                     </View>
 
                     <View style={[Styles.paddingHorizontal16, Styles.paddingTop4]}>
+                        <FlatList data={familyMembersList}
+                            horizontal={true}
+                            bounces={false}
+                            overScrollMode={'never'}
+                            keyExtractor={(item, i) => `key-${i}`}
+                            showsHorizontalScrollIndicator={false}
+                            contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
+                            renderItem={({ item, index }) => {
+                                return (
+                                    <View style={[Styles.marginBottom8]}>
+                                        <FilterChip
+                                            // type={1}
+                                            chip={item}
+                                            selections={familyId}
+                                            onSelect={_onSelectFamily}
+                                            textStyle={[Styles.fontSize12]} />
+                                    </View>
+                                )
+                            }} />
+                    </View>
+
+                    <View style={[Styles.marginTop20, Styles.paddingHorizontal16]}>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
+                            Investment types
+                        </Text>
+                    </View>
+
+                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop4]}>
                         <FlatList data={types}
                             horizontal={true}
                             bounces={false}
@@ -105,41 +147,13 @@ export default function SipFilterModal(props) {
                                             // type={1}
                                             chip={item}
                                             selections={selectedType}
-                                            onSelect={_onSelectFamily}
-                                            textStyle={[Styles.fontSize12]} />
-                                    </View>
-                                )
-                            }} />
-                    </View>
-
-                    {/* <View style={[Styles.marginTop20, Styles.paddingHorizontal16]}>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
-                            Investment types
-                        </Text>
-                    </View>
-
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop4]}>
-                        <FlatList data={INVESTMENT_TYPES}
-                            horizontal={true}
-                            bounces={false}
-                            overScrollMode={'never'}
-                            keyExtractor={(item, i) => `key-${i}`}
-                            showsHorizontalScrollIndicator={false}
-                            contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
-                            renderItem={({ item, index }) => {
-                                return (
-                                    <View style={[Styles.marginBottom8]}>
-                                        <FilterChip
-                                            // type={1}
-                                            chip={item}
-                                            selections={investmentType}
                                             onSelect={_onSelectPortfolioType}
                                             textStyle={[Styles.fontSize12]}
                                         />
                                     </View>
                                 )
                             }} />
-                    </View> */}
+                    </View>
 
                     {/* buttons */}
                     <View style={[Styles.row, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.marginTop20, Styles.justifyFlexEnd]}>

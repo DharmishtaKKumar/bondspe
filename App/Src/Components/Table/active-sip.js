@@ -6,7 +6,7 @@
     Version: V1.1
 */
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, FlatList } from 'react-native';
 
 // manual import
@@ -28,7 +28,13 @@ const ACTIVE_SIP = [
     },
 ];
 
-export default function MfActiveSip(props) {
+export default function ActiveSip(props) {
+
+    const [data, setData] = useState(props.data);
+
+    useEffect(() => {
+        setData(props.data);
+    }, [props.data]);
 
     //Inline component
     const Title = (props) => {
@@ -46,7 +52,7 @@ export default function MfActiveSip(props) {
 
     return (
         <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
-            <View style={[Styles.row, Styles.paddingBottom16]}>
+            <View style={[Styles.row, Styles.paddingBottom8]}>
 
                 <View style={[Styles.flexOne]}>
                     <Title title={'Amount'} />
@@ -59,32 +65,29 @@ export default function MfActiveSip(props) {
                 </View>
             </View>
 
-            <FlatList data={ACTIVE_SIP}
+            <FlatList data={data}
                 bounces={false}
                 showsVerticalScrollIndicator={false}
                 showsHorizontalScrollIndicator={false}
                 horizontal={false}
                 overScrollMode={'never'}
                 keyExtractor={(item, i) => `key-${i}`}
-                renderItem={({ item }) => {
+                renderItem={({ item, index }) => {
                     return (
-                        <View style={[Styles.row, Styles.paddingBottom16]}>
-                            <View style={[Styles.flexOne, Styles.row]}>
-                                <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.interMedium, Styles.colorBlack, Styles.marginTopMinus2]} >
-                                    {'₹'}
-                                </Text>
+                        <View style={[Styles.row, index != data?.length - 1 && [Styles.marginBottom8]]}>
+                            <View style={[Styles.flexOne]}>
                                 <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    {item.amount}
+                                    {item?.amount_text}
                                 </Text>
                             </View>
                             <View style={[Styles.flexOne]}>
                                 <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorBlack]}>
-                                    {item.sipdate}
+                                    {item?.sip_date}
                                 </Text>
                             </View>
                             <View style={[Styles.flexOne]}>
-                                <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorDarkGreen]}>
-                                    {item.nextSip}
+                                <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorBlack]}>
+                                    {item?.next_due}
                                 </Text>
                             </View>
                         </View>

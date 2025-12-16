@@ -16,7 +16,7 @@ import Toast from 'react-native-toast-message';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { PrimaryButton, SecondaryButton } from '../../Components/Button';
 import { CustomHeader } from '../../Components/Header';
-import { MfActiveSip } from '../../Components/Table';
+import { ActiveSip } from '../../Components/Table';
 import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
 import { UpdateNomineeModal } from '../../Components/Modal';
@@ -56,7 +56,7 @@ export default function InvestedGoalDetail(props) {
         });
     }
 
-    const  _handleUpdateNominee = (status) => {
+    const _handleUpdateNominee = (status) => {
         if (status) {
             navigation.navigate('edit-nominee', {
                 nomineeData: SIGNUP_PROGRESS_DATA?.kyc_data?.nominee ?? []
@@ -92,19 +92,18 @@ export default function InvestedGoalDetail(props) {
 
         try {
             let response = await Service(get, api, params);
+            console.log(api, "response |", { params }, JSON.stringify(response));
+
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalSummaryData(data);
                 setPageLoadingStatus(false);
             } else if (response.status_code == 400) {
-                let data = response.data;
-                console.log('data....', data);
-                setGoalSummaryData(data);
-                setPageLoadingStatus(false);
-            } else {
                 Toast.show({ type: 'failure', text1: response.message });
+                setTimeout(() => {
+                    navigation.goBack();
+                }, 2000);
             };
-
         } catch (error) {
             // setPageLoadingStatus(false);
         }
@@ -187,7 +186,7 @@ export default function InvestedGoalDetail(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            edges= {CONSTANTS.edges}>
+            edges={CONSTANTS.edges}>
 
             <CustomHeader type={1}
                 label={"Invested goal details"} />
@@ -209,7 +208,7 @@ export default function InvestedGoalDetail(props) {
 
                             {
                                 (goalSummaryData != undefined) &&
-                                <View style={[Styles.paddingHorizontal16]}>
+                                <View style={[Styles.paddingHorizontal16, Styles.flexOne]}>
 
                                     {/* Goal name */}
                                     <View style={[Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.marginTop4]}>
@@ -220,7 +219,7 @@ export default function InvestedGoalDetail(props) {
                                                     style={[Styles.heightWidth32]} />
                                             </View>
 
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8, Styles.flexOne]}>
                                                 Life goal: {goalSummaryData.name}
                                             </Text>
                                         </View>
@@ -292,7 +291,7 @@ export default function InvestedGoalDetail(props) {
 
                                     {
                                         // Active SIP list
-                                        (goalSummaryData.active_sip == true) &&
+                                        (goalSummaryData?.summary?.active_sip == true) &&
                                         <>
                                             <View style={[Styles.paddingVertical16]}>
                                                 <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
@@ -301,7 +300,24 @@ export default function InvestedGoalDetail(props) {
                                             </View>
 
                                             <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16]}>
-                                                <MfActiveSip />
+                                                <ActiveSip data={goalSummaryData?.summary?.active_sips} />
+                                            </View>
+
+                                            <View style={[Styles.marginTop18]}>
+                                                <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom14]} />
+
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingRight16]}
+                                                    onPress={_handleManageSIP}>
+                                                    <Text style={[Styles.fontSize14, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                                        Manage SIP
+                                                    </Text>
+                                                    <Icon name={'back-arrow'}
+                                                        size={CONSTANTS.Width12}
+                                                        style={[Styles.transForm180, Styles.colorBlack]} />
+                                                </TouchableOpacity>
+
+                                                <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop14]} />
                                             </View>
                                         </>
                                     }
@@ -363,21 +379,6 @@ export default function InvestedGoalDetail(props) {
                                     </View>
                                 </View>
                             }
-                            {/* manage SIP nav button */}
-                            {/* <View style={[Styles.marginTop18, Styles.paddingHorizontal16]}>
-                                <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom14]} />
-
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingRight16]}
-                                    onPress={_handleManageSIP}>
-                                    <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>Manage SIP</Text>
-                                    <Icon name={'back-arrow'}
-                                        size={CONSTANTS.Width12}
-                                        style={[Styles.transForm180, Styles.colorBlack]} />
-                                </TouchableOpacity>
-
-                                <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop14]} />
-                            </View> */}
                         </ScrollView>
 
 
@@ -403,8 +404,8 @@ export default function InvestedGoalDetail(props) {
 
             {
                 (showUpdateNomineeModal) &&
-                <UpdateNomineeModal show= {showUpdateNomineeModal}
-                    handleClose= {_handleUpdateNominee}/>
+                <UpdateNomineeModal show={showUpdateNomineeModal}
+                    handleClose={_handleUpdateNominee} />
             }
         </SafeAreaView >
     )
