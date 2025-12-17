@@ -168,9 +168,11 @@ export default function SIPListing() {
 
     const _handleFilter = (selected_type, family_id) => {
         setShowFilter(false);
-        setSelectedType(selected_type[0]);
-        setFamilyId(family_id[0]);
-        setPageLoadingStatus(true);
+        if (selected_type[0] != selectedType || family_id[0] != familyId) {
+            setSelectedType(selected_type[0]);
+            setFamilyId(family_id[0]);
+            setPageLoadingStatus(true);
+        }
     }
 
     useEffect(() => {
