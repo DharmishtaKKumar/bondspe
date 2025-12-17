@@ -92,7 +92,10 @@ export default function Portfolio(props) {
     }
 
     const _navigateToAnalysis = () => {
-        navigation.navigate('portfolio-analysis');
+        navigation.navigate('portfolio-analysis', {
+            family_id: familyId,
+            investment_type: investmentType,
+        });
     }
 
     // holding filter ID
@@ -194,57 +197,57 @@ export default function Portfolio(props) {
 
     //handling the portfolio card 
     const _handlePortfolio = (type, data) => {
-        // if (data?.show_detail != true) return;
+        if (data?.show_detail == true) {
+            let investment_type = data.type;
+            if (type === 1) {   // type={1} => DETAIL-PAGE
+                if (investment_type == 'Goal' && data.current_amount > 0) {  // navigate to dashboard-detail => ['GOAL' || 'BASKET']
 
-        let investment_type = data.type;
-        if (type === 1) {   // type={1} => DETAIL-PAGE
-            if (investment_type == 'Goal' && data.current_amount > 0) {  // navigate to dashboard-detail => ['GOAL' || 'BASKET']
+                    navigation.navigate('invested-goal-detail', {
+                        investedCard: data,
+                        type: investment_type
+                    });
+                } else if (investment_type == 'Basket' && data.current_amount > 0) {
 
-                navigation.navigate('invested-goal-detail', {
-                    investedCard: data,
+                    navigation.navigate('invested-basket-detail', {
+                        investedCard: data,
+                        type: investment_type
+                    });
+                } else if (investment_type == 'Fund' && data.current_amount > 0) {    // navigate to dashboard-detail => ['FUND']
+                    console.log('investmf');
+                    navigation.navigate('invested-mf', {
+                        investedCard: data,
+                        type: investment_type
+                    });
+                };
+            } else if (type === 2) {    // type={2} => REDEEM
+                navigation.navigate('redeem', {
+                    goal_id: (investment_type == 'Goal' || investment_type == 'Basket') ? data.goal_id : data.mf_id,
                     type: investment_type
                 });
-            } else if (investment_type == 'Basket' && data.current_amount > 0) {
+            } else {    // => INVEST-MORE
+                if (investment_type == 'Fund') {    // Invest-more => Fund
+                    navigation.navigate('investmentSummary', {
+                        mf_id: data.mf_id,
+                        type: 'MF',
+                        is_invest_more: true
+                    });
+                } else if (investment_type == 'Goal') { // Invest-more => Goal
 
-                navigation.navigate('invested-basket-detail', {
-                    investedCard: data,
-                    type: investment_type
-                });
-            } else if (investment_type == 'Fund' && data.current_amount > 0) {    // navigate to dashboard-detail => ['FUND']
-                console.log('investmf');
-                navigation.navigate('invested-mf', {
-                    investedCard: data,
-                    type: investment_type
-                });
+                    navigation.navigate('investmentSummary', {
+                        goal_id: data.goal_id,
+                        type: 'Goal',
+                        is_invest_more: true
+                    });
+                } else {    // Invest-more => Growth-Basket
+                    navigation.navigate('investmentSummary', {
+                        data: data,
+                        type: 'Basket',
+                        basket_id: data.basket_id,
+                        is_invest_more: true
+                    });
+                }
             };
-        } else if (type === 2) {    // type={2} => REDEEM
-            navigation.navigate('redeem', {
-                goal_id: (investment_type == 'Goal' || investment_type == 'Basket') ? data.goal_id : data.mf_id,
-                type: investment_type
-            });
-        } else {    // => INVEST-MORE
-            if (investment_type == 'Fund') {    // Invest-more => Fund
-                navigation.navigate('investmentSummary', {
-                    mf_id: data.mf_id,
-                    type: 'MF',
-                    is_invest_more: true
-                });
-            } else if (investment_type == 'Goal') { // Invest-more => Goal
-
-                navigation.navigate('investmentSummary', {
-                    goal_id: data.goal_id,
-                    type: 'Goal',
-                    is_invest_more: true
-                });
-            } else {    // Invest-more => Growth-Basket
-                navigation.navigate('investmentSummary', {
-                    data: data,
-                    type: 'Basket',
-                    basket_id: data.basket_id,
-                    is_invest_more: true
-                });
-            }
-        };
+        }
     }
 
     // INLINE-COMPONENT Processing card
@@ -385,8 +388,7 @@ export default function Portfolio(props) {
                                             return (
                                                 <View style={[Styles.paddingBottom16]}>
                                                     <PortfolioCard portfolio={item}
-                                                        // button={item?.show_detail != true}
-                                                        button={true}
+                                                        button={item?.show_detail == true}
                                                         onPress={_handlePortfolio} />
                                                 </View>
                                             )

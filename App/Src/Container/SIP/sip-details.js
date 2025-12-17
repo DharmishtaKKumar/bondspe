@@ -248,7 +248,7 @@ export default function SipDetails(props) {
                             (sipData?.status === 'Active' || sipData?.status === 'Pending') &&
                             <View style= {[Styles.padding16]}>
                                 <Text style={[Styles.poppinsRegular, Styles.marginLeft4, Styles.fontSize16, Styles.lineHeight22, Styles.colorOrngoonGreen]}>
-                                    Upcomming SIP
+                                    Upcoming SIP
                                 </Text>
 
                                 <View style= {[Styles.row, Styles.alignItemsCenter, Styles.marginTop16]}>

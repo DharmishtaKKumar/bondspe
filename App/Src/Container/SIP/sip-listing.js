@@ -646,6 +646,6 @@ export default function SIPListing() {
                     onChangeFilter={_handleFilter} />
             }
 
-        </SafeAreaView >
+        </SafeAreaView>
     )
 }
