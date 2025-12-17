@@ -70,14 +70,16 @@ const INFORMATION_DATA = [
     {
         id: 1,
         description: "For first SIP order, a mandate will be created automate monthly recurring transactions."
-    }, {
+    },
+    //  {
+    //     id: 2,
+    //     description: "The mandate is for Rs. 1 lakhs, which will be used for future rebalancing and other SIP."
+    // }, 
+    {
         id: 2,
-        description: "The mandate is for Rs. 1 lakhs, which will be used for future rebalancing and other SIP."
-    }, {
-        id: 3,
         description: "We won't deduct any extra money other than the SIP order amount using the mandate."
     }, {
-        id: 4,
+        id: 3,
         description: "Once the mandate has been created, you can proceed with the first installment."
     },
 ];
@@ -1289,7 +1291,7 @@ export default function InvestmentSummary(props) {
                                                                 color={'#151515'}
                                                                 style={[Styles.marginRight4]} />
 
-                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight10, { color: '#000000' }]}>
+                                                            <Text style={[Styles.poppinsRegular, Styles.flexOne, Styles.fontSize8, Styles.lineHeight10, { color: '#000000' }]}>
                                                                 To change your primary bank, open Menu → Manage Bank and add or select a new primary bank.
                                                             </Text>
                                                         </View>

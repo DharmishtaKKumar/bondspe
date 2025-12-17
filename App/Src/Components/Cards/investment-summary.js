@@ -74,7 +74,7 @@ function InvestmentSummaryCard(props) {
 
                         <View style={[Styles.rowCenter]}>
                             <Text style={[Styles.interSemiBold, Styles.fontSize20, Styles.lineHeight28, props.type == 2 ? { color: '#1D1B20' } : data?.returns_amount < 0 ? [Styles.colorTomatoRed] : [{ color: '#006048' }]]}>
-                                {isMasked ? data?.masked_current_amount : _amountInWords(data?.current_amount)}
+                                {isMasked ? data?.masked_current_amount :  '₹'+_amountInWords(data?.current_amount)}
                             </Text>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

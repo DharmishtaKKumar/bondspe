@@ -244,23 +244,25 @@ export default function SipDetails(props) {
                             </View>
                         }
 
-
-                        <View style= {[Styles.padding16]}>
-                            <Text style={[Styles.poppinsRegular, Styles.marginLeft4, Styles.fontSize16, Styles.lineHeight22, Styles.colorOrngoonGreen]}>
-                                Upcomming SIP
-                            </Text>
-
-                            <View style= {[Styles.row, Styles.alignItemsCenter, Styles.marginTop16]}>
-                                <Icon name={'calendar'}
-                                    size={CONSTANTS.Width16}
-                                    color={'#C3C3C3'}
-                                    style={[Styles.marginRight4]} />
-
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, {color: '#151515'}]}>
-                                    {sipData?.upcoming_sip?.full_date ?? '-'}
+                        {
+                            (sipData?.status === 'Active' || sipData?.status === 'Pending') &&
+                            <View style= {[Styles.padding16]}>
+                                <Text style={[Styles.poppinsRegular, Styles.marginLeft4, Styles.fontSize16, Styles.lineHeight22, Styles.colorOrngoonGreen]}>
+                                    Upcomming SIP
                                 </Text>
-                            </View>
-                        </View>
+
+                                <View style= {[Styles.row, Styles.alignItemsCenter, Styles.marginTop16]}>
+                                    <Icon name={'calendar'}
+                                        size={CONSTANTS.Width16}
+                                        color={'#C3C3C3'}
+                                        style={[Styles.marginRight4]} />
+
+                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, {color: '#151515'}]}>
+                                        {sipData?.upcoming_sip?.full_date ?? '-'}
+                                    </Text>
+                                </View>
+                            </View>     
+                        }                          
 
                         <View style= {[Styles.borderBottomWidth1, {borderColor: '#E4E9F1'}, Styles.fullWidth]}/>
                         {

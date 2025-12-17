@@ -55,7 +55,7 @@ function AreaChart(props) {
             setChartData([...temp_array]);
             setApiLoading(false)
             setYaxisMax(props.data.reduce((a, b) => Math.max(a, b), 0));
-        } 
+        }
     }, [props.data]);
 
     

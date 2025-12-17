@@ -276,6 +276,10 @@ export default function SIPListing() {
                 setEndReachedActive(true);
                 setFooterLoaderActiveStatus(false);
                 setPageLoadingStatus(false);
+                if (activePageNum == 1) {
+                    setTotalAmount('');
+                }
+
             }
 
             initialRenderRef.current = false;
@@ -308,6 +312,7 @@ export default function SIPListing() {
                 let merged_executed_data = executedSipData.concat(...executed_data);
                 setExecutedSipData(merged_executed_data);
                 setEndReachedExecuted(false);
+                setTotalAmount(response?.data?.total_amount_text ?? '')
                 setFooterLoaderExecutedStatus(false);
                 setPageLoadingStatus(false);
 
@@ -317,6 +322,9 @@ export default function SIPListing() {
                 setEndReachedExecuted(true);
                 setFooterLoaderExecutedStatus(false);
                 setPageLoadingStatus(false);
+                 if (executedPageNum == 1) {
+                    setTotalAmount('');
+                }
             }
 
             initialRenderRef.current = false;
@@ -356,6 +364,7 @@ export default function SIPListing() {
                     setEndReachedCancel(false);
                     setFooterLoaderCancelStatus(false);
                     setPageLoadingStatus(false);
+                    setTotalAmount(response?.data?.total_amount_text ?? '')
                 }
             } else if (response.status_code == 400) {
                 console.log('error');
@@ -363,6 +372,9 @@ export default function SIPListing() {
                 setEndReachedCancel(true);
                 setFooterLoaderCancelStatus(false);
                 setPageLoadingStatus(false);
+                if (cancelledPageNum == 1) {
+                    setTotalAmount('');
+                }
             }
             initialRenderRef.current = false;
             setPageLoadingStatus(false);
