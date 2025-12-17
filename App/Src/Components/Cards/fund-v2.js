@@ -90,10 +90,10 @@ function FundCardV2(props) {
                         </Text>
 
                         <View style={[Styles.rowCenter]}>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                            {/* <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
                                 Commodities
                             </Text>
-                            <View style={[Styles.height2, Styles.borderRadius10, Styles.marginHorizontal4, { width: CONSTANTS.Width2, backgroundColor: '#93B5E9' }]} />
+                            <View style={[Styles.height2, Styles.borderRadius10, Styles.marginHorizontal4, { width: CONSTANTS.Width2, backgroundColor: '#93B5E9' }]} /> */}
                             <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
                                 {data?.asset_category}
                             </Text>

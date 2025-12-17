@@ -265,7 +265,7 @@ export default function SIPListing() {
             if (response.status_code == 200) {
                 let active_data = response.data.sips;
                 let merged_active_data = activeSipData.concat(...active_data);
-                setTotalAmount(response?.data?.total_amount_text ?? '')
+                setTotalAmount(response?.data?.total_amount_text ?? '');
                 setActiveSipData(merged_active_data);
                 setEndReachedActive(false);
                 setFooterLoaderActiveStatus(false);
@@ -312,7 +312,7 @@ export default function SIPListing() {
                 let merged_executed_data = executedSipData.concat(...executed_data);
                 setExecutedSipData(merged_executed_data);
                 setEndReachedExecuted(false);
-                setTotalAmount(response?.data?.total_amount_text ?? '')
+                setTotalAmount(response?.data?.total_amount_text ?? '');
                 setFooterLoaderExecutedStatus(false);
                 setPageLoadingStatus(false);
 
@@ -322,7 +322,7 @@ export default function SIPListing() {
                 setEndReachedExecuted(true);
                 setFooterLoaderExecutedStatus(false);
                 setPageLoadingStatus(false);
-                 if (executedPageNum == 1) {
+                if (executedPageNum == 1) {
                     setTotalAmount('');
                 }
             }
@@ -466,23 +466,25 @@ export default function SIPListing() {
                     </View>
                     :
                     <View style={[Styles.flexGrowOne, Styles.marginTopMinus4]}>
-                        <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                // onPress={() => props.onPressCard && props.onPressCard()}
-                                style={[Styles.backgroundColorBlue, Styles.borderRadius24, Styles.padding4]}>
-                                <View style={[Styles.backgroundColorWhite, Styles.borderRadius24, Styles.padding12]}>
-                                    <Text style={[Styles.interSemiBold, Styles.fontSize8, { color: '#757575' }]}>
-                                        Total Monthly SIP Amount
-                                    </Text>
 
-                                    <View style={[Styles.marginTop8]}>
-                                        <Text style={[Styles.fontSize20, Styles.interSemiBold, { color: '#1D1B20' }]}>
-                                            {totalAmount}
+                        {
+                            (totalAmount != undefined && totalAmount?.length != 0) && (
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    style={[Styles.backgroundColorBlue, Styles.borderRadius24, Styles.padding4, Styles.margin16]}>
+                                    <View style={[Styles.backgroundColorWhite, Styles.borderRadius24, Styles.padding12]}>
+                                        <Text style={[Styles.interSemiBold, Styles.fontSize8, { color: '#757575' }]}>
+                                            {selectedTabs == 0 ? 'Total Monthly SIP Amount' : selectedTabs == 1 ? 'Total Executed Amount' : 'Toatal Cancelled Amount'}
                                         </Text>
+
+                                        <View style={[Styles.marginTop8]}>
+                                            <Text style={[Styles.fontSize20, Styles.interSemiBold, { color: '#1D1B20' }]}>
+                                                {totalAmount}
+                                            </Text>
+                                        </View>
                                     </View>
-                                </View>
-                            </TouchableOpacity>
-                        </View>
+                                </TouchableOpacity>
+                            )
+                        }
 
                         <View style={[Styles.padding16, Styles.rowCenter, Styles.spaceBetween]}>
                             <View>
@@ -644,6 +646,6 @@ export default function SIPListing() {
                     onChangeFilter={_handleFilter} />
             }
 
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }

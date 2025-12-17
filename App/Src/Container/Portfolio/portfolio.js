@@ -194,6 +194,8 @@ export default function Portfolio(props) {
 
     //handling the portfolio card 
     const _handlePortfolio = (type, data) => {
+        // if (data?.show_detail != true) return;
+
         let investment_type = data.type;
         if (type === 1) {   // type={1} => DETAIL-PAGE
             if (investment_type == 'Goal' && data.current_amount > 0) {  // navigate to dashboard-detail => ['GOAL' || 'BASKET']
@@ -383,6 +385,7 @@ export default function Portfolio(props) {
                                             return (
                                                 <View style={[Styles.paddingBottom16]}>
                                                     <PortfolioCard portfolio={item}
+                                                        // button={item?.show_detail != true}
                                                         button={true}
                                                         onPress={_handlePortfolio} />
                                                 </View>
