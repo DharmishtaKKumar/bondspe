@@ -66,7 +66,7 @@ export default function OrderDetail(props) {
         };
 
         try {
-            let response = await Service(is_get, api, params);
+            let response = await Service(is_get, api, params, undefined, true);
             console.log(api, 'response |', JSON.stringify(response), params);
 
             if (response.status_code == 200) {

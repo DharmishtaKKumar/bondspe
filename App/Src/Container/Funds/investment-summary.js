@@ -2,7 +2,7 @@
     File: investment-summary.js
     Description:  investment summary screen
     Author URL: https://evoqins.com
-    Integration: @react-navigation/native,react-native-toast-message,react-redux
+    Integration: @react-navigation/native,react-native-toast-message,react-redux, react-native-linear-gradient
     Version:V1.1
 */
 
@@ -12,13 +12,14 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
+import LinearGradient from 'react-native-linear-gradient';
 
 // manual import
 import { Service } from '../../../Service';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomHeader, CustomTabV2 } from "../../Components/Header";
 import { Statusbar } from '../../Components/Banner';
-import { RadioGroup, AmountTextInput, SectionTitle } from '../../Components/FormElement';
+import { RadioGroup, AmountTextInput, SectionTitle, CustomInputV2 } from '../../Components/FormElement';
 import { AmountChip, Chip } from '../../Components/Chip';
 import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
@@ -82,6 +83,21 @@ const INFORMATION_DATA = [
     },
 ];
 
+const UPI_APPS = [
+    {
+        name: 'Gpay',
+        icon: require('../../../Assets/images/g-pay.png'),
+    },
+    {
+        name: 'Paytm',
+        icon: require('../../../Assets/images/paytm.png'),
+    },
+    {
+        name: 'Phonepe',
+        icon: require('../../../Assets/images/phonepe.png'),
+    },
+]
+
 export default function InvestmentSummary(props) {
 
     // useSelector variable
@@ -90,6 +106,7 @@ export default function InvestmentSummary(props) {
     // useRef variable
     const sipRef = useRef();
     const lumpsumRef = useRef();
+    const UPIIdRef = useRef();
     // const otpRequestRef = useRef(false);
     const otpRef = createRef();
 
@@ -136,6 +153,8 @@ export default function InvestmentSummary(props) {
     const [showOrderSuccessModal, setOrderSuccessModalStatus] = useState(false);
     const [showOtpModal, setShowOtpModal] = useState(false);
     const [selectedMandateId, setSelectedMandateId] = useState(1);
+    const [isUPIEnabled, setIsUPIEnabled] = useState(false);
+    const [UPIId, setUPIId] = useState('');
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -224,6 +243,12 @@ export default function InvestmentSummary(props) {
         }
     }, [selectedTab, summaryData.min_investment?.sip, summaryData.min_investment?.lumpsum, summaryData]);
 
+    useEffect(() => {
+        let index = paymentMethodList?.findIndex((item) => item?.id == 2)
+        if (index != -1) {
+            setIsUPIEnabled(true);
+        }
+    }, [paymentMethodList]);
 
     // set suffixes date
     useEffect(() => {
@@ -1252,13 +1277,127 @@ export default function InvestmentSummary(props) {
                                             (mandate && selectedTab == 0 && paymentMethodList || selectedTab == 1 && paymentMethodList) &&
                                             <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                                 <SectionTitle title={'Payment methods'} />
-                                                <View style={[Styles.marginHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
+
+                                                <View style={[Styles.paddingHorizontal16]}>
+                                                    {
+                                                        (isUPIEnabled) && (
+                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                style={[Styles.padding16, Styles.borderRadius16, Styles.borderWidth2, { borderColor: '#BFD8FE' }]}>
+                                                                <View style={[Styles.rowCenter, Styles.spaceBetween]}>
+                                                                    <View>
+                                                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, { color: '#040035' }]}>
+                                                                            Using UPI
+                                                                        </Text>
+
+                                                                        <View style={[Styles.rowCenter, Styles.marginTop4]}>
+                                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, { color: '#414141' }, Styles.marginRight4]}>
+                                                                                Pay using
+                                                                            </Text>
+
+                                                                            {
+                                                                                UPI_APPS.map((item, index) => {
+                                                                                    return (
+                                                                                        <Image source={item.icon}
+                                                                                            key={index}
+                                                                                            resizeMode={'contain'}
+                                                                                            style={[Styles.heightWidth16]} />
+                                                                                    )
+                                                                                })
+                                                                            }
+
+                                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, { color: '#414141' }, Styles.marginLeft4]}>
+                                                                                +others
+                                                                            </Text>
+                                                                        </View>
+                                                                    </View>
+
+                                                                    <Icon name={(paymentMethod == 2) ? 'active-radio' : 'radio'}
+                                                                        color={(paymentMethod == 2) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                                                        size={CONSTANTS.Width18} />
+                                                                </View>
+
+                                                                {
+                                                                    (paymentMethod == 2) && (
+                                                                        <View style={[Styles.marginTop16]}>
+                                                                            <View style={[Styles.rowCenter, Styles.spaceBetween]}>
+                                                                                {
+                                                                                    UPI_APPS.map((item, index) => {
+                                                                                        return (
+                                                                                            <TouchableOpacity key={index}
+                                                                                                style={[Styles.width89, Styles.height48, Styles.center, Styles.borderRadius12, Styles.borderWidth2, { borderColor: '#D7D7D7' }]}>
+                                                                                                <Image source={item.icon}
+                                                                                                    resizeMode={'contain'}
+                                                                                                    style={[Styles.heightWidth40]} />
+
+                                                                                                <Icon name={(false) ? 'active-radio' : 'radio'}
+                                                                                                    color={(false) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                                                                                    size={CONSTANTS.Width18}
+                                                                                                    style={[Styles.position, Styles.right4, Styles.top4]} />
+                                                                                            </TouchableOpacity>
+                                                                                        )
+                                                                                    })
+                                                                                }
+                                                                            </View>
+                                                                        </View>
+                                                                    )
+                                                                }
+
+                                                                <View style={[Styles.rowCenter, Styles.marginVertical8]}>
+                                                                    <LinearGradient colors={['#FFFFFF', '#E4E4FF']}
+                                                                        useAngle={true}
+                                                                        style={[Styles.marginRight11, Styles.flexOne, Styles.height2]} />
+
+                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}>
+                                                                        Or
+                                                                    </Text>
+                                                                    <LinearGradient colors={['#E4E4FF', '#FFFFFF']}
+                                                                        useAngle={true}
+                                                                        style={[Styles.marginLeft12, Styles.flexOne, Styles.height2]} />
+                                                                </View>
+
+                                                                <CustomInputV2 id={'upi'}
+                                                                    label={`Enter UPI ID`}
+                                                                    placeholder={''}
+                                                                    value={UPIId}
+                                                                    autoCapitalize='words'
+                                                                    focusId={focusId}
+                                                                    editable={true}
+                                                                    inputRef={UPIIdRef}
+                                                                    placeholderTextColor={COLORS.LAVENDER_GREY}
+                                                                    returnKeyType={'done'}
+                                                                    keyboardType={'default'}
+                                                                    secureTextEntry={false}
+                                                                    autoCompleteType={'off'}
+                                                                    selectionColor={COLORS.GREY}
+                                                                    hideError={true}
+                                                                    onFocus={() => setFocusId('upi')}
+                                                                    onEndEditing={() => setFocusId('')}
+                                                                    onSubmitEditing={() => { UPIIdRef.current?.blur() }}
+                                                                    onChangeText={value => {
+                                                                        setUPIId(value);
+                                                                    }} />
+                                                            </TouchableOpacity>
+                                                        )
+                                                    }
+
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        style={[Styles.padding16, Styles.rowCenter, Styles.spaceBetween, Styles.borderRadius16, Styles.borderWidth2, { borderColor: '#BFD8FE' }, Styles.marginTop16]}>
+                                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, { color: '#040035' }]}>
+                                                            Net banking
+                                                        </Text>
+                                                        <Icon name={(paymentMethod == 1) ? 'active-radio' : 'radio'}
+                                                            color={(paymentMethod == 1) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                                            size={CONSTANTS.Width18} />
+                                                    </TouchableOpacity>
+                                                </View>
+
+                                                {/* <View style={[Styles.marginHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
                                                     {paymentMethodList.map((item, index) => (
                                                         <PaymentTypeCard data={item}
                                                             index={index}
                                                             lastItem={paymentMethodList.length - 1 == index} />
                                                     ))}
-                                                </View>
+                                                </View> */}
                                             </View>
                                         }
 

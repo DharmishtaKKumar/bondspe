@@ -2466,6 +2466,9 @@ export default StyleSheet.create({
 	top0: {
 		top: CONSTANTS.Width0
 	},
+	top4: {
+		top: CONSTANTS.Width4
+	},
 	top6: {
 		top: CONSTANTS.Width6
 	},
