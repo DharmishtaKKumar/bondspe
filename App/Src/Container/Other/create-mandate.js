@@ -6,7 +6,7 @@
 */
 
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, Keyboard, StatusBar } from "react-native";
+import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, Keyboard, StatusBar, Image } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
@@ -14,11 +14,26 @@ import { useIsFocused } from '@react-navigation/native';
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { AmountTextInput } from "../../Components/FormElement";
+import { AmountTextInput, SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
 import { ToastView } from "../../Components/Toast";
 import { InfoModal } from "../../Components/Modal";
+
+const MANDATES_DATA = [
+    {
+        id: 1,
+        icon: require('../../../Assets/images/upi.png'),
+        name: 'UPI Autopayy',
+        caption: 'Fast,instant approval via UPI apps'
+    },
+    {
+        id: 2,
+        icon: require('../../../Assets/images/arrow-swap.png'),
+        name: 'Bank eNACH',
+        caption: 'Approve using your bank login'
+    },
+];
 
 export default function CreateMandate(props) {
 
@@ -35,6 +50,7 @@ export default function CreateMandate(props) {
     const [amount, setAmount] = useState('100000');
     const [amountError, setAmountError] = useState('');
     const [showmandateSuccessModal, setShowmandateSuccessModal] = useState(false);
+    const [selectedMandateId, setSelectedMandateId] = useState(1);
 
     useEffect(() => {
         if (isFocused) {
@@ -83,7 +99,7 @@ export default function CreateMandate(props) {
             let params = {
                 create: true,
                 Platform: 'mobile',
-                amount: amount,
+                mandate_type: selectedMandateId == 1 ? 'UPI' : 'E_MANDATE'
             };
 
             try {
@@ -139,7 +155,7 @@ export default function CreateMandate(props) {
 
                     <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
 
-                        <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, { minHeight: CONSTANTS.Width328 }]}>
+                        <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                             <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginBottom16]}>
                                 <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
                                     Create Mandate
@@ -153,42 +169,37 @@ export default function CreateMandate(props) {
                                 </TouchableOpacity>
                             </View>
 
-                            <View style={[Styles.paddingHorizontal16]}>
-                                <AmountTextInput id={'amount'}
-                                    label={'Mandate amount upto*'}
-                                    placeHolder={'50,00,000'}
-                                    isV2={true}
-                                    type={2}
-                                    value={amount}
-                                    autoCapitalize='none'
-                                    focusId={focusId}
-                                    editable={true}
-                                    inputRef={amountRef}
-                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                    returnKeyType={'done'}
-                                    keyboardType={'number-pad'}
-                                    secureTextEntry={false}
-                                    autoCompleteType={'off'}
-                                    selectionColor={COLORS.GREY}
-                                    error={amountError}
-                                    maxLength={8}
-                                    onFocus={() => setFocusId('amount')}
-                                    onEndEditing={() => setFocusId('')}
-                                    onSubmitEditing={() => amountRef.current?.blur()}
-                                    onChangeText={value => {
-                                        setAmount(value);
-                                    }} />
+                            <View style={[Styles.paddingBottom32]}> 
+                                    {
+                                        MANDATES_DATA.map((item, index) => {
+                                            return (
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginHorizontal16, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, { borderColor: '#BFD8FE' }, index == 0 && [Styles.marginBottom16]]}
+                                                    onPress={() => setSelectedMandateId(item.id)}>
+                                                    <View style={[Styles.rowCenter]}>
+                                                        <View style={[Styles.heightWidth32, Styles.center, Styles.borderRadius8, { backgroundColor: '#EFF5FF' }]}>
+                                                            <Image source={item.icon}
+                                                                resizeMode={'contain'}
+                                                                style={[Styles.heightWidth24]} />
+                                                        </View>
 
-                                <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.padding8, Styles.borderRadius16, Styles.backgroundColorLightOrange]}>
-                                    <Icon name={'info-circle'}
-                                        size={CONSTANTS.Width12}
-                                        color={COLORS.GOLDEN_ORANGE}
-                                        style={[Styles.marginRight4, Styles.marginTop2]} />
+                                                        <View style={[Styles.marginLeft8]}>
+                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.marginBottom4]}>
+                                                                {item.name}
+                                                            </Text>
+                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                                {item.caption}
+                                                            </Text>
+                                                        </View>
+                                                    </View>
 
-                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorGoldenOrange]}>
-                                        We'll debit ₹1 from your account to verify the details. We'll refund this once the verification is complete.
-                                    </Text>
-                                </View>
+                                                    <Icon name={(item.id == selectedMandateId) ? 'active-radio' : 'radio'}
+                                                        color={(item.id == selectedMandateId) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                                        size={CONSTANTS.Width18} />
+                                                </TouchableOpacity>
+                                            )
+                                        })
+                                    }
                             </View>
                         </View>
                     </View>
