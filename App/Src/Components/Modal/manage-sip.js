@@ -12,34 +12,17 @@ import Toast from "react-native-toast-message";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { FilterChip } from "../Chip";
-import { PrimaryButton, SecondaryButton } from "../Button";
 import { toastConfig } from "../../../Navigator/route";
 import { SafeAreaView } from "react-native-safe-area-context";
-
-const TYPES = [
-    {
-        id: 1,
-        name: 'Cancel SIP',
-        icon: 'delete'
-    },
-    {
-        id: 2,
-        name: 'Edit SIP',
-        icon: 'edit'
-    },
-];
-
 
 export default function ManageSipModal(props) {
 
     //useState variables
+    const [types, setTypes] = useState(props.types);
 
-    const [loading, setLoading] = useState(props.loading)
-
-    useEffect(()=> {
-        setLoading(props.loading);
-    }, [props.loading])
+    useEffect(() => {
+        setTypes(props.types);
+    }, [props.types]);
 
     return (
         <Modal animationType={'fade'}
@@ -73,7 +56,7 @@ export default function ManageSipModal(props) {
                     </View>
 
                     <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                        <FlatList data={TYPES}
+                        <FlatList data={types}
                             bounces={false}
                             overScrollMode={'never'}
                             keyExtractor={(item, i) => `key-${i}`}
@@ -91,7 +74,6 @@ export default function ManageSipModal(props) {
                                                     {item.name}
                                                 </Text>
                                             </View>
-
                                     </TouchableOpacity>
                                 )
                             }} />

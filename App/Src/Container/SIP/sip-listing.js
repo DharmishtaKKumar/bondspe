@@ -8,7 +8,7 @@
 import React, { useState, useEffect, Fragment, useRef } from "react";
 import { View, FlatList, ActivityIndicator, TouchableOpacity, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useNavigation } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
 //manual imports 
@@ -52,6 +52,10 @@ const TYPES = [
         name: 'Basket'
     },
     {
+        id: 'goal',
+        name: 'Goal'
+    },
+    {
         id: 'internal',
         name: 'Internal'
     },
@@ -65,6 +69,10 @@ const PAGE_NUM = 10;
 
 const FAMILY_LIST = [
     {
+        id: null,
+        name: 'All'
+    },
+    {
         id: -1,
         name: 'My portfolio'
     },
@@ -74,6 +82,7 @@ export default function SIPListing() {
 
     //navigation variables
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
 
     //useRef variable
     const initialRenderRef = useRef(true);
@@ -103,147 +112,73 @@ export default function SIPListing() {
     const [familyId, setFamilyId] = useState(-1);
 
     useEffect(() => {
-        if (!pageLoading && executedPageNum > 0) {
-            setPageLoadingStatus(true);
-            _getExecutedSipList();
-        }
-        if (!pageLoading && cancelledPageNum > 0) {
-            setPageLoadingStatus(true);
-            _getCancelledSipList();
-        }
-    }, []);
-
-    // initial set data
-    useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
             let family_list = Store.getState().Reducer.FAMILY_MEMBERS_LIST;
             if (family_list?.length != 0) setFamilyMembersList(family_list);
 
-            setSelectedType(null);
-            if (selectedTabs === 0) {
-                activeSipData.length = 0;
-                setActiveSipData([]);
-                _getActiveSipList();
-            } else if (selectedTabs === 1) {
-                executedSipData.length = 0;
-                setExecutedSipData([]);
-                _getExecutedSipList();
-            } else {
-                cancelledSipData.length = 0;
-                setCancelledSipData([]);
-                _getCancelledSipList();
-                setPageLoadingStatus(false);
-            }
-        })
+            _resetVariables(selectedTabs);
+        });
         return subscribe;
     }, [navigation]);
 
     useEffect(() => {
-        if (activePageNum == 0) {
-            setActivePageNum(1);
-        } else if (initialRenderRef.current == false) {
-            setFooterLoaderActiveStatus(true);
-            _getActiveSipList();
+        if (isFocused) {
+            if (selectedTabs == 0) {
+                _getActiveSipList();
+            } else if (selectedTabs == 1) {
+                _getExecutedSipList();
+            } else if (selectedTabs == 2) {
+                _getCancelledSipList();
+            }
         }
-    }, [activePageNum]);
+    }, [isFocused, selectedTabs, selectedType, familyId, activePageNum, executedPageNum, cancelledPageNum]);
 
-    useEffect(() => {
-        if (executedPageNum == 0) {
-            setExecutedPageNum(1);
-        } else if (initialRenderRef.current == false) {
-            setFooterLoaderExecutedStatus(true);
-            _getExecutedSipList();
-        }
-    }, [executedPageNum]);
-
-    useEffect(() => {
-        if (cancelledPageNum == 0) {
-            setCancelledPageNum(1);
-        } else if (initialRenderRef.current == false) {
-            setFooterLoaderCancelStatus(true);
-            _getCancelledSipList();
-        }
-    }, [cancelledPageNum]);
-
+    // Function - handling filter
     const _handleFilter = (selected_type, family_id) => {
         setShowFilter(false);
         if (selected_type[0] != selectedType || family_id[0] != familyId) {
+            _resetVariables(selectedTabs);
             setSelectedType(selected_type[0]);
             setFamilyId(family_id[0]);
             setPageLoadingStatus(true);
         }
     }
 
-    useEffect(() => {
-        if (selectedType?.length !== 0 || selectedType === null) {
-            if (selectedTabs === 0) {
-                activeSipData.length = 0;
-                setActiveSipData([]);
-                setActivePageNum(1);
-                _getActiveSipList();
-            } else if (selectedTabs === 1) {
-                executedSipData.length = 0;
-                setExecutedSipData([]);
-                setExecutedPageNum(1);
-                _getExecutedSipList();
-            } else {
-                cancelledSipData.length = 0;
-                setCancelledSipData([]);
-                setCancelledPageNum(1)
-                _getCancelledSipList();
-                setPageLoadingStatus(false);
-            }
-        }
-    }, [selectedType, familyId]);
-
-    //handling the selection of tab
+    // handling the selection of tab
     const _handleSelectTab = (id) => {
         setSelectedTabs(id);
         setPageLoadingStatus(true);
-        if (id === 0) {   // active list
-            setActivePageNum(0);
-            activeSipData.length = 0;
+        _resetVariables(id);
+    }
+
+    // Function - resetting variables
+    const _resetVariables = (id) => {
+        if (id == 0) {                 // active list
             setActiveSipData([]);
-            // _getActiveSipList();
-        } else if (id === 1) {    // executed list
-            executedSipData.length = 0;
-            setExecutedPageNum(0);
+            setActivePageNum(1);
+        } else if (id == 1) {          // executed list
             setExecutedSipData([]);
-            // _getExecutedSipList();
-        } else {    // cancelled list
-            cancelledSipData.length = 0;
-            setCancelledPageNum(0)
+            setExecutedPageNum(1);
+        } else if (id == 2) {                        // cancelled list
             setCancelledSipData([]);
-            // _getCancelledSipList();
+            setCancelledPageNum(1);
         };
     }
 
     //handle pagination
     const _handlePagination = () => {
         if (selectedTabs == 0) {
-            if (activePageNum == 0) {
-                setActivePageNum(1);
-            } else {
-                if (pageLoading == false && endReachedActive == false) {
-                    setActivePageNum(activePageNum + 1);
-                }
+            if (pageLoading == false && endReachedActive == false) {
+                setActivePageNum(activePageNum + 1);
             }
         } else if (selectedTabs == 1) {
-            if (executedPageNum == 0) {
-                setExecutedPageNum(1);
-            } else {
-                if (pageLoading == false && endReachedExecuted == false) {
-                    setExecutedPageNum(executedPageNum + 1);
-                }
+            if (pageLoading == false && endReachedExecuted == false) {
+                setExecutedPageNum(executedPageNum + 1);
             }
         } else if (selectedTabs == 2) {
-            if (cancelledPageNum == 0) {
-                setCancelledPageNum(1);
-            } else {
-                if (pageLoading == false && endReachedCancel == false) {
-                    setCancelledPageNum(cancelledPageNum + 1);
-                }
+            if (pageLoading == false && endReachedCancel == false) {
+                setCancelledPageNum(cancelledPageNum + 1);
             }
         }
     }
@@ -269,13 +204,11 @@ export default function SIPListing() {
                 setActiveSipData(merged_active_data);
                 setEndReachedActive(false);
                 setFooterLoaderActiveStatus(false);
-                setPageLoadingStatus(false);
 
             } else if (response.status_code == 400) {
                 // setExecutedSipData([]);
                 setEndReachedActive(true);
                 setFooterLoaderActiveStatus(false);
-                setPageLoadingStatus(false);
                 if (activePageNum == 1) {
                     setTotalAmount('');
                 }
@@ -285,7 +218,6 @@ export default function SIPListing() {
             initialRenderRef.current = false;
             setPageLoadingStatus(false);
         } catch (err) {
-            console.log('1');
             setFooterLoaderActiveStatus(false);
             setPageLoadingStatus(false);
             console.log('err', err);
