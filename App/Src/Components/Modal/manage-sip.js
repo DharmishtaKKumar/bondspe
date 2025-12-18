@@ -83,14 +83,9 @@ export default function ManageSipModal(props) {
                                     <TouchableOpacity activeOpacity={0.8}
                                         onPress={()=> props.onClose(item.id)}
                                         style={[Styles.marginBottom16, Styles.row, Styles.alignItemsCenter]}>
-                                            {
-                                                (loading) && (item.id == 1) ?
-                                                        <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR}/>
-                                                :
-                                                    <Icon name= {item.icon}
-                                                    size= {CONSTANTS.Width16}
-                                                    color= {COLORS.BLACK}/>
-                                            }
+                                            <Icon name= {item.icon}
+                                                size= {CONSTANTS.Width16}
+                                                color= {COLORS.BLACK}/>
                                             <View style= {[Styles.marginLeft8]}>
                                                 <Text style={[Styles.fontSize12, Styles.lineHeight18, Styles.poppinsMedium, Styles.colorBlack]}>
                                                     {item.name}

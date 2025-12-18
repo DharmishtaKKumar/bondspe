@@ -37,7 +37,7 @@ export default function CancelSIP(props) {
 
     useEffect(() => {
         _sipCancelReason();
-    }, [reasonData]);
+    }, []);
 
     useEffect(() => {
         setReasonError('');
@@ -73,9 +73,8 @@ export default function CancelSIP(props) {
     }
 
     //handle dropdown of reason  
-    const _handleDropdown = (data, status) => {
+    const _handleDropdown = (data, status, item) => {
         setReasonId(data);
-        setReasonData(data.reason);
     }
 
     //API - list of reasons for cancel sip
@@ -86,7 +85,6 @@ export default function CancelSIP(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('response,,,', response);
             if (response.status_code == 200) {
                 setReasonData(response.data);
             } else {
@@ -103,11 +101,12 @@ export default function CancelSIP(props) {
         let get = false;
         let api = 'sip/cancel';
         let params = {
-            sip_id: canceldata.sip_id,
+            sip_id: props.route.params.sip_id,
             cancellation_reason_id: reasonId
         }
         try {
             let response = await Service(get, api, params, undefined, true);
+            console.log('response,,,', response, params);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'SIP cancellation request submitted successfully.' });
                 navigation.goBack();

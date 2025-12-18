@@ -15,7 +15,6 @@ import Toast from "react-native-toast-message";
 import { Service } from "../../../Service";
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
-import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { ManageSipModal, UpdateNomineeModal } from "../../Components/Modal";
 import { useSelector } from "react-redux";
 import { _amountInWords } from "../../../Helper";
@@ -49,8 +48,8 @@ export default function SipDetails(props) {
     const _handleSIP = (id) => {
 
         if (id == 1) { // cancel SIP
-            setApiLoading(true);
-            _cancelSip(id);
+            setShowOptionModal(false);
+            navigation.navigate('cancelSip', {sip_id: props?.route?.params?.data?.sip_id });   // navigate to cancel-sip-modal with sip-data
         } else if (id == 2) { // edit SIP
             setShowOptionModal(false);
             if (!PROFILE?.nominee_updated) {
@@ -60,7 +59,6 @@ export default function SipDetails(props) {
                 return;
             }
             console.log('props?.route?.params?.data |', props?.route?.params?.data);
-            
             navigation.navigate('editSip', { data: props?.route?.params?.data });   // navigate to edit-sip-modal with sip-data
         } else {
              setShowOptionModal(false);
@@ -76,34 +74,6 @@ export default function SipDetails(props) {
         setShowUpdateNomineeModal(false);
     }
 
-    // API - Cancel sip
-    async function _cancelSip() {
-        // setPageLoadingStatus(true);
-        let get = false;
-        let api = 'sip/cancel';
-        let params = {
-            sip_id: props?.route?.params?.data?.sip_id 
-        }
-
-        try {
-            let response = await Service(get, api, params, undefined, true);
-            if (response.status_code == 200) {
-                setShowOptionModal(false);
-                setTimeout(()=> {
-                    Toast.show({ type: 'success', text1: 'SIP cancellation request submitted successfully.' });
-                }, 0)
-            } else {
-                setShowOptionModal(false);
-                setTimeout(()=> {
-                    Toast.show({ type: 'failure', text1: response.message });
-                }, 0)
-            }
-            setApiLoading(false)
-        } catch (err) {
-            setApiLoading(false);
-            console.log('err', err);  
-        }
-    };
 
     // API - Cancel sip
     async function _sipDetails() {
