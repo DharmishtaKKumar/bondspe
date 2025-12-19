@@ -24,6 +24,7 @@ function AreaChart(props) {
     const [selectedPeriod, setSelectedPeriod] = useState(props.filterId);
     const [chartData, setChartData] = useState([]);
     const [isApiLoading, setApiLoading] = useState(props.apiLoading);
+    const [showEmptyLabel, setShowEmptyLabel] = useState(false);
     const [permissableX, setPermissableX] = useState(0);
     const [labels, setLabel] = useState(props.labels ? props.labels : []);
     const [yaxis, setYaxisMax] = useState(0);
@@ -55,10 +56,22 @@ function AreaChart(props) {
             setChartData([...temp_array]);
             setApiLoading(false)
             setYaxisMax(props.data.reduce((a, b) => Math.max(a, b), 0));
+        } else {
+            setApiLoading(false)
         }
+
     }, [props.data]);
 
-    
+    useEffect(() => {
+
+        // avoide false triggering of empty data label
+        if (chartData.length < 3 && isApiLoading == false) {
+            setTimeout(() => {
+                setShowEmptyLabel(true);
+            }, 100);
+        }
+    }, [chartData, isApiLoading]);
+
     const _handleTenure = (item) => {
         if (item.filter_type != selectedPeriod) {
             setApiLoading(true);
@@ -111,6 +124,12 @@ function AreaChart(props) {
             {
                 (isApiLoading == true) ?
                     <ActivityIndicators />
+                    : (chartData?.length < 3) ?
+                        <View style={[Styles.height226, Styles.center, Styles.alignItemsCenter]}>
+                            <Text style={[Styles.fontSize12, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorGreyishBrown]}>
+                                {showEmptyLabel ? 'No Data Available' : null}
+                            </Text>
+                        </View>
                     :
                     <View>
                         <View style={[Styles.marginTop16, Styles.row, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
