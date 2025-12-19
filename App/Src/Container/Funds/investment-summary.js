@@ -7,7 +7,7 @@
 */
 
 import React, { useState, useEffect, useRef, Fragment, createRef } from 'react';
-import { View, FlatList, Image, Text, KeyboardAvoidingView, ScrollView, ActivityIndicator, Keyboard, Platform, Alert } from 'react-native';
+import { View, FlatList, Image, Text, KeyboardAvoidingView, ScrollView, ActivityIndicator, Keyboard, Platform, Alert, NativeModules } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
@@ -114,6 +114,9 @@ export default function InvestmentSummary(props) {
     const navigation = useNavigation();
     const isFocused = useIsFocused();
 
+    // UPI intent from native module
+    const { UpiIntent } = NativeModules;
+
     // useState variable
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
@@ -155,30 +158,17 @@ export default function InvestmentSummary(props) {
     const [selectedMandateId, setSelectedMandateId] = useState(1);
     const [isUPIEnabled, setIsUPIEnabled] = useState(false);
     const [UPIId, setUPIId] = useState('');
+    const [UPIData, setUPIData] = useState([]);
+    const [selectedUPIApp, setSelectedUPIApp] = useState(null);
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
-            setPageLoadingStatus(true);
-            if (type === 'MF') {
-                _getMFSummary(fundId);
-            } else if (type === 'Goal') {
-                _getGoalSummary(goalId);
-            } else if (type === 'Basket') {
-                _getBasketSummary(basketId);
-            } else {
-                setPageLoadingStatus(false);
-            }
-
-            // set lumpsum as selected tab
-            if ((props.route?.params?.is_invest_more === true) && (type === 'Basket' || type === 'Goal')) {
-                setSelectedTab(1);
-            };
+            _initialSetup();
         });
 
         return subscribe;
     }, [isFocused]);
-
 
     // initial set data
     useEffect(() => {
@@ -187,7 +177,6 @@ export default function InvestmentSummary(props) {
             setLumpsum(props.route.params.lumpsum ? String(props.route.params.lumpsum) : '');
         }
     }, [props.route.params.sip, props.route.params.lumpsum]);
-
 
     //initially getting sip and lumpsum val for basket
     useEffect(() => {
@@ -217,7 +206,6 @@ export default function InvestmentSummary(props) {
         // }
     }, [selectedTab, summaryData.min_investment?.min_invest_sip, summaryData.min_investment?.min_invest, summaryData]);
 
-
     //initially getting sip and lumpsum val for goal
     useEffect(() => {
         if (type == 'Goal') {
@@ -229,7 +217,6 @@ export default function InvestmentSummary(props) {
             setLumpsum(summaryData?.lumpsum?.amount ? summaryData.lumpsum.amount : '')
         }
     }, [selectedTab, summaryData.min_investment?.sip, summaryData.min_investment?.lumpsum, summaryData]);
-
 
     //initially getting sip and lumpsum val for fund
     useEffect(() => {
@@ -284,6 +271,77 @@ export default function InvestmentSummary(props) {
     // useEffect(() => {
     //     setOtpError('');
     // }, [otp]);
+
+    useEffect(() => {
+        if (UPIId?.length != 0) {
+            setSelectedUPIApp(null);
+        }
+    }, [UPIId]);
+
+    const _initialSetup = async () => {
+        setPageLoadingStatus(true);
+        await _getUPIApps();
+        if (type === 'MF') {
+            _getMFSummary(fundId);
+        } else if (type === 'Goal') {
+            _getGoalSummary(goalId);
+        } else if (type === 'Basket') {
+            _getBasketSummary(basketId);
+        } else {
+            setPageLoadingStatus(false);
+        }
+
+        // set lumpsum as selected tab
+        if ((props.route?.params?.is_invest_more === true) && (type === 'Basket' || type === 'Goal')) {
+            setSelectedTab(1);
+        };
+    }
+
+    const _getUPIApps = async () => {
+        try {
+            const installed_apps = await UpiIntent.getInstalledUpiApps();
+            if (Platform.OS === 'android') {
+                let apps_array = JSON.parse(installed_apps);
+
+                let upi_app_labels = {
+                    "net.one97.paytm": "Paytm",
+                    "com.google.android.apps.nbu.paisa.user": "Google Pay",
+                    "com.phonepe.app": "PhonePe",
+                };
+
+                let mapped_apps = apps_array.map((pkg) => ({
+                    name: upi_app_labels[pkg] || "Unknown UPI App",
+                    package: pkg,
+                    icon: pkg == 'net.one97.paytm' ? require('../../../Assets/images/paytm.png') : pkg == 'com.google.android.apps.nbu.paisa.user' ? require('../../../Assets/images/g-pay.png') : pkg == 'com.phonepe.app' ? require('../../../Assets/images/phonepe.png') : null
+                }));
+                mapped_apps = mapped_apps?.filter((item) => item?.name != 'Unknown UPI App');
+
+                setUPIData(mapped_apps);
+            } else {
+
+                let upi_app_labels = {
+                    "paytmmp": "Paytm",
+                    "gpay": "Gpay",
+                    "phonepe": "PhonePe",
+                };
+                let mapped_apps = installed_apps.map((pkg) => ({
+                    name: upi_app_labels[pkg] || pkg,
+                    package: pkg,
+                    icon: pkg == 'paytmmp' ? require('../../../Assets/images/paytm.png') : pkg == 'gpay' ? require('../../../Assets/images/g-pay.png') : pkg == 'phonepe' ? require('../../../Assets/images/phonepe.png') : null,
+                }));
+                mapped_apps = mapped_apps?.filter((item) => item?.name != 'Unknown UPI App');
+                setUPIData(mapped_apps);
+            }
+        } catch (e) {
+            console.warn("Error fetching UPI apps:", e);
+        }
+    }
+
+    const _handleUpi = (pkg, type) => {
+        setUPIId('');
+        setSelectedUPIApp(pkg);
+        Keyboard.dismiss();
+    }
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -849,6 +907,11 @@ export default function InvestmentSummary(props) {
         }
     };
 
+    // Function - launching UPI apps
+    const _launchUPI = () => {
+        //
+    }
+
     // API - submit fund investment
     async function _investInMF() {
         let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
@@ -880,13 +943,17 @@ export default function InvestmentSummary(props) {
             console.log('response', response)
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
-                    navigation.navigate(props.route?.params?.authFlow ? 'webviewAuth' : "webview", {
-                        type: 1,
-                        url: response.data.payment_url,
-                        title: 'Payment',
-                        goalId: response.data.order_id,
-                        isAuthflow: props.route?.params?.authFlow ?? false
-                    });
+                    if (paymentMethod == 2 && false) {
+                        _launchUPI();
+                    } else {
+                        navigation.navigate(props.route?.params?.authFlow ? 'webviewAuth' : "webview", {
+                            type: 1,
+                            url: response.data.payment_url,
+                            title: 'Payment',
+                            goalId: response.data.order_id,
+                            isAuthflow: props.route?.params?.authFlow ?? false
+                        });
+                    }
                 } else {    // if user choose to skip SIP for this month
                     setOrderSuccessModalStatus(true);
                 };
@@ -1282,6 +1349,7 @@ export default function InvestmentSummary(props) {
                                                     {
                                                         (isUPIEnabled) && (
                                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                onPress={() => setPaymentMethod(2)}
                                                                 style={[Styles.padding16, Styles.borderRadius16, Styles.borderWidth2, { borderColor: '#BFD8FE' }]}>
                                                                 <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                                                                     <View>
@@ -1295,7 +1363,7 @@ export default function InvestmentSummary(props) {
                                                                             </Text>
 
                                                                             {
-                                                                                UPI_APPS.map((item, index) => {
+                                                                                UPIData.map((item, index) => {
                                                                                     return (
                                                                                         <Image source={item.icon}
                                                                                             key={index}
@@ -1321,16 +1389,19 @@ export default function InvestmentSummary(props) {
                                                                         <View style={[Styles.marginTop16]}>
                                                                             <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                                                                                 {
-                                                                                    UPI_APPS.map((item, index) => {
+                                                                                    UPIData.map((item, index) => {
+                                                                                        let is_selected = item?.package == selectedUPIApp;
                                                                                         return (
                                                                                             <TouchableOpacity key={index}
-                                                                                                style={[Styles.width89, Styles.height48, Styles.center, Styles.borderRadius12, Styles.borderWidth2, { borderColor: '#D7D7D7' }]}>
+                                                                                                disabled={is_selected}
+                                                                                                style={[Styles.width89, Styles.height48, Styles.center, Styles.borderRadius12, Styles.borderWidth2, { borderColor: '#D7D7D7' }]}
+                                                                                                onPress={() => _handleUpi(item?.package, 'uri')}>
                                                                                                 <Image source={item.icon}
                                                                                                     resizeMode={'contain'}
                                                                                                     style={[Styles.heightWidth40]} />
 
-                                                                                                <Icon name={(false) ? 'active-radio' : 'radio'}
-                                                                                                    color={(false) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                                                                                <Icon name={(is_selected) ? 'active-radio' : 'radio'}
+                                                                                                    color={(is_selected) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
                                                                                                     size={CONSTANTS.Width18}
                                                                                                     style={[Styles.position, Styles.right4, Styles.top4]} />
                                                                                             </TouchableOpacity>
@@ -1338,49 +1409,54 @@ export default function InvestmentSummary(props) {
                                                                                     })
                                                                                 }
                                                                             </View>
+
+                                                                            {
+                                                                                UPIData?.length > 0 && (
+                                                                                    <View style={[Styles.rowCenter, Styles.marginVertical8]}>
+                                                                                        <LinearGradient colors={['#FFFFFF', '#E4E4FF']}
+                                                                                            useAngle={true}
+                                                                                            style={[Styles.marginRight11, Styles.flexOne, Styles.height2]} />
+
+                                                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}>
+                                                                                            Or
+                                                                                        </Text>
+                                                                                        <LinearGradient colors={['#E4E4FF', '#FFFFFF']}
+                                                                                            useAngle={true}
+                                                                                            style={[Styles.marginLeft12, Styles.flexOne, Styles.height2]} />
+                                                                                    </View>
+                                                                                )
+                                                                            }
+
+                                                                            <CustomInputV2 id={'upi'}
+                                                                                label={`Enter UPI ID`}
+                                                                                placeholder={''}
+                                                                                value={UPIId}
+                                                                                autoCapitalize='words'
+                                                                                focusId={focusId}
+                                                                                editable={true}
+                                                                                inputRef={UPIIdRef}
+                                                                                placeholderTextColor={COLORS.LAVENDER_GREY}
+                                                                                returnKeyType={'done'}
+                                                                                keyboardType={'default'}
+                                                                                secureTextEntry={false}
+                                                                                autoCompleteType={'off'}
+                                                                                selectionColor={COLORS.GREY}
+                                                                                hideError={true}
+                                                                                onFocus={() => setFocusId('upi')}
+                                                                                onEndEditing={() => setFocusId('')}
+                                                                                onSubmitEditing={() => { UPIIdRef.current?.blur() }}
+                                                                                onChangeText={value => {
+                                                                                    setUPIId(value);
+                                                                                }} />
                                                                         </View>
                                                                     )
                                                                 }
-
-                                                                <View style={[Styles.rowCenter, Styles.marginVertical8]}>
-                                                                    <LinearGradient colors={['#FFFFFF', '#E4E4FF']}
-                                                                        useAngle={true}
-                                                                        style={[Styles.marginRight11, Styles.flexOne, Styles.height2]} />
-
-                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}>
-                                                                        Or
-                                                                    </Text>
-                                                                    <LinearGradient colors={['#E4E4FF', '#FFFFFF']}
-                                                                        useAngle={true}
-                                                                        style={[Styles.marginLeft12, Styles.flexOne, Styles.height2]} />
-                                                                </View>
-
-                                                                <CustomInputV2 id={'upi'}
-                                                                    label={`Enter UPI ID`}
-                                                                    placeholder={''}
-                                                                    value={UPIId}
-                                                                    autoCapitalize='words'
-                                                                    focusId={focusId}
-                                                                    editable={true}
-                                                                    inputRef={UPIIdRef}
-                                                                    placeholderTextColor={COLORS.LAVENDER_GREY}
-                                                                    returnKeyType={'done'}
-                                                                    keyboardType={'default'}
-                                                                    secureTextEntry={false}
-                                                                    autoCompleteType={'off'}
-                                                                    selectionColor={COLORS.GREY}
-                                                                    hideError={true}
-                                                                    onFocus={() => setFocusId('upi')}
-                                                                    onEndEditing={() => setFocusId('')}
-                                                                    onSubmitEditing={() => { UPIIdRef.current?.blur() }}
-                                                                    onChangeText={value => {
-                                                                        setUPIId(value);
-                                                                    }} />
                                                             </TouchableOpacity>
                                                         )
                                                     }
 
                                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        onPress={() => setPaymentMethod(1)}
                                                         style={[Styles.padding16, Styles.rowCenter, Styles.spaceBetween, Styles.borderRadius16, Styles.borderWidth2, { borderColor: '#BFD8FE' }, Styles.marginTop16]}>
                                                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, { color: '#040035' }]}>
                                                             Net banking
