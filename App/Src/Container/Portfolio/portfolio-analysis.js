@@ -6,7 +6,7 @@
     Version: V1.1
 */
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, Fragment } from "react";
 import { View, Text, Image, TouchableOpacity, StatusBar, ActivityIndicator, ScrollView, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { useIsFocused } from '@react-navigation/native';
@@ -20,30 +20,6 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Service } from "../../../Service";
 import { Store } from "../../../Store";
 import { PortfolioFilterModal } from "../../Components/Modal";
-
-const data1 = [
-    { x: 0, y: 0 },
-    { x: 5, y: 5 },
-    { x: 10, y: 10 },
-    { x: 15, y: 15 },
-    { x: 20, y: 20 },
-    { x: 25, y: 25 },
-    { x: 30, y: 30 },
-    { x: 35, y: 35 },
-    { x: 40, y: 40 },
-    { x: 45, y: 45 },
-    { x: 50, y: 50 },
-    { x: 55, y: 55 },
-    { x: 60, y: 60 },
-    { x: 65, y: 65 },
-    { x: 70, y: 70 },
-    { x: 75, y: 75 },
-    { x: 80, y: 80 },
-    { x: 85, y: 85 },
-    { x: 90, y: 90 },
-    { x: 95, y: 95 },
-    { x: 100, y: 100 },
-];
 
 const FAMILY_LIST = [
     {
@@ -132,8 +108,8 @@ export default function PortfolioAnalysis(props) {
         let api = 'dashboard/portfolio/analysis';
         let is_get = false;
         let params = {
-            family_detail_id: null,
-            investment_type: null
+            family_detail_id: familyId,
+            investment_type: investmentType
         }
 
         try {
@@ -149,7 +125,7 @@ export default function PortfolioAnalysis(props) {
                         arr.map((item, index) => ({
                             ...item,
                             x: index,
-                            y: item.value,
+                            y: item?.value,
                         }))
                     ])
                 );
@@ -161,7 +137,7 @@ export default function PortfolioAnalysis(props) {
 
                 const min_max_by_section = Object.fromEntries(
                     Object.entries(response.data?.graph?.data).map(([key, arr]) => {
-                        const values = arr.map(item => item.value);
+                        const values = arr.map(item => item?.value);
                         return [
                             key,
                             {
@@ -329,27 +305,33 @@ export default function PortfolioAnalysis(props) {
                                         </View>
                                     </View>
 
-                                    <Chart style={{ height: CONSTANTS.Width210, marginHorizontal: CONSTANTS.Width8 }}
-                                        xDomain={{ min: 0, max: chartData[selectedTenure]?.length }}
-                                        yDomain={{ min: minMaxBySection[selectedTenure]?.min, max: minMaxBySection[selectedTenure]?.max + 300 }}>
+                                    {
+                                        (chartData[selectedTenure]?.length > 2) ? (
+                                            <Fragment>
+                                                <Chart style={{ height: CONSTANTS.Width210, marginHorizontal: CONSTANTS.Width8 }}
+                                                    xDomain={{ min: 0, max: chartData[selectedTenure]?.length }}
+                                                    yDomain={{ min: minMaxBySection[selectedTenure]?.min, max: minMaxBySection[selectedTenure]?.max + 300 }}>
 
-                                        <VerticalAxis theme={{ axis: { stroke: { color: '#E3E9FF', width: CONSTANTS.Width2 } } }} />
-                                        <HorizontalAxis theme={{ axis: { stroke: { color: '#E3E9FF', width: CONSTANTS.Width2 } } }} />
+                                                    <VerticalAxis theme={{ axis: { stroke: { color: '#E3E9FF', width: CONSTANTS.Width2 } } }} />
+                                                    <HorizontalAxis theme={{ axis: { stroke: { color: '#E3E9FF', width: CONSTANTS.Width2 } } }} />
 
-                                        <Line data={chartData[selectedTenure]}
-                                            smoothing={'cubic-spline'}
-                                            theme={{ stroke: { color: COLORS.BLUE, width: CONSTANTS.Width2 } }}
-                                            tooltipComponent={<CustomToolTip />} />
-                                    </Chart>
+                                                    <Line data={chartData[selectedTenure]}
+                                                        smoothing={'cubic-spline'}
+                                                        theme={{ stroke: { color: COLORS.BLUE, width: CONSTANTS.Width2 } }}
+                                                        tooltipComponent={<CustomToolTip />} />
+                                                </Chart>
 
-                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop6]}>
-                                        <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight12, { color: '#000000' }]}>
-                                            {chartData[selectedTenure][0]?.date}
-                                        </Text>
-                                        <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight12, { color: '#000000' }]}>
-                                            {chartData[selectedTenure][chartData[selectedTenure]?.length - 1]?.date}
-                                        </Text>
-                                    </View>
+                                                <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop6]}>
+                                                    <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight12, { color: '#000000' }]}>
+                                                        {chartData[selectedTenure][0]?.date}
+                                                    </Text>
+                                                    <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight12, { color: '#000000' }]}>
+                                                        {chartData[selectedTenure][chartData[selectedTenure]?.length - 1]?.date}
+                                                    </Text>
+                                                </View>
+                                            </Fragment>
+                                        ) : <View style={[{ height: CONSTANTS.Width226 }]} />
+                                    }
 
                                     <View style={[Styles.rowCenter, Styles.marginTop12, Styles.marginHorizontal32, Styles.spaceBetween, Styles.borderRadius16, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingVertical8]}>
                                         {
@@ -370,22 +352,28 @@ export default function PortfolioAnalysis(props) {
                                     </View>
                                 </View>
 
-                                <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }]}>
-                                    Category distribution
-                                </Text>
+                                {
+                                    (analysisData?.category_distribution?.length > 0) && (
+                                        <Fragment>
+                                            <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }]}>
+                                                Category distribution
+                                            </Text>
 
-                                <View style={[Styles.rowCenter, Styles.height16, Styles.borderRadius4, Styles.width328, Styles.marginBottom8, Styles.marginTop10]}>
-                                    {
-                                        analysisData?.category_distribution?.map((item, index) => <View key={index} style={[Styles.height16, index == 0 && [Styles.borderTopLeftRadius4, Styles.borderBottomLeftRadius4], index == analysisData?.category_distribution?.length - 1 && [Styles.borderTopRightRadius4, Styles.borderBottomRightRadiu4], { width: CONSTANTS.Width328 * (item?.percentage / 100), backgroundColor: item?.color }]} />)
-                                    }
-                                </View>
+                                            <View style={[Styles.rowCenter, Styles.height16, Styles.borderRadius4, Styles.width328, Styles.marginBottom8, Styles.marginTop10]}>
+                                                {
+                                                    analysisData?.category_distribution?.map((item, index) => <View key={index} style={[Styles.height16, index == 0 && [Styles.borderTopLeftRadius4, Styles.borderBottomLeftRadius4], index == analysisData?.category_distribution?.length - 1 && [Styles.borderTopRightRadius4, Styles.borderBottomRightRadiu4], { width: CONSTANTS.Width328 * (item?.percentage / 100), backgroundColor: item?.color }]} />)
+                                                }
+                                            </View>
 
-                                <Accordion activeSections={activeSection}
-                                    touchableComponent={View}
-                                    sections={analysisData?.category_distribution}
-                                    containerStyle={[Styles.marginBottom16]}
-                                    renderHeader={_renderHeader}
-                                    renderContent={_renderContent} />
+                                            <Accordion activeSections={activeSection}
+                                                touchableComponent={View}
+                                                sections={analysisData?.category_distribution}
+                                                containerStyle={[Styles.marginBottom16]}
+                                                renderHeader={_renderHeader}
+                                                renderContent={_renderContent} />
+                                        </Fragment>
+                                    )
+                                }
                             </View>
                         </ScrollView>
                     </View>

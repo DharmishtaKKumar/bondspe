@@ -134,23 +134,27 @@ export default function SipDetails(props) {
                     </Text>
                 </View>
 
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={() => setShowOptionModal(true)}>
-                    <Icon name={'bullet'}
-                        size={CONSTANTS.Width8}
-                        color={'#44475B'}
-                        style={[Styles.marginRight4]} />
+                {
+                    (!screenLoading && sipData?.status != 'Cancelled') && (
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => setShowOptionModal(true)}>
+                            <Icon name={'bullet'}
+                                size={CONSTANTS.Width8}
+                                color={'#44475B'}
+                                style={[Styles.marginRight4]} />
 
-                    <Icon name={'bullet'}
-                        size={CONSTANTS.Width8}
-                        color={'#44475B'}
-                        style={[Styles.marginRight4, { marginTop: -4 }]} />
+                            <Icon name={'bullet'}
+                                size={CONSTANTS.Width8}
+                                color={'#44475B'}
+                                style={[Styles.marginRight4, { marginTop: -4 }]} />
 
-                    <Icon name={'bullet'}
-                        size={CONSTANTS.Width8}
-                        color={'#44475B'}
-                        style={[Styles.marginRight4, { marginTop: -4 }]} />
-                </TouchableOpacity>
+                            <Icon name={'bullet'}
+                                size={CONSTANTS.Width8}
+                                color={'#44475B'}
+                                style={[Styles.marginRight4, { marginTop: -4 }]} />
+                        </TouchableOpacity>
+                    )
+                }
             </View>
             {
                 (screenLoading) ?

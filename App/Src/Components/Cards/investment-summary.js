@@ -123,10 +123,10 @@ function InvestmentSummaryCard(props) {
                     <View style={[Styles.rowCenter]}>
                         <Icon name={'arrow-up'}
                             size={CONSTANTS.Width16}
-                            color={data?.returns_amount_text < 0 ? COLORS.TOAST_RED : '#006048'}
-                            style={data?.returns_amount_text < 0 && Styles.transForm180} />
-                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, data?.returns_amount_text < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>
-                            {data?.returns_amount_text < 0 ? '' : '+'}{isMasked ? data?.masked_returns_amount : data?.returns_amount_text}<Text style={[Styles.interMedium, Styles.fontSize10]}>({isMasked ? data?.masked_returns_percentage : data?.returns_percentage_text})</Text>
+                            color={data?.returns_amount < 0 ? COLORS.TOAST_RED : '#006048'}
+                            style={data?.returns_amount < 0 && Styles.transForm180} />
+                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, data?.returns_amount < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>
+                            {data?.returns_amount < 0 ? '' : '+'}{isMasked ? data?.masked_returns_amount : data?.returns_amount_text}<Text style={[Styles.interMedium, Styles.fontSize10]}>({isMasked ? data?.masked_returns_percentage : data?.returns_percentage_text})</Text>
                         </Text>
                     </View>
                 </View>

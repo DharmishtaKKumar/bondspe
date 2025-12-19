@@ -103,7 +103,7 @@ export default function AuthNomineeDetails(props) {
     const NOMINEE_MINOR_RELATIONSHIP_DATA = useSelector((state) => state.Reducer.USER_KYC_DATA.nominee_minor_relation ? state.Reducer.USER_KYC_DATA.nominee_minor_relation : []);
 
     // useState variables
-    const [optInNominee, setOptInNominee] = useState(1);
+    const [optInNominee, setOptInNominee] = useState(2);
     const [nomineeData, setNomineeData] = useState([]);
     const [nomineeErrors, setNomineeErrors] = useState([]);
     const [saveData, setSaveData] = useState(false);
@@ -239,13 +239,13 @@ export default function AuthNomineeDetails(props) {
                         </Text>
                     </View>
 
-                    {/* <RadioGroup data={YES_NO}
+                    <RadioGroup data={YES_NO}
                         type={1}
                         wrapperStyle={[Styles.marginBottom16]}
                         label={'Do you want to add a nominee to your investment account?*'}
                         addMargin={true}
                         selectedItem={optInNominee}
-                        onSelectItem={(id, type) => setOptInNominee(id)} /> */}
+                        onSelectItem={(id, type) => setOptInNominee(id)} />
 
                     {
                         (optInNominee == 1) && (

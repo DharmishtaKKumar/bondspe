@@ -44,6 +44,10 @@ const TABS = [
 
 const FAMILY_LIST = [
     {
+        id: null,
+        name: 'All'
+    },
+    {
         id: -1,
         name: 'My portfolio'
     },

@@ -1267,7 +1267,7 @@ export default function InvestmentSummary(props) {
                                         {
                                             (payingViaBank != null) && (
                                                 <View style={[Styles.marginTop16, Styles.marginBottom16]}>
-                                                    <SectionTitle title={'paying via'} />
+                                                    <SectionTitle title={'Paying via'} />
 
                                                     <View style={[Styles.marginHorizontal16, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, { borderColor: '#BFD8FE' }]}>
                                                         <View style={[Styles.rowCenter]}>

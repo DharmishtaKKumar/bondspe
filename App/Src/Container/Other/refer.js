@@ -20,7 +20,7 @@ export default function Refer() {
 
     //handle whats app link
     async function _openUrl() {
-        let url = `whatsapp://send?phone=${+91987654321}&text=${''}`
+        let url = `whatsapp://send?phone=${+919009003487}&text=${''}`
         let indexFund_url = 'https://indexfundssahihai.com/contact-us'
 
         try {
