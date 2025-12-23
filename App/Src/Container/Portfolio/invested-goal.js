@@ -88,10 +88,11 @@ export default function InvestedGoalDetail(props) {
         let api = 'dashboard/goal';
         let params = {
             goal_id: goalId,
+            family_detail_id: props.route.params.investedCard?.member_id,
         };
 
         try {
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, undefined, true);
             console.log(api, "response |", { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {

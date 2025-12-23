@@ -418,9 +418,9 @@ export default function Home() {
         //     _saveNotificationId(device_id);
         // };
 
-         let permission = await OneSignal.Notifications.getPermissionAsync();
+        let permission = await OneSignal.Notifications.getPermissionAsync();
         let device_id = await OneSignal.User.pushSubscription.getIdAsync();
-        // Alert.alert('device id', JSON.stringify(device_id));
+        // Alert.alert('device id |', JSON.stringify(device_id));
         if (device_id) {
             if (permission == true) {
                 _saveNotificationId(device_id);

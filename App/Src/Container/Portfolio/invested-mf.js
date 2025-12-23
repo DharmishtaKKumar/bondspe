@@ -81,11 +81,12 @@ export default function InvestedMf(props) {
         let get = false;
         let api = 'dashboard/fund';
         let params = {
-            mf_id: mfid
+            mf_id: mfid,
+            family_detail_id: props.route.params.investedCard?.member_id,
         };
 
         try {
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, undefined, true);
             console.log(api, "response |", { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {

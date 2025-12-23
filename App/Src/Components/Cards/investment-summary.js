@@ -78,7 +78,8 @@ function InvestmentSummaryCard(props) {
                             </Text>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _handleMask()}>
+                                onPress={() => _handleMask()}
+                                hitSlop={CONSTANTS.normalHitSlop}>
                                 <Icon name={isMasked ? 'eye-slash' : 'eye'}
                                     size={CONSTANTS.Width16}
                                     color={'#414141'}
