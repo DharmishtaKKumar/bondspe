@@ -24,6 +24,7 @@
 		BF1BDD132CBE3E5000962CC8 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = BF1BDD122CBE3E5000962CC8 /* GoogleService-Info.plist */; };
 		BFFC729F2BDF9B2100E164BF /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFFC729E2BDF9B2100E164BF /* NotificationService.swift */; };
 		BFFC72A32BDF9B2100E164BF /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BFFC729C2BDF9B2100E164BF /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CCADFB41C821D712FC2270BB /* libPods-OneSignalNotificationServiceExtension.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 12D17B1F50F4E33A5B5C6349 /* libPods-OneSignalNotificationServiceExtension.a */; };
 		CEE469F40477C446FCED4AE9 /* libPods-IndexFundsSahiHai.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C7657DA426BDF63B9F3939F1 /* libPods-IndexFundsSahiHai.a */; };
 		D48CEBFF79801D44ADB80BD1 /* libPods-IndexFundsSahiHai-IndexFundsSahiHaiTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 95CAF8FE90B28451179CC54B /* libPods-IndexFundsSahiHai-IndexFundsSahiHaiTests.a */; };
 		F29AA45D2BC92E9D0070E339 /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = F29AA4562BC92E9D0070E339 /* AppDelegate.mm */; };
@@ -92,6 +93,7 @@
 		00E356EE1AD99517003FC87E /* IndexFundsSahiHaiTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IndexFundsSahiHaiTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* IndexFundsSahiHaiTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = IndexFundsSahiHaiTests.m; sourceTree = "<group>"; };
+		12D17B1F50F4E33A5B5C6349 /* libPods-OneSignalNotificationServiceExtension.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-OneSignalNotificationServiceExtension.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07F961A680F5B00A75B9A /* IndexFundsSahiHai.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IndexFundsSahiHai.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2960C21136CA00DC8735D070 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-IndexFundsSahiHai/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		35EAD5832B048A56000193D8 /* icomoon.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = icomoon.ttf; sourceTree = "<group>"; };
@@ -109,6 +111,7 @@
 		8CF3C48656B9A2B88A9BF80A /* Pods-IndexFundsSahiHai.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IndexFundsSahiHai.debug.xcconfig"; path = "Target Support Files/Pods-IndexFundsSahiHai/Pods-IndexFundsSahiHai.debug.xcconfig"; sourceTree = "<group>"; };
 		95CAF8FE90B28451179CC54B /* libPods-IndexFundsSahiHai-IndexFundsSahiHaiTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-IndexFundsSahiHai-IndexFundsSahiHaiTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		95EBBC9CB1DDC81F4E46F5E5 /* Pods-IndexFundsSahiHai.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IndexFundsSahiHai.release.xcconfig"; path = "Target Support Files/Pods-IndexFundsSahiHai/Pods-IndexFundsSahiHai.release.xcconfig"; sourceTree = "<group>"; };
+		9648937FA246019D19EB080E /* Pods-OneSignalNotificationServiceExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OneSignalNotificationServiceExtension.release.xcconfig"; path = "Target Support Files/Pods-OneSignalNotificationServiceExtension/Pods-OneSignalNotificationServiceExtension.release.xcconfig"; sourceTree = "<group>"; };
 		97A5FA7F2BAAE41E0081F3C5 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		97A5FA812BAAE41E0081F3C5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		97A5FA892BAAE5230081F3C5 /* OneSignalNotificationServiceExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OneSignalNotificationServiceExtension.entitlements; sourceTree = "<group>"; };
@@ -120,6 +123,7 @@
 		C7657DA426BDF63B9F3939F1 /* libPods-IndexFundsSahiHai.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-IndexFundsSahiHai.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		E06A810882213F56B09B78CA /* Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.debug.xcconfig"; path = "Target Support Files/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.debug.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		F07768CE6A68F587E9C8DF77 /* Pods-OneSignalNotificationServiceExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OneSignalNotificationServiceExtension.debug.xcconfig"; path = "Target Support Files/Pods-OneSignalNotificationServiceExtension/Pods-OneSignalNotificationServiceExtension.debug.xcconfig"; sourceTree = "<group>"; };
 		F29AA4552BC92E9D0070E339 /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		F29AA4562BC92E9D0070E339 /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = AppDelegate.mm; sourceTree = "<group>"; };
 		F29AA4572BC92E9D0070E339 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
@@ -151,6 +155,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CCADFB41C821D712FC2270BB /* libPods-OneSignalNotificationServiceExtension.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -180,6 +185,7 @@
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				C7657DA426BDF63B9F3939F1 /* libPods-IndexFundsSahiHai.a */,
 				95CAF8FE90B28451179CC54B /* libPods-IndexFundsSahiHai-IndexFundsSahiHaiTests.a */,
+				12D17B1F50F4E33A5B5C6349 /* libPods-OneSignalNotificationServiceExtension.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -275,6 +281,8 @@
 				95EBBC9CB1DDC81F4E46F5E5 /* Pods-IndexFundsSahiHai.release.xcconfig */,
 				E06A810882213F56B09B78CA /* Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.debug.xcconfig */,
 				B0B2E0D0E0F71C5A45ECA0E2 /* Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.release.xcconfig */,
+				F07768CE6A68F587E9C8DF77 /* Pods-OneSignalNotificationServiceExtension.debug.xcconfig */,
+				9648937FA246019D19EB080E /* Pods-OneSignalNotificationServiceExtension.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -368,6 +376,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = BFFC72A42BDF9B2100E164BF /* Build configuration list for PBXNativeTarget "OneSignalNotificationServiceExtension" */;
 			buildPhases = (
+				96AACB21F02F01D7ED94D149 /* [CP] Check Pods Manifest.lock */,
 				BFFC72982BDF9B2100E164BF /* Sources */,
 				BFFC72992BDF9B2100E164BF /* Frameworks */,
 				BFFC729A2BDF9B2100E164BF /* Resources */,
@@ -574,6 +583,28 @@
 			);
 			outputPaths = (
 				"$(DERIVED_FILE_DIR)/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		96AACB21F02F01D7ED94D149 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-OneSignalNotificationServiceExtension-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -796,7 +827,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.38;
+				MARKETING_VERSION = 1.0.39;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -832,7 +863,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.38;
+				MARKETING_VERSION = 1.0.39;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -915,7 +946,10 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -983,7 +1017,10 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -993,6 +1030,7 @@
 		};
 		BFFC72A52BDF9B2100E164BF /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F07768CE6A68F587E9C8DF77 /* Pods-OneSignalNotificationServiceExtension.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -1037,6 +1075,7 @@
 		};
 		BFFC72A62BDF9B2100E164BF /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9648937FA246019D19EB080E /* Pods-OneSignalNotificationServiceExtension.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;

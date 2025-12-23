@@ -7,7 +7,7 @@
 
 import React, { useState, useEffect, Fragment, useRef } from 'react';
 import { useSelector } from 'react-redux';
-import { View, AppState, Text, FlatList, ScrollView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform, Linking } from 'react-native';
+import { View, AppState, Text, FlatList, ScrollView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform, Linking, Alert } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
@@ -412,11 +412,22 @@ export default function Home() {
 
     // Player Id from One signal
     const _getNotificationId = async () => {
-        let permission = OneSignal.Notifications.hasPermission();
-        let device_id = await OneSignal.User.pushSubscription.getPushSubscriptionId();
-        if (permission === true) {
-            _saveNotificationId(device_id);
-        };
+        // let permission = OneSignal.Notifications.hasPermission();
+        // let device_id = await OneSignal.User.pushSubscription.getPushSubscriptionId();
+        // if (permission === true) {
+        //     _saveNotificationId(device_id);
+        // };
+
+         let permission = await OneSignal.Notifications.getPermissionAsync();
+        let device_id = await OneSignal.User.pushSubscription.getIdAsync();
+        // Alert.alert('device id', JSON.stringify(device_id));
+        if (device_id) {
+            if (permission == true) {
+                _saveNotificationId(device_id);
+            } else {
+                console.log('permission denied')
+            }
+        }
     };
 
 
