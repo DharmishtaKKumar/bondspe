@@ -406,7 +406,11 @@ export default function InvestmentSummary(props) {
             } else {
                 // // _handleInvestSip();
                 // // _requestOtp();
-                setShowOtpModal(true);
+                if (paymentMethod == 2 && false) {
+                    _launchUpi('');
+                } else {
+                    setShowOtpModal(true);
+                }
             }
         }
     };
@@ -566,6 +570,23 @@ export default function InvestmentSummary(props) {
             }
         }
 
+        if (paymentMethod == 2) {
+            if (UPIId == '') {
+                if (selectedUPIApp == null) {
+                    Keyboard.dismiss();
+                    Toast.show({ type: 'failure', text1: 'Please select a UPI app or Enter a valid UPI Id' });
+                    return false;
+                }
+            } else {
+                let upi_regex = /^[a-zA-Z0-9]+([._-][a-zA-Z0-9]+)*@[a-zA-Z]{2,}$/;
+                if (!upi_regex.test(UPIId?.trim())) {
+                    Keyboard.dismiss();
+                    Toast.show({ type: 'failure', text1: 'Please Enter a valid UPI Id' });
+                    return false;
+                }
+            }
+        }
+
         // if (selectedTab == 0 && mandate == true || selectedTab == 1) {
         //     if (otp.length == 0) {
         //         setOtpError('Please enter the OTP');
@@ -578,6 +599,25 @@ export default function InvestmentSummary(props) {
         //     }
         // }
         return true;
+    }
+
+    // API - launch UPI app
+    const _launchUpi = async (uri) => {
+        const upiUri = 'upi://pay?pa=mohanvipin1@ybl&pn=Test%20User&mc=0000&tid=txn123456&tr=ref123456&tn=Test%20Payment&am=1&cu=INR';
+        // const upiUri = uri;
+        try {
+            const response = await UpiIntent.launchUpi(upiUri);
+            console.log('launchUpi UPI Response:', response);
+            // if (response === "no_response") {
+            //     setUpiPaymentLoaderModal(false);
+            //     setUpiPaymentStatus(2);
+            //     setTimeout(() => {
+            //         setUpiPaymentStatusModal(true);
+            //     }, (Platform.OS === "ios") ? 600 : 0);
+            // }
+        } catch (e) {
+            console.warn('Error launching UPI:', e);
+        }
     }
 
     // API : Get Goal summary data
