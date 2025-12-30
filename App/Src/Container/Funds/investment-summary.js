@@ -300,6 +300,8 @@ export default function InvestmentSummary(props) {
     const _getUPIApps = async () => {
         try {
             const installed_apps = await UpiIntent.getInstalledUpiApps();
+            console.log('installed_apps |', installed_apps);
+            
             if (Platform.OS === 'android') {
                 let apps_array = JSON.parse(installed_apps);
 
@@ -1397,26 +1399,30 @@ export default function InvestmentSummary(props) {
                                                                             Using UPI
                                                                         </Text>
 
-                                                                        <View style={[Styles.rowCenter, Styles.marginTop4]}>
-                                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, { color: '#414141' }, Styles.marginRight4]}>
-                                                                                Pay using
-                                                                            </Text>
+                                                                        {
+                                                                            (UPIData?.length > 0) && (
+                                                                                <View style={[Styles.rowCenter, Styles.marginTop4]}>
+                                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, { color: '#414141' }, Styles.marginRight4]}>
+                                                                                        Pay using
+                                                                                    </Text>
 
-                                                                            {
-                                                                                UPIData.map((item, index) => {
-                                                                                    return (
-                                                                                        <Image source={item.icon}
-                                                                                            key={index}
-                                                                                            resizeMode={'contain'}
-                                                                                            style={[Styles.heightWidth16]} />
-                                                                                    )
-                                                                                })
-                                                                            }
+                                                                                    {
+                                                                                        UPIData.map((item, index) => {
+                                                                                            return (
+                                                                                                <Image source={item.icon}
+                                                                                                    key={index}
+                                                                                                    resizeMode={'contain'}
+                                                                                                    style={[Styles.heightWidth16]} />
+                                                                                            )
+                                                                                        })
+                                                                                    }
 
-                                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, { color: '#414141' }, Styles.marginLeft4]}>
-                                                                                +others
-                                                                            </Text>
-                                                                        </View>
+                                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, { color: '#414141' }, Styles.marginLeft4]}>
+                                                                                        +others
+                                                                                    </Text>
+                                                                                </View>
+                                                                            )
+                                                                        }
                                                                     </View>
 
                                                                     <Icon name={(paymentMethod == 2) ? 'active-radio' : 'radio'}
