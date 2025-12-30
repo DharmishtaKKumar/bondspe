@@ -23,7 +23,7 @@ import { RadioGroup, AmountTextInput, SectionTitle, CustomInputV2 } from '../../
 import { AmountChip, Chip } from '../../Components/Chip';
 import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import { SIPDatesModal, OrderStatusModal, VerifyOTPModal } from '../../Components/Modal';
+import { SIPDatesModal, OrderStatusModal, VerifyOTPModal, UpiPaymentLoaderModal } from '../../Components/Modal';
 import { _get2FAOtp, _setGoal } from '../../../Helper/api';
 import { _getSignupProgress, _maskNumber } from '../../../Helper';
 
@@ -160,6 +160,9 @@ export default function InvestmentSummary(props) {
     const [UPIId, setUPIId] = useState('');
     const [UPIData, setUPIData] = useState([]);
     const [selectedUPIApp, setSelectedUPIApp] = useState(null);
+    const [showUPIPaymentLoader, setShowUPIPaymentLoader] = useState(false);
+    const [paymentStatus, setPaymentStatus] = useState(null);
+    const [upiPaymentFailedReason, setUpiPaymentFailedReason] = useState('');
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -301,7 +304,7 @@ export default function InvestmentSummary(props) {
         try {
             const installed_apps = await UpiIntent.getInstalledUpiApps();
             console.log('installed_apps |', installed_apps);
-            
+
             if (Platform.OS === 'android') {
                 let apps_array = JSON.parse(installed_apps);
 
@@ -398,6 +401,24 @@ export default function InvestmentSummary(props) {
         setSelectedItem(id)
     }
 
+    const _handleOnFailedUpi = (message) => {
+        setShowUPIPaymentLoader(false);
+        setUpiPaymentFailedReason(message);
+        setPaymentStatus(false);
+        setTimeout(() => {
+            setOrderSuccessModalStatus(true);
+        }, (Platform.OS === "ios") ? 600 : 0);
+    }
+
+    // handle upi success
+    const _handleOnSuccessUpi = () => {
+        setShowUPIPaymentLoader(false);
+        setPaymentStatus(true);
+        setTimeout(() => {
+            setOrderSuccessModalStatus(true);
+        }, (Platform.OS === "ios") ? 600 : 0);
+    }
+
     // handle mandate
     function _handleMandate() {
         let is_valid = validateField();
@@ -408,11 +429,8 @@ export default function InvestmentSummary(props) {
             } else {
                 // // _handleInvestSip();
                 // // _requestOtp();
-                if (paymentMethod == 2 && false) {
-                    _launchUpi('');
-                } else {
-                    setShowOtpModal(true);
-                }
+                setShowOtpModal(true);
+                // _launchUpiApp('');
             }
         }
     };
@@ -468,6 +486,12 @@ export default function InvestmentSummary(props) {
     const _handleCloseOtpModal = (status) => {
         setShowOtpModal(false);
     }
+
+    // handle nav to support from upi modal
+    const _handleNavToSupport = () => {
+        setUpiPaymentLoaderModal(false);
+        //TODO - add proper navigation
+    };
 
     function _handleInvestOtpModal(otp) {
         setInvestOtp('');
@@ -604,19 +628,20 @@ export default function InvestmentSummary(props) {
     }
 
     // API - launch UPI app
-    const _launchUpi = async (uri) => {
+    const _launchUpiApp = async (uri) => {
         const upiUri = 'upi://pay?pa=mohanvipin1@ybl&pn=Test%20User&mc=0000&tid=txn123456&tr=ref123456&tn=Test%20Payment&am=1&cu=INR';
         // const upiUri = uri;
         try {
-            const response = await UpiIntent.launchUpi(upiUri);
-            console.log('launchUpi UPI Response:', response);
-            // if (response === "no_response") {
-            //     setUpiPaymentLoaderModal(false);
-            //     setUpiPaymentStatus(2);
-            //     setTimeout(() => {
-            //         setUpiPaymentStatusModal(true);
-            //     }, (Platform.OS === "ios") ? 600 : 0);
-            // }
+            const response = await UpiIntent.launchApp(upiUri, selectedUPIApp);
+            console.log('launchApp UPI Response:', response);
+            if (response === "no_response") {
+                setShowUPIPaymentLoader(false);
+                setUpiPaymentFailedReason('');
+                setPaymentStatus(false);
+                setTimeout(() => {
+                    setOrderSuccessModalStatus(true);
+                }, (Platform.OS === "ios") ? 600 : 0);
+            }
         } catch (e) {
             console.warn('Error launching UPI:', e);
         }
@@ -927,16 +952,20 @@ export default function InvestmentSummary(props) {
             let response = await Service(get, api, params, undefined, true);
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
-                    navigation.navigate("webview", {
-                        type: 1,
-                        url: response.data.payment_url,
-                        title: 'Payment',
-                        goalId: response.data.order_id,
-                    });
+                    if (paymentMethod == 2) {
+                        setShowUPIPaymentLoader(true);
+                        if (selectedUPIApp != null) _launchUpiApp('');
+                    } else {
+                        navigation.navigate("webview", {
+                            type: 1,
+                            url: response.data.payment_url,
+                            title: 'Payment',
+                            goalId: response.data.order_id,
+                        });
+                    }
                 } else {    // if user choose to skip SIP for this month
                     setOrderSuccessModalStatus(true);
                 };
-
                 setApiLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -982,11 +1011,12 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(get, api, params, undefined, true);
-            console.log('response', response)
+            console.log('response', response, params)
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
-                    if (paymentMethod == 2 && false) {
-                        _launchUPI();
+                    if (paymentMethod == 2) {
+                        setShowUPIPaymentLoader(true);
+                        if (selectedUPIApp != null) _launchUpiApp('');
                     } else {
                         navigation.navigate(props.route?.params?.authFlow ? 'webviewAuth' : "webview", {
                             type: 1,
@@ -1043,12 +1073,17 @@ export default function InvestmentSummary(props) {
             let response = await Service(get, api, params, undefined, true);
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
-                    navigation.navigate("webview", {
-                        type: 1,
-                        url: response.data.payment_url,
-                        title: 'Payment',
-                        goalId: response.data.order_id,
-                    });
+                    if (paymentMethod == 2) {
+                        setShowUPIPaymentLoader(true);
+                        if (selectedUPIApp != null) _launchUpiApp('');
+                    } else {
+                        navigation.navigate("webview", {
+                            type: 1,
+                            url: response.data.payment_url,
+                            title: 'Payment',
+                            goalId: response.data.order_id,
+                        });
+                    }
                 } else {    // if user choose to skip SIP for this month
                     setOrderSuccessModalStatus(true);
                 };
@@ -1631,10 +1666,12 @@ export default function InvestmentSummary(props) {
                 {/* payment status modal */}
                 {
                     (showOrderSuccessModal) &&
-                    <OrderStatusModal type={6}
+                    <OrderStatusModal type={paymentStatus == null ? 6 : paymentStatus == true ? 1 : 2}
                         show={showOrderSuccessModal}
                         date={sipDate}
                         suffixe={suffixes}
+                        isAuthflow={props.route.params?.isAuthflow ?? false}
+                        message={(paymentStatus === false && upiPaymentFailedReason.trim().length > 0) && upiPaymentFailedReason}
                         onClose={_handelSuccessModal} />
                 }
 
@@ -1649,6 +1686,17 @@ export default function InvestmentSummary(props) {
                     onClose={() => _handleCloseOtpModal(false)}
                     onPress={_handleInvestOtpModal}
                 />
+            }
+
+            {
+                (showUPIPaymentLoader) && (
+                    <UpiPaymentLoaderModal visible={showUPIPaymentLoader}
+                        paymentId={''}
+                        navToSupport={_handleNavToSupport}
+                        onFailed={_handleOnFailedUpi}
+                        onSuccess={() => _handleOnSuccessUpi()}
+                        onClose={() => setShowUPIPaymentLoader(false)} />
+                )
             }
         </SafeAreaView >
     )

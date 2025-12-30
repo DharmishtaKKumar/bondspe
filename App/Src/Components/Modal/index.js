@@ -57,6 +57,7 @@ import PortfolioFilterModal from "./portfolio-filter";
 import OrderFilterModalV2 from './order-filter-v2';
 import SipFilterModal from "./SipFilter";
 import ManageSipModal from "./manage-sip";
+import UpiPaymentLoaderModal from './upi-payment-loader';
 
 export {
     WelcomeModal, UpdateNomineeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
@@ -65,6 +66,6 @@ export {
     CancelSIPModal, CalculateCorpusModal, EditGoalModal, ManageEmailModal, LogoutModal, ImageSelector, DigiLockerModal, HowItWorksModal,
     FirstInvestmentModal, ManageSipModal, SipFilterModal, Bank, BankBranch, NRIWarningModal, AccountOpeningModal, FamilyList, RemoveFamMember, KycStatusCheckModal, 
     CountriesModal, ExternalFundStatus, IdentityDocument, InfoModal, ActionModal, MandateInfoModal, ImagePreviewModal,
-    PortfolioFilterModal, OrderFilterModalV2
+    PortfolioFilterModal, OrderFilterModalV2, UpiPaymentLoaderModal
 }
 
