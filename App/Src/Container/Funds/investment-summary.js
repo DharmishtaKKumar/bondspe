@@ -362,7 +362,11 @@ export default function InvestmentSummary(props) {
     function _handelSuccessModal(type) {
         if (type == 1) {
             navigation.popToTop();
-            navigation.navigate('manageSip');   // navigate to sip-listing
+            if (paymentStatus == null) {
+                navigation.navigate('manageSip');   // navigate to sip-listing
+            } else {
+                navigation.navigate('orders')
+            }
 
         } else {
             navigation.popToTop();
@@ -430,7 +434,6 @@ export default function InvestmentSummary(props) {
                 // // _handleInvestSip();
                 // // _requestOtp();
                 setShowOtpModal(true);
-                // _launchUpiApp('');
             }
         }
     };
@@ -629,8 +632,8 @@ export default function InvestmentSummary(props) {
 
     // API - launch UPI app
     const _launchUpiApp = async (uri) => {
-        const upiUri = 'upi://pay?pa=mohanvipin1@ybl&pn=Test%20User&mc=0000&tid=txn123456&tr=ref123456&tn=Test%20Payment&am=1&cu=INR';
-        // const upiUri = uri;
+        // const upiUri = 'upi://pay?pa=mohanvipin1@ybl&pn=Test%20User&mc=0000&tid=txn123456&tr=ref123456&tn=Test%20Payment&am=1&cu=INR';
+        const upiUri = uri;
         try {
             const response = await UpiIntent.launchApp(upiUri, selectedUPIApp);
             console.log('launchApp UPI Response:', response);
@@ -943,18 +946,27 @@ export default function InvestmentSummary(props) {
             platform: 'mobile'
         }
 
+        if (paymentMethod == 1) {
+            params.upi_method = null;
+            params.upi_id = null;
+        } else {
+            params.upi_method = (selectedUPIApp != null) ? 'uri' : 'collect';
+            params.upi_id = selectedUPIApp;
+        }
+
         if (isReInvest == null) {   // including SIP for Normal Investment
             params.sip = sip_amount
         }
 
-
         try {
             let response = await Service(get, api, params, undefined, true);
+            console.log(api, 'response |', response, params);
+
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
-                        if (selectedUPIApp != null) _launchUpiApp('');
+                        if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
                     } else {
                         navigation.navigate("webview", {
                             type: 1,
@@ -1004,6 +1016,14 @@ export default function InvestmentSummary(props) {
             platform: 'mobile'
         }
 
+        if (paymentMethod == 1) {
+            params.upi_method = null;
+            params.upi_id = null;
+        } else {
+            params.upi_method = (selectedUPIApp != null) ? 'uri' : 'collect';
+            params.upi_id = selectedUPIApp;
+        }
+
         if (selectedTab == 1) {
             params.lumpsum = lumpsum_amount
         } else {
@@ -1011,12 +1031,13 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(get, api, params, undefined, true);
-            console.log('response', response, params)
+            console.log(api, 'response |', response, params);
+
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
-                        if (selectedUPIApp != null) _launchUpiApp('');
+                        if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
                     } else {
                         navigation.navigate(props.route?.params?.authFlow ? 'webviewAuth' : "webview", {
                             type: 1,
@@ -1065,17 +1086,27 @@ export default function InvestmentSummary(props) {
             platform: 'mobile'
         }
 
+        if (paymentMethod == 1) {
+            params.upi_method = null;
+            params.upi_id = null;
+        } else {
+            params.upi_method = (selectedUPIApp != null) ? 'uri' : 'collect';
+            params.upi_id = selectedUPIApp;
+        }
+
         if (isReInvest == null) {   // including SIP for Normal Investment
             params.sip = sip_amount
         }
 
         try {
             let response = await Service(get, api, params, undefined, true);
+            console.log(api, 'response |', response, params);
+
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
-                        if (selectedUPIApp != null) _launchUpiApp('');
+                        if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
                     } else {
                         navigation.navigate("webview", {
                             type: 1,
