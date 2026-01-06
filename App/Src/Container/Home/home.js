@@ -416,7 +416,7 @@ export default function Home() {
             let permission = await OneSignal.Notifications.getPermissionAsync();
             let device_id = await OneSignal.User.pushSubscription.getIdAsync();
             if (device_id && permission) {
-                Alert.alert("ID - "+device_id)
+                // Alert.alert("ID - "+device_id)
                 _saveNotificationId(device_id);
             }
         } catch (error) {
@@ -525,7 +525,9 @@ export default function Home() {
                         </TouchableOpacity>
 
                         <View style={[Styles.marginLeft12]}>
-                            <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }, Styles.marginBottom2]}>
+                            <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }, Styles.marginBottom2, Styles.width22]}
+                                numberOfLines={1}
+                                ellipsizeMode={'tail'}>
                                 Hi{CUSTOMER_NAME != null ? `, ${CUSTOMER_NAME}` : ''}
                             </Text>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, { color: COLORS.LIVER }]}>
