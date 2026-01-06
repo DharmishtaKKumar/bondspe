@@ -1109,25 +1109,8 @@ export default function App() {
     // initializing onesignal
     const _initializeOneSignal = async () => {
         try {
-            if (!Config.ONESIGNAL_APPID) {
-                console.error('OneSignal App ID is not configured');
-                return;
-            }
-            
             await OneSignal.initialize(Config.ONESIGNAL_APPID);
-            
-            // Request permission with a small delay to ensure SDK is ready
-            setTimeout(async () => {
-                try {
-                    await OneSignal.Notifications.requestPermission(true);
-                } catch (error) {
-                    console.error('OneSignal permission request error:', error);
-                }
-            }, 500);
-            
-            // OneSignal.Notifications.addEventListener('click', (event) => {
-            //     console.log('OneSignal: notification clicked:', event);
-            // });
+            await OneSignal.Notifications.requestPermission(true);
         } catch (error) {
             console.error('OneSignal initialization error:', error);
         }

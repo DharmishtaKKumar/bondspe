@@ -413,30 +413,11 @@ export default function Home() {
     // Player Id from One signal
     const _getNotificationId = async () => {
         try {
-            // Wait a bit to ensure OneSignal is fully initialized (especially important for release builds)
-            await new Promise(resolve => setTimeout(resolve, 1000));
-            
             let permission = await OneSignal.Notifications.getPermissionAsync();
             let device_id = await OneSignal.User.pushSubscription.getIdAsync();
-            Alert.alert('device id |'+ JSON.stringify(device_id));
-            // If null, wait and retry (common in release builds)
-            if (!device_id) {
-                console.log('Push subscription ID not available, retrying...');
-                for (let i = 0; i < 5; i++) {
-                    await new Promise(resolve => setTimeout(resolve, 1000));
-                    device_id = await OneSignal.User.pushSubscription.getIdAsync();
-                    if (device_id) break;
-                }
-            }
-            
-            if (device_id) {
-                if (permission == true) {
-                    _saveNotificationId(device_id);
-                } else {
-                    console.log('permission denied');
-                }
-            } else {
-                console.log('Failed to get push subscription ID after retries');
+            if (device_id && permission) {
+                Alert.alert("ID - "+device_id)
+                _saveNotificationId(device_id);
             }
         } catch (error) {
             console.error('Error getting notification ID:', error);
