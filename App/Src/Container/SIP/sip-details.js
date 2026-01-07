@@ -135,7 +135,7 @@ export default function SipDetails(props) {
                 </View>
 
                 {
-                    (!screenLoading && sipData?.status != 'Cancelled') && (
+                    (!screenLoading && sipData?.status != 'Cancelled' && (props?.route?.params?.data?.member_id == null || props?.route?.params?.data?.member_id == undefined)) && (
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => setShowOptionModal(true)}>
                             <Icon name={'bullet'}

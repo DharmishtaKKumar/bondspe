@@ -188,7 +188,7 @@ export default function Home() {
     const _handleBanners = async (banner) => {
         if (banner.type == 1) {
             await Store.dispatch({ type: 'UPDATE_PORTFOLIO_FILTER', payload: { family_id: -1, investment_type: 2 } });
-            navigation.navigate('portfolio', { external: true })
+            navigation.navigate('portfolio');
         } else if (banner.type == 2) {
             navigation.navigate('explorefund');
         }

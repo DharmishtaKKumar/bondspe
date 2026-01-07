@@ -85,6 +85,7 @@ export default function PortfolioAnalysis(props) {
 
     // holding filter ID
     const _handleChangeFilter = async (selected_family, selected_investment_type) => {
+        await Store.dispatch({ type: 'UPDATE_PORTFOLIO_FILTER', payload: { family_id: selected_family[0], investment_type: selected_investment_type[0] } });
         setFamilyId(selected_family[0]);
         setInvestmentType(selected_investment_type[0]);
         setFilterModalVisible(false);
@@ -105,6 +106,15 @@ export default function PortfolioAnalysis(props) {
 
     // API - portfolio analysis details
     const _getAnalysis = async () => {
+
+        // kill api and relead if params available
+        let filters = await Store.getState().Reducer.PORTFOLIO_FILTER;
+        if (filters?.family_id != familyId || filters?.investment_type != investmentType) {
+            setFamilyId(filters?.family_id);
+            setInvestmentType(filters?.investment_type);
+            return;
+        }
+
         let api = 'dashboard/portfolio/analysis';
         let is_get = false;
         let params = {

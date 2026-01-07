@@ -179,18 +179,14 @@ export default function PortfolioCard(props) {
                         </Text>
                     </View>
 
-                    {
-                        (portfolio?.xirr_status == true) && (
-                            <View>
-                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }, Styles.textAlignRight]}>
-                                    XIRR
-                                </Text>
-                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack, Styles.textAlignRight]}>
-                                    {portfolio.xirr_text}
-                                </Text>
-                            </View>
-                        )
-                    }
+                    <View>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#586274' }, Styles.textAlignRight]}>
+                            {portfolio?.xirr_status == true ? 'XIRR' : 'Absolute return'}
+                        </Text>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, Styles.colorBlack, Styles.textAlignRight]}>
+                            {portfolio.xirr_text}
+                        </Text>
+                    </View>
                 </View>
 
                 {/* redeem and invest buttons */}

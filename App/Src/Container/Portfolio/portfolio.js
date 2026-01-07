@@ -100,6 +100,7 @@ export default function Portfolio(props) {
 
     // holding filter ID
     const _handleChangeFilter = async (selected_family, selected_investment_type) => {
+        await Store.dispatch({ type: 'UPDATE_PORTFOLIO_FILTER', payload: { family_id: selected_family[0], investment_type: selected_investment_type[0] } });
         setFamilyId(selected_family[0]);
         setInvestmentType(selected_investment_type[0]);
         setFilterModalVisible(false);
@@ -145,9 +146,10 @@ export default function Portfolio(props) {
     const _getDashboardHoldings = async () => {
 
         // kill api and relead if params available
-        if (props.route.params?.external == true && investmentType != 2) {
-            navigation.setParams({ external: undefined });
-            setInvestmentType(2);
+        let filters = await Store.getState().Reducer.PORTFOLIO_FILTER;
+        if (filters?.family_id != familyId || filters?.investment_type != investmentType) {
+            setFamilyId(filters?.family_id);
+            setInvestmentType(filters?.investment_type);
             return;
         }
 
