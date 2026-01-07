@@ -94,6 +94,7 @@ export default function InvestedGoalDetail(props) {
         let api = 'dashboard/goal';
         let params = {
             goal_id: goalId,
+            family_detail_id: props.route.params.investedCard?.member_id,
         };
 
         try {
@@ -380,19 +381,23 @@ export default function InvestedGoalDetail(props) {
                         </ScrollView>
 
                         {/* redeem and invest buttons */}
-                        <View style={[Styles.row, Styles.paddingTop20, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
-                            <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                                <SecondaryButton label={'Redeem'}
-                                    isDisabled={false}
-                                    onPress={() => _handleRedeem()} />
-                            </View>
+                        {
+                            (props.route.params.investedCard?.member_id == null || props.route.params.investedCard?.member_id == undefined) && (
+                                <View style={[Styles.row, Styles.paddingTop20, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+                                    <View style={[Styles.flexOne, Styles.paddingRight8]}>
+                                        <SecondaryButton label={'Redeem'}
+                                            isDisabled={false}
+                                            onPress={() => _handleRedeem()} />
+                                    </View>
 
-                            <View style={[Styles.flexOne]}>
-                                <PrimaryButton label={"Invest more"}
-                                    isDisabled={false}
-                                    onPress={() => _handleInvest()} />
-                            </View>
-                        </View>
+                                    <View style={[Styles.flexOne]}>
+                                        <PrimaryButton label={"Invest more"}
+                                            isDisabled={false}
+                                            onPress={() => _handleInvest()} />
+                                    </View>
+                                </View>
+                            )
+                        }
                     </>
             }
 

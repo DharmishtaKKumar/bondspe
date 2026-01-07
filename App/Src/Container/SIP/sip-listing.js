@@ -111,6 +111,8 @@ export default function SIPListing() {
     const [familyMembersList, setFamilyMembersList] = useState(FAMILY_LIST);
     const [familyId, setFamilyId] = useState(-1);
 
+    const [filterString, setFilterString] = useState('All');
+
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
@@ -133,6 +135,20 @@ export default function SIPListing() {
             }
         }
     }, [isFocused, selectedTabs, selectedType, familyId, activePageNum, executedPageNum, cancelledPageNum]);
+
+    useEffect(() => {
+        let filter_string = 'All';
+        if (familyId == null && selectedType == null) {
+            filter_string = 'All';
+        } else if (familyId == null && selectedType != null) {
+            filter_string = selectedType;
+        } else if (familyId != null && selectedType == null) {
+            filter_string = familyMembersList?.filter((item) => item?.id == familyId)[0]?.name;
+        } else if (familyId != null && selectedType != null) {
+            filter_string = `${familyMembersList?.filter((item) => item?.id == familyId)[0]?.name} & ${selectedType}`;
+        }
+        setFilterString(filter_string);
+    }, [selectedType, familyId]);
 
     // Function - handling filter
     const _handleFilter = (selected_type, family_id) => {
@@ -375,8 +391,10 @@ export default function SIPListing() {
                         color={'#44475B'}
                         style={[Styles.marginRight4]} />
 
-                    <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight18, { color: '#44475B' }]}>
-                        Filter by: {selectedType == null ? 'All' : selectedType}
+                    <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight18, { color: '#44475B', maxWidth: CONSTANTS.Width200 }]}
+                        numberOfLines={1}
+                        ellipsizeMode={'head'}>
+                        Filter by: {filterString}
                     </Text>
 
                     <Icon name={'child-arrow'}

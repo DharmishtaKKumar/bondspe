@@ -10,6 +10,7 @@ const initialState = {
     SIGNUP_PROGRESS_DATA: {},
     ACCOUNT_STATUS: false,
     FAMILY_MEMBERS_LIST: [],
+    PORTFOLIO_FILTER: { family_id: -1, investment_type: null },
 };
 
 // Redux: Reducer
@@ -77,6 +78,12 @@ const Reducer = (state = initialState, action) => {
                 FAMILY_MEMBERS_LIST: action.payload
             };
         }
+        case 'UPDATE_PORTFOLIO_FILTER': {
+            return {
+                ...state,
+                PORTFOLIO_FILTER: action.payload
+            };
+        }
         case 'CLEAR_DATA': {
             return {
                 USER_DATA: {},
@@ -89,6 +96,7 @@ const Reducer = (state = initialState, action) => {
                 SIGNUP_PROGRESS_DATA: {},
                 ACCOUNT_STATUS: false,
                 FAMILY_MEMBERS_LIST: [],
+                PORTFOLIO_FILTER: { family_id: -1, investment_type: null },
             };
         }
         default: {

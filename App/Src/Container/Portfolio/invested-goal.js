@@ -385,7 +385,7 @@ export default function InvestedGoalDetail(props) {
 
                         {/* redeem and invest button */}
                         {
-                            (goalSummaryData != undefined) &&
+                            (goalSummaryData != undefined && (props.route.params.investedCard?.member_id == null || props.route.params.investedCard?.member_id == undefined)) &&
                             <View style={[Styles.row, Styles.paddingTop20, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
                                 <View style={[Styles.flexOne, Styles.paddingRight8, (goalSummaryData.summary?.current_amount < 1) && Styles.opacity48]}>
                                     <SecondaryButton label={'Redeem'}

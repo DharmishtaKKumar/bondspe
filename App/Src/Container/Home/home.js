@@ -185,8 +185,9 @@ export default function Home() {
         setHowItWorkModal(true);
     }
 
-    const _handleBanners = (banner) => {
+    const _handleBanners = async (banner) => {
         if (banner.type == 1) {
+            await Store.dispatch({ type: 'UPDATE_PORTFOLIO_FILTER', payload: { family_id: -1, investment_type: 2 } });
             navigation.navigate('portfolio', { external: true })
         } else if (banner.type == 2) {
             navigation.navigate('explorefund');
@@ -256,11 +257,6 @@ export default function Home() {
 
     function _handleHowItWork(status) {
         setHowItWorkModal(false);
-    }
-
-    // handel your investment navigation
-    function _handleYourInvestment() {
-        navigation.navigate('portfolio');
     }
 
     // handel kyc navigation
@@ -525,7 +521,7 @@ export default function Home() {
                         </TouchableOpacity>
 
                         <View style={[Styles.marginLeft12]}>
-                            <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }, Styles.marginBottom2, Styles.width22]}
+                            <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }, Styles.marginBottom2, Styles.width224]}
                                 numberOfLines={1}
                                 ellipsizeMode={'tail'}>
                                 Hi{CUSTOMER_NAME != null ? `, ${CUSTOMER_NAME}` : ''}
@@ -541,7 +537,7 @@ export default function Home() {
                             onPress={() => _openWhatsapp()}>
                             <Icon name={'whatsapp'}
                                 size={CONSTANTS.Width24}
-                                color={'#1D1B20'} />
+                                color={'#006048'} />
                         </TouchableOpacity>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => _navigateTo('notification', undefined)}

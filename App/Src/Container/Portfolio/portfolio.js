@@ -110,14 +110,6 @@ export default function Portfolio(props) {
         navigation.navigate('orders')
     }
 
-    //Function to handle the selection 
-    const _handleSelection = (item) => {
-        setActiveName(item.name);
-        setInvestmentType(item.id);
-        selectedPortfolioTypeRef.current = item.id;
-        setPortfolioModalVisible(false);
-    }
-
     // open external fund import
     const _handleImport = () => {
         navigation.navigate('external-portfolio', {
@@ -388,7 +380,7 @@ export default function Portfolio(props) {
                                             return (
                                                 <View style={[Styles.paddingBottom16]}>
                                                     <PortfolioCard portfolio={item}
-                                                        button={item?.show_detail == true}
+                                                        button={item?.member_id == null || item?.member_id == undefined}
                                                         onPress={_handlePortfolio} />
                                                 </View>
                                             )
