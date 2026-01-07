@@ -525,7 +525,7 @@ export default function Home() {
                         </TouchableOpacity>
 
                         <View style={[Styles.marginLeft12]}>
-                            <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }, Styles.marginBottom2, Styles.width22]}
+                            <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }, Styles.marginBottom2, Styles.width224]}
                                 numberOfLines={1}
                                 ellipsizeMode={'tail'}>
                                 Hi{CUSTOMER_NAME != null ? `, ${CUSTOMER_NAME}` : ''}

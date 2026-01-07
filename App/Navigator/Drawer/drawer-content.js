@@ -212,6 +212,11 @@ export default function DrawerContent({ navigation }) {
                         navigationId={'personalFinance'}
                         icon={'risk-profiling'} />
 
+                    {/* risk profiling */}
+                    <DrawerItem label={'PMS'}
+                        navigationId={'portfolio-management-services'}
+                        icon={'risk-profiling'} />
+
                     {/* calculator */}
                     <DrawerItem label={'Calculator'}
                         navigationId={'calculator'}

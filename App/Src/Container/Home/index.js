@@ -7,5 +7,6 @@
 
 import Home from "./home";
 import Goals from "../Goals/goals-listing";
+import PortfolioManagementServices from './portfolio-management-services';
 
-export { Home, Goals }
+export { Home, Goals, PortfolioManagementServices }
