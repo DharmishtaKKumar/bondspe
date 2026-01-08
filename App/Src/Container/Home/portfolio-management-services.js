@@ -25,6 +25,48 @@ const TABS = [
     },
 ];
 
+const PERFORMANCE_DATA = [
+    {
+        label: '1 Week',
+        value: '1.30%'
+    },
+    {
+        label: '1 Month',
+        value: '-0.49%'
+    },
+    {
+        label: '3 Months',
+        value: '1.57%'
+    },
+    {
+        label: '6 Months',
+        value: '5.39%'
+    },
+    {
+        label: '1Year',
+        value: '-4.35%'
+    },
+    {
+        label: 'Since inception',
+        value: '-4.35%'
+    },
+];
+
+const PORTFOLIO_ALLOCATION = [
+    {
+        name: 'Equity',
+        amount_text: '₹21,593,534.15',
+        percentage: '79.55%',
+        color: '#525388'
+    },
+    {
+        name: 'Cash & Equivalent',
+        amount_text: '₹5,550,480.35',
+        percentage: '20.45%',
+        color: '#A2A3AC'
+    }
+];
+
 export default function PortfolioManagementServices(props) {
 
     // navigation variables
@@ -34,12 +76,27 @@ export default function PortfolioManagementServices(props) {
     // useState variable
     const [pageLoading, setPageLoading] = useState(true);
     const [selectedTab, setSelectedTab] = useState(1);
+    const [performanceStatus, setPerformanceStatus] = useState(false);
 
     useEffect(() => {
         setTimeout(() => {
             setPageLoading(false);
         }, 1000);
     }, []);
+
+    // Inline component
+    const LabelValueItem = ({label, value, type }) => {
+        return (
+            <View style={[Styles.marginBottom8, { width: '50%'}]}>
+                <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight14, Styles.marginBottom2, { color: '#424242' }, (type == 2) && [Styles.textAlignRight]]}>
+                    {label}
+                </Text>
+                <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight14, { color: '#000000' }, (type == 2) && [Styles.textAlignRight]]}>
+                    {value}
+                </Text>
+            </View>
+        )
+    }
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
@@ -94,46 +151,189 @@ export default function PortfolioManagementServices(props) {
                             showsVerticalScrollIndicator={false}>
                             <View style={[Styles.padding16]}>
 
-                                <View style={[Styles.padding4, Styles.borderRadius24, Styles.backgroundColorBlue]}>
-                                    <View style={[Styles.padding12, Styles.backgroundColorWhite, Styles.borderRadius24]}>
-                                        <Text style={[Styles.interSemiBold, Styles.fontSize8, Styles.colorLiteLightGrey, Styles.marginBottom8]}>
-                                            Current portfolio value as of 28 Aug 2025
-                                        </Text>
+                                {
+                                    (selectedTab == 1) ? (
+                                        <View style={[Styles.flexOne]}>
+                                            <View style={[Styles.padding4, Styles.borderRadius24, Styles.backgroundColorBlue]}>
+                                                <View style={[Styles.padding12, Styles.backgroundColorWhite, Styles.borderRadius24]}>
+                                                    <Text style={[Styles.interSemiBold, Styles.fontSize8, Styles.colorLiteLightGrey, Styles.marginBottom8]}>
+                                                        Current portfolio value as of 28 Aug 2025
+                                                    </Text>
 
-                                        <Text style={[Styles.interSemiBold, Styles.fontSize20, Styles.lineHeight28, { color: '#1D1B20' }]}>
-                                            ₹2.71Cr
-                                        </Text>
+                                                    <Text style={[Styles.interSemiBold, Styles.fontSize20, Styles.lineHeight28, { color: '#1D1B20' }]}>
+                                                        ₹2.71Cr
+                                                    </Text>
 
-                                        <View style={[Styles.marginTop12, Styles.marginBottom12, Styles.fullWidth, { height: CONSTANTS.Width1, backgroundColor: '#E6E6E6' }]} />
+                                                    <View style={[Styles.marginTop12, Styles.marginBottom12, Styles.fullWidth, { height: CONSTANTS.Width1, backgroundColor: '#E6E6E6' }]} />
 
-                                        <View style={[Styles.rowCenter, Styles.spaceBetween]}>
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
-                                                Invested value
+                                                    <View style={[Styles.rowCenter, Styles.spaceBetween]}>
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
+                                                            Invested value
+                                                        </Text>
+                                                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
+                                                            ₹2.65 Cr
+                                                        </Text>
+                                                    </View>
+
+                                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop6]}>
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
+                                                            Total gain
+                                                        </Text>
+                                                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
+                                                            ₹6 Lac
+                                                        </Text>
+                                                    </View>
+
+                                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop6]}>
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
+                                                            XIRR
+                                                        </Text>
+                                                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
+                                                            12.4%
+                                                        </Text>
+                                                    </View>
+                                                </View>
+                                            </View>
+
+                                            <View style={[Styles.padding12, Styles.borderRadius16, Styles.marginTop16, { backgroundColor: '#F9F9F9' }]}>
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    onPress={() => setPerformanceStatus(!performanceStatus)}
+                                                    hitSlop={CONSTANTS.normalHitSlop}
+                                                    style={[Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
+                                                    <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }]}>
+                                                        Portfolio performance
+                                                    </Text>
+
+                                                    <Icon name={'chevron-down'}
+                                                        size={CONSTANTS.Width16}
+                                                        color={COLORS.BLACK}
+                                                        style={performanceStatus && [Styles.transForm180]} />
+                                                </TouchableOpacity>
+
+                                                {
+                                                    (!performanceStatus) && (
+                                                        <Fragment>
+                                                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop16]}>
+                                                                <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight24, { color: '#191919' }]}>
+                                                                    Period
+                                                                </Text>
+                                                                <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight24, { color: '#191919' }]}>
+                                                                    Portfolio
+                                                                </Text>
+                                                            </View>
+
+                                                            {
+                                                                PERFORMANCE_DATA.map((item, index) => {
+                                                                    return (
+                                                                        <View key={index}
+                                                                            style={[Styles.rowCenter, Styles.spaceBetween, Styles.borderTopWidth2, { borderTopColor: '#F1F1F1' }]}>
+                                                                            <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight24, { color: '#191919' }]}>
+                                                                                {item.label}
+                                                                            </Text>
+                                                                            <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight24, { color: '#191919' }]}>
+                                                                                {item.value}
+                                                                            </Text>
+                                                                        </View>
+                                                                    )
+                                                                })
+                                                            }
+
+                                                            <Text style={[Styles.ItalicRegular, Styles.fontSize10, Styles.lineHeight14, Styles.marginTop8, { color: '#7E7E7E' }]}>
+                                                                *Returns over 1 year period are annualized. Returns are adjusted for inflows/outflows.
+                                                            </Text>
+                                                        </Fragment>
+                                                    )
+                                                }
+                                            </View>
+
+                                            <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, Styles.marginVertical16, { color: '#1D1B20' }]}>
+                                                Portfolio allocation
                                             </Text>
-                                            <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
-                                                ₹2.65 Cr
-                                            </Text>
+
+                                            {
+                                                PORTFOLIO_ALLOCATION.map((item, index) => {
+                                                    return (
+                                                        <View key={index}
+                                                            style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.borderRadius16, Styles.marginBottom8, { backgroundColor: '#F9F9F9' }]}>
+                                                            <View style={[Styles.rowCenter]}>
+                                                                <View style={[Styles.heightWeight8, { borderRadius: CONSTANTS.Width2, backgroundColor: item.color }]} />
+
+                                                                <View style={[Styles.marginLeft8]}>
+                                                                    <Text style={[Styles.interMedium, Styles.fontSize14, Styles.lineHeight24, Styles.marginBottom2, { color: '#000000' }]}>
+                                                                        {item.name}
+                                                                    </Text>
+                                                                    <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#424242' }]}>
+                                                                        {item.percentage}
+                                                                    </Text>
+                                                                </View>
+                                                            </View>
+
+                                                            <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight24, { color: '#000000' }]}>
+                                                                {item.amount_text}
+                                                            </Text>
+                                                        </View>
+                                                    )
+                                                })
+                                            }
                                         </View>
+                                    ) : (
+                                        <View style={[Styles.flexOne]}>
+                                            <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, Styles.marginVertical16, { color: '#1D1B20' }]}>
+                                                Transactions
+                                            </Text>
 
-                                        <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop6]}>
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
-                                                Total gain
-                                            </Text>
-                                            <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
-                                                ₹6 Lac
-                                            </Text>
-                                        </View>
+                                            {
+                                                [1, 2, 3].map((item, index) => {
+                                                    return (
+                                                        <View key={index}
+                                                            style={[Styles.padding12, Styles.borderRadius16, Styles.marginBottom16, { backgroundColor: '#F9F9F9' }]}>
+                                                            <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween, Styles.marginBottom8]}>
+                                                                <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.width224, { color: '#000000' }]}>
+                                                                    DSP Nifty Smallcap250 Quality 50 Index Fund-Direct-Growth
+                                                                </Text>
 
-                                        <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop6]}>
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
-                                                XIRR
-                                            </Text>
-                                            <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
-                                                12.4%
-                                            </Text>
+                                                                <View style={[Styles.rowCenter]}>
+                                                                    <View style={[Styles.heightWidth4, Styles.borderRadius10, Styles.marginRight4, { backgroundColor: true ? '#04B488' : '#D65538' }]} />
+
+                                                                    <Text style={[Styles.interMedium, Styles.fontSize10, Styles.lineHeight16, { color: '#000000' }]}>
+                                                                        Purchase
+                                                                    </Text>
+                                                                </View>
+                                                            </View>
+
+                                                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom12]}>
+                                                                <Text style={[Styles.interMedium, Styles.fontSize8, Styles.lineHeight10, Styles.colorLiteLightGrey]}>
+                                                                    Transaction date 22 Aug 2024
+                                                                </Text>
+                                                                <Text style={[Styles.interMedium, Styles.fontSize8, Styles.lineHeight10, Styles.colorLiteLightGrey]}>
+                                                                    Settlement date 22 Aug 2024
+                                                                </Text>
+                                                            </View>
+
+                                                            <View style={[Styles.rowCenter, Styles.flexWrap]}>
+                                                                <LabelValueItem label={'Quantity'}
+                                                                    value={'34,444.184'}
+                                                                    type={1} />
+                                                                <LabelValueItem label={'Unit Price'}
+                                                                    value={'13.1020'}
+                                                                    type={2} />
+                                                                <LabelValueItem label={'Brkg'}
+                                                                    value={'0.0007'}
+                                                                    type={1} />
+                                                                <LabelValueItem label={'STT'}
+                                                                    value={'0.00'}
+                                                                    type={2} />
+                                                                <LabelValueItem label={'Settlement amount'}
+                                                                    value={'449,999.99'}
+                                                                    type={1} />
+                                                            </View>
+                                                        </View>
+                                                    )
+                                                })
+                                            }
                                         </View>
-                                    </View>
-                                </View>
+                                    )
+                                }
                             </View>
                         </ScrollView>
                     </View>
