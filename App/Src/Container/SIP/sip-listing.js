@@ -151,10 +151,11 @@ export default function SIPListing() {
     }, [selectedType, familyId]);
 
     // Function - handling filter
-    const _handleFilter = (selected_type, family_id) => {
+    const _handleFilter = async (selected_type, family_id) => {
         setShowFilter(false);
         if (selected_type[0] != selectedType || family_id[0] != familyId) {
             _resetVariables(selectedTabs);
+            await Store.dispatch({ type: 'UPDATE_SIP_FILTER', payload: { family_id: family_id[0], investment_type: selected_type[0] } });
             setSelectedType(selected_type[0]);
             setFamilyId(family_id[0]);
             setPageLoadingStatus(true);
@@ -201,6 +202,17 @@ export default function SIPListing() {
 
     // API - Get Active sip_list
     async function _getActiveSipList() {
+
+        // kill api and relead if params available
+        let filters = await Store.getState().Reducer.SIP_FILTER;
+        console.log('filters |', filters);
+        
+        if (filters?.family_id != familyId || filters?.investment_type != selectedType) {
+            setFamilyId(filters?.family_id);
+            setSelectedType(filters?.investment_type);
+            return;
+        }
+
         let get = false;
         let api = 'sip/active-list';
         let params = {
@@ -242,6 +254,15 @@ export default function SIPListing() {
 
     // API - Get Executed (processed) sip_list
     async function _getExecutedSipList() {
+
+        // kill api and relead if params available
+        let filters = await Store.getState().Reducer.SIP_FILTER;
+        if (filters?.family_id != familyId || filters?.investment_type != selectedType) {
+            setFamilyId(filters?.family_id);
+            setSelectedType(filters?.investment_type);
+            return;
+        }
+
         let get = false;
         let api = 'sip/processed-list';
         let params = {
@@ -286,6 +307,15 @@ export default function SIPListing() {
 
     // API - Get cancel sip list
     async function _getCancelledSipList() {
+
+        // kill api and relead if params available
+        let filters = await Store.getState().Reducer.SIP_FILTER;
+        if (filters?.family_id != familyId || filters?.investment_type != selectedType) {
+            setFamilyId(filters?.family_id);
+            setSelectedType(filters?.investment_type);
+            return;
+        }
+
         let get = false;
         let api = 'sip/cancelled-list';
         let params = {
@@ -391,7 +421,7 @@ export default function SIPListing() {
                         color={'#44475B'}
                         style={[Styles.marginRight4]} />
 
-                    <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight18, { color: '#44475B', maxWidth: CONSTANTS.Width200 }]}
+                    <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight18, { color: '#44475B', maxWidth: CONSTANTS.Width180 }]}
                         numberOfLines={1}
                         ellipsizeMode={'head'}>
                         Filter by: {filterString}
@@ -595,7 +625,6 @@ export default function SIPListing() {
                     onClose={() => { setShowFilter(false) }}
                     onChangeFilter={_handleFilter} />
             }
-
         </SafeAreaView>
     )
 }

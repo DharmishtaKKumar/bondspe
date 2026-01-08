@@ -11,6 +11,8 @@ const initialState = {
     ACCOUNT_STATUS: false,
     FAMILY_MEMBERS_LIST: [],
     PORTFOLIO_FILTER: { family_id: -1, investment_type: null },
+    SIP_FILTER: { family_id: -1, investment_type: null },
+    ORDERS_FILTER: { family_id: -1, order_type: null, order_status: null },
 };
 
 // Redux: Reducer
@@ -84,6 +86,18 @@ const Reducer = (state = initialState, action) => {
                 PORTFOLIO_FILTER: action.payload
             };
         }
+        case 'UPDATE_SIP_FILTER': {
+            return {
+                ...state,
+                SIP_FILTER: action.payload
+            };
+        }
+        case 'UPDATE_ORDERS_FILTER': {
+            return {
+                ...state,
+                ORDERS_FILTER: action.payload
+            };
+        }
         case 'CLEAR_DATA': {
             return {
                 USER_DATA: {},
@@ -97,6 +111,8 @@ const Reducer = (state = initialState, action) => {
                 ACCOUNT_STATUS: false,
                 FAMILY_MEMBERS_LIST: [],
                 PORTFOLIO_FILTER: { family_id: -1, investment_type: null },
+                SIP_FILTER: { family_id: -1, investment_type: null },
+                ORDERS_FILTER: { family_id: -1, order_type: null, order_status: null },
             };
         }
         default: {
