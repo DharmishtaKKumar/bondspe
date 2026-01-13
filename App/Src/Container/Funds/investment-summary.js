@@ -163,6 +163,7 @@ export default function InvestmentSummary(props) {
     const [showUPIPaymentLoader, setShowUPIPaymentLoader] = useState(false);
     const [paymentStatus, setPaymentStatus] = useState(null);
     const [upiPaymentFailedReason, setUpiPaymentFailedReason] = useState('');
+    const [paymentId, setPaymentId] = useState('');
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -406,12 +407,14 @@ export default function InvestmentSummary(props) {
     }
 
     const _handleOnFailedUpi = (message) => {
+        console.log('failed message |', message);
+        
         setShowUPIPaymentLoader(false);
         setUpiPaymentFailedReason(message);
         setPaymentStatus(false);
         setTimeout(() => {
             setOrderSuccessModalStatus(true);
-        }, (Platform.OS === "ios") ? 600 : 0);
+        }, (Platform.OS === "ios") ? 600 : 200);
     }
 
     // handle upi success
@@ -599,7 +602,7 @@ export default function InvestmentSummary(props) {
             }
         }
 
-        if (paymentMethod == 2) {
+        if (paymentMethod == 2 && selectedItem == 1) {
             if (UPIId == '') {
                 if (selectedUPIApp == null) {
                     Keyboard.dismiss();
@@ -964,6 +967,7 @@ export default function InvestmentSummary(props) {
 
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
+                    setPaymentId(response.data?.payment_id);
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
                         if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
@@ -1035,6 +1039,7 @@ export default function InvestmentSummary(props) {
 
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
+                    setPaymentId(response.data?.payment_id);
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
                         if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
@@ -1104,6 +1109,7 @@ export default function InvestmentSummary(props) {
 
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
+                    setPaymentId(response.data?.payment_id);
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
                         if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
@@ -1722,7 +1728,7 @@ export default function InvestmentSummary(props) {
             {
                 (showUPIPaymentLoader) && (
                     <UpiPaymentLoaderModal visible={showUPIPaymentLoader}
-                        paymentId={''}
+                        paymentId={paymentId}
                         navToSupport={_handleNavToSupport}
                         onFailed={_handleOnFailedUpi}
                         onSuccess={() => _handleOnSuccessUpi()}
