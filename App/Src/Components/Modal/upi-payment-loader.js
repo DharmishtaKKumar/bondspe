@@ -111,8 +111,12 @@ function UpiPaymentLoaderModal(props) {
         try {
             let response = await Service(get, api, params);
             console.log(api, "================================>", JSON.stringify(response), params);
-            if (reason == 'cancelled_by_user' || reason === 'timeout') {
+            if (reason == 'cancelled_by_user') {
                 props.onFailed('Cancelled by User');
+                return;
+            }
+            if (reason === 'timeout') {
+                props.onFailed('Payment time out');
                 return;
             }
             if (response.status_code == 200) {
