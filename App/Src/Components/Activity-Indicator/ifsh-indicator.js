@@ -14,12 +14,12 @@ import { COLORS, Styles } from "../../../Theme";
 
 export default function IFSHIndicator(props) {
     return (
-        <View style={[Styles.flexOne, Styles.center]}>
-            <View style={[Styles.height316, Styles.width160, Styles.center, Styles.backgroundColorWhite, props.viewStyle && props.viewStyle]}>
+        <View style={[Styles.flexOne, Styles.center, Styles.fullWidth]}>
+            <View style={[Styles.height258, Styles.Width162, Styles.center, Styles.backgroundColorWhite, props.viewStyle && props.viewStyle]}>
                 <Image source={require('../../../Assets/images/ifsh-loading.gif')}
                     resizeMode={'cover'}
-                    style={[Styles.height316, Styles.width100]} />
-                <View style={[Styles.backgroundColorWhite, Styles.width100, Styles.height100, Styles.position, Styles.right0, Styles.bottom0]} />
+                    style={[Styles.height153, Styles.Width153]} />
+                <View style={[Styles.backgroundColorWhite, Styles.width100, Styles.height80, Styles.position, Styles.right0, Styles.bottom0]} />
             </View>
         </View>
     )
