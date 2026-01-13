@@ -5,5 +5,6 @@
  * Version : v1.1
 */
 import ActivityIndicators from "./activity-indicator";
+import IFSHIndicator from './ifsh-indicator';
 
-export { ActivityIndicators };
+export { ActivityIndicators, IFSHIndicator };

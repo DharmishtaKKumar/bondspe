@@ -16,6 +16,7 @@ import { AmountTextInput, CustomerSlider, SectionTitle } from "../FormElement";
 import { CustomTab, CustomTabV2 } from "../Header";
 import { PrimaryButton } from "../Button";
 import { _amountInWords, _formatToRupees } from "../../../Helper/converter";
+import Toast from "react-native-toast-message";
 
 // tab bar data 
 const TAB_DATA = [
@@ -55,6 +56,24 @@ function Calculator(props) {
     const [returnRateString, setReturnRateString] = useState('14.5');
     const [tenureString, setTenureString] = useState('');
     const [amountString, setAmountString] = useState('');
+
+    useEffect(() => {
+        console.log('lumpsum value changed', lumpsum, lumpsum > 10000000);
+        if (lumpsum > 10000000) {
+            setLumpsum(10000000);
+            setAmountString(_formatToRupees(10000000));
+           Toast.show({type: 'failure', text1: 'Maximum investable amount is ₹1,00,00,000' })
+        }
+    }, [lumpsum]);
+
+     useEffect(() => {
+        if (sip > 10000000) {
+            setSip(10000000);
+            setAmountString(_formatToRupees(10000000));
+           Toast.show({type: 'failure', text1: 'Maximum investable amount is ₹1,00,00,000' })
+        }
+    }, [sip]);
+
 
     // initial sip and lumpsum calculation
     useEffect(() => {
@@ -353,11 +372,11 @@ function Calculator(props) {
                                             onChangeText={(input) => {
                                                 input = input?.replaceAll(',', '');
                                                 setAmountString(_formatToRupees(input == '' ? 0 : input));
-                                                console.log('input |', input);
+                                                console.log('input |', input,);
 
                                                 if (input != NaN) {
                                                     let val = Number(input);
-                                                    if (val > 999999) val = 999999;
+                                                   // if (val > 999999) val = 999999;
                                                     if (selectedTab == 0) {
                                                         setSip(val);
                                                     } else {
@@ -371,7 +390,7 @@ function Calculator(props) {
                                     minSuffices={'%'}
                                     maxSuffices={'%'}
                                     min={0}
-                                    max={999999}
+                                    max={10000000}
                                     values={[(selectedTab == 0) ? sip : lumpsum]}
                                     type={1}
                                     sliderLength={CONSTANTS.Width328}

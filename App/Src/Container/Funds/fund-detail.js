@@ -344,7 +344,7 @@ function FundDetail(props) {
         try {
             setChartLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            console.log(api, 'response |', JSON.stringify(response), params);
+            // console.log(api, 'response |', JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 setChartData(response.data);

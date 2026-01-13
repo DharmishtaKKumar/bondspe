@@ -7,7 +7,7 @@
 
 import React, { useState, useEffect, Fragment, useRef } from 'react';
 import { useSelector } from 'react-redux';
-import { View, AppState, Text, FlatList, ScrollView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform, Linking } from 'react-native';
+import { View, AppState, Text, FlatList, ScrollView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform, Linking, Alert } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
@@ -185,9 +185,10 @@ export default function Home() {
         setHowItWorkModal(true);
     }
 
-    const _handleBanners = (banner) => {
+    const _handleBanners = async (banner) => {
         if (banner.type == 1) {
-            navigation.navigate('portfolio', { external: true })
+            await Store.dispatch({ type: 'UPDATE_PORTFOLIO_FILTER', payload: { family_id: -1, investment_type: 2 } });
+            navigation.navigate('portfolio');
         } else if (banner.type == 2) {
             navigation.navigate('explorefund');
         }
@@ -220,7 +221,7 @@ export default function Home() {
 
     // navigation
     async function _openWhatsapp() {
-        let url = `whatsapp://send?phone=${+91987654321}&text=${''}`;
+        let url = `whatsapp://send?phone=${+919009003487}&text=${''}`;
         let indexFund_url = 'https://indexfundssahihai.com/contact-us'
 
         try {
@@ -256,11 +257,6 @@ export default function Home() {
 
     function _handleHowItWork(status) {
         setHowItWorkModal(false);
-    }
-
-    // handel your investment navigation
-    function _handleYourInvestment() {
-        navigation.navigate('portfolio');
     }
 
     // handel kyc navigation
@@ -412,11 +408,16 @@ export default function Home() {
 
     // Player Id from One signal
     const _getNotificationId = async () => {
-        let permission = OneSignal.Notifications.hasPermission();
-        let device_id = await OneSignal.User.pushSubscription.getPushSubscriptionId();
-        if (permission === true) {
-            _saveNotificationId(device_id);
-        };
+        try {
+            let permission = await OneSignal.Notifications.getPermissionAsync();
+            let device_id = await OneSignal.User.pushSubscription.getIdAsync();
+            if (device_id && permission) {
+                // Alert.alert("ID - "+device_id)
+                _saveNotificationId(device_id);
+            }
+        } catch (error) {
+            console.error('Error getting notification ID:', error);
+        }
     };
 
 
@@ -520,7 +521,9 @@ export default function Home() {
                         </TouchableOpacity>
 
                         <View style={[Styles.marginLeft12]}>
-                            <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }, Styles.marginBottom2]}>
+                            <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }, Styles.marginBottom2, Styles.width224]}
+                                numberOfLines={1}
+                                ellipsizeMode={'tail'}>
                                 Hi{CUSTOMER_NAME != null ? `, ${CUSTOMER_NAME}` : ''}
                             </Text>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, { color: COLORS.LIVER }]}>
@@ -534,7 +537,7 @@ export default function Home() {
                             onPress={() => _openWhatsapp()}>
                             <Icon name={'whatsapp'}
                                 size={CONSTANTS.Width24}
-                                color={'#1D1B20'} />
+                                color={'#006048'} />
                         </TouchableOpacity>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => _navigateTo('notification', undefined)}

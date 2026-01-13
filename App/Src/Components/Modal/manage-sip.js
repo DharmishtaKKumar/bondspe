@@ -12,34 +12,17 @@ import Toast from "react-native-toast-message";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { FilterChip } from "../Chip";
-import { PrimaryButton, SecondaryButton } from "../Button";
 import { toastConfig } from "../../../Navigator/route";
 import { SafeAreaView } from "react-native-safe-area-context";
-
-const TYPES = [
-    {
-        id: 1,
-        name: 'Cancel SIP',
-        icon: 'delete'
-    },
-    {
-        id: 2,
-        name: 'Edit SIP',
-        icon: 'edit'
-    },
-];
-
 
 export default function ManageSipModal(props) {
 
     //useState variables
+    const [types, setTypes] = useState(props.types);
 
-    const [loading, setLoading] = useState(props.loading)
-
-    useEffect(()=> {
-        setLoading(props.loading);
-    }, [props.loading])
+    useEffect(() => {
+        setTypes(props.types);
+    }, [props.types]);
 
     return (
         <Modal animationType={'fade'}
@@ -73,7 +56,7 @@ export default function ManageSipModal(props) {
                     </View>
 
                     <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                        <FlatList data={TYPES}
+                        <FlatList data={types}
                             bounces={false}
                             overScrollMode={'never'}
                             keyExtractor={(item, i) => `key-${i}`}
@@ -83,20 +66,14 @@ export default function ManageSipModal(props) {
                                     <TouchableOpacity activeOpacity={0.8}
                                         onPress={()=> props.onClose(item.id)}
                                         style={[Styles.marginBottom16, Styles.row, Styles.alignItemsCenter]}>
-                                            {
-                                                (loading) && (item.id == 1) ?
-                                                        <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR}/>
-                                                :
-                                                    <Icon name= {item.icon}
-                                                    size= {CONSTANTS.Width16}
-                                                    color= {COLORS.BLACK}/>
-                                            }
+                                            <Icon name= {item.icon}
+                                                size= {CONSTANTS.Width16}
+                                                color= {COLORS.BLACK}/>
                                             <View style= {[Styles.marginLeft8]}>
                                                 <Text style={[Styles.fontSize12, Styles.lineHeight18, Styles.poppinsMedium, Styles.colorBlack]}>
                                                     {item.name}
                                                 </Text>
                                             </View>
-
                                     </TouchableOpacity>
                                 )
                             }} />

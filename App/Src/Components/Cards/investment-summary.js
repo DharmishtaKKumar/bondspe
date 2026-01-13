@@ -74,11 +74,12 @@ function InvestmentSummaryCard(props) {
 
                         <View style={[Styles.rowCenter]}>
                             <Text style={[Styles.interSemiBold, Styles.fontSize20, Styles.lineHeight28, props.type == 2 ? { color: '#1D1B20' } : data?.returns_amount < 0 ? [Styles.colorTomatoRed] : [{ color: '#006048' }]]}>
-                                {isMasked ? data?.masked_current_amount : _amountInWords(data?.current_amount)}
+                                {isMasked ? data?.masked_current_amount :  '₹'+_amountInWords(data?.current_amount)}
                             </Text>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _handleMask()}>
+                                onPress={() => _handleMask()}
+                                hitSlop={CONSTANTS.normalHitSlop}>
                                 <Icon name={isMasked ? 'eye-slash' : 'eye'}
                                     size={CONSTANTS.Width16}
                                     color={'#414141'}
@@ -123,10 +124,10 @@ function InvestmentSummaryCard(props) {
                     <View style={[Styles.rowCenter]}>
                         <Icon name={'arrow-up'}
                             size={CONSTANTS.Width16}
-                            color={data?.returns_amount_text < 0 ? COLORS.TOAST_RED : '#006048'}
-                            style={data?.returns_amount_text < 0 && Styles.transForm180} />
-                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, data?.returns_amount_text < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>
-                            {data?.returns_amount_text < 0 ? '' : '+'}{isMasked ? data?.masked_returns_amount : data?.returns_amount_text}<Text style={[Styles.interMedium, Styles.fontSize10]}>({isMasked ? data?.masked_returns_percentage : data?.returns_percentage_text})</Text>
+                            color={data?.returns_amount < 0 ? COLORS.TOAST_RED : '#006048'}
+                            style={data?.returns_amount < 0 && Styles.transForm180} />
+                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, data?.returns_amount < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>
+                            {data?.returns_amount < 0 ? '' : '+'}{isMasked ? data?.masked_returns_amount : data?.returns_amount_text}<Text style={[Styles.interMedium, Styles.fontSize10]}>({isMasked ? data?.masked_returns_percentage : data?.returns_percentage_text})</Text>
                         </Text>
                     </View>
                 </View>

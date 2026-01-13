@@ -8,7 +8,7 @@
 import React, { useState, useEffect, Fragment, useRef } from "react";
 import { View, FlatList, ActivityIndicator, TouchableOpacity, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useNavigation } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
 //manual imports 
@@ -52,6 +52,10 @@ const TYPES = [
         name: 'Basket'
     },
     {
+        id: 'goal',
+        name: 'Goal'
+    },
+    {
         id: 'internal',
         name: 'Internal'
     },
@@ -65,6 +69,10 @@ const PAGE_NUM = 10;
 
 const FAMILY_LIST = [
     {
+        id: null,
+        name: 'All'
+    },
+    {
         id: -1,
         name: 'My portfolio'
     },
@@ -74,6 +82,7 @@ export default function SIPListing() {
 
     //navigation variables
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
 
     //useRef variable
     const initialRenderRef = useRef(true);
@@ -102,152 +111,108 @@ export default function SIPListing() {
     const [familyMembersList, setFamilyMembersList] = useState(FAMILY_LIST);
     const [familyId, setFamilyId] = useState(-1);
 
-    useEffect(() => {
-        if (!pageLoading && executedPageNum > 0) {
-            setPageLoadingStatus(true);
-            _getExecutedSipList();
-        }
-        if (!pageLoading && cancelledPageNum > 0) {
-            setPageLoadingStatus(true);
-            _getCancelledSipList();
-        }
-    }, []);
+    const [filterString, setFilterString] = useState('All');
 
-    // initial set data
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
             let family_list = Store.getState().Reducer.FAMILY_MEMBERS_LIST;
             if (family_list?.length != 0) setFamilyMembersList(family_list);
 
-            setSelectedType(null);
-            if (selectedTabs === 0) {
-                activeSipData.length = 0;
-                setActiveSipData([]);
-                _getActiveSipList();
-            } else if (selectedTabs === 1) {
-                executedSipData.length = 0;
-                setExecutedSipData([]);
-                _getExecutedSipList();
-            } else {
-                cancelledSipData.length = 0;
-                setCancelledSipData([]);
-                _getCancelledSipList();
-                setPageLoadingStatus(false);
-            }
-        })
+            _resetVariables(selectedTabs);
+        });
         return subscribe;
     }, [navigation]);
 
     useEffect(() => {
-        if (activePageNum == 0) {
-            setActivePageNum(1);
-        } else if (initialRenderRef.current == false) {
-            setFooterLoaderActiveStatus(true);
-            _getActiveSipList();
-        }
-    }, [activePageNum]);
-
-    useEffect(() => {
-        if (executedPageNum == 0) {
-            setExecutedPageNum(1);
-        } else if (initialRenderRef.current == false) {
-            setFooterLoaderExecutedStatus(true);
-            _getExecutedSipList();
-        }
-    }, [executedPageNum]);
-
-    useEffect(() => {
-        if (cancelledPageNum == 0) {
-            setCancelledPageNum(1);
-        } else if (initialRenderRef.current == false) {
-            setFooterLoaderCancelStatus(true);
-            _getCancelledSipList();
-        }
-    }, [cancelledPageNum]);
-
-    const _handleFilter = (selected_type, family_id) => {
-        setShowFilter(false);
-        setSelectedType(selected_type[0]);
-        setFamilyId(family_id[0]);
-        setPageLoadingStatus(true);
-    }
-
-    useEffect(() => {
-        if (selectedType?.length !== 0 || selectedType === null) {
-            if (selectedTabs === 0) {
-                activeSipData.length = 0;
-                setActiveSipData([]);
-                setActivePageNum(1);
+        if (isFocused) {
+            if (selectedTabs == 0) {
                 _getActiveSipList();
-            } else if (selectedTabs === 1) {
-                executedSipData.length = 0;
-                setExecutedSipData([]);
-                setExecutedPageNum(1);
+            } else if (selectedTabs == 1) {
                 _getExecutedSipList();
-            } else {
-                cancelledSipData.length = 0;
-                setCancelledSipData([]);
-                setCancelledPageNum(1)
+            } else if (selectedTabs == 2) {
                 _getCancelledSipList();
-                setPageLoadingStatus(false);
             }
         }
+    }, [isFocused, selectedTabs, selectedType, familyId, activePageNum, executedPageNum, cancelledPageNum]);
+
+    useEffect(() => {
+        let filter_string = 'All';
+        if (familyId == null && selectedType == null) {
+            filter_string = 'All';
+        } else if (familyId == null && selectedType != null) {
+            filter_string = selectedType;
+        } else if (familyId != null && selectedType == null) {
+            filter_string = familyMembersList?.filter((item) => item?.id == familyId)[0]?.name;
+        } else if (familyId != null && selectedType != null) {
+            filter_string = `${familyMembersList?.filter((item) => item?.id == familyId)[0]?.name} & ${selectedType}`;
+        }
+        setFilterString(filter_string);
     }, [selectedType, familyId]);
 
-    //handling the selection of tab
+    // Function - handling filter
+    const _handleFilter = async (selected_type, family_id) => {
+        setShowFilter(false);
+        if (selected_type[0] != selectedType || family_id[0] != familyId) {
+            _resetVariables(selectedTabs);
+            await Store.dispatch({ type: 'UPDATE_SIP_FILTER', payload: { family_id: family_id[0], investment_type: selected_type[0] } });
+            setSelectedType(selected_type[0]);
+            setFamilyId(family_id[0]);
+            setPageLoadingStatus(true);
+        }
+    }
+
+    // handling the selection of tab
     const _handleSelectTab = (id) => {
         setSelectedTabs(id);
         setPageLoadingStatus(true);
-        if (id === 0) {   // active list
-            setActivePageNum(0);
-            activeSipData.length = 0;
+        _resetVariables(id);
+    }
+
+    // Function - resetting variables
+    const _resetVariables = (id) => {
+        if (id == 0) {                 // active list
             setActiveSipData([]);
-            // _getActiveSipList();
-        } else if (id === 1) {    // executed list
-            executedSipData.length = 0;
-            setExecutedPageNum(0);
+            setActivePageNum(1);
+        } else if (id == 1) {          // executed list
             setExecutedSipData([]);
-            // _getExecutedSipList();
-        } else {    // cancelled list
-            cancelledSipData.length = 0;
-            setCancelledPageNum(0)
+            setExecutedPageNum(1);
+        } else if (id == 2) {                        // cancelled list
             setCancelledSipData([]);
-            // _getCancelledSipList();
+            setCancelledPageNum(1);
         };
     }
 
     //handle pagination
     const _handlePagination = () => {
         if (selectedTabs == 0) {
-            if (activePageNum == 0) {
-                setActivePageNum(1);
-            } else {
-                if (pageLoading == false && endReachedActive == false) {
-                    setActivePageNum(activePageNum + 1);
-                }
+            if (pageLoading == false && endReachedActive == false) {
+                setActivePageNum(activePageNum + 1);
             }
         } else if (selectedTabs == 1) {
-            if (executedPageNum == 0) {
-                setExecutedPageNum(1);
-            } else {
-                if (pageLoading == false && endReachedExecuted == false) {
-                    setExecutedPageNum(executedPageNum + 1);
-                }
+            if (pageLoading == false && endReachedExecuted == false) {
+                setExecutedPageNum(executedPageNum + 1);
             }
         } else if (selectedTabs == 2) {
-            if (cancelledPageNum == 0) {
-                setCancelledPageNum(1);
-            } else {
-                if (pageLoading == false && endReachedCancel == false) {
-                    setCancelledPageNum(cancelledPageNum + 1);
-                }
+            if (pageLoading == false && endReachedCancel == false) {
+                setCancelledPageNum(cancelledPageNum + 1);
             }
         }
     }
 
     // API - Get Active sip_list
     async function _getActiveSipList() {
+
+        // kill api and relead if params available
+        let filters = await Store.getState().Reducer.SIP_FILTER;
+        console.log('filters |', filters);
+        
+        if (filters?.family_id != familyId || filters?.investment_type != selectedType) {
+            setFamilyId(filters?.family_id);
+            setSelectedType(filters?.investment_type);
+            return;
+        }
+
         let get = false;
         let api = 'sip/active-list';
         let params = {
@@ -263,23 +228,24 @@ export default function SIPListing() {
             if (response.status_code == 200) {
                 let active_data = response.data.sips;
                 let merged_active_data = activeSipData.concat(...active_data);
-                setTotalAmount(response?.data?.total_amount_text ?? '')
+                setTotalAmount(response?.data?.total_amount_text ?? '');
                 setActiveSipData(merged_active_data);
                 setEndReachedActive(false);
                 setFooterLoaderActiveStatus(false);
-                setPageLoadingStatus(false);
 
             } else if (response.status_code == 400) {
                 // setExecutedSipData([]);
                 setEndReachedActive(true);
                 setFooterLoaderActiveStatus(false);
-                setPageLoadingStatus(false);
+                if (activePageNum == 1) {
+                    setTotalAmount('');
+                }
+
             }
 
             initialRenderRef.current = false;
             setPageLoadingStatus(false);
         } catch (err) {
-            console.log('1');
             setFooterLoaderActiveStatus(false);
             setPageLoadingStatus(false);
             console.log('err', err);
@@ -288,6 +254,15 @@ export default function SIPListing() {
 
     // API - Get Executed (processed) sip_list
     async function _getExecutedSipList() {
+
+        // kill api and relead if params available
+        let filters = await Store.getState().Reducer.SIP_FILTER;
+        if (filters?.family_id != familyId || filters?.investment_type != selectedType) {
+            setFamilyId(filters?.family_id);
+            setSelectedType(filters?.investment_type);
+            return;
+        }
+
         let get = false;
         let api = 'sip/processed-list';
         let params = {
@@ -306,6 +281,7 @@ export default function SIPListing() {
                 let merged_executed_data = executedSipData.concat(...executed_data);
                 setExecutedSipData(merged_executed_data);
                 setEndReachedExecuted(false);
+                setTotalAmount(response?.data?.total_amount_text ?? '');
                 setFooterLoaderExecutedStatus(false);
                 setPageLoadingStatus(false);
 
@@ -315,6 +291,9 @@ export default function SIPListing() {
                 setEndReachedExecuted(true);
                 setFooterLoaderExecutedStatus(false);
                 setPageLoadingStatus(false);
+                if (executedPageNum == 1) {
+                    setTotalAmount('');
+                }
             }
 
             initialRenderRef.current = false;
@@ -328,6 +307,15 @@ export default function SIPListing() {
 
     // API - Get cancel sip list
     async function _getCancelledSipList() {
+
+        // kill api and relead if params available
+        let filters = await Store.getState().Reducer.SIP_FILTER;
+        if (filters?.family_id != familyId || filters?.investment_type != selectedType) {
+            setFamilyId(filters?.family_id);
+            setSelectedType(filters?.investment_type);
+            return;
+        }
+
         let get = false;
         let api = 'sip/cancelled-list';
         let params = {
@@ -354,6 +342,7 @@ export default function SIPListing() {
                     setEndReachedCancel(false);
                     setFooterLoaderCancelStatus(false);
                     setPageLoadingStatus(false);
+                    setTotalAmount(response?.data?.total_amount_text ?? '')
                 }
             } else if (response.status_code == 400) {
                 console.log('error');
@@ -361,6 +350,9 @@ export default function SIPListing() {
                 setEndReachedCancel(true);
                 setFooterLoaderCancelStatus(false);
                 setPageLoadingStatus(false);
+                if (cancelledPageNum == 1) {
+                    setTotalAmount('');
+                }
             }
             initialRenderRef.current = false;
             setPageLoadingStatus(false);
@@ -429,8 +421,10 @@ export default function SIPListing() {
                         color={'#44475B'}
                         style={[Styles.marginRight4]} />
 
-                    <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight18, { color: '#44475B' }]}>
-                        Filter by: {selectedType == null ? 'All' : selectedType}
+                    <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight18, { color: '#44475B', maxWidth: CONSTANTS.Width180 }]}
+                        numberOfLines={1}
+                        ellipsizeMode={'head'}>
+                        Filter by: {filterString}
                     </Text>
 
                     <Icon name={'child-arrow'}
@@ -452,23 +446,25 @@ export default function SIPListing() {
                     </View>
                     :
                     <View style={[Styles.flexGrowOne, Styles.marginTopMinus4]}>
-                        <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                // onPress={() => props.onPressCard && props.onPressCard()}
-                                style={[Styles.backgroundColorBlue, Styles.borderRadius24, Styles.padding4]}>
-                                <View style={[Styles.backgroundColorWhite, Styles.borderRadius24, Styles.padding12]}>
-                                    <Text style={[Styles.interSemiBold, Styles.fontSize8, { color: '#757575' }]}>
-                                        Total Monthly SIP Amount
-                                    </Text>
 
-                                    <View style={[Styles.marginTop8]}>
-                                        <Text style={[Styles.fontSize20, Styles.interSemiBold, { color: '#1D1B20' }]}>
-                                            {totalAmount}
+                        {
+                            (totalAmount != undefined && totalAmount?.length != 0) && (
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    style={[Styles.backgroundColorBlue, Styles.borderRadius24, Styles.padding4, Styles.margin16]}>
+                                    <View style={[Styles.backgroundColorWhite, Styles.borderRadius24, Styles.padding12]}>
+                                        <Text style={[Styles.interSemiBold, Styles.fontSize8, { color: '#757575' }]}>
+                                            {selectedTabs == 0 ? 'Total Monthly SIP Amount' : selectedTabs == 1 ? 'Total Executed Amount' : 'Toatal Cancelled Amount'}
                                         </Text>
+
+                                        <View style={[Styles.marginTop8]}>
+                                            <Text style={[Styles.fontSize20, Styles.interSemiBold, { color: '#1D1B20' }]}>
+                                                {totalAmount}
+                                            </Text>
+                                        </View>
                                     </View>
-                                </View>
-                            </TouchableOpacity>
-                        </View>
+                                </TouchableOpacity>
+                            )
+                        }
 
                         <View style={[Styles.padding16, Styles.rowCenter, Styles.spaceBetween]}>
                             <View>
@@ -629,7 +625,6 @@ export default function SIPListing() {
                     onClose={() => { setShowFilter(false) }}
                     onChangeFilter={_handleFilter} />
             }
-
         </SafeAreaView>
     )
 }

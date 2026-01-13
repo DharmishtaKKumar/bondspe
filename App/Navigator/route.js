@@ -1108,11 +1108,12 @@ export default function App() {
 
     // initializing onesignal
     const _initializeOneSignal = async () => {
-        await OneSignal.initialize(Config.ONESIGNAL_APPID);
-        await OneSignal.Notifications.requestPermission(true);
-        // OneSignal.Notifications.addEventListener('click', (event) => {
-        //     console.log('OneSignal: notification clicked:', event);
-        // });
+        try {
+            await OneSignal.initialize(Config.ONESIGNAL_APPID);
+            await OneSignal.Notifications.requestPermission(true);
+        } catch (error) {
+            console.error('OneSignal initialization error:', error);
+        }
     }
 
     useEffect(() => {

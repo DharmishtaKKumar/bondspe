@@ -44,6 +44,10 @@ const TABS = [
 
 const FAMILY_LIST = [
     {
+        id: null,
+        name: 'All'
+    },
+    {
         id: -1,
         name: 'My portfolio'
     },
@@ -85,6 +89,7 @@ export default function OrdersListingV2(props) {
 
     // holding filter ID
     const _handleChangeFilter = async (selected_family, selected_order_type, selected_order_status) => {
+        await Store.dispatch({ type: 'UPDATE_ORDERS_FILTER', payload: { family_id: selected_family[0], order_type: selected_order_type[0], order_status: selected_order_status[0] } });
         setFamilyId(selected_family[0]);
         setOrderType(selected_order_type[0]);
         setOrderStatus(selected_order_status[0]);
@@ -93,7 +98,19 @@ export default function OrdersListingV2(props) {
 
     // API - get orders list
     const _getOrdersList = async () => {
-        setPageLoading(true);
+
+        let family_list = Store.getState().Reducer.FAMILY_MEMBERS_LIST;
+        if (family_list?.length != 0) setFamilyMembersList(family_list);
+
+        // kill api and relead if params available
+        let filters = await Store.getState().Reducer.ORDERS_FILTER;
+        if (filters?.family_id != familyId || filters?.order_type != orderType || filters?.order_status != orderStatus) {
+            setFamilyId(filters?.family_id);
+            setOrderType(filters?.order_type);
+            setOrderStatus(filters?.order_status);
+            return;
+        }
+
         let api = 'order/list';
         let is_get = false;
         let params = {
@@ -104,6 +121,7 @@ export default function OrdersListingV2(props) {
         }
 
         try {
+            setPageLoading(true);
             let response = await Service(is_get, api, params, undefined, true);
             console.log(api, 'response |', JSON.stringify(response), params);
 
@@ -112,8 +130,6 @@ export default function OrdersListingV2(props) {
             } else {
                 setOrdersList([]);
             }
-            let family_list = Store.getState().Reducer.FAMILY_MEMBERS_LIST;
-            if (family_list?.length != 0) setFamilyMembersList(family_list);
             setPageLoading(false);
         } catch (error) {
             console.log(api, 'catch error |', error);
@@ -154,7 +170,7 @@ export default function OrdersListingV2(props) {
                             style={[Styles.marginRight4]} />
 
                         <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight18, { color: '#44475B' }]}>
-                            Filter by: {familyMembersList.filter((item) => item.id == familyId)[0].name}
+                            Filter by: {familyMembersList.filter((item) => item.id == familyId)[0]?.name}
                         </Text>
 
                         <Icon name={'child-arrow'}

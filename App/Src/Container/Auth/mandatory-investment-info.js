@@ -275,7 +275,7 @@ export default function MandatoryInvestmentInfo(props) {
                                 </Text>
                             </View>
 
-                            <View style={[Styles.marginTop16, Styles.marginBottom24, Styles.marginHorizontal16, Styles.center, Styles.borderWidth2, { borderColor: '#E1E7FF' }]}>
+                            <View style={[Styles.marginTop16, Styles.marginBottom24, Styles.marginHorizontal16, Styles.center]}>
 
                                 <View style={[Styles.row, Styles.alignItemsFlexEnd, Styles.borderBottomWidth1, { borderBottomColor: '#E1E7FF' }]}>
                                     <View style={[Styles.width100, Styles.height36, Styles.center, Styles.borderLeft2, Styles.borderTopWidth1, Styles.borderTopLeftRadius16, { borderLeftColor: '#E1E7FF', borderTopColor: '#E1E7FF', backgroundColor: '#F9FAFF' }]}>

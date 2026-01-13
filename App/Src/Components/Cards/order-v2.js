@@ -38,7 +38,7 @@ function OrderCardV2(props) {
     // Inline Component - tag
     const Tag = (tag) => {
         return (
-            <View style={[Styles.paddingHorizontal8, Styles.borderRadius16, { backgroundColor: '#E9E9EB' }, Styles.marginRight4]}>
+            <View style={[Styles.paddingHorizontal8, Styles.borderRadius16, { backgroundColor: '#E9E9EB' }, Styles.marginRight4, Styles.marginBottom4]}>
                 <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight18, { color: '#7A7C88' }]}>
                     {tag?.label}
                 </Text>
@@ -70,8 +70,8 @@ function OrderCardV2(props) {
                     </Text>
                 </View>
 
-                <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop6]}>
-                    <View style={[Styles.rowCenter]}>
+                <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween, Styles.marginTop6]}>
+                    <View style={[Styles.flexOne, Styles.rowCenter, Styles.flexWrap]}>
                         {
                             (data?.tags || [])?.map((item, index)=> {
                                 const count= `+${data?.tags?.length -2}`;

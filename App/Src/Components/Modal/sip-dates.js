@@ -103,7 +103,7 @@ export default function SIPCalender(props) {
                                         activeOpacity={CONSTANTS.activeOpacity}
                                         disabled={!datesAllowed?.includes(item)}
                                         onPress={() => _onSelect(item)}>
-                                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.textAlignCenter, (dateSelected == item) ? [Styles.colorBlue] : [Styles.colorBlack], datesAllowed.includes(item) == false && { opacity: 0.2 }]}>
+                                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.textAlignCenter, (dateSelected == item) ? [Styles.colorBlue] : [Styles.colorBlack], datesAllowed?.includes(item) == false && { opacity: 0.2 }]}>
                                             {item}
                                         </Text>
                                     </TouchableOpacity>
