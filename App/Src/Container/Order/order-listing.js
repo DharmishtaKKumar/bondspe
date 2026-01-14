@@ -282,7 +282,7 @@ export default function OrdersListing(props) {
             <View style={[Styles.height72]}>
                 <CustomTab data={TAB}
                     spaceAround={true}
-                    // type={2}
+                    type={1}
                     selectedTab={selectedTab}
                     onPress={_handleSelectTab} />
             </View>

@@ -343,6 +343,44 @@ export default function InvestedMf(props) {
                                         </View>
                                     </View>
                                 }
+
+                                {
+                                    (fundSummary?.transactions?.length > 0) && (
+                                        <View style={[Styles.marginBottom16]}>
+                                            <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack, Styles.marginBottom24]}>
+                                                Transaction history
+                                            </Text>
+
+                                            {
+                                                fundSummary?.transactions?.map((item, index, arr) => {
+                                                    return (
+                                                        <View key={index}
+                                                            style={[index != arr?.length - 1 && [Styles.marginBottom16]]}>
+                                                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom4]}>
+                                                                <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                                                    Invested
+                                                                </Text>
+                                                                <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                                                    {item?.amount_text}
+                                                                </Text>
+                                                            </View>
+                                                            <View style={[Styles.rowCenter, Styles.spaceBetween]}>
+                                                                <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorBlack]}>
+                                                                    {item?.invested_date}
+                                                                </Text>
+                                                                <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorBlack]}>
+                                                                    {item?.units} units / {item?.nav} NAV
+                                                                </Text>
+                                                            </View>
+                                                        </View>
+                                                    )
+                                                })
+                                            }
+
+                                            <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop8]} />
+                                        </View>
+                                    )
+                                }
                             </View>
                         </ScrollView>
 

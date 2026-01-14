@@ -29,6 +29,10 @@ const TAB_DATA = [
         label: 'Active'
     },
     {
+        id: 3,
+        label: 'External SIPs'
+    },
+    {
         id: 1,
         label: 'Executed'
     },
@@ -93,6 +97,7 @@ export default function SIPListing() {
     const [executedSipData, setExecutedSipData] = useState([]);
     const [cancelledSipData, setCancelledSipData] = useState([]);
     const [activeSipData, setActiveSipData] = useState([]);
+    const [externalSipData, setExternalSipData] = useState([]);
     const [activePageNum, setActivePageNum] = useState(1);
     const [footerLoaderActive, setFooterLoaderActiveStatus] = useState(false);
     const [endReachedActive, setEndReachedActive] = useState(false);
@@ -102,6 +107,9 @@ export default function SIPListing() {
     const [cancelledPageNum, setCancelledPageNum] = useState(1);
     const [footerLoaderCancel, setFooterLoaderCancelStatus] = useState(false);
     const [endReachedCancel, setEndReachedCancel] = useState(false);
+    const [externalPageNum, setExternalPageNum] = useState(1);
+    const [footerLoaderExternal, setFooterLoaderExternal] = useState(false);
+    const [endReachedExternal, setEndReachedExternal] = useState(false);
 
     const [cardStyle, setCardStyle] = useState(1); // 1 for small and 2 for big;
     const [showFilter, setShowFilter] = useState(false);
@@ -132,6 +140,8 @@ export default function SIPListing() {
                 _getExecutedSipList();
             } else if (selectedTabs == 2) {
                 _getCancelledSipList();
+            } else if (selectedTabs == 3) {
+                _getExternalSipList();
             }
         }
     }, [isFocused, selectedTabs, selectedType, familyId, activePageNum, executedPageNum, cancelledPageNum]);
@@ -180,7 +190,10 @@ export default function SIPListing() {
         } else if (id == 2) {                        // cancelled list
             setCancelledSipData([]);
             setCancelledPageNum(1);
-        };
+        } else if (id == 3) {           // external
+            setExternalSipData([]);
+            setExternalPageNum(1);
+        }
     }
 
     //handle pagination
@@ -197,6 +210,10 @@ export default function SIPListing() {
             if (pageLoading == false && endReachedCancel == false) {
                 setCancelledPageNum(cancelledPageNum + 1);
             }
+        } else if (selectedTabs == 3) {
+            if (pageLoading == false && endReachedExternal == false) {
+                setExternalPageNum(externalPageNum + 1);
+            }
         }
     }
 
@@ -206,7 +223,7 @@ export default function SIPListing() {
         // kill api and relead if params available
         let filters = await Store.getState().Reducer.SIP_FILTER;
         console.log('filters |', filters);
-        
+
         if (filters?.family_id != familyId || filters?.investment_type != selectedType) {
             setFamilyId(filters?.family_id);
             setSelectedType(filters?.investment_type);
@@ -363,6 +380,57 @@ export default function SIPListing() {
         }
     }
 
+    // API - external SIP list
+    const _getExternalSipList = async () => {
+
+        // kill api and relead if params available
+        let filters = await Store.getState().Reducer.SIP_FILTER;
+        if (filters?.family_id != familyId) {
+            setFamilyId(filters?.family_id);
+            return;
+        }
+
+        let get = false;
+        let api = 'sip/external-list';
+        let params = {
+            page_num: externalPageNum,
+            page_size: PAGE_NUM,
+            family_detail_id: familyId,
+        }
+
+        try {
+            let response = await Service(get, api, params, null, true);
+            console.log(api, "response |", JSON.stringify(response), params);
+
+            if (response.status_code == 200) {
+                let external_data = response.data.sips;
+                let merged_external_data = executedSipData.concat(...external_data);
+                setExternalSipData(merged_external_data);
+                setEndReachedExternal(false);
+                setTotalAmount(response?.data?.total_amount_text ?? '');
+                setFooterLoaderExternal(false);
+                setPageLoadingStatus(false);
+
+            } else if (response.status_code == 400) {
+                console.log('error');
+                // setExecutedSipData([]);
+                setEndReachedExternal(true);
+                setFooterLoaderExternal(false);
+                setPageLoadingStatus(false);
+                if (executedPageNum == 1) {
+                    setTotalAmount('');
+                }
+            }
+
+            initialRenderRef.current = false;
+            setPageLoadingStatus(false);
+        } catch (err) {
+            setFooterLoaderExternal(false);
+            setPageLoadingStatus(false);
+            console.log('err', err);
+        }
+    }
+
     // API - Cancel sip
     async function _cancelSip(id) {
         console.log('id', id);
@@ -435,7 +503,7 @@ export default function SIPListing() {
 
             {/* custom tab */}
             <CustomTab data={TAB_DATA}
-                type={3}
+                type={2}
                 selectedTab={selectedTabs}
                 onPress={_handleSelectTab} />
             {
@@ -453,7 +521,7 @@ export default function SIPListing() {
                                     style={[Styles.backgroundColorBlue, Styles.borderRadius24, Styles.padding4, Styles.margin16]}>
                                     <View style={[Styles.backgroundColorWhite, Styles.borderRadius24, Styles.padding12]}>
                                         <Text style={[Styles.interSemiBold, Styles.fontSize8, { color: '#757575' }]}>
-                                            {selectedTabs == 0 ? 'Total Monthly SIP Amount' : selectedTabs == 1 ? 'Total Executed Amount' : 'Toatal Cancelled Amount'}
+                                            {selectedTabs == 0 ? 'Total Monthly SIP Amount' : selectedTabs == 1 ? 'Total Executed Amount' : selectedTabs == 2 ? 'Toatal Cancelled Amount' : 'Total External SIP Amount'}
                                         </Text>
 
                                         <View style={[Styles.marginTop8]}>
@@ -469,7 +537,7 @@ export default function SIPListing() {
                         <View style={[Styles.padding16, Styles.rowCenter, Styles.spaceBetween]}>
                             <View>
                                 <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interRegular, { color: '#1D1B20' }]}>
-                                    {TAB_DATA[selectedTabs]?.label} SIPs
+                                    {TAB_DATA?.filter((item) => item.id == selectedTabs)[0]?.label} SIPs
                                 </Text>
                             </View>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -610,7 +678,51 @@ export default function SIPListing() {
                                                 )
                                             }} />
                                         :
-                                        null
+                                        (selectedTabs == 3) ?
+                                            // external SIP list
+                                            <FlatList data={externalSipData}
+                                                bounces={false}
+                                                showsHorizontalScrollIndicator={false}
+                                                showsVerticalScrollIndicator={false}
+                                                style={[Styles.flexOne, Styles.paddingTop16]}
+                                                contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                                                overScrollMode="never"
+                                                keyExtractor={(item, i) => `key-${i}`}
+                                                onEndReachedThreshold={0.01}
+                                                onEndReached={() => {
+                                                    _handlePagination();
+                                                }}
+                                                renderItem={({ item }) => {
+                                                    return (
+                                                        <InvestedSipCard data={item}
+                                                            cardStyle={cardStyle}
+                                                            onCancelSip={_cancelSip} />
+                                                    )
+                                                }}
+                                                ListEmptyComponent={() => {
+                                                    return (
+                                                        <View style={[Styles.flexOne]}>
+                                                            <EmptyScreen
+                                                                image={require("../../../Assets/images/empty_screen.png")}
+                                                                title={"No result found"}
+                                                                message={"You haven't placed any external SIP"} />
+                                                        </View>
+                                                    )
+                                                }}
+                                                ListFooterComponent={() => {
+                                                    return (
+                                                        <Fragment>
+                                                            {
+                                                                (footerLoaderCancel == true) &&
+                                                                <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                                                    <ActivityIndicators />
+                                                                </View>
+                                                            }
+                                                        </Fragment>
+                                                    )
+                                                }} />
+                                            :
+                                            null
                         }
                     </View>
             }
@@ -621,6 +733,7 @@ export default function SIPListing() {
                     familyList={familyMembersList}
                     familyId={[familyId]}
                     types={TYPES}
+                    tab={selectedTabs}
                     selectedType={[selectedType]}
                     onClose={() => { setShowFilter(false) }}
                     onChangeFilter={_handleFilter} />

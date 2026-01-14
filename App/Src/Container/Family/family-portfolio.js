@@ -529,6 +529,7 @@ export default function FamilyPortfolio(props) {
             {/* tab elements */}
             <View style={[Styles.height72]}>
                 <CustomTab data={TAB_DATA}
+                    type={1}
                     spaceAround={true}
                     selectedTab={selectedTab}
                     onPress={_handleSelectTab} />

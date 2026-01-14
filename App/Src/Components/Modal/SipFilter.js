@@ -6,7 +6,7 @@
     Version: V1.1
 */
 
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, FlatList, TouchableOpacity } from "react-native";
 import Toast from "react-native-toast-message";
 
@@ -126,34 +126,40 @@ export default function SipFilterModal(props) {
                             }} />
                     </View>
 
-                    <View style={[Styles.marginTop20, Styles.paddingHorizontal16]}>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
-                            Investment types
-                        </Text>
-                    </View>
+                    {
+                        (props.tab != 3) && (
+                            <Fragment>
+                                <View style={[Styles.marginTop20, Styles.paddingHorizontal16]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
+                                        Investment types
+                                    </Text>
+                                </View>
 
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop4]}>
-                        <FlatList data={types}
-                            horizontal={true}
-                            bounces={false}
-                            overScrollMode={'never'}
-                            keyExtractor={(item, i) => `key-${i}`}
-                            showsHorizontalScrollIndicator={false}
-                            contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
-                            renderItem={({ item, index }) => {
-                                return (
-                                    <View style={[Styles.marginBottom8]}>
-                                        <FilterChip
-                                            // type={1}
-                                            chip={item}
-                                            selections={selectedType}
-                                            onSelect={_onSelectPortfolioType}
-                                            textStyle={[Styles.fontSize12]}
-                                        />
-                                    </View>
-                                )
-                            }} />
-                    </View>
+                                <View style={[Styles.paddingHorizontal16, Styles.paddingTop4]}>
+                                    <FlatList data={types}
+                                        horizontal={true}
+                                        bounces={false}
+                                        overScrollMode={'never'}
+                                        keyExtractor={(item, i) => `key-${i}`}
+                                        showsHorizontalScrollIndicator={false}
+                                        contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
+                                        renderItem={({ item, index }) => {
+                                            return (
+                                                <View style={[Styles.marginBottom8]}>
+                                                    <FilterChip
+                                                        // type={1}
+                                                        chip={item}
+                                                        selections={selectedType}
+                                                        onSelect={_onSelectPortfolioType}
+                                                        textStyle={[Styles.fontSize12]}
+                                                    />
+                                                </View>
+                                            )
+                                        }} />
+                                </View>
+                            </Fragment>
+                        )
+                    }
 
                     {/* buttons */}
                     <View style={[Styles.row, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.marginTop20, Styles.justifyFlexEnd]}>

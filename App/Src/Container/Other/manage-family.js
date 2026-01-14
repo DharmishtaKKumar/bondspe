@@ -72,19 +72,16 @@ export default function ManageFamily() {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
-            edges= {CONSTANTS.edges}>
+            edges={CONSTANTS.edges}>
 
             {/* custom header */}
             <CustomHeader type={1}
                 label={"Manage family"} />
 
-
             <View style={[Styles.height72]}>
                 <CustomTab data={TAB_DATA}
                     spaceAround={true}
-                // selectedTab={selectedTab}
-                // onPress={_handleSelectTab} 
-                />
+                    type={1} />
             </View>
             {
                 (apiLoading) ?

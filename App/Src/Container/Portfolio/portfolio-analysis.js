@@ -182,15 +182,20 @@ export default function PortfolioAnalysis(props) {
                     onPress={() => _handleDistribution(index, isActive)}>
                     <View style={[Styles.rowCenter]}>
                         <View style={[Styles.heightWidth16, Styles.borderRadius4, Styles.marginRight8, { backgroundColor: section.color }]} />
-                        <Text style={[Styles.interRegular, Styles.fontSize14, Styles.lineHeight24, Styles.width281, { color: '#000000' }]}>
+                        <Text style={[Styles.interRegular, Styles.fontSize14, Styles.lineHeight24, { color: '#000000' }]}>
                             {section.name}
                         </Text>
                     </View>
 
-                    <Icon name={'chevron-down'}
-                        size={CONSTANTS.Width16}
-                        style={isActive ? Styles.transForm180 : []}
-                        color={'#151515'} />
+                    <View style={[Styles.rowCenter]}>
+                        <Text style={[Styles.interRegular, Styles.fontSize14, Styles.lineHeight24, Styles.marginRight8, { color: '#000000' }]}>
+                            {section.percentage_text}
+                        </Text>
+                        <Icon name={'chevron-down'}
+                            size={CONSTANTS.Width16}
+                            style={isActive ? Styles.transForm180 : []}
+                            color={'#151515'} />
+                    </View>
                 </TouchableOpacity>
             </View>
         );
@@ -378,6 +383,29 @@ export default function PortfolioAnalysis(props) {
                                             <Accordion activeSections={activeSection}
                                                 touchableComponent={View}
                                                 sections={analysisData?.category_distribution}
+                                                containerStyle={[Styles.marginBottom16]}
+                                                renderHeader={_renderHeader}
+                                                renderContent={_renderContent} />
+                                        </Fragment>
+                                    )
+                                }
+
+                                {
+                                    (analysisData?.market_cap_breakdown?.length > 0) && (
+                                        <Fragment>
+                                            <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }]}>
+                                                Market cap breakdown
+                                            </Text>
+
+                                            <View style={[Styles.rowCenter, Styles.height16, Styles.borderRadius4, Styles.width328, Styles.marginBottom8, Styles.marginTop10]}>
+                                                {
+                                                    analysisData?.market_cap_breakdown?.map((item, index) => <View key={index} style={[Styles.height16, index == 0 && [Styles.borderTopLeftRadius4, Styles.borderBottomLeftRadius4], index == analysisData?.market_cap_breakdown?.length - 1 && [Styles.borderTopRightRadius4, Styles.borderBottomRightRadiu4], { width: CONSTANTS.Width328 * (item?.percentage / 100), backgroundColor: item?.color }]} />)
+                                                }
+                                            </View>
+
+                                            <Accordion activeSections={activeSection}
+                                                touchableComponent={View}
+                                                sections={analysisData?.market_cap_breakdown}
                                                 containerStyle={[Styles.marginBottom16]}
                                                 renderHeader={_renderHeader}
                                                 renderContent={_renderContent} />

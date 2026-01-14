@@ -168,6 +168,7 @@ export default function Support(props) {
                 <CustomTab data={SUPPORT_TAB}
                     selectedTab={selectedTab}
                     spaceAround={true}
+                    type={1}
                     onPress={_handleSelectTab} />
             </View>
 

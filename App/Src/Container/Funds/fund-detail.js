@@ -458,6 +458,7 @@ function FundDetail(props) {
                             </Text>
                             <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginTop12]}>
                                 <CustomTab data={FUND_TAB_DATA}
+                                    type={1}
                                     selectedTab={selectedTab}
                                     onPress={_handleSelectTab} />
 
