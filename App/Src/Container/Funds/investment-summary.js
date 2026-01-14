@@ -410,7 +410,7 @@ export default function InvestmentSummary(props) {
 
     const _handleOnFailedUpi = (message) => {
         console.log('failed message |', message);
-        
+
         setShowUPIPaymentLoader(false);
         setUpiPaymentFailedReason(message);
         setPaymentStatus(false);
@@ -968,7 +968,7 @@ export default function InvestmentSummary(props) {
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
-                if (response.data.payment_url != null) {
+                if (response.data.payment_url != null && response.data.payment_url != undefined) {
                     setPaymentId(response.data?.payment_id);
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
@@ -981,9 +981,11 @@ export default function InvestmentSummary(props) {
                             goalId: response.data.order_id,
                         });
                     }
-                } else {    // if user choose to skip SIP for this month
+                } else if (selectedTab == 0) {    // if user choose to skip SIP for this month
                     setOrderSuccessModalStatus(true);
-                };
+                } else {
+                    Toast.show({ type: 'failure', text1: 'Something went wrong' });
+                }
                 setApiLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -1040,7 +1042,7 @@ export default function InvestmentSummary(props) {
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
-                if (response.data.payment_url != null) {
+                if (response.data.payment_url != null && response.data.payment_url != undefined) {
                     setPaymentId(response.data?.payment_id);
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
@@ -1054,9 +1056,11 @@ export default function InvestmentSummary(props) {
                             isAuthflow: props.route?.params?.authFlow ?? false
                         });
                     }
-                } else {    // if user choose to skip SIP for this month
+                } else if (selectedTab == 0) {    // if user choose to skip SIP for this month
                     setOrderSuccessModalStatus(true);
-                };
+                } else {
+                    Toast.show({ type: 'failure', text1: 'Something went wrong' });
+                }
                 setApiLoading(false);
                 setShowOtpModal(false);
             } else {
@@ -1110,7 +1114,7 @@ export default function InvestmentSummary(props) {
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
-                if (response.data.payment_url != null) {
+                if (response.data.payment_url != null && response.data.payment_url != undefined) {
                     setPaymentId(response.data?.payment_id);
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
@@ -1123,9 +1127,11 @@ export default function InvestmentSummary(props) {
                             goalId: response.data.order_id,
                         });
                     }
-                } else {    // if user choose to skip SIP for this month
+                } else if (selectedTab == 0) {    // if user choose to skip SIP for this month
                     setOrderSuccessModalStatus(true);
-                };
+                } else {
+                    Toast.show({ type: 'failure', text1: 'Something went wrong' });
+                }
                 setShowOtpModal(false);
                 setApiLoading(false);
             } else {
