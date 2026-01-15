@@ -15,7 +15,7 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomHeader } from "../../Components/Header";
 import { NotificationCard } from '../../Components/Cards';
 import { Service } from '../../../Service';
-import { ActivityIndicators } from '../../Components/Activity-Indicator';
+import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 
 export default function Notification() {
 
@@ -128,8 +128,9 @@ export default function Notification() {
             {
                 (pageLoading) ?
                     <View style={[Styles.flexGrowOne, Styles.center]}>
-                        <ActivityIndicators color={COLORS.BLUE}
-                            size={CONSTANTS.Width24} />
+                        {/* <ActivityIndicators color={COLORS.BLUE}
+                            size={CONSTANTS.Width24} /> */}
+                            <IFSHIndicator type={2} />
                     </View>
                     :
                     <>

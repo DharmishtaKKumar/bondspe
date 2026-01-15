@@ -15,7 +15,7 @@ import { useNavigation } from '@react-navigation/native';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
-import { ActivityIndicators } from '../../Components/Activity-Indicator';
+import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 import { ToastView } from '../../Components/Toast';
 import { Store } from '../../../Store';
 import { _getSignupProgress } from '../../../Helper';
@@ -153,8 +153,7 @@ export default function ManageBank(props) {
                         </TouchableOpacity>
                     </ScrollView>
                     :
-                    <ActivityIndicators color={COLORS.PRIMARY_COLOR}
-                        size={'small'} />
+                    <IFSHIndicator />
             }
 
             {/* Toast view */}

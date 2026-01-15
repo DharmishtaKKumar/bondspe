@@ -18,7 +18,7 @@ import SplashScreen from 'react-native-splash-screen';
 import { Service } from '../../../Service';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
-import { ActivityIndicators } from '../../Components/Activity-Indicator';
+import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 import { PrimaryButton } from '../../Components/Button';
 
 const FAQ = [
@@ -177,7 +177,7 @@ export default function MandatoryInvestmentInfo(props) {
 
                 {
                     (screenLoading) ? (
-                        <ActivityIndicators />
+                        <IFSHIndicator type={2} />
                     ) : (
                         <ScrollView bounces={false}
                             overScrollMode={'never'}

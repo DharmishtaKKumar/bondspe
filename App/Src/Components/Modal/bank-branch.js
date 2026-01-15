@@ -15,7 +15,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { toastConfig } from "../../../Navigator/route";
 import { SearchInput } from "../FormElement";
 import { EmptyScreen } from "../EmptyScreen";
-import { ActivityIndicators } from "../Activity-Indicator";
+import { ActivityIndicators, IFSHIndicator } from "../Activity-Indicator";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function BankBranch(props) {
@@ -131,7 +131,8 @@ export default function BankBranch(props) {
                         {
                             (loader) ?
                                 <View style={[Styles.flexGrowOne]}>
-                                    <ActivityIndicators />
+                                    {/* <ActivityIndicators /> */}
+                                    <IFSHIndicator />
                                 </View>
                                 :
                                 <FlatList data={filteredData}

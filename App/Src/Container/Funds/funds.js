@@ -18,7 +18,7 @@ import { FundCard } from "../../Components/Cards";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { TabHeader } from "../../Components/Header";
 import { Service } from "../../../Service";
-import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { ActivityIndicators, IFSHIndicator } from "../../Components/Activity-Indicator";
 
 export default memo(Funds);
 function Funds(props) {
@@ -346,7 +346,7 @@ function Funds(props) {
             <View style={[Styles.flexGrowOne, Styles.paddingHorizontal16]}>
                 {
                     (apiLoading) == true ?
-                        <ActivityIndicators />
+                        <IFSHIndicator type={2} />
                         :
                         <Fragment>
                             {

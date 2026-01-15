@@ -22,7 +22,7 @@ import { MFTable } from "../../Components/Table";
 import { BasketInfoModal, KycStatusCheckModal, UpdateNomineeModal } from "../../Components/Modal";
 import { useSelector } from 'react-redux';
 import { Service } from "../../../Service";
-import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { ActivityIndicators, IFSHIndicator } from "../../Components/Activity-Indicator";
 
 export default function BasketDetail(props) {
 
@@ -149,7 +149,7 @@ export default function BasketDetail(props) {
             {
                 (apiLoading) ?
                     <View style={[Styles.flexOne]}>
-                        <ActivityIndicators />
+                        <IFSHIndicator />
                     </View>
                     :
                     <View style={[Styles.flexOne]}>

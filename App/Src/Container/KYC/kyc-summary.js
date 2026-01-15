@@ -19,7 +19,7 @@ import { Statusbar } from "../../Components/Banner";
 import { PrimaryButton } from "../../Components/Button";
 import { Store } from "../../../Store";
 import { Service } from "../../../Service";
-import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { ActivityIndicators, IFSHIndicator } from "../../Components/Activity-Indicator";
 import { _getSignupProgress } from "../../../Helper";
 import { ManageEmailModal } from "../../Components/Modal";
 
@@ -166,7 +166,8 @@ export default function KycSummary(props) {
             {
                 (apiLoading) ?
                     <View style={[Styles.flexGrowOne, Styles.center]}>
-                        <ActivityIndicators />
+                        {/* <ActivityIndicators /> */}
+                        <IFSHIndicator />
                     </View>
                     :
                     <ScrollView bounces={false}

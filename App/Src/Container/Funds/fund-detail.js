@@ -23,7 +23,7 @@ import { Chip } from "../../Components/Chip";
 import { Calculator } from '../../Components/Calculator';
 import { Statusbar } from "../../Components/Banner";
 import { Service } from "../../../Service";
-import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { ActivityIndicators, IFSHIndicator } from "../../Components/Activity-Indicator";
 import { FundPortfolio } from "../Other";
 import { _formatToRupees } from "../../../Helper";
 
@@ -574,7 +574,7 @@ function FundDetail(props) {
 
             {
                 (screenLoading == true) ?
-                    <ActivityIndicators />
+                    <IFSHIndicator type={2} />
                     :
                     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                         enabled={true}

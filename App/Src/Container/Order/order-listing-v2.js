@@ -16,7 +16,7 @@ import { OrderCard, OrderCardV2 } from "../../Components/Cards";
 import { FamilyList, OrderFilterModal, OrderFilterModalV2, PortfolioModal } from "../../Components/Modal";
 import { Statusbar } from "../../Components/Banner";
 import { EmptyScreen } from "../../Components/EmptyScreen";
-import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { ActivityIndicators, IFSHIndicator } from "../../Components/Activity-Indicator";
 import { Dropdown } from "../../Components/FormElement";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
@@ -204,8 +204,9 @@ export default function OrdersListingV2(props) {
                 {
                     (pageLoading == true) ? (
                         <View style={[Styles.flexGrowOne, Styles.center]}>
-                            <ActivityIndicator color={COLORS.BLUE}
-                                size={CONSTANTS.Width24} />
+                            {/* <ActivityIndicator color={COLORS.BLUE}
+                                size={CONSTANTS.Width24} /> */}
+                            <IFSHIndicator />
                         </View>
                     ) : (
                         <FlatList data={ordersList}

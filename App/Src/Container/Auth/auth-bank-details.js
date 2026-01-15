@@ -16,7 +16,7 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from '../../Components/Header';
 import { PrimaryButton } from '../../Components/Button';
 import { Service } from '../../../Service';
-import { ActivityIndicators } from '../../Components/Activity-Indicator';
+import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 import { KYCStepProgressCard } from '../../Components/Cards';
 import { _getSignupProgress } from '../../../Helper';
 import { Store } from '../../../Store';
@@ -120,7 +120,7 @@ export default function AuthBankDetails(props) {
 
                 {
                     (screenLoading == true) ? (
-                        <ActivityIndicators />
+                        <IFSHIndicator type={2} />
                     ) : (
                         <View style={[Styles.flexOne]}>
                             <ScrollView bounces={false}

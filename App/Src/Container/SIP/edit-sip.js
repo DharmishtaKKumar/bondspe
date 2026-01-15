@@ -19,6 +19,7 @@ import { AmountTextInput, SectionTitle, OTPInput } from "../../Components/FormEl
 import { PrimaryButton } from "../../Components/Button";
 import { SIPDatesModal, VerifyOTPModal } from "../../Components/Modal";
 import { _get2FAOtp } from "../../../Helper";
+import { IFSHIndicator } from "../../Components/Activity-Indicator";
 
 export default function EditSip(props) {
 
@@ -309,8 +310,9 @@ export default function EditSip(props) {
                     {
                         (pageLoading) ?
                             <View style={[Styles.flexGrowOne, Styles.center]}>
-                                <ActivityIndicator color={COLORS.BLUE}
-                                    size={CONSTANTS.Width24} />
+                                {/* <ActivityIndicator color={COLORS.BLUE}
+                                    size={CONSTANTS.Width24} /> */}
+                                <IFSHIndicator />
                             </View>
                             :
 

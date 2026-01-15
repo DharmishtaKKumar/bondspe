@@ -20,7 +20,7 @@ import { AmountTextInput, CustomerSlider, RadioGroup } from "../../Components/Fo
 import { AmountChip } from "../../Components/Chip";
 import { PrimaryButton } from "../../Components/Button";
 import { _getGoal, _setGoal } from "../../../Helper";
-import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { ActivityIndicators, IFSHIndicator } from "../../Components/Activity-Indicator";
 
 // inflation selection data
 const INFLATION_SELECTION = [
@@ -244,7 +244,8 @@ export default function HomeGoal(props) {
             {
                 (pageLoading == true) ?
                     <Fragment>
-                        <ActivityIndicators />
+                        {/* <ActivityIndicators /> */}
+                        <IFSHIndicator />
                     </Fragment>
                     :
                     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}

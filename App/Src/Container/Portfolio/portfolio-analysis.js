@@ -20,6 +20,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Service } from "../../../Service";
 import { Store } from "../../../Store";
 import { PortfolioFilterModal } from "../../Components/Modal";
+import { IFSHIndicator } from "../../Components/Activity-Indicator";
 
 const FAMILY_LIST = [
     {
@@ -288,8 +289,9 @@ export default function PortfolioAnalysis(props) {
             {
                 (pageLoading) ? (
                     <View style={[Styles.flexOne, Styles.center]}>
-                        <ActivityIndicator color={COLORS.BLUE}
-                            size={CONSTANTS.Width24} />
+                        {/* <ActivityIndicator color={COLORS.BLUE}
+                            size={CONSTANTS.Width24} /> */}
+                        <IFSHIndicator type={2} />
                     </View>
                 ) : (
                     <View style={[Styles.flexOne]}>

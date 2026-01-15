@@ -28,6 +28,7 @@ import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
 import { Service } from '../../../Service';
 import { _getSignupProgress, _getGeneralData, _getNotificationCount } from '../../../Helper';
+import { IFSHIndicator } from '../../Components/Activity-Indicator';
 
 const BANNER_LIST = [
     {
@@ -565,8 +566,9 @@ export default function Home() {
                 {
                     (pageLoading) ?
                         <View style={[Styles.flexGrowOne, Styles.center]}>
-                            <ActivityIndicator color={COLORS.BLUE}
-                                size={CONSTANTS.Width24} />
+                            {/* <ActivityIndicator color={COLORS.BLUE}
+                                size={CONSTANTS.Width24} /> */}
+                            <IFSHIndicator type={2} />
                         </View>
                         :
                         <ScrollView bounces={false}

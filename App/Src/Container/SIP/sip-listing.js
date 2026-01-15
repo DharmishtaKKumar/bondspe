@@ -18,7 +18,7 @@ import { CustomHeader, CustomTab } from "../../Components/Header";
 import { CancelledSIPCard, ExecutedSIPCard, InvestedSipCard } from "../../Components/Cards";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Statusbar } from "../../Components/Banner";
-import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { ActivityIndicators, IFSHIndicator } from "../../Components/Activity-Indicator";
 import { SipFilterModal } from "../../Components/Modal";
 import { Store } from "../../../Store";
 
@@ -509,8 +509,9 @@ export default function SIPListing() {
             {
                 (pageLoading) ?
                     <View style={[Styles.flexGrowOne, Styles.center]}>
-                        <ActivityIndicator color={COLORS.BLUE}
-                            size={CONSTANTS.Width24} />
+                        {/* <ActivityIndicator color={COLORS.BLUE}
+                            size={CONSTANTS.Width24} /> */}
+                        <IFSHIndicator />
                     </View>
                     :
                     <View style={[Styles.flexGrowOne, Styles.marginTopMinus4]}>

@@ -20,7 +20,7 @@ import { VerifyOTPModal, OrderStatusModal } from '../../Components/Modal';
 import { Chip } from '../../Components/Chip';
 import { Service } from '../../../Service';
 import { AmountTextInput } from '../../Components/FormElement';
-import { ActivityIndicators } from '../../Components/Activity-Indicator';
+import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 import { _formatToRupees } from '../../../Helper';
 
 export default function Redeem(props) {
@@ -327,8 +327,7 @@ export default function Redeem(props) {
                 {
                     overviewLoading ?
                         <View style={[Styles.flexGrowOne, Styles.center]}>
-                            <ActivityIndicators color={COLORS.BLUE}
-                                size={CONSTANTS.Width24} />
+                            <IFSHIndicator />
                         </View>
                         :
                         <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>

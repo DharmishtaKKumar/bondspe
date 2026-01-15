@@ -16,7 +16,7 @@ import { useSelector } from 'react-redux';
 import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../Components/Header";
-import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { ActivityIndicators, IFSHIndicator } from "../../Components/Activity-Indicator";
 import { SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { _formatToRupees } from "../../../Helper";
@@ -272,7 +272,8 @@ export default function GoalSummary(props) {
             {
                 (pageLoading) ?
                     <Fragment>
-                        <ActivityIndicators />
+                        {/* <ActivityIndicators /> */}
+                        <IFSHIndicator />
                     </Fragment>
                     :
                     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}

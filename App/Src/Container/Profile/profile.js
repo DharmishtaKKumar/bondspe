@@ -19,6 +19,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
 import { Statusbar } from "../../Components/Banner";
 import { UpdatePhoneModal } from "../Other";
+import { IFSHIndicator } from "../../Components/Activity-Indicator";
 
 export default function Profile(props) {
 
@@ -120,8 +121,9 @@ export default function Profile(props) {
             {
                 (pageLoading) ?
                     <View style={[Styles.flexGrowOne, Styles.center]}>
-                        <ActivityIndicator color={COLORS.BLUE}
-                            size={CONSTANTS.Width24} />
+                        {/* <ActivityIndicator color={COLORS.BLUE}
+                            size={CONSTANTS.Width24} /> */}
+                        <IFSHIndicator />
                     </View>
                     :
                     <ScrollView bounces={false}

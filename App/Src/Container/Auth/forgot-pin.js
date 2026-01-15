@@ -24,7 +24,7 @@ import { toastConfig } from "../../../Navigator/route";
 import { Store } from '../../../Store';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { _getSignupProgress } from '../../../Helper';
-import { ActivityIndicators } from '../../Components/Activity-Indicator';
+import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 
 // tabs data
 const TABS = [
@@ -273,7 +273,7 @@ export default function ForgotPin(props) {
 
                         {
                             (screenLoading == true) ? (
-                                <ActivityIndicators />
+                                <IFSHIndicator type={2} />
                             ) : (
                                 <ScrollView style={[Styles.flexOne]}
                                     keyboardShouldPersistTaps={'always'}

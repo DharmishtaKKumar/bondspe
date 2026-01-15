@@ -25,6 +25,7 @@ import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
+import { IFSHIndicator } from '../../Components/Activity-Indicator';
 
 export default function Unlock(props) {
 
@@ -376,8 +377,9 @@ export default function Unlock(props) {
                         </>
                         :
                         <View style={[Styles.flexGrowOne, Styles.center]}>
-                            <ActivityIndicator color={COLORS.BLUE}
-                                size={'small'} />
+                            {/* <ActivityIndicator color={COLORS.BLUE}
+                                size={'small'} /> */}
+                            <IFSHIndicator type={2} />
                         </View>
                 }
             </KeyboardAvoidingView>

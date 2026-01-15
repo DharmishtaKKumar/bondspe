@@ -20,6 +20,7 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
 import { EmptyScreen } from '../../Components/EmptyScreen';
 import { _formatToRupees } from '../../../Helper';
+import { IFSHIndicator } from '../../Components/Activity-Indicator';
 
 const OPTIONS = [
 
@@ -260,7 +261,7 @@ export default function InitialInvestOptions(props) {
                                 {
                                     (apiLoading) ?
                                         <View style={[Styles.flexOne, Styles.center]}>
-                                            <ActivityIndicator color={COLORS.PRIMARY_COLOR} size={'small'} />
+                                            <IFSHIndicator type={2} />
                                         </View>
                                         :
                                         <View style={[Styles.flexOne]}>
@@ -419,7 +420,8 @@ export default function InitialInvestOptions(props) {
                                 {
                                     (apiLoading) ? (
                                         <View style={[Styles.flexOne, Styles.center]}>
-                                            <ActivityIndicator color={COLORS.PRIMARY_COLOR} size={'small'} />
+                                            {/* <ActivityIndicator color={COLORS.PRIMARY_COLOR} size={'small'} /> */}
+                                            <IFSHIndicator type={2} />
                                         </View>
                                     ) : (
                                         <View style={[Styles.flexOne, Styles.paddingHorizontal16]}>

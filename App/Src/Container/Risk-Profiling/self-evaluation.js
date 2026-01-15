@@ -23,6 +23,7 @@ import { KYCStepProgressCard, RateCard } from "../../Components/Cards";
 import { SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { compose } from "redux";
+import { IFSHIndicator } from "../../Components/Activity-Indicator";
 
 export default function SelfEvaluation(props) {
 
@@ -138,8 +139,9 @@ export default function SelfEvaluation(props) {
                 {
                     (pageLoading) ?     // fullscreen loader
                         <View style={[Styles.flexGrowOne, Styles.center]}>
-                            <ActivityIndicator color={COLORS.BLUE}
-                                size={CONSTANTS.Width24} />
+                            {/* <ActivityIndicator color={COLORS.BLUE}
+                                size={CONSTANTS.Width24} /> */}
+                            <IFSHIndicator />
                         </View>
                         :
                         <ScrollView bounces={false}

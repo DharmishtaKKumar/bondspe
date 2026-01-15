@@ -16,7 +16,7 @@ import { CustomHeader, CustomTab } from "../../Components/Header";
 import { TicketCard } from "../../Components/Cards";
 import { Statusbar } from "../../Components/Banner";
 import { Service } from "../../../Service";
-import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { ActivityIndicators, IFSHIndicator } from "../../Components/Activity-Indicator";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 
 SUPPORT_TAB = [
@@ -180,7 +180,7 @@ export default function Support(props) {
                 {
                     (pageLoading) ?
                         <View style={[Styles.flexGrowOne]}>
-                            <ActivityIndicators />
+                            <IFSHIndicator />
                         </View>
                         :
                         <View style={[Styles.marginTopMinus4]}>

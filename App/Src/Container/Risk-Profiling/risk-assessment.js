@@ -21,6 +21,7 @@ import { KYCStepProgressCard } from "../../Components/Cards";
 import { RadioGroup, SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomerSlider } from "../../Components/FormElement";
+import { IFSHIndicator } from "../../Components/Activity-Indicator";
 
 // outstanding radio data
 const OUTSTANDING_RADIO_DATA = [
@@ -216,8 +217,9 @@ export default function RiskAssessment(props) {
             {
                 (pageLoading) ?     // fullscreen loader
                     <View style={[Styles.flexGrowOne, Styles.center]}>
-                        <ActivityIndicator color={COLORS.BLUE}
-                            size={CONSTANTS.Width24} />
+                        {/* <ActivityIndicator color={COLORS.BLUE}
+                            size={CONSTANTS.Width24} /> */}
+                        <IFSHIndicator type={2} />
                     </View>
                     :
                     <>

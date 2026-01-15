@@ -18,7 +18,7 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
 import { RadioGroup } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
-import { ActivityIndicators } from '../../Components/Activity-Indicator';
+import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 import { _getProfile, _getSignupProgress } from '../../../Helper';
 import { Service } from '../../../Service';
 import { ToastView } from '../../Components/Toast';
@@ -290,8 +290,7 @@ export default function ManageNominee(props) {
 
                     </ScrollView>
                     :
-                    <ActivityIndicators color={COLORS.PRIMARY_COLOR}
-                        size={'small'} />
+                    <IFSHIndicator />
             }
 
             {

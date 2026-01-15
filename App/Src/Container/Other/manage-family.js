@@ -16,7 +16,7 @@ import { PrimaryButton } from "../../Components/Button";
 import { FamilyCard } from "../../Components/Cards";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Service } from "../../../Service";
-import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { ActivityIndicators, IFSHIndicator } from "../../Components/Activity-Indicator";
 
 const TAB_DATA = [
     {
@@ -86,8 +86,7 @@ export default function ManageFamily() {
             {
                 (apiLoading) ?
                     <View style={[Styles.flexGrowOne, Styles.center]}>
-                        <ActivityIndicators color={COLORS.BLUE}
-                            size={CONSTANTS.Width24} />
+                        <IFSHIndicator type={2} />
                     </View>
                     :
 

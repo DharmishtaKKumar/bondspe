@@ -16,7 +16,7 @@ import Toast from 'react-native-toast-message';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
-import { ActivityIndicators } from '../../Components/Activity-Indicator';
+import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 import { ToastView } from '../../Components/Toast';
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
@@ -129,8 +129,7 @@ export default function ManageBankDetails(props) {
             <View style={[Styles.flexOne]}>
                 {
                     (screenLoading) ? (
-                        <ActivityIndicators color={COLORS.PRIMARY_COLOR}
-                            size={'small'} />
+                        <IFSHIndicator />
                     ) : (
                         <View style={[Styles.flexOne, Styles.marginHorizontal16]}>
                             <ScrollView style={[Styles.flexOne]}

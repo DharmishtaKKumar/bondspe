@@ -21,7 +21,7 @@ import { PrimaryButton } from "../../Components/Button";
 import { _getGoal, _setGoal } from "../../../Helper";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { CalculateCorpusModal } from "../../Components/Modal";
-import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { ActivityIndicators, IFSHIndicator } from "../../Components/Activity-Indicator";
 
 // inflation selection data
 const INFLATION = [
@@ -247,7 +247,8 @@ export default function Retirement(props) {
             {
                 (pageLoading == true) ?
                     <Fragment>
-                        <ActivityIndicators />
+                        {/* <ActivityIndicators /> */}
+                        <IFSHIndicator />
                     </Fragment>
                     :
 

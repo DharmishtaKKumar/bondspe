@@ -14,7 +14,7 @@ import { COLORS, Styles } from "../../../Theme";
 
 export default function ActivityIndicators(props) {
     return (
-        <View style={[Styles.flexOne, Styles.center]}>
+        <View style={[Styles.flexOne, Styles.center, Styles.fullWidth]}>
             <ActivityIndicator size={'small'} color={COLORS.BLUE} />
         </View>
     )

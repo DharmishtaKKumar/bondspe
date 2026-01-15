@@ -25,6 +25,7 @@ import { TabHeader } from "../../Components/Header";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Store } from "../../../Store";
 import { _formatToRupees, _getProfile } from "../../../Helper";
+import { IFSHIndicator } from "../../Components/Activity-Indicator";
 
 // portfolio filter
 const PORTFOLIO_FILTER = [
@@ -292,8 +293,9 @@ export default function Portfolio(props) {
                 {
                     (pageLoading) ?
                         <View style={[Styles.flexOne, Styles.center]}>
-                            <ActivityIndicator color={COLORS.BLUE}
-                                size={CONSTANTS.Width24} />
+                            {/* <ActivityIndicator color={COLORS.BLUE}
+                                size={CONSTANTS.Width24} /> */}
+                            <IFSHIndicator type={2} />
                         </View>
                         :
 

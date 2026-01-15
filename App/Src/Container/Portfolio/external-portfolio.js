@@ -20,7 +20,7 @@ import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { ExternalFundOtp } from "../../Components/Modal";
 import { _getProfile, _getSignupProgress } from "../../../Helper";
 import { Service } from "../../../Service";
-import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { ActivityIndicators, IFSHIndicator } from "../../Components/Activity-Indicator";
 import { ExternalFundStatus } from "../../Components/Modal";
 
 export default function ExternalFundsModal(props) {
@@ -332,7 +332,8 @@ export default function ExternalFundsModal(props) {
 
                         (screenLoading == true) &&
                         <View style={[Styles.flexOne, Styles.center]}>
-                            <ActivityIndicator color={COLORS.WHITE} size={'small'} />
+                            {/* <ActivityIndicator color={COLORS.WHITE} size={'small'} /> */}
+                            <IFSHIndicator />
                         </View>
 
 

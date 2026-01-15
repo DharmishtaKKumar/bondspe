@@ -22,7 +22,7 @@ import { CustomInputV2, Dropdown, FileSelector, RadioGroup } from '../../Compone
 import { Store } from '../../../Store';
 import { InfoModal } from '../../Components/Modal';
 import { _getSignupProgress } from '../../../Helper';
-import { ActivityIndicators } from '../../Components/Activity-Indicator';
+import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 import { KYCStepProgressCard } from '../../Components/Cards';
 
 const YES_NO = [
@@ -302,7 +302,7 @@ export default function AddBankAuth(props) {
 
                 {
                     (screenLoading) ? (
-                        <ActivityIndicators />
+                        <IFSHIndicator type={2} />
                     ) : (
                         <View style={[Styles.flexOne]}>
                             <ScrollView bounces={false}

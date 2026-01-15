@@ -25,6 +25,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import { SIPDatesModal, OrderStatusModal, VerifyOTPModal } from '../../Components/Modal';
 import { _get2FAOtp, _setGoal } from '../../../Helper/api';
 import { _getSignupProgress, _maskNumber } from '../../../Helper';
+import { IFSHIndicator } from '../../Components/Activity-Indicator';
 
 // tab bar data 
 const TAB_DATA = [
@@ -1003,8 +1004,9 @@ export default function InvestmentSummary(props) {
                 {
                     (pageLoading) ?
                         <View style={[Styles.flexGrowOne, Styles.center]}>
-                            <ActivityIndicator color={COLORS.BLUE}
-                                size={CONSTANTS.Width24} />
+                            {/* <ActivityIndicator color={COLORS.BLUE}
+                                size={CONSTANTS.Width24} /> */}
+                            <IFSHIndicator type={2} />
                         </View>
                         :
                         <Fragment>

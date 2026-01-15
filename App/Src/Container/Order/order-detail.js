@@ -16,6 +16,7 @@ import { Service } from "../../../Service";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
 import { OrderCard, SwitchOrderDetail } from "../../Components/Cards";
+import { IFSHIndicator } from "../../Components/Activity-Indicator";
 
 export default function OrderDetail(props) {
 
@@ -431,8 +432,9 @@ export default function OrderDetail(props) {
             {
                 (pageLoading) ?
                     <View style={[Styles.flexOne, Styles.center]}>
-                        <ActivityIndicator color={COLORS.BLUE}
-                            size={CONSTANTS.Width24} />
+                        {/* <ActivityIndicator color={COLORS.BLUE}
+                            size={CONSTANTS.Width24} /> */}
+                        <IFSHIndicator />
                     </View>
                     :
                     <ScrollView bounces={false}

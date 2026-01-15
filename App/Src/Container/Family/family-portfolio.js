@@ -25,7 +25,7 @@ import { DateRangePicker, SectionTitle, Switch } from "../../Components/FormElem
 import Accordion from 'react-native-collapsible/Accordion';
 import { HoldingsFilterModal, KYCStatusModal, RemoveFamMember } from "../../Components/Modal";
 import { Service } from "../../../Service";
-import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { ActivityIndicators, IFSHIndicator } from "../../Components/Activity-Indicator";
 import { ToastView } from "../../Components/Toast";
 
 //custom tab data
@@ -551,8 +551,9 @@ export default function FamilyPortfolio(props) {
                                 {
                                     (screenLoading) ?
                                         <View style={[Styles.flexGrowOne, Styles.center]}>
-                                            <ActivityIndicators color={COLORS.BLUE}
-                                                size={CONSTANTS.Width24} />
+                                            {/* <ActivityIndicators color={COLORS.BLUE}
+                                                size={CONSTANTS.Width24} /> */}
+                                            <IFSHIndicator type={2} />
                                         </View>
                                         :
                                         <View>
@@ -605,8 +606,9 @@ export default function FamilyPortfolio(props) {
                                                     {
                                                         (holdingLoading) ?
                                                             <View style={[Styles.flexGrowOne, Styles.center, Styles.paddingTop76]}>
-                                                                <ActivityIndicators color={COLORS.BLUE}
-                                                                    size={CONSTANTS.Width24} />
+                                                                {/* <ActivityIndicators color={COLORS.BLUE}
+                                                                    size={CONSTANTS.Width24} /> */}
+                                                                <IFSHIndicator type={2} />
                                                             </View>
                                                             :
                                                             <View>
@@ -652,8 +654,9 @@ export default function FamilyPortfolio(props) {
                                 {
                                     (profileLoading) ?
                                         <View style={[Styles.flexGrowOne, Styles.center, Styles.paddingTop76]}>
-                                            <ActivityIndicators color={COLORS.BLUE}
-                                                size={CONSTANTS.Width24} />
+                                            {/* <ActivityIndicators color={COLORS.BLUE}
+                                                size={CONSTANTS.Width24} /> */}
+                                            <IFSHIndicator type={2} />
                                         </View>
                                         :
                                         <View>

@@ -21,6 +21,7 @@ import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
 import { UpdateNomineeModal } from '../../Components/Modal';
 import { useSelector } from 'react-redux';
+import { IFSHIndicator } from '../../Components/Activity-Indicator';
 
 export default function InvestedGoalDetail(props) {
 
@@ -195,8 +196,9 @@ export default function InvestedGoalDetail(props) {
             {
                 (pageLoading) ?
                     <View style={[Styles.flexGrowOne, Styles.center]}>
-                        <ActivityIndicator color={COLORS.BLUE}
-                            size={CONSTANTS.Width24} />
+                        {/* <ActivityIndicator color={COLORS.BLUE}
+                            size={CONSTANTS.Width24} /> */}
+                            <IFSHIndicator type={2} />
                     </View>
                     :
                     <>

@@ -18,6 +18,7 @@ import { Statusbar } from "../../Components/Banner";
 import { ManageSipModal, UpdateNomineeModal } from "../../Components/Modal";
 import { useSelector } from "react-redux";
 import { _amountInWords } from "../../../Helper";
+import { IFSHIndicator } from "../../Components/Activity-Indicator";
 
 const TYPES = [
     {
@@ -159,7 +160,8 @@ export default function SipDetails(props) {
             {
                 (screenLoading) ?
                     <View style={[Styles.flexOne, Styles.center]}>
-                        <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
+                        {/* <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} /> */}
+                        <IFSHIndicator />
                     </View>
                     :
                     <View style={[Styles.flexOne]}>

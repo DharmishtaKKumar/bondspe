@@ -22,6 +22,7 @@ import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
 import { useSelector } from 'react-redux';
 import { UpdateNomineeModal } from '../../Components/Modal';
+import { IFSHIndicator } from '../../Components/Activity-Indicator';
 
 export default function InvestedMf(props) {
 
@@ -180,8 +181,9 @@ export default function InvestedMf(props) {
             {
                 (pageLoading) ?
                     <View style={[Styles.flexOne, Styles.center]}>
-                        <ActivityIndicator color={COLORS.BLUE}
-                            size={CONSTANTS.Width24} />
+                        {/* <ActivityIndicator color={COLORS.BLUE}
+                            size={CONSTANTS.Width24} /> */}
+                        <IFSHIndicator />
                     </View>
                     :
                     <View style={[Styles.flexOne]}>

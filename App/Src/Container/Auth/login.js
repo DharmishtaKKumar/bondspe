@@ -27,7 +27,7 @@ import { AuthContext, toastConfig } from "../../../Navigator/route";
 import { Store } from '../../../Store';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { _getGeneralData, _getProfile, _getSignupProgress } from '../../../Helper';
-import { ActivityIndicators } from '../../Components/Activity-Indicator';
+import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 
 // tabs data
 const TABS = [
@@ -595,7 +595,7 @@ export default function Login(props) {
 
                             {
                                 (screenLoading == true) ? (
-                                    <ActivityIndicators />
+                                    <IFSHIndicator type={2} />
                                 ) : (
                                     <View style={[Styles.flexOne]}>
                                         {/* auth banner */}
@@ -738,8 +738,9 @@ export default function Login(props) {
                 {
                     (googleAppleLoading == true) && (
                         <View style={[Styles.position, Styles.width, Styles.fullHeight, Styles.backgroundColorBlur, Styles.center]}>
-                            <ActivityIndicator size={'large'}
-                                color={COLORS.BLUE} />
+                            {/* <ActivityIndicator size={'large'}
+                                color={COLORS.BLUE} /> */}
+                                <IFSHIndicator type={2} />
                         </View>
                     )
                 }
