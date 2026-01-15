@@ -337,7 +337,8 @@ export default function InvestmentSummary(props) {
                     package: pkg,
                     icon: pkg == 'paytmmp' ? require('../../../Assets/images/paytm.png') : pkg == 'gpay' ? require('../../../Assets/images/g-pay.png') : pkg == 'phonepe' ? require('../../../Assets/images/phonepe.png') : null,
                 }));
-                mapped_apps = mapped_apps?.filter((item) => item?.name != 'Unknown UPI App');
+                mapped_apps = mapped_apps?.filter((item) => item?.name != 'Unknown UPI App' && item?.icon != null);
+                console.log('mapped_apps |', mapped_apps);
                 setUPIData(mapped_apps);
             }
         } catch (e) {
@@ -639,6 +640,7 @@ export default function InvestmentSummary(props) {
     const _launchUpiApp = async (uri) => {
         // const upiUri = 'upi://pay?pa=mohanvipin1@ybl&pn=Test%20User&mc=0000&tid=txn123456&tr=ref123456&tn=Test%20Payment&am=1&cu=INR';
         const upiUri = uri;
+        console.log('UPI URI to launch:', upiUri);
         try {
             const response = await UpiIntent.launchApp(upiUri, selectedUPIApp);
             console.log('launchApp UPI Response:', response);
@@ -1029,7 +1031,7 @@ export default function InvestmentSummary(props) {
             params.upi_id = null;
         } else {
             params.upi_method = (selectedUPIApp != null) ? 'uri' : 'collect';
-            params.upi_id = selectedUPIApp;
+            params.upi_id = null;
         }
 
         if (selectedTab == 1) {
@@ -1044,6 +1046,7 @@ export default function InvestmentSummary(props) {
             if (response.status_code == 200) {
                 if (response.data.payment_url != null && response.data.payment_url != undefined) {
                     setPaymentId(response.data?.payment_id);
+                    console.log("here ..... ", paymentMethod)
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
                         if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
@@ -1114,7 +1117,7 @@ export default function InvestmentSummary(props) {
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
-                if (response.data.payment_url != null && response.data.payment_url != undefined) {
+                if (response.data.payment_url != null && response.data.payment_url) {
                     setPaymentId(response.data?.payment_id);
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
@@ -1488,6 +1491,7 @@ export default function InvestmentSummary(props) {
 
                                                                                     {
                                                                                         UPIData.map((item, index) => {
+                                                                                            if (!item.icon) return null;
                                                                                             return (
                                                                                                 <Image source={item.icon}
                                                                                                     key={index}
@@ -1516,6 +1520,7 @@ export default function InvestmentSummary(props) {
                                                                             <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                                                                                 {
                                                                                     UPIData.map((item, index) => {
+                                                                                        if (!item.icon) return null;
                                                                                         let is_selected = item?.package == selectedUPIApp;
                                                                                         return (
                                                                                             <TouchableOpacity key={index}

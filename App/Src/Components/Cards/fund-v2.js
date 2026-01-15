@@ -78,9 +78,12 @@ function FundCardV2(props) {
             style={[Styles.flexOne, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, Styles.marginBottom16, { borderColor: '#BFD8FE', backgroundColor: '#EFF5FF' }, props.cardStyle && props.cardStyle]}>
             <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
                 <View style={[Styles.flexOne, Styles.rowCenter, Styles.paddingBottom8, Styles.borderBottomWidth1, { borderBottomColor: '#BFD8FE' }]}>
-                    <Image source={{ uri: (data.logo) ? data.logo : `${data.image}` }}
-                        resizeMode={'cover'}
-                        style={[Styles.heightWidth32]} />
+                    {
+                        (data?.logo) &&
+                            <Image source={{ uri: (data.logo) ? data.logo : `${data.image}` }}
+                                resizeMode={'cover'}
+                                style={[Styles.heightWidth32]} />
+                    }
 
                     <View style={[Styles.flexOne, Styles.marginLeft8]}>
                         <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}

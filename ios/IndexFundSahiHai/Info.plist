@@ -30,6 +30,9 @@
 	<array>
 		<string>whatsapp</string>
 		<string>mailto</string>
+		<string>gpay</string>
+		<string>paytmmp</string>
+		<string>phonepe</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>
