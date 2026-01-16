@@ -958,7 +958,7 @@ export default function InvestmentSummary(props) {
             params.upi_id = null;
         } else {
             params.upi_method = (selectedUPIApp != null) ? 'uri' : 'collect';
-            params.upi_id = selectedUPIApp;
+            params.upi_id = (selectedUPIApp != null) ? null : UPIId;
         }
 
         if (isReInvest == null) {   // including SIP for Normal Investment
@@ -1031,7 +1031,7 @@ export default function InvestmentSummary(props) {
             params.upi_id = null;
         } else {
             params.upi_method = (selectedUPIApp != null) ? 'uri' : 'collect';
-            params.upi_id = null;
+            params.upi_id = (selectedUPIApp != null) ? null : UPIId;
         }
 
         if (selectedTab == 1) {
@@ -1041,7 +1041,7 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(get, api, params, undefined, true);
-            console.log(api, 'response |', response, params);
+            console.log(api, 'response |===========> ', response, params);
 
             if (response.status_code == 200) {
                 if (response.data.payment_url != null && response.data.payment_url != undefined) {
@@ -1105,7 +1105,7 @@ export default function InvestmentSummary(props) {
             params.upi_id = null;
         } else {
             params.upi_method = (selectedUPIApp != null) ? 'uri' : 'collect';
-            params.upi_id = selectedUPIApp;
+           params.upi_id = (selectedUPIApp != null) ? null : UPIId;
         }
 
         if (isReInvest == null) {   // including SIP for Normal Investment
