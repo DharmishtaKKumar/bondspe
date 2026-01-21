@@ -26,6 +26,7 @@ import crashlytics from '@react-native-firebase/crashlytics';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { firebase } from "@react-native-firebase/app";
 import * as Clarity from '@microsoft/react-native-clarity';
+import JailMonkey from 'jail-monkey';
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
@@ -33,7 +34,7 @@ import { FundDetail, Funds, InvestmentSummary } from '../Src/Container/Funds';
 import { CancelSIP, EditSip, SIPListing, SipDetails } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing, OrdersListingV2 } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
-import { AddEditBank, ConnectivityError, CreateMandate, CreateTicket, ManageBank, ManageBankDetails, ManageFamily, ManageNominee, Refer, Reports, Support, YoutubeVideoPlayer } from '../Src/Container/Other';
+import { AddEditBank, ConnectivityError, CreateMandate, CreateTicket, ManageBank, ManageBankDetails, ManageFamily, ManageNominee, Refer, Reports, Support, YoutubeVideoPlayer, JailbrokenDevice } from '../Src/Container/Other';
 import { ExternalFundsModal, Portfolio, Redeem, InvestedMf, InvestedGoal, InvestedBasket, PortfolioAnalysis } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin, VerifySignupOTP, ConfirmPAN, ReviewDetails, AuthPersonalDetails, AuthNomineeDetails, StartInvestment, SelectBankAuth, AddBankAuth, AuthAttachDocuments, AuthESignDocuments, InitialInvestOptions, AuthBankDetails, MandatoryInvestmentInfo } from '../Src/Container/Auth';
 import { Store } from '../Store';
@@ -512,6 +513,23 @@ function Updation() {
         <Stack.Navigator headerShown='none'>
             <Stack.Screen name='update'
                 component={Update}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+        </Stack.Navigator>
+    )
+}
+
+// jailbroken device stack
+function JailbrokenDeviceStack() {
+    return (
+        <Stack.Navigator headerShown='none'
+            screenOptions={{
+                gestureEnabled: false
+            }}>
+            <Stack.Screen name='jailbrokenDevice'
+                component={JailbrokenDevice}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
@@ -1047,6 +1065,17 @@ export default function App() {
                         isSignup: false,
                         unlock: false
                     };
+                case 'JAILBROKEN':
+                    return {
+                        ...prevState,
+                        userToken: null,
+                        isLoading: false,
+                        isJailBroken: true,
+                        loadingCompleted: true,
+                        appInstallationStatus: true,
+                        isSignup: false,
+                        unlock: false
+                    };
             }
         },
         {
@@ -1055,7 +1084,8 @@ export default function App() {
             loadingCompleted: false,
             appInstallationStatus: false,
             isSignup: false,
-            unlock: false
+            unlock: false,
+            isJailBroken: false
         }
     );
 
@@ -1133,6 +1163,14 @@ export default function App() {
 
     useEffect(() => {
         const bootstrapAsync = async () => {
+            // Check for jailbroken/rooted device
+            let is_jail_broken = JailMonkey.isJailBroken();
+            console.log("is_jail_broken", is_jail_broken)
+            if (is_jail_broken) {
+                dispatch({ type: 'JAILBROKEN' });
+                return;
+            }
+
             let user_token = null;
             let app_installation_status = null;
             try {
@@ -1215,19 +1253,22 @@ export default function App() {
                             }}>
                             {
                                 state.isLoading == false && (
-                                    (state.appInstallationStatus == null) ?
-                                        <Introduction />
+                                    (state.isJailBroken == true) ?
+                                        <JailbrokenDeviceStack />
                                         :
-                                        (state.isUpdation == true) ?
-                                            <Updation />
+                                        (state.appInstallationStatus == null) ?
+                                            <Introduction />
                                             :
-                                            (state.unlock == true) ?
-                                                (state.userToken == null) ?
-                                                    <Login />
-                                                    :
-                                                    <Unlock />
+                                            (state.isUpdation == true) ?
+                                                <Updation />
                                                 :
-                                                <SingIn />
+                                                (state.unlock == true) ?
+                                                    (state.userToken == null) ?
+                                                        <Login />
+                                                        :
+                                                        <Unlock />
+                                                    :
+                                                    <SingIn />
                                 )
                             }
                         </NavigationContainer>
