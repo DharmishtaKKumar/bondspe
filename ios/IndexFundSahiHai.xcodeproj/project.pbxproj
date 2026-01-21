@@ -22,6 +22,8 @@
 		4A150772BE2A0BD24C3DB911 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2960C21136CA00DC8735D070 /* ExpoModulesProvider.swift */; };
 		7DB02667DB3A65CA44416621 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0FD897512A727CB23BA382 /* ExpoModulesProvider.swift */; };
 		BF1BDD132CBE3E5000962CC8 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = BF1BDD122CBE3E5000962CC8 /* GoogleService-Info.plist */; };
+		BFE671CD2F03B227003ECD9F /* UpiIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFE671CC2F03B227003ECD9F /* UpiIntent.swift */; };
+		BFE671CF2F03B259003ECD9F /* UpiIntent.m in Sources */ = {isa = PBXBuildFile; fileRef = BFE671CE2F03B259003ECD9F /* UpiIntent.m */; };
 		BFFC729F2BDF9B2100E164BF /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFFC729E2BDF9B2100E164BF /* NotificationService.swift */; };
 		BFFC72A32BDF9B2100E164BF /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BFFC729C2BDF9B2100E164BF /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		CCADFB41C821D712FC2270BB /* libPods-OneSignalNotificationServiceExtension.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 12D17B1F50F4E33A5B5C6349 /* libPods-OneSignalNotificationServiceExtension.a */; };
@@ -117,6 +119,8 @@
 		97A5FA892BAAE5230081F3C5 /* OneSignalNotificationServiceExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OneSignalNotificationServiceExtension.entitlements; sourceTree = "<group>"; };
 		B0B2E0D0E0F71C5A45ECA0E2 /* Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.release.xcconfig"; path = "Target Support Files/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.release.xcconfig"; sourceTree = "<group>"; };
 		BF1BDD122CBE3E5000962CC8 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		BFE671CC2F03B227003ECD9F /* UpiIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpiIntent.swift; sourceTree = "<group>"; };
+		BFE671CE2F03B259003ECD9F /* UpiIntent.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = UpiIntent.m; sourceTree = "<group>"; };
 		BFFC729C2BDF9B2100E164BF /* OneSignalNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		BFFC729E2BDF9B2100E164BF /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		BFFC72A02BDF9B2100E164BF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -227,6 +231,8 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				BFE671CC2F03B227003ECD9F /* UpiIntent.swift */,
+				BFE671CE2F03B259003ECD9F /* UpiIntent.m */,
 				F2A3E88C2D67349D00F28E0B /* main.jsbundle */,
 				BF1BDD122CBE3E5000962CC8 /* GoogleService-Info.plist */,
 				F29AA45C2BC92E9D0070E339 /* IndexFundSahiHai */,
@@ -717,6 +723,8 @@
 			files = (
 				F29AA4612BC92E9D0070E339 /* main.m in Sources */,
 				F29AA45D2BC92E9D0070E339 /* AppDelegate.mm in Sources */,
+				BFE671CF2F03B259003ECD9F /* UpiIntent.m in Sources */,
+				BFE671CD2F03B227003ECD9F /* UpiIntent.swift in Sources */,
 				4A150772BE2A0BD24C3DB911 /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

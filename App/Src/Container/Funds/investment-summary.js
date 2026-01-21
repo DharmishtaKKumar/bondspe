@@ -2,27 +2,28 @@
     File: investment-summary.js
     Description:  investment summary screen
     Author URL: https://evoqins.com
-    Integration: @react-navigation/native,react-native-toast-message,react-redux
+    Integration: @react-navigation/native,react-native-toast-message,react-redux, react-native-linear-gradient
     Version:V1.1
 */
 
 import React, { useState, useEffect, useRef, Fragment, createRef } from 'react';
-import { View, FlatList, Image, Text, KeyboardAvoidingView, ScrollView, ActivityIndicator, Keyboard, Platform, Alert } from 'react-native';
+import { View, FlatList, Image, Text, KeyboardAvoidingView, ScrollView, ActivityIndicator, Keyboard, Platform, Alert, NativeModules } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
+import LinearGradient from 'react-native-linear-gradient';
 
 // manual import
 import { Service } from '../../../Service';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomHeader, CustomTabV2 } from "../../Components/Header";
 import { Statusbar } from '../../Components/Banner';
-import { RadioGroup, AmountTextInput, SectionTitle } from '../../Components/FormElement';
+import { RadioGroup, AmountTextInput, SectionTitle, CustomInputV2 } from '../../Components/FormElement';
 import { AmountChip, Chip } from '../../Components/Chip';
 import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import { SIPDatesModal, OrderStatusModal, VerifyOTPModal } from '../../Components/Modal';
+import { SIPDatesModal, OrderStatusModal, VerifyOTPModal, UpiPaymentLoaderModal } from '../../Components/Modal';
 import { _get2FAOtp, _setGoal } from '../../../Helper/api';
 import { _getSignupProgress, _maskNumber } from '../../../Helper';
 import { IFSHIndicator } from '../../Components/Activity-Indicator';
@@ -85,6 +86,21 @@ const INFORMATION_DATA = [
     },
 ];
 
+const UPI_APPS = [
+    {
+        name: 'Gpay',
+        icon: require('../../../Assets/images/g-pay.png'),
+    },
+    {
+        name: 'Paytm',
+        icon: require('../../../Assets/images/paytm.png'),
+    },
+    {
+        name: 'Phonepe',
+        icon: require('../../../Assets/images/phonepe.png'),
+    },
+]
+
 export default function InvestmentSummary(props) {
 
     // useSelector variable
@@ -93,12 +109,16 @@ export default function InvestmentSummary(props) {
     // useRef variable
     const sipRef = useRef();
     const lumpsumRef = useRef();
+    const UPIIdRef = useRef();
     // const otpRequestRef = useRef(false);
     const otpRef = createRef();
 
     // navigation variable
     const navigation = useNavigation();
     const isFocused = useIsFocused();
+
+    // UPI intent from native module
+    const { UpiIntent } = NativeModules;
 
     // useState variable
     const [pageLoading, setPageLoadingStatus] = useState(true);
@@ -139,30 +159,23 @@ export default function InvestmentSummary(props) {
     const [showOrderSuccessModal, setOrderSuccessModalStatus] = useState(false);
     const [showOtpModal, setShowOtpModal] = useState(false);
     const [selectedMandateId, setSelectedMandateId] = useState(1);
+    const [isUPIEnabled, setIsUPIEnabled] = useState(false);
+    const [UPIId, setUPIId] = useState('');
+    const [UPIData, setUPIData] = useState([]);
+    const [selectedUPIApp, setSelectedUPIApp] = useState(null);
+    const [showUPIPaymentLoader, setShowUPIPaymentLoader] = useState(false);
+    const [paymentStatus, setPaymentStatus] = useState(null);
+    const [upiPaymentFailedReason, setUpiPaymentFailedReason] = useState('');
+    const [paymentId, setPaymentId] = useState('');
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
-            setPageLoadingStatus(true);
-            if (type === 'MF') {
-                _getMFSummary(fundId);
-            } else if (type === 'Goal') {
-                _getGoalSummary(goalId);
-            } else if (type === 'Basket') {
-                _getBasketSummary(basketId);
-            } else {
-                setPageLoadingStatus(false);
-            }
-
-            // set lumpsum as selected tab
-            if ((props.route?.params?.is_invest_more === true) && (type === 'Basket' || type === 'Goal')) {
-                setSelectedTab(1);
-            };
+            _initialSetup();
         });
 
         return subscribe;
     }, [isFocused]);
-
 
     // initial set data
     useEffect(() => {
@@ -171,7 +184,6 @@ export default function InvestmentSummary(props) {
             setLumpsum(props.route.params.lumpsum ? String(props.route.params.lumpsum) : '');
         }
     }, [props.route.params.sip, props.route.params.lumpsum]);
-
 
     //initially getting sip and lumpsum val for basket
     useEffect(() => {
@@ -201,7 +213,6 @@ export default function InvestmentSummary(props) {
         // }
     }, [selectedTab, summaryData.min_investment?.min_invest_sip, summaryData.min_investment?.min_invest, summaryData]);
 
-
     //initially getting sip and lumpsum val for goal
     useEffect(() => {
         if (type == 'Goal') {
@@ -213,7 +224,6 @@ export default function InvestmentSummary(props) {
             setLumpsum(summaryData?.lumpsum?.amount ? summaryData.lumpsum.amount : '')
         }
     }, [selectedTab, summaryData.min_investment?.sip, summaryData.min_investment?.lumpsum, summaryData]);
-
 
     //initially getting sip and lumpsum val for fund
     useEffect(() => {
@@ -227,6 +237,12 @@ export default function InvestmentSummary(props) {
         }
     }, [selectedTab, summaryData.min_investment?.sip, summaryData.min_investment?.lumpsum, summaryData]);
 
+    useEffect(() => {
+        let index = paymentMethodList?.findIndex((item) => item?.id == 2)
+        if (index != -1) {
+            setIsUPIEnabled(true);
+        }
+    }, [paymentMethodList]);
 
     // set suffixes date
     useEffect(() => {
@@ -263,6 +279,80 @@ export default function InvestmentSummary(props) {
     //     setOtpError('');
     // }, [otp]);
 
+    useEffect(() => {
+        if (UPIId?.length != 0) {
+            setSelectedUPIApp(null);
+        }
+    }, [UPIId]);
+
+    const _initialSetup = async () => {
+        setPageLoadingStatus(true);
+        await _getUPIApps();
+        if (type === 'MF') {
+            _getMFSummary(fundId);
+        } else if (type === 'Goal') {
+            _getGoalSummary(goalId);
+        } else if (type === 'Basket') {
+            _getBasketSummary(basketId);
+        } else {
+            setPageLoadingStatus(false);
+        }
+
+        // set lumpsum as selected tab
+        if ((props.route?.params?.is_invest_more === true) && (type === 'Basket' || type === 'Goal')) {
+            setSelectedTab(1);
+        };
+    }
+
+    const _getUPIApps = async () => {
+        try {
+            const installed_apps = await UpiIntent.getInstalledUpiApps();
+            console.log('installed_apps |', installed_apps);
+
+            if (Platform.OS === 'android') {
+                let apps_array = JSON.parse(installed_apps);
+
+                let upi_app_labels = {
+                    "net.one97.paytm": "Paytm",
+                    "com.google.android.apps.nbu.paisa.user": "Google Pay",
+                    "com.phonepe.app": "PhonePe",
+                };
+
+                let mapped_apps = apps_array.map((pkg) => ({
+                    name: upi_app_labels[pkg] || "Unknown UPI App",
+                    package: pkg,
+                    icon: pkg == 'net.one97.paytm' ? require('../../../Assets/images/paytm.png') : pkg == 'com.google.android.apps.nbu.paisa.user' ? require('../../../Assets/images/g-pay.png') : pkg == 'com.phonepe.app' ? require('../../../Assets/images/phonepe.png') : null
+                }));
+                mapped_apps = mapped_apps?.filter((item) => item?.name != 'Unknown UPI App');
+
+                setUPIData(mapped_apps);
+            } else {
+
+                let upi_app_labels = {
+                    "paytmmp": "Paytm",
+                    "gpay": "Gpay",
+                    "phonepe": "PhonePe",
+                };
+                let mapped_apps = installed_apps.map((pkg) => ({
+                    name: upi_app_labels[pkg] || pkg,
+                    package: pkg,
+                    icon: pkg == 'paytmmp' ? require('../../../Assets/images/paytm.png') : pkg == 'gpay' ? require('../../../Assets/images/g-pay.png') : pkg == 'phonepe' ? require('../../../Assets/images/phonepe.png') : null,
+                }));
+                mapped_apps = mapped_apps?.filter((item) => item?.name != 'Unknown UPI App' && item?.icon != null);
+                console.log('mapped_apps |', mapped_apps);
+                setUPIData(mapped_apps);
+            }
+        } catch (e) {
+            console.warn("Error fetching UPI apps:", e);
+        }
+    }
+
+    const _handleUpi = (pkg, type) => {
+        setUPIId('');
+        setSelectedUPIApp(pkg);
+        Keyboard.dismiss();
+    }
+
     // text input functions for focus
     const _onFocusAnimation = (data) => {
         setFocusId(data);
@@ -277,7 +367,11 @@ export default function InvestmentSummary(props) {
     function _handelSuccessModal(type) {
         if (type == 1) {
             navigation.popToTop();
-            navigation.navigate('manageSip');   // navigate to sip-listing
+            if (paymentStatus == null) {
+                navigation.navigate('manageSip');   // navigate to sip-listing
+            } else {
+                navigation.navigate('orders')
+            }
 
         } else {
             navigation.popToTop();
@@ -314,6 +408,26 @@ export default function InvestmentSummary(props) {
     // handle radio selected item
     function _handleSelectItem(id) {
         setSelectedItem(id)
+    }
+
+    const _handleOnFailedUpi = (message) => {
+        console.log('failed message |', message);
+
+        setShowUPIPaymentLoader(false);
+        setUpiPaymentFailedReason(message);
+        setPaymentStatus(false);
+        setTimeout(() => {
+            setOrderSuccessModalStatus(true);
+        }, (Platform.OS === "ios") ? 600 : 200);
+    }
+
+    // handle upi success
+    const _handleOnSuccessUpi = () => {
+        setShowUPIPaymentLoader(false);
+        setPaymentStatus(true);
+        setTimeout(() => {
+            setOrderSuccessModalStatus(true);
+        }, (Platform.OS === "ios") ? 600 : 0);
     }
 
     // handle mandate
@@ -382,6 +496,12 @@ export default function InvestmentSummary(props) {
     const _handleCloseOtpModal = (status) => {
         setShowOtpModal(false);
     }
+
+    // handle nav to support from upi modal
+    const _handleNavToSupport = () => {
+        setShowUPIPaymentLoader(false);
+        navigation.navigate('support');
+    };
 
     function _handleInvestOtpModal(otp) {
         setInvestOtp('');
@@ -486,6 +606,23 @@ export default function InvestmentSummary(props) {
             }
         }
 
+        if (paymentMethod == 2 && selectedItem == 1) {
+            if (UPIId == '') {
+                if (selectedUPIApp == null) {
+                    Keyboard.dismiss();
+                    Toast.show({ type: 'failure', text1: 'Please select a UPI app or Enter a valid UPI Id' });
+                    return false;
+                }
+            } else {
+                let upi_regex = /^[a-zA-Z0-9]+([._-][a-zA-Z0-9]+)*@[a-zA-Z]{2,}$/;
+                if (!upi_regex.test(UPIId?.trim())) {
+                    Keyboard.dismiss();
+                    Toast.show({ type: 'failure', text1: 'Please Enter a valid UPI Id' });
+                    return false;
+                }
+            }
+        }
+
         // if (selectedTab == 0 && mandate == true || selectedTab == 1) {
         //     if (otp.length == 0) {
         //         setOtpError('Please enter the OTP');
@@ -498,6 +635,27 @@ export default function InvestmentSummary(props) {
         //     }
         // }
         return true;
+    }
+
+    // API - launch UPI app
+    const _launchUpiApp = async (uri) => {
+        // const upiUri = 'upi://pay?pa=mohanvipin1@ybl&pn=Test%20User&mc=0000&tid=txn123456&tr=ref123456&tn=Test%20Payment&am=1&cu=INR';
+        const upiUri = uri;
+        console.log('UPI URI to launch:', upiUri);
+        try {
+            const response = await UpiIntent.launchApp(upiUri, selectedUPIApp);
+            console.log('launchApp UPI Response:', response);
+            if (response === "no_response") {
+                setShowUPIPaymentLoader(false);
+                setUpiPaymentFailedReason('');
+                setPaymentStatus(false);
+                setTimeout(() => {
+                    setOrderSuccessModalStatus(true);
+                }, (Platform.OS === "ios") ? 600 : 0);
+            }
+        } catch (e) {
+            console.warn('Error launching UPI:', e);
+        }
     }
 
     // API : Get Goal summary data
@@ -796,25 +954,43 @@ export default function InvestmentSummary(props) {
             platform: 'mobile'
         }
 
+        if (paymentMethod == 1) {
+            params.upi_method = null;
+            params.upi_id = null;
+        } else {
+            params.upi_method = (selectedUPIApp != null) ? 'uri' : 'collect';
+            params.upi_id = (selectedUPIApp != null) ? null : UPIId;
+        }
+
         if (isReInvest == null) {   // including SIP for Normal Investment
             params.sip = sip_amount
         }
 
-
         try {
             let response = await Service(get, api, params, undefined, true);
-            if (response.status_code == 200) {
-                if (response.data.payment_url != null) {
-                    navigation.navigate("webview", {
-                        type: 1,
-                        url: response.data.payment_url,
-                        title: 'Payment',
-                        goalId: response.data.order_id,
-                    });
-                } else {    // if user choose to skip SIP for this month
-                    setOrderSuccessModalStatus(true);
-                };
+            console.log(api, 'response |', response, params);
 
+            if (response.status_code == 200) {
+                if (response.data.payment_url != null && response.data.payment_url != undefined) {
+                    setPaymentId(response.data?.payment_id);
+                    if (paymentMethod == 2) {
+                        setShowUPIPaymentLoader(true);
+                        if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
+                    } else {
+                        navigation.navigate("webview", {
+                            type: 1,
+                            url: response.data.payment_url,
+                            title: 'Payment',
+                            goalId: response.data.order_id,
+                        });
+                    }
+                } else if (paymentMethod == 2 && params.upi_method === 'collect') {
+                    setShowUPIPaymentLoader(true);
+                } else if (selectedTab == 0) {    // if user choose to skip SIP for this month
+                    setOrderSuccessModalStatus(true);
+                } else {
+                    Toast.show({ type: 'failure', text1: 'Something went wrong' });
+                }
                 setApiLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -826,6 +1002,11 @@ export default function InvestmentSummary(props) {
             setApiLoading(false);
         }
     };
+
+    // Function - launching UPI apps
+    const _launchUPI = () => {
+        //
+    }
 
     // API - submit fund investment
     async function _investInMF() {
@@ -848,6 +1029,14 @@ export default function InvestmentSummary(props) {
             platform: 'mobile'
         }
 
+        if (paymentMethod == 1) {
+            params.upi_method = null;
+            params.upi_id = null;
+        } else {
+            params.upi_method = (selectedUPIApp != null) ? 'uri' : 'collect';
+            params.upi_id = (selectedUPIApp != null) ? null : UPIId;
+        }
+
         if (selectedTab == 1) {
             params.lumpsum = lumpsum_amount
         } else {
@@ -855,19 +1044,31 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(get, api, params, undefined, true);
-            console.log('response', response)
+            console.log(api, 'response |===========> ', response, params);
+
             if (response.status_code == 200) {
-                if (response.data.payment_url != null) {
-                    navigation.navigate(props.route?.params?.authFlow ? 'webviewAuth' : "webview", {
-                        type: 1,
-                        url: response.data.payment_url,
-                        title: 'Payment',
-                        goalId: response.data.order_id,
-                        isAuthflow: props.route?.params?.authFlow ?? false
-                    });
-                } else {    // if user choose to skip SIP for this month
+                if (response.data.payment_url != null && response.data.payment_url != undefined) {
+                    setPaymentId(response.data?.payment_id);
+                    console.log("here ..... ", paymentMethod)
+                    if (paymentMethod == 2) {
+                        setShowUPIPaymentLoader(true);
+                        if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
+                    } else {
+                        navigation.navigate(props.route?.params?.authFlow ? 'webviewAuth' : "webview", {
+                            type: 1,
+                            url: response.data.payment_url,
+                            title: 'Payment',
+                            goalId: response.data.order_id,
+                            isAuthflow: props.route?.params?.authFlow ?? false
+                        });
+                    }
+                } else if (paymentMethod == 2 && params.upi_method === 'collect') {
+                    setShowUPIPaymentLoader(true);
+                } else if (selectedTab == 0) {    // if user choose to skip SIP for this month
                     setOrderSuccessModalStatus(true);
-                };
+                } else {
+                    Toast.show({ type: 'failure', text1: 'Something went wrong' });
+                }
                 setApiLoading(false);
                 setShowOtpModal(false);
             } else {
@@ -904,23 +1105,43 @@ export default function InvestmentSummary(props) {
             platform: 'mobile'
         }
 
+        if (paymentMethod == 1) {
+            params.upi_method = null;
+            params.upi_id = null;
+        } else {
+            params.upi_method = (selectedUPIApp != null) ? 'uri' : 'collect';
+           params.upi_id = (selectedUPIApp != null) ? null : UPIId;
+        }
+
         if (isReInvest == null) {   // including SIP for Normal Investment
             params.sip = sip_amount
         }
 
         try {
             let response = await Service(get, api, params, undefined, true);
+            console.log(api, 'response |', response, params);
+
             if (response.status_code == 200) {
-                if (response.data.payment_url != null) {
-                    navigation.navigate("webview", {
-                        type: 1,
-                        url: response.data.payment_url,
-                        title: 'Payment',
-                        goalId: response.data.order_id,
-                    });
-                } else {    // if user choose to skip SIP for this month
+                if (response.data.payment_url != null && response.data.payment_url) {
+                    setPaymentId(response.data?.payment_id);
+                    if (paymentMethod == 2) {
+                        setShowUPIPaymentLoader(true);
+                        if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
+                    } else {
+                        navigation.navigate("webview", {
+                            type: 1,
+                            url: response.data.payment_url,
+                            title: 'Payment',
+                            goalId: response.data.order_id,
+                        });
+                    }
+                } else if (paymentMethod == 2 && params.upi_method === 'collect') {
+                    setShowUPIPaymentLoader(true);
+                } else if (selectedTab == 0) {    // if user choose to skip SIP for this month
                     setOrderSuccessModalStatus(true);
-                };
+                } else {
+                    Toast.show({ type: 'failure', text1: 'Something went wrong' });
+                }
                 setShowOtpModal(false);
                 setApiLoading(false);
             } else {
@@ -1256,13 +1477,142 @@ export default function InvestmentSummary(props) {
                                             (mandate && selectedTab == 0 && paymentMethodList || selectedTab == 1 && paymentMethodList) &&
                                             <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                                 <SectionTitle title={'Payment methods'} />
-                                                <View style={[Styles.marginHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
+
+                                                <View style={[Styles.paddingHorizontal16]}>
+                                                    {
+                                                        (isUPIEnabled) && (
+                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                onPress={() => setPaymentMethod(2)}
+                                                                style={[Styles.padding16, Styles.borderRadius16, Styles.borderWidth2, { borderColor: '#BFD8FE' }]}>
+                                                                <View style={[Styles.rowCenter, Styles.spaceBetween]}>
+                                                                    <View>
+                                                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, { color: '#040035' }]}>
+                                                                            Using UPI
+                                                                        </Text>
+
+                                                                        {
+                                                                            (UPIData?.length > 0) && (
+                                                                                <View style={[Styles.rowCenter, Styles.marginTop4]}>
+                                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, { color: '#414141' }, Styles.marginRight4]}>
+                                                                                        Pay using
+                                                                                    </Text>
+
+                                                                                    {
+                                                                                        UPIData.map((item, index) => {
+                                                                                            if (!item.icon) return null;
+                                                                                            return (
+                                                                                                <Image source={item.icon}
+                                                                                                    key={index}
+                                                                                                    resizeMode={'contain'}
+                                                                                                    style={[Styles.heightWidth16]} />
+                                                                                            )
+                                                                                        })
+                                                                                    }
+
+                                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, { color: '#414141' }, Styles.marginLeft4]}>
+                                                                                        +others
+                                                                                    </Text>
+                                                                                </View>
+                                                                            )
+                                                                        }
+                                                                    </View>
+
+                                                                    <Icon name={(paymentMethod == 2) ? 'active-radio' : 'radio'}
+                                                                        color={(paymentMethod == 2) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                                                        size={CONSTANTS.Width18} />
+                                                                </View>
+
+                                                                {
+                                                                    (paymentMethod == 2) && (
+                                                                        <View style={[Styles.marginTop16]}>
+                                                                            <View style={[Styles.rowCenter]}>
+                                                                                {
+                                                                                    UPIData.map((item, index) => {
+                                                                                        if (!item.icon) return null;
+                                                                                        let is_selected = item?.package == selectedUPIApp;
+                                                                                        return (
+                                                                                            <TouchableOpacity key={index}
+                                                                                                disabled={is_selected}
+                                                                                                style={[Styles.width89, Styles.height48, Styles.center, Styles.borderRadius12, Styles.borderWidth2, Styles.marginRight16, { borderColor: '#D7D7D7' }]}
+                                                                                                onPress={() => _handleUpi(item?.package, 'uri')}>
+                                                                                                <Image source={item.icon}
+                                                                                                    resizeMode={'contain'}
+                                                                                                    style={[Styles.heightWidth40]} />
+
+                                                                                                <Icon name={(is_selected) ? 'active-radio' : 'radio'}
+                                                                                                    color={(is_selected) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                                                                                    size={CONSTANTS.Width18}
+                                                                                                    style={[Styles.position, Styles.right4, Styles.top4]} />
+                                                                                            </TouchableOpacity>
+                                                                                        )
+                                                                                    })
+                                                                                }
+                                                                            </View>
+
+                                                                            {
+                                                                                UPIData?.length > 0 && (
+                                                                                    <View style={[Styles.rowCenter, Styles.marginVertical8]}>
+                                                                                        <LinearGradient colors={['#FFFFFF', '#E4E4FF']}
+                                                                                            useAngle={true}
+                                                                                            style={[Styles.marginRight11, Styles.flexOne, Styles.height2]} />
+
+                                                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}>
+                                                                                            Or
+                                                                                        </Text>
+                                                                                        <LinearGradient colors={['#E4E4FF', '#FFFFFF']}
+                                                                                            useAngle={true}
+                                                                                            style={[Styles.marginLeft12, Styles.flexOne, Styles.height2]} />
+                                                                                    </View>
+                                                                                )
+                                                                            }
+
+                                                                            <CustomInputV2 id={'upi'}
+                                                                                label={`Enter UPI ID`}
+                                                                                placeholder={''}
+                                                                                value={UPIId}
+                                                                                autoCapitalize='words'
+                                                                                focusId={focusId}
+                                                                                editable={true}
+                                                                                inputRef={UPIIdRef}
+                                                                                placeholderTextColor={COLORS.LAVENDER_GREY}
+                                                                                returnKeyType={'done'}
+                                                                                keyboardType={'default'}
+                                                                                secureTextEntry={false}
+                                                                                autoCompleteType={'off'}
+                                                                                selectionColor={COLORS.GREY}
+                                                                                hideError={true}
+                                                                                onFocus={() => setFocusId('upi')}
+                                                                                onEndEditing={() => setFocusId('')}
+                                                                                onSubmitEditing={() => { UPIIdRef.current?.blur() }}
+                                                                                onChangeText={value => {
+                                                                                    setUPIId(value);
+                                                                                }} />
+                                                                        </View>
+                                                                    )
+                                                                }
+                                                            </TouchableOpacity>
+                                                        )
+                                                    }
+
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        onPress={() => setPaymentMethod(1)}
+                                                        style={[Styles.padding16, Styles.rowCenter, Styles.spaceBetween, Styles.borderRadius16, Styles.borderWidth2, { borderColor: '#BFD8FE' }, Styles.marginTop16]}>
+                                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, { color: '#040035' }]}>
+                                                            Net banking
+                                                        </Text>
+                                                        <Icon name={(paymentMethod == 1) ? 'active-radio' : 'radio'}
+                                                            color={(paymentMethod == 1) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                                            size={CONSTANTS.Width18} />
+                                                    </TouchableOpacity>
+                                                </View>
+
+                                                {/* <View style={[Styles.marginHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
                                                     {paymentMethodList.map((item, index) => (
                                                         <PaymentTypeCard data={item}
                                                             index={index}
                                                             lastItem={paymentMethodList.length - 1 == index} />
                                                     ))}
-                                                </View>
+                                                </View> */}
                                             </View>
                                         }
 
@@ -1374,10 +1724,12 @@ export default function InvestmentSummary(props) {
                 {/* payment status modal */}
                 {
                     (showOrderSuccessModal) &&
-                    <OrderStatusModal type={6}
+                    <OrderStatusModal type={paymentStatus == null ? 6 : paymentStatus == true ? 1 : 2}
                         show={showOrderSuccessModal}
                         date={sipDate}
                         suffixe={suffixes}
+                        isAuthflow={props.route.params?.isAuthflow ?? false}
+                        message={(paymentStatus === false && upiPaymentFailedReason.trim().length > 0) && upiPaymentFailedReason}
                         onClose={_handelSuccessModal} />
                 }
 
@@ -1392,6 +1744,17 @@ export default function InvestmentSummary(props) {
                     onClose={() => _handleCloseOtpModal(false)}
                     onPress={_handleInvestOtpModal}
                 />
+            }
+
+            {
+                (showUPIPaymentLoader) && (
+                    <UpiPaymentLoaderModal visible={showUPIPaymentLoader}
+                        paymentId={paymentId}
+                        navToSupport={_handleNavToSupport}
+                        onFailed={_handleOnFailedUpi}
+                        onSuccess={() => _handleOnSuccessUpi()}
+                        onClose={() => setShowUPIPaymentLoader(false)} />
+                )
             }
         </SafeAreaView >
     )

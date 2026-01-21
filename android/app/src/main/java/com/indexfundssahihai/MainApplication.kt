@@ -28,6 +28,7 @@ class MainApplication : Application(), ReactApplication {
               SplashScreenReactPackage()  //here
               // Packages that cannot be autolinked yet can be added manually here, for example:
               // add(MyReactNativePackage()) 
+              add(com.rayi.UpiIntentPackage())
             }
             
         override fun getJSMainModuleName(): String = "index"

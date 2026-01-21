@@ -84,9 +84,13 @@ function FundCard(props) {
 
                         {/* image */}
                         <View style={[Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center, (type == 3) ? [Styles.heightWidth48] : [Styles.heightWidth38]]}>
-                            <Image source={{ uri: (data.logo) ? data.logo : `${data.image}` }}
-                                style={(type == 3) ? [Styles.heightWidth32] : [Styles.heightWidth24]}
-                                resizeMode='contain' />
+                            {
+                                (data?.logo) && (
+                                    <Image source={{ uri: (data.logo) ? data.logo : `${data.image}` }}
+                                        style={(type == 3) ? [Styles.heightWidth32] : [Styles.heightWidth24]}
+                                        resizeMode='contain' />
+                                )
+                            }
                         </View>
 
                         {/* title */}

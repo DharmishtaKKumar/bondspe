@@ -2472,6 +2472,9 @@ export default StyleSheet.create({
 	top0: {
 		...BASE.top0
 	},
+	top4: {
+		...BASE.top4
+	},
 	top14: {
 		...BASE.top14
 	},
