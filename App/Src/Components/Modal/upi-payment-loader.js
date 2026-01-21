@@ -161,9 +161,10 @@ function UpiPaymentLoaderModal(props) {
                             <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, { color: '#414141' }]}>
                                 Can’t find your UPI bank?
                             </Text>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, { color: '#414141' }, Styles.marginTop2]}
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlue, Styles.marginTop2]}
                                 onPress={() => _handleNavToSupport()}>
-                                Visit support: <Text style={[Styles.poppinsMedium, Styles.colorBlue]}>www.indexfundsupport.com</Text>
+                                Visit support
+                                {/* <Text style={[Styles.poppinsMedium, Styles.colorBlue]}>www.indexfundsupport.com</Text> */}
                             </Text>
                         </View>
                     </View>

@@ -498,8 +498,8 @@ export default function InvestmentSummary(props) {
 
     // handle nav to support from upi modal
     const _handleNavToSupport = () => {
-        setUpiPaymentLoaderModal(false);
-        //TODO - add proper navigation
+        setShowUPIPaymentLoader(false);
+        navigation.navigate('support');
     };
 
     function _handleInvestOtpModal(otp) {
@@ -983,6 +983,8 @@ export default function InvestmentSummary(props) {
                             goalId: response.data.order_id,
                         });
                     }
+                } else if (paymentMethod == 2 && params.upi_method === 'collect') {
+                    setShowUPIPaymentLoader(true);
                 } else if (selectedTab == 0) {    // if user choose to skip SIP for this month
                     setOrderSuccessModalStatus(true);
                 } else {
@@ -1059,6 +1061,8 @@ export default function InvestmentSummary(props) {
                             isAuthflow: props.route?.params?.authFlow ?? false
                         });
                     }
+                } else if (paymentMethod == 2 && params.upi_method === 'collect') {
+                    setShowUPIPaymentLoader(true);
                 } else if (selectedTab == 0) {    // if user choose to skip SIP for this month
                     setOrderSuccessModalStatus(true);
                 } else {
@@ -1130,6 +1134,8 @@ export default function InvestmentSummary(props) {
                             goalId: response.data.order_id,
                         });
                     }
+                } else if (paymentMethod == 2 && params.upi_method === 'collect') {
+                    setShowUPIPaymentLoader(true);
                 } else if (selectedTab == 0) {    // if user choose to skip SIP for this month
                     setOrderSuccessModalStatus(true);
                 } else {
@@ -1517,7 +1523,7 @@ export default function InvestmentSummary(props) {
                                                                 {
                                                                     (paymentMethod == 2) && (
                                                                         <View style={[Styles.marginTop16]}>
-                                                                            <View style={[Styles.rowCenter, Styles.spaceBetween]}>
+                                                                            <View style={[Styles.rowCenter]}>
                                                                                 {
                                                                                     UPIData.map((item, index) => {
                                                                                         if (!item.icon) return null;
@@ -1525,7 +1531,7 @@ export default function InvestmentSummary(props) {
                                                                                         return (
                                                                                             <TouchableOpacity key={index}
                                                                                                 disabled={is_selected}
-                                                                                                style={[Styles.width89, Styles.height48, Styles.center, Styles.borderRadius12, Styles.borderWidth2, { borderColor: '#D7D7D7' }]}
+                                                                                                style={[Styles.width89, Styles.height48, Styles.center, Styles.borderRadius12, Styles.borderWidth2, Styles.marginRight16, { borderColor: '#D7D7D7' }]}
                                                                                                 onPress={() => _handleUpi(item?.package, 'uri')}>
                                                                                                 <Image source={item.icon}
                                                                                                     resizeMode={'contain'}
