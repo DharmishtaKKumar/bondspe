@@ -79,7 +79,7 @@ function FundCardV2(props) {
             <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
                 <View style={[Styles.flexOne, Styles.rowCenter, Styles.paddingBottom8, Styles.borderBottomWidth1, { borderBottomColor: '#BFD8FE' }]}>
                     {
-                        (data?.logo) &&
+                        (data?.logo || data?.image) &&
                             <Image source={{ uri: (data.logo) ? data.logo : `${data.image}` }}
                                 resizeMode={'cover'}
                                 style={[Styles.heightWidth32]} />
