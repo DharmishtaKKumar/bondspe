@@ -25,32 +25,6 @@ const TABS = [
     },
 ];
 
-const PERFORMANCE_DATA = [
-    {
-        label: '1 Week',
-        value: '1.30%'
-    },
-    {
-        label: '1 Month',
-        value: '-0.49%'
-    },
-    {
-        label: '3 Months',
-        value: '1.57%'
-    },
-    {
-        label: '6 Months',
-        value: '5.39%'
-    },
-    {
-        label: '1Year',
-        value: '-4.35%'
-    },
-    {
-        label: 'Since inception',
-        value: '-4.35%'
-    },
-];
 
 const PORTFOLIO_ALLOCATION = [
     {
@@ -77,17 +51,63 @@ export default function PortfolioManagementServices(props) {
     const [pageLoading, setPageLoading] = useState(true);
     const [selectedTab, setSelectedTab] = useState(1);
     const [performanceStatus, setPerformanceStatus] = useState(false);
+    const [overviewData, setOverviewData] = useState(null);
+    const [investmentsData, setInvestmentsData] = useState([]);
 
     useEffect(() => {
-        setTimeout(() => {
+        if (selectedTab == 1) {
+            _getPortfolioOverview();
+        } else {
+            _getPortfolioInvestments();
+        }
+    }, [selectedTab]);
+
+    // API - get overview data
+    const _getPortfolioOverview = async () => {
+        setPageLoading(true);
+        let api = 'portfolio/overview';
+        let is_get = true;
+        let params = null;
+
+        try {
+            let response = await Service(is_get, api, params, undefined, true);
+            console.log(api, 'response |', JSON.stringify(response), params);
+
+            if (response.status_code == 200) {
+                setOverviewData(response.data);
+            }
+
             setPageLoading(false);
-        }, 1000);
-    }, []);
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+    }
+
+    // API - get investments data
+    const _getPortfolioInvestments = async () => {
+        setPageLoading(true);
+        let api = 'portfolio/transactions';
+        let is_get = true;
+        let params = null;
+
+        try {
+            let response = await Service(is_get, api, params, undefined, true);
+            console.log(api, 'response |', JSON.stringify(response), params);
+
+            if (response.status_code == 200) {
+                setInvestmentsData(response.data);
+            }
+
+            setPageLoading(false);
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+    }
 
     // Inline component
-    const LabelValueItem = ({label, value, type }) => {
+    const LabelValueItem = ({ label, value, type }) => {
         return (
-            <View style={[Styles.marginBottom8, { width: '50%'}]}>
+            <View style={[Styles.marginBottom8, { width: '50%' }]}>
                 <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight14, Styles.marginBottom2, { color: '#424242' }, (type == 2) && [Styles.textAlignRight]]}>
                     {label}
                 </Text>
@@ -157,11 +177,11 @@ export default function PortfolioManagementServices(props) {
                                             <View style={[Styles.padding4, Styles.borderRadius24, Styles.backgroundColorBlue]}>
                                                 <View style={[Styles.padding12, Styles.backgroundColorWhite, Styles.borderRadius24]}>
                                                     <Text style={[Styles.interSemiBold, Styles.fontSize8, Styles.colorLiteLightGrey, Styles.marginBottom8]}>
-                                                        Current portfolio value as of 28 Aug 2025
+                                                        Current portfolio value as of {overviewData?.portfolio?.date_text}
                                                     </Text>
 
                                                     <Text style={[Styles.interSemiBold, Styles.fontSize20, Styles.lineHeight28, { color: '#1D1B20' }]}>
-                                                        ₹2.71Cr
+                                                        {overviewData?.portfolio?.current_portfolio_value_text}
                                                     </Text>
 
                                                     <View style={[Styles.marginTop12, Styles.marginBottom12, Styles.fullWidth, { height: CONSTANTS.Width1, backgroundColor: '#E6E6E6' }]} />
@@ -171,7 +191,7 @@ export default function PortfolioManagementServices(props) {
                                                             Invested value
                                                         </Text>
                                                         <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
-                                                            ₹2.65 Cr
+                                                            {overviewData?.portfolio?.invested_value_text}
                                                         </Text>
                                                     </View>
 
@@ -180,7 +200,7 @@ export default function PortfolioManagementServices(props) {
                                                             Total gain
                                                         </Text>
                                                         <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
-                                                            ₹6 Lac
+                                                            {overviewData?.portfolio?.total_gain_text}
                                                         </Text>
                                                     </View>
 
@@ -189,7 +209,7 @@ export default function PortfolioManagementServices(props) {
                                                             XIRR
                                                         </Text>
                                                         <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
-                                                            12.4%
+                                                            {overviewData?.portfolio?.xirr_text}
                                                         </Text>
                                                     </View>
                                                 </View>
@@ -223,15 +243,15 @@ export default function PortfolioManagementServices(props) {
                                                             </View>
 
                                                             {
-                                                                PERFORMANCE_DATA.map((item, index) => {
+                                                                overviewData?.performance?.map((item, index) => {
                                                                     return (
                                                                         <View key={index}
                                                                             style={[Styles.rowCenter, Styles.spaceBetween, Styles.borderTopWidth2, { borderTopColor: '#F1F1F1' }]}>
                                                                             <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight24, { color: '#191919' }]}>
-                                                                                {item.label}
+                                                                                {item.period}
                                                                             </Text>
                                                                             <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight24, { color: '#191919' }]}>
-                                                                                {item.value}
+                                                                                {item.percentage_text}
                                                                             </Text>
                                                                         </View>
                                                                     )
@@ -251,25 +271,25 @@ export default function PortfolioManagementServices(props) {
                                             </Text>
 
                                             {
-                                                PORTFOLIO_ALLOCATION.map((item, index) => {
+                                                overviewData?.asset_allocation?.map((item, index) => {
                                                     return (
                                                         <View key={index}
                                                             style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.borderRadius16, Styles.marginBottom8, { backgroundColor: '#F9F9F9' }]}>
                                                             <View style={[Styles.rowCenter]}>
-                                                                <View style={[Styles.heightWeight8, { borderRadius: CONSTANTS.Width2, backgroundColor: item.color }]} />
+                                                                <View style={[Styles.heightWeight8, { borderRadius: CONSTANTS.Width2, backgroundColor: item.type == 'equity' ? '#525388' : '#A2A3AC' }]} />
 
                                                                 <View style={[Styles.marginLeft8]}>
                                                                     <Text style={[Styles.interMedium, Styles.fontSize14, Styles.lineHeight24, Styles.marginBottom2, { color: '#000000' }]}>
-                                                                        {item.name}
+                                                                        {item?.type}
                                                                     </Text>
                                                                     <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#424242' }]}>
-                                                                        {item.percentage}
+                                                                        {item?.percentage_text}
                                                                     </Text>
                                                                 </View>
                                                             </View>
 
                                                             <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight24, { color: '#000000' }]}>
-                                                                {item.amount_text}
+                                                                {item?.amount_text}
                                                             </Text>
                                                         </View>
                                                     )
