@@ -85,7 +85,7 @@ function FundCard(props) {
                         {/* image */}
                         <View style={[Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center, (type == 3) ? [Styles.heightWidth48] : [Styles.heightWidth38]]}>
                             {
-                                (data?.logo) && (
+                                (data?.logo || data?.image) && (
                                     <Image source={{ uri: (data.logo) ? data.logo : `${data.image}` }}
                                         style={(type == 3) ? [Styles.heightWidth32] : [Styles.heightWidth24]}
                                         resizeMode='contain' />

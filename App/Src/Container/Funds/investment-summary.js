@@ -970,8 +970,8 @@ export default function InvestmentSummary(props) {
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
+                setPaymentId(response.data?.payment_id);
                 if (response.data.payment_url != null && response.data.payment_url != undefined) {
-                    setPaymentId(response.data?.payment_id);
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
                         if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
@@ -1043,12 +1043,11 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(get, api, params, undefined, true);
-            console.log(api, 'response |===========> ', response, params);
+            console.log(api, 'response |===========> ', response);
 
             if (response.status_code == 200) {
+                setPaymentId(response.data?.payment_id);
                 if (response.data.payment_url != null && response.data.payment_url != undefined) {
-                    setPaymentId(response.data?.payment_id);
-                    console.log("here ..... ", paymentMethod)
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
                         if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
@@ -1121,8 +1120,8 @@ export default function InvestmentSummary(props) {
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
+                setPaymentId(response.data?.payment_id);
                 if (response.data.payment_url != null && response.data.payment_url) {
-                    setPaymentId(response.data?.payment_id);
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
                         if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
