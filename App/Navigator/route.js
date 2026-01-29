@@ -35,7 +35,7 @@ import { CancelSIP, EditSip, SIPListing, SipDetails } from '../Src/Container/SIP
 import { OrderDetail, OrdersListing, OrdersListingV2 } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
 import { AddEditBank, ConnectivityError, CreateMandate, CreateTicket, ManageBank, ManageBankDetails, ManageFamily, ManageNominee, Refer, Reports, Support, YoutubeVideoPlayer, JailbrokenDevice } from '../Src/Container/Other';
-import { ExternalFundsModal, Portfolio, Redeem, InvestedMf, InvestedGoal, InvestedBasket, PortfolioAnalysis } from '../Src/Container/Portfolio';
+import { ExternalFundsModal, Portfolio, Redeem, InvestedMf, InvestedGoal, InvestedBasket, PortfolioAnalysis, FetchExternalPortfolio } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin, VerifySignupOTP, ConfirmPAN, ReviewDetails, AuthPersonalDetails, AuthNomineeDetails, StartInvestment, SelectBankAuth, AddBankAuth, AuthAttachDocuments, AuthESignDocuments, InitialInvestOptions, AuthBankDetails, MandatoryInvestmentInfo } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import { COLORS, CONSTANTS, Styles } from '../Theme';
@@ -643,6 +643,12 @@ function SingIn() {
                         }} />
                     <Stack.Screen name='orderDetail'
                         component={OrderDetail}
+                        options={{
+                            headerShown: false,
+                            ...TransitionPresets.SlideFromRightIOS
+                        }} />
+                    <Stack.Screen name='fetch-external-portfolio'
+                        component={FetchExternalPortfolio}
                         options={{
                             headerShown: false,
                             ...TransitionPresets.SlideFromRightIOS

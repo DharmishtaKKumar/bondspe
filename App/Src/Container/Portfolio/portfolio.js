@@ -114,10 +114,11 @@ export default function Portfolio(props) {
 
     // open external fund import
     const _handleImport = () => {
-        navigation.navigate('external-portfolio', {
-            portfolio_imported: previousImportDetails.external_portfolio_imported
-        }
-        );
+        // navigation.navigate('external-portfolio', {
+        //     portfolio_imported: previousImportDetails.external_portfolio_imported
+        // }
+        // );
+        navigation.navigate('fetch-external-portfolio');
     }
 
     // API - Get external holdings

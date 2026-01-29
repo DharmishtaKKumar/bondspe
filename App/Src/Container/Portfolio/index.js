@@ -14,6 +14,10 @@ import InvestedMf from "./invested-mf";
 import InvestedGoal from "./invested-goal";
 import InvestedBasket from "./invested-basket";
 import PortfolioAnalysis from "./portfolio-analysis";
+import FetchExternalPortfolio from './fetch-external-portfolio';
 
-export { Portfolio, Redeem, ExternalFundsModal, InvestedMf, InvestedGoal, InvestedBasket, PortfolioAnalysis }
+export {
+    Portfolio, Redeem, ExternalFundsModal, InvestedMf, InvestedGoal, InvestedBasket, PortfolioAnalysis,
+    FetchExternalPortfolio
+}
 
