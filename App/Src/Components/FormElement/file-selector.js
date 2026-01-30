@@ -82,7 +82,7 @@ function FileSelector(props) {
             cropping: true,
             compressImageQuality: 0.9,
             showCropFrame: true,
-            includeBase64: false,
+            includeBase64: true,
             mediaType: 'photo',
             showCropGuidelines: true,
             showCropFrame: true,
@@ -100,6 +100,7 @@ function FileSelector(props) {
                         name: file_name != undefined ? file_name : document.path,
                         uri: document.path,
                         type: document.mime,
+                        base64: document.data
                     }
 
                     if (document.size > 5000000) {
@@ -150,7 +151,7 @@ function FileSelector(props) {
         const options = {
             saveToPhotos: true,
             mediaType: 'photo',
-            includeBase64: false,
+            includeBase64: true,
         };
 
         // image upload
@@ -158,11 +159,12 @@ function FileSelector(props) {
             try {
                 setTimeout(async () => {
                     let document = await launchImageLibrary(options);
-                    console.log('document ::=>', document, typeof (document));
+                    // console.log('document ::=>', document, typeof (document));
                     let file = {
                         name: document != undefined && document.assets[0].fileName,
                         uri: document.assets[0].uri,
                         type: document.assets[0].type,
+                        base64: document.assets[0].base64
                     }
                     if (document.assets[0].fileSize > 5000000) {
                         props.onToastError("Image should not be greater than 5mb");
@@ -199,8 +201,6 @@ function FileSelector(props) {
         }
     }
 
-
-
     // API - api to upload the file to server
     const _uploadFile = async (file) => {
         console.log('file ::: =>', file);
@@ -225,7 +225,7 @@ function FileSelector(props) {
                         setFileName(file.name);
                         setFileLoading(false);
                         setImageUrl(response.data.view_info);
-                        props.onSelect(response.data.view_info, type);
+                        props.onSelect(response.data.view_info, type, file.base64);
                     } else {
                         props.onToastError(awsResponse.message);
                         setFileLoading(false);

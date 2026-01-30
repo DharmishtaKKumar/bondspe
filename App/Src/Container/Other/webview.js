@@ -271,8 +271,8 @@ export default function Webview(props) {
             }
 
             {
-                (true) && (
-                    <UploadexternalPortfolioQRModal show={true}
+                (showUploadExternalPortfolioModal) && (
+                    <UploadexternalPortfolioQRModal show={showUploadExternalPortfolioModal}
                         data={props.route.params?.data}
                         onClose={() => setShowUploadExternalPortfolioModal(false)} />
                 )
