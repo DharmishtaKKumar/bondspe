@@ -43,8 +43,8 @@ export default function UploadexternalPortfolioQRModal(props) {
         switch (UIStatus) {
             case 2:
                 setImage(require('../../../Assets/images/success.png'));
-                setTitle('Your Portfolio is Ready');
-                setDescription('Your mutual fund portfolio has been successfully fetched');
+                 setTitle('Fetching Portfolio');
+                setDescription('We are securely fetching your mutual fund investments. This may take a moment.');
                 setButton('View portfolio');
                 break;
             case 3:
@@ -55,8 +55,8 @@ export default function UploadexternalPortfolioQRModal(props) {
                 break;
             default:
                 setImage(require('../../../Assets/images/success.png'));
-                setTitle('Your Portfolio is Ready');
-                setDescription('Your mutual fund portfolio has been successfully fetched');
+                setTitle('Fetching Portfolio');
+                setDescription('We are securely fetching your mutual fund investments. This may take a moment.');
                 setButton('View portfolio');
                 break;
         }
@@ -123,7 +123,7 @@ export default function UploadexternalPortfolioQRModal(props) {
         try {
             setApiLoading(true);
             let response = await Service(is_get, api, params, undefined, true);
-            console.log(api, 'response |', JSON.stringify(response));
+            console.log(api, 'response |', JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 setUIStatus(2);

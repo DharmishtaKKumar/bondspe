@@ -7,7 +7,7 @@
 */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, Image, TouchableOpacity, StatusBar, ScrollView } from "react-native";
+import { View, Text, Image, TouchableOpacity, StatusBar, ScrollView, Linking } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 import { useIsFocused } from '@react-navigation/native';
@@ -19,6 +19,7 @@ import { CustomHeader } from "../../Components/Header";
 import { IFSHIndicator } from "../../Components/Activity-Indicator";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
+import { UploadexternalPortfolioQRModal } from "../../Components/Modal";
 
 export default function FetchExternalPortfolio(props) {
 
@@ -29,6 +30,9 @@ export default function FetchExternalPortfolio(props) {
     // useState variables
     const [screenLoading, setScreenLoading] = useState(false);
     const [apiLoading, setApiLoading] = useState(false);
+    const [showUploadExternalPortfolioModal, setShowUploadExternalPortfolioModal] = useState(false);
+
+    const [data, setData] = useState(null);
 
     const _goBack = () => {
         navigation.goBack();
@@ -46,7 +50,12 @@ export default function FetchExternalPortfolio(props) {
             console.log(api, 'response |', response);
 
             if (response.status_code == 200) {
-                navigation.navigate('webview', { url: response.data?.redirectUrl, title: 'Fetch Portfolio', data: response.data, type: 4 });
+                //navigation.navigate('webview', { url: response.data?.redirectUrl, title: 'Fetch Portfolio', data: response.data, type: 4 });
+                await Linking.openURL(response.data?.redirectUrl);
+                setData(response.data);
+                setTimeout(() => {
+                     setShowUploadExternalPortfolioModal(true);
+                }, 2000);
             }
             setApiLoading(false);
         } catch (error) {
@@ -130,6 +139,13 @@ export default function FetchExternalPortfolio(props) {
                                         </View>
                                     </View>
                                 </View>
+
+
+                                <View style={[Styles.marginTop32, Styles.padding16, Styles.borderRadius16, { backgroundColor: COLORS.ALICE_BLUE }]}>
+                                    <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack]}>
+                                        Please upload the QR code you downloaded from mfCentral to view your Mutual Fund Portfolio
+                                    </Text>
+                                </View>
                             </ScrollView>
 
                             <View style={[Styles.rowCenter, Styles.paddingBottom16]}>
@@ -150,6 +166,14 @@ export default function FetchExternalPortfolio(props) {
                     )
                 }
             </View>
+
+            {
+                (showUploadExternalPortfolioModal) && (
+                    <UploadexternalPortfolioQRModal show={showUploadExternalPortfolioModal}
+                        data={data}
+                        onClose={() => setShowUploadExternalPortfolioModal(false)} />
+                )
+            }
         </SafeAreaView>
     )
 }
