@@ -16,7 +16,7 @@ import Toast from "react-native-toast-message";
 //manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
-import { OrderStatusModal, KYCStatusModal, DigiLockerModal, UploadexternalPortfolioQRModal } from "../../Components/Modal";
+import { OrderStatusModal, KYCStatusModal, DigiLockerModal } from "../../Components/Modal";
 import { _getSignupProgress } from '../../../Helper';
 import { Statusbar } from "../../Components/Banner";
 import { AuthContext } from "../../../Navigator/route";
@@ -25,7 +25,7 @@ import EncryptedStorage from "react-native-encrypted-storage";
 import { KYCStepProgressCard } from "../../Components/Cards";
 
 // ecpected params decleration
-// type: 1 => payment, 2 => create bank mandate, 3 => create e-sign, 4 => Fetch ecternal portfolio
+// type: 1 => payment, 2 => create bank mandate, 3 => create e-sign
 
 export default function Webview(props) {
 
@@ -50,7 +50,6 @@ export default function Webview(props) {
     const [esignStatus, setEsignStatus] = useState(null);
     const [digiLockerStatus, setDigiLockerStatus] = useState(false);
     const [digiStatus, setDigiStatus] = useState(null);
-    const [showUploadExternalPortfolioModal, setShowUploadExternalPortfolioModal] = useState(false);
 
     // Function - handle the modal
     const _showModal = (status) => {
@@ -171,7 +170,7 @@ export default function Webview(props) {
             <Statusbar />
 
             {/* Navigation header */}
-            <CustomHeader isV2={type == 3 || type == 4}
+            <CustomHeader isV2={type == 3}
                 type={1}
                 label={title} />
 
@@ -197,16 +196,6 @@ export default function Webview(props) {
                     onNavigationStateChange={async (navState) => {
 
                         var url = navState.url;
-                        if (type == 4) {
-                            let result = url.includes(props.route.params?.data?.callbackUrl);
-                            console.log('result |', result);
-
-                            if (result) {
-                                setShowUploadExternalPortfolioModal(true);
-                            }
-                            return;
-                        }
-
                         let additional_param_status = url.search('&');
                         url = url.split("?");
                         if (additional_param_status != -1) {
@@ -268,14 +257,6 @@ export default function Webview(props) {
                     type={(digiStatus == true) ? 1 : 2} // 1- Success, 2- Failure
                     onClose={() => _handleDigiLock()}
                 />
-            }
-
-            {
-                (showUploadExternalPortfolioModal) && (
-                    <UploadexternalPortfolioQRModal show={showUploadExternalPortfolioModal}
-                        data={props.route.params?.data}
-                        onClose={() => setShowUploadExternalPortfolioModal(false)} />
-                )
             }
         </SafeAreaView>
     )

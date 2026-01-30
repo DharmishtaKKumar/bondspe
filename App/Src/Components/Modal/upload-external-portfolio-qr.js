@@ -43,7 +43,7 @@ export default function UploadexternalPortfolioQRModal(props) {
         switch (UIStatus) {
             case 2:
                 setImage(require('../../../Assets/images/success.png'));
-                 setTitle('Fetching Portfolio');
+                setTitle('Fetching Portfolio');
                 setDescription('We are securely fetching your mutual fund investments. This may take a moment.');
                 setButton('View portfolio');
                 break;
@@ -128,7 +128,7 @@ export default function UploadexternalPortfolioQRModal(props) {
             if (response.status_code == 200) {
                 setUIStatus(2);
             } else {
-                setUIStatus(3);
+                Toast.show({ type: 'failure', text1: 'We couldn’t fetch your data right now. Try again' })
             }
             setApiLoading(false);
         } catch (error) {

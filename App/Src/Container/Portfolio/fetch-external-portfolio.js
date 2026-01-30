@@ -50,7 +50,6 @@ export default function FetchExternalPortfolio(props) {
             console.log(api, 'response |', response);
 
             if (response.status_code == 200) {
-                //navigation.navigate('webview', { url: response.data?.redirectUrl, title: 'Fetch Portfolio', data: response.data, type: 4 });
                 await Linking.openURL(response.data?.redirectUrl);
                 setData(response.data);
                 setTimeout(() => {
