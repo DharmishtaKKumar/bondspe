@@ -55,7 +55,7 @@ const MANDATES_DATA = [
     {
         id: 1,
         icon: require('../../../Assets/images/upi.png'),
-        name: 'UPI Autopayy',
+        name: 'UPI Autopay',
         caption: 'Fast,instant approval via UPI apps'
     },
     {
@@ -605,7 +605,7 @@ export default function InvestmentSummary(props) {
             }
         }
 
-        if (paymentMethod == 2 && selectedItem == 1) {
+        if (paymentMethod == 2 && selectedItem == 1 && (mandate === true)) { // mandate == false => create mandate
             if (UPIId == '') {
                 if (selectedUPIApp == null) {
                     Keyboard.dismiss();
