@@ -27,6 +27,7 @@ import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { firebase } from "@react-native-firebase/app";
 import * as Clarity from '@microsoft/react-native-clarity';
 import JailMonkey from 'jail-monkey';
+import { BlurView } from '@sbaiahmed1/react-native-blur';
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
@@ -221,8 +222,19 @@ function Tabs() {
                 swipeEnabled: true,
                 tabBarStyle: {
                     height: CONSTANTS.Width70,
+                    width: CONSTANTS.Width,
                     // paddingBottom: CONSTANTS.Width16,
-                }
+                    backgroundColor: 'transparent',
+                    overflow: 'hidden',
+                    position: 'absolute',
+                },
+                tabBarBackground: () => (
+                    <BlurView
+                        style={[Styles.fullHeight, Styles.fullWidth]}
+                        blurType="light"
+                        blurAmount={3.5}
+                    />
+                ),
             }}>
 
             {/* <Tab.Screen name='detail'

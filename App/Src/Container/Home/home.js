@@ -612,6 +612,19 @@ export default function Home() {
                                 }
                             </Fragment>
 
+                            {
+                                (homeData?.show_external_portfolio_banner || true) &&   
+                                <View style= {[Styles.marginTop16]}>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.paddingLeft16]}
+                                        onPress={() => _handleBanners({type: 1})}>
+                                        <Image source={require('../../../Assets/images/external_import.png')}
+                                            resizeMode={'contain'}
+                                            style={[Styles.width328, Styles.height144]} />
+                                    </TouchableOpacity>
+                                </View>
+                            }
+
                             <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
                                 <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }]}>
                                     Quick action
@@ -737,7 +750,7 @@ export default function Home() {
 
                                         <View style={[Styles.row, Styles.center, Styles.marginTop16]}>
                                             {
-                                                BANNER_LIST.map((item, index) => <View style={[Styles.width6, Styles.height6, Styles.borderRadius10, (index == activeBanner) ? [Styles.backgroundColorBlue] : [{ backgroundColor: '#1C359F1A' }], index != 2 && [Styles.marginRight8]]} />)
+                                                (!homeData?.show_external_portfolio_banner ? [2] : [1,2]).map((item, index) => <View style={[Styles.width6, Styles.height6, Styles.borderRadius10, (index == activeBanner) ? [Styles.backgroundColorBlue] : [{ backgroundColor: '#1C359F1A' }], index != 2 && [Styles.marginRight8]]} />)
                                             }
                                         </View>
                                     </View>

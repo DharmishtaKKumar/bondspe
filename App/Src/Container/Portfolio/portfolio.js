@@ -353,6 +353,46 @@ export default function Portfolio(props) {
                                     onPress={_handleImport} />
                             }
 
+                            {
+                                <View style= {[Styles.center, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
+                                    {
+                                        (true) &&   
+                                        <View style={[Styles.center]}>
+                                            <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.interMedium, { color: '#1D1B20' }]}>
+                                                Already invested elsewhere?
+                                            </Text>
+
+                                            <View style= {[Styles.marginTop4]}>
+                                                <Text style={[Styles.fontSize12, Styles.textAlignCenter, Styles.lineHeight18, Styles.interRegular, { color: '#1D1B20' }]}>
+                                                    View, manage, and analyse all your mutual fund investments in one simple dashboard.
+                                                </Text>
+                                            </View>
+                                        </View>
+                                    }
+
+                                    <TouchableOpacity onPress={_handleImport}
+                                        activeOpacity={0.8}
+                                        style={[Styles.paddingVertical10, Styles.width328, Styles.row, Styles.center, Styles.paddingHorizontal16, Styles.borderRadius8, Styles.marginTop24, Styles.borderWidth2, { borderColor: COLORS.BLUE }]}>
+                                        <Icon name={'file-upload'}
+                                            size={CONSTANTS.Width16}
+                                            color={COLORS.BLUE}
+                                            style={[Styles.marginRight8, Styles.transForm180]} />
+                                       <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.colorBlue]}>
+                                            {true ? 'Import external funds' : 'Refresh external funds'}
+                                       </Text>
+                                    </TouchableOpacity>
+                                    
+                                    {
+                                        (true) &&
+                                        <View style={[Styles.center, Styles.marginTop4]}>
+                                            <Text style={[Styles.fontSize10, Styles.lineHeight18, Styles.poppinsRegular, { color: '#1D1B20' }]}>
+                                                Last update: 29 Apr, 12:13 pm
+                                            </Text>
+                                        </View>
+                                    }
+                                </View>
+                            }
+
                             <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.margin16]}>
                                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.interMedium, { color: '#1D1B20' }]}>
                                     Your holdings

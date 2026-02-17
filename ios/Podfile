@@ -89,6 +89,15 @@ target 'IndexFundsSahiHai' do
         end
       end
     end
+    # Fix Sentry build with Xcode 26 / libc++: std::vector<const T> is invalid
+    sentry_hpp = File.join(installer.sandbox.root, 'Sentry/Sources/Sentry/include/SentryThreadMetadataCache.hpp')
+    if File.exist?(sentry_hpp)
+      contents = File.read(sentry_hpp)
+      if contents.include?('std::vector<const ThreadHandleMetadataPair>')
+        File.write(sentry_hpp, contents.gsub('std::vector<const ThreadHandleMetadataPair>', 'std::vector<ThreadHandleMetadataPair>'))
+        Pod::UI.puts 'Patched SentryThreadMetadataCache.hpp for Xcode 26 compatibility'
+      end
+    end
   end
 end
 
