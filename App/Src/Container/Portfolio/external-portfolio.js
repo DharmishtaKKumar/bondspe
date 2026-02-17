@@ -332,8 +332,8 @@ export default function ExternalFundsModal(props) {
 
                         (screenLoading == true) &&
                         <View style={[Styles.flexOne, Styles.center]}>
-                            {/* <ActivityIndicator color={COLORS.WHITE} size={'small'} /> */}
-                            <IFSHIndicator />
+                            <ActivityIndicator color={COLORS.WHITE} size={'small'} />
+                            {/* <IFSHIndicator /> */}
                         </View>
 
 

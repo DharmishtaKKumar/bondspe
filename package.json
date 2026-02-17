@@ -28,7 +28,7 @@
     "@react-navigation/stack": "^6.3.25",
     "@sbaiahmed1/react-native-blur": "^4.5.5",
     "@sentry/react-native": "^5.20.0",
-    "axios": "^1.6.7",
+    "axios": "1.6.7",
     "expo": "^50.0.8",
     "expo-local-authentication": "^13.8.0",
     "expo-modules-autolinking": "^3.0.15",

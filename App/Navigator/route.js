@@ -214,6 +214,7 @@ function Tabs() {
     const insets = useSafeAreaInsets();
     return (
         <Tab.Navigator backBehavior={'initialRoute'}
+        tabBar={(props) => <TabElement {...props} />}
             screenOptions={{
                 headerShadowVisible: true,
                 headerShown: false,
@@ -221,64 +222,34 @@ function Tabs() {
                 tabBarHideOnKeyboard: true,
                 swipeEnabled: true,
                 tabBarStyle: {
-                    height: CONSTANTS.Width70,
+                    height: CONSTANTS.Width72,
                     width: CONSTANTS.Width,
                     // paddingBottom: CONSTANTS.Width16,
                     backgroundColor: 'transparent',
                     overflow: 'hidden',
                     position: 'absolute',
                 },
-                tabBarBackground: () => (
-                    <BlurView
-                        style={[Styles.fullHeight, Styles.fullWidth]}
-                        blurType="light"
-                        blurAmount={3.5}
-                    />
-                ),
-            }}>
-
-            {/* <Tab.Screen name='detail'
-                component={Detail}
-                options={({ route }) => ({
-                    tabBarIcon: ({ tintColor, focused }) => (
-                        <TabElement index={0} isFocused={focused} />
-                    )
-                })} /> */}
+                // tabBarBackground: () => (
+                //     <BlurView
+                //         style={[Styles.fullHeight, Styles.fullWidth]}
+                //         blurType="light"
+                //         blurAmount={3.5}
+                //     />
+                // ),
+            }}
+            >
 
             <Tab.Screen name='home'
-                component={Home}
-                options={({ route }) => ({
-                    tabBarIcon: ({ tintColor, focused }) => (
-                        <TabElement index={0} isFocused={focused} />
-                    )
-                })} />
-
-
-
+                component={Home} />
 
             <Tab.Screen name='lifegoals'
-                component={Goals}
-                options={({ route }) => ({
-                    tabBarIcon: ({ tintColor, focused }) => (
-                        <TabElement index={1} isFocused={focused} />
-                    )
-                })} />
+                component={Goals}/>
 
             <Tab.Screen name='explorefund'
-                component={Funds}
-                options={({ route }) => ({
-                    tabBarIcon: ({ tintColor, focused }) => (
-                        <TabElement index={2} isFocused={focused} />
-                    )
-                })} />
+                component={Funds} />
 
             <Tab.Screen name='portfolio'
-                component={Portfolio}
-                options={({ route }) => ({
-                    tabBarIcon: ({ tintColor, focused }) => (
-                        <TabElement index={3} isFocused={focused} />
-                    )
-                })} />
+                component={Portfolio} />
         </Tab.Navigator>
     );
 }

@@ -6,35 +6,94 @@
  *   Version : v1.1
  */
 
-import React from 'react';
-import { View, Text } from 'react-native';
+import React, { useEffect } from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { BlurView } from '@sbaiahmed1/react-native-blur';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../Theme';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-const ICONS = ['home', 'life-goals', 'explore-funds', 'portfolio'];
-const LABELS = ['Home', 'Life goals', 'Explore fund', 'Portfolio'];
+import { useNavigation } from '@react-navigation/native';
+
+const TABS = [
+    {
+        icon: 'home',
+        label: 'Home'
+    },
+    {
+        icon: 'life-goals',
+        label: 'Life goals'
+    },
+    {
+        icon: 'explore-funds',
+        label: 'Explore fund'
+    },
+    {
+        icon: 'portfolio',
+        label: 'Portfolio'
+    },
+]
 
 export default function TabElement(props) {
     const insets = useSafeAreaInsets();
+    const navigation = useNavigation();
+
+    const _handleNavigation = (route) => {
+        navigation.navigate(route);
+    }
+
     return (
-        <View style={[Styles.alignItemsCenter,  { width: '100%', height: CONSTANTS.Width70, position: 'absolute', bottom:  - insets.bottom}]}>
-            <View style={[Styles.height2, {width: '85%'}, Styles.backgroundColorBlue,(props.isFocused) ? Styles.opacity100 : Styles.opacity0]} />
+        <BlurView style={[Styles.height72, Styles.fullWidth, Styles.position, { bottom: -insets.bottom }]}
+            blurType="light"
+            blurAmount={3.5}>
 
-            <Icon name={ICONS[props.index]}
-                size={CONSTANTS.Width24}
-                color={(props.isFocused) ? COLORS.BLUE : COLORS.BLACK}
-                style={[Styles.marginTop12]} />
+            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingHorizontal20]}>
+                {
+                    TABS.map((item, index) => {
 
-            {/* name */}
+                        let is_focused = props?.state?.index === index;
 
-            <View style={[Styles.marginTop4]} >
-                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, (props.isFocused) ? Styles.colorBlue : Styles.colorLightBlack]}>
-                    {LABELS[props.index]}
-                </Text>
-                {/* active dot */}
+                        return (
+                            <TouchableOpacity key={index}
+                                activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _handleNavigation(props?.state?.routeNames[index])}
+                                style={[Styles.rowCenter, Styles.height72, is_focused && [Styles.height58, Styles.paddingHorizontal20, Styles.backgroundColorWhite, Styles.borderRadius100, Styles.cardShadowLite]]}>
+
+                                <Icon name={item.icon}
+                                    size={CONSTANTS.Width24}
+                                    color={(is_focused) ? COLORS.BLUE : COLORS.BLACK} />
+
+                                {
+                                    (is_focused) && (
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.marginLeft4, Styles.marginTop2, Styles.colorBlue]}>
+                                            {item.label}
+                                        </Text>
+                                    )
+                                }
+                            </TouchableOpacity>
+                        )
+                    })
+                }
             </View>
-        </View>
 
+            {/* <View style={[Styles.center, { height: CONSTANTS.Width72, backgroundColor: 'transparent' }]}>
+
+                <View style={[Styles.rowCenter, (props.focused) && [Styles.backgroundColorWhite, Styles.marginVertical8, Styles.borderRadius42, Styles.paddingVertical16, Styles.paddingHorizontal20, Styles.cardShadowLite]]}>
+
+                    <Icon name={ICONS[props.index]}
+                        size={CONSTANTS.Width24}
+                        color={(props.focused) ? COLORS.BLUE : COLORS.BLACK} />
+
+
+                    {
+                        (props.focused) && (
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.marginLeft4, Styles.marginTop2, Styles.colorBlue]}>
+                                {LABELS[props.index]}
+                            </Text>
+                        )
+                    }
+                </View>
+            </View> */}
+        </BlurView >
     )
 }

@@ -71,6 +71,7 @@ export default function Goals(props) {
                     <GoalCard data={goals}
                         onPress={_handleGoal} />
 
+                    <View style={[Styles.height72]} />
                 </View>
             </ScrollView>
         </SafeAreaView>

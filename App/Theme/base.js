@@ -1917,6 +1917,9 @@ export default StyleSheet.create({
 	height56: {
 		height: CONSTANTS.Width56
 	},
+	height58: {
+		height: CONSTANTS.Width58
+	},
 	height62: {
 		height: CONSTANTS.Width62
 	},
@@ -2582,5 +2585,8 @@ export default StyleSheet.create({
 		shadowOpacity: 0.15,
 		shadowRadius: 4,
 		elevation: 2,
+	},
+	cardShadowLite: {
+		elevation: 1,
 	},
 })

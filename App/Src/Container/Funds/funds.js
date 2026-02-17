@@ -450,7 +450,9 @@ function Funds(props) {
                             }
                         </Fragment>
                 }
-            </View >
+
+                <View style={[Styles.height72]} />
+            </View>
 
             {/* AMC filter */}
             {

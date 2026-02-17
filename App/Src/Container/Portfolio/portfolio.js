@@ -114,11 +114,10 @@ export default function Portfolio(props) {
 
     // open external fund import
     const _handleImport = () => {
-        // navigation.navigate('external-portfolio', {
-        //     portfolio_imported: previousImportDetails.external_portfolio_imported
-        // }
-        // );
-        navigation.navigate('fetch-external-portfolio');
+        navigation.navigate('external-portfolio', {
+            portfolio_imported: previousImportDetails.external_portfolio_imported
+        });
+        // navigation.navigate('fetch-external-portfolio');
     }
 
     // API - Get external holdings
@@ -182,9 +181,12 @@ export default function Portfolio(props) {
             let family_list = Store.getState().Reducer.FAMILY_MEMBERS_LIST;
             if (family_list?.length != 0) setFamilyMembersList(family_list);
 
-            if (investmentType == 2) {
-                _getExternalImportDetails();
-            }
+            setPreviousImportDetails({
+                "show_external_portfolio_banner": response.data?.show_external_portfolio_banner,
+                "external_portfolio_imported": response.data?.external_portfolio_imported,
+                "external_portfolio_imported_on": response.data?.external_portfolio_imported_on,
+                "external_portfolio_holdings_count": response.data?.external_portfolio_holdings_count
+            });
             setPageLoadingStatus(false);
         } catch (error) {
             console.log(api, 'catch error |', error);
@@ -347,22 +349,22 @@ export default function Portfolio(props) {
                             }
 
                             {/* import fund card */}
-                            {
+                            {/* {
                                 (investmentType == 2) &&
                                 <ImportFundCard data={previousImportDetails}
                                     onPress={_handleImport} />
-                            }
+                            } */}
 
                             {
-                                <View style= {[Styles.center, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
+                                <View style={[Styles.center, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
                                     {
-                                        (true) &&   
+                                        (previousImportDetails?.external_portfolio_imported != true) &&
                                         <View style={[Styles.center]}>
                                             <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.interMedium, { color: '#1D1B20' }]}>
                                                 Already invested elsewhere?
                                             </Text>
 
-                                            <View style= {[Styles.marginTop4]}>
+                                            <View style={[Styles.marginTop4]}>
                                                 <Text style={[Styles.fontSize12, Styles.textAlignCenter, Styles.lineHeight18, Styles.interRegular, { color: '#1D1B20' }]}>
                                                     View, manage, and analyse all your mutual fund investments in one simple dashboard.
                                                 </Text>
@@ -370,23 +372,23 @@ export default function Portfolio(props) {
                                         </View>
                                     }
 
-                                    <TouchableOpacity onPress={_handleImport}
+                                    <TouchableOpacity onPress={() => _handleImport()}
                                         activeOpacity={0.8}
                                         style={[Styles.paddingVertical10, Styles.width328, Styles.row, Styles.center, Styles.paddingHorizontal16, Styles.borderRadius8, Styles.marginTop24, Styles.borderWidth2, { borderColor: COLORS.BLUE }]}>
                                         <Icon name={'file-upload'}
                                             size={CONSTANTS.Width16}
                                             color={COLORS.BLUE}
                                             style={[Styles.marginRight8, Styles.transForm180]} />
-                                       <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.colorBlue]}>
-                                            {true ? 'Import external funds' : 'Refresh external funds'}
-                                       </Text>
+                                        <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.colorBlue]}>
+                                            {(previousImportDetails?.external_portfolio_imported != true) ? 'Import external funds' : 'Refresh external funds'}
+                                        </Text>
                                     </TouchableOpacity>
-                                    
+
                                     {
-                                        (true) &&
+                                        (previousImportDetails?.external_portfolio_imported == true) &&
                                         <View style={[Styles.center, Styles.marginTop4]}>
                                             <Text style={[Styles.fontSize10, Styles.lineHeight18, Styles.poppinsRegular, { color: '#1D1B20' }]}>
-                                                Last update: 29 Apr, 12:13 pm
+                                                Last update: {previousImportDetails?.external_portfolio_imported_on}
                                             </Text>
                                         </View>
                                     }
@@ -433,7 +435,7 @@ export default function Portfolio(props) {
                                     }}
                                     ListEmptyComponent={() => {
                                         return (
-                                            <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
+                                            <View style={[Styles.alignItemsCenter, Styles.paddingTop86, Styles.marginBottom48]}>
                                                 <EmptyScreen
                                                     image={require("../../../Assets/images/empty_screen.png")}
                                                     title={'No result found'}
@@ -442,6 +444,8 @@ export default function Portfolio(props) {
                                         )
                                     }} />
                             </View>
+
+                            <View style={[Styles.height72]} />
                         </ScrollView>
                 }
             </View>

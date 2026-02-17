@@ -89,6 +89,8 @@ export default function Home() {
     const [externalInvestmentData, setExternalInvestmentData] = useState(null);
     const [isMasked, setIsMasked] = useState(false);
     const [showUpdateNomineeModal, setShowUpdateNomineeModal] = useState(false);
+    const [bannerList, setBannerList] = useState([]);
+    const [previousImportDetails, setPreviousImportDetails] = useState({});
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -190,7 +192,10 @@ export default function Home() {
         if (banner.type == 1) {
             // await Store.dispatch({ type: 'UPDATE_PORTFOLIO_FILTER', payload: { family_id: -1, investment_type: 2 } });
             // navigation.navigate('portfolio');
-            navigation.navigate('fetch-external-portfolio');
+            // navigation.navigate('fetch-external-portfolio');
+            navigation.navigate('external-portfolio', {
+                portfolio_imported: previousImportDetails.external_portfolio_imported
+            });
         } else if (banner.type == 2) {
             navigation.navigate('explorefund');
         }
@@ -348,6 +353,7 @@ export default function Home() {
                 setBasketData(data.basket);
                 setNFOList(data?.nfo_list ?? []);
                 setVideosList(data?.videos ?? []);
+                await _getExternalImportDetails();
 
                 if (data['signup_progress'] == "INVESTED") {
                     let masked_status = await EncryptedStorage.getItem('@MASKED_STATUS');
@@ -369,6 +375,12 @@ export default function Home() {
                     }
                 };
 
+                if (data?.show_external_portfolio_banner == true) {
+                    setBannerList(BANNER_LIST);
+                } else {
+                    setBannerList(BANNER_LIST.slice(1));
+                }
+
                 // update notification-count to redux
                 Store.dispatch({
                     type: 'NOTIFICATION',
@@ -386,6 +398,27 @@ export default function Home() {
         } catch (error) {
             Toast.show({ type: 'failure', text1: 'error' });
             setPageLoadingStatus(false);
+        }
+    };
+
+    // API - Get external holdings
+    async function _getExternalImportDetails() {
+        let get = true;
+        let api = 'external-portfolio/dashboard';
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', JSON.stringify(response), params);
+
+            if (response.status_code == 200) {
+                setPreviousImportDetails({
+                    "external_portfolio_imported": response.data.external_portfolio_imported,
+                    "external_portfolio_imported_on": response.data.external_portfolio_imported_on
+                });
+            }
+        } catch (err) {
+            console.log(api, 'catch error |', error);
         }
     };
 
@@ -613,11 +646,11 @@ export default function Home() {
                             </Fragment>
 
                             {
-                                (homeData?.show_external_portfolio_banner || true) &&   
-                                <View style= {[Styles.marginTop16]}>
+                                (homeData?.show_external_portfolio_banner || true) &&
+                                <View style={[Styles.marginTop16]}>
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         style={[Styles.paddingLeft16]}
-                                        onPress={() => _handleBanners({type: 1})}>
+                                        onPress={() => _handleBanners({ type: 1 })}>
                                         <Image source={require('../../../Assets/images/external_import.png')}
                                             resizeMode={'contain'}
                                             style={[Styles.width328, Styles.height144]} />
@@ -727,10 +760,10 @@ export default function Home() {
                                 }} />
 
                             {
-                                BANNER_LIST?.length > 0 && (
+                                bannerList?.length > 0 && (
                                     <View style={[Styles.marginTop16]}>
                                         <Carousel ref={bannersRef}
-                                            data={BANNER_LIST}
+                                            data={bannerList}
                                             sliderWidth={CONSTANTS.Width}
                                             itemWidth={CONSTANTS.Width}
                                             onSnapToItem={(index) => setActiveBanner(index)}
@@ -750,7 +783,7 @@ export default function Home() {
 
                                         <View style={[Styles.row, Styles.center, Styles.marginTop16]}>
                                             {
-                                                (!homeData?.show_external_portfolio_banner ? [2] : [1,2]).map((item, index) => <View style={[Styles.width6, Styles.height6, Styles.borderRadius10, (index == activeBanner) ? [Styles.backgroundColorBlue] : [{ backgroundColor: '#1C359F1A' }], index != 2 && [Styles.marginRight8]]} />)
+                                                (!homeData?.show_external_portfolio_banner ? [2] : [1, 2]).map((item, index) => <View style={[Styles.width6, Styles.height6, Styles.borderRadius10, (index == activeBanner) ? [Styles.backgroundColorBlue] : [{ backgroundColor: '#1C359F1A' }], index != 2 && [Styles.marginRight8]]} />)
                                             }
                                         </View>
                                     </View>
@@ -903,6 +936,8 @@ export default function Home() {
                                     </Text>
                                 </View>
                             </View>
+
+                            <View style={[Styles.height72]} />
 
                             {/* welcome modal */}
                             {(showWelcomeModal) &&

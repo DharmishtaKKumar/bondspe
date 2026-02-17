@@ -1898,6 +1898,9 @@ export default StyleSheet.create({
 	height56: {
 		...BASE.height56
 	},
+	height58: {
+		...BASE.height58
+	},
 	height62: {
 		...BASE.height62
 	},
@@ -2573,5 +2576,8 @@ export default StyleSheet.create({
 	},
 	primaryCardShadow: {
 		...BASE.primaryCardShadow
+	},
+	cardShadowLite: {
+		...BASE.cardShadowLite
 	},
 })
