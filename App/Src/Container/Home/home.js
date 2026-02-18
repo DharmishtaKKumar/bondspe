@@ -646,7 +646,7 @@ export default function Home() {
                             </Fragment>
 
                             {
-                                (homeData?.show_external_portfolio_banner || true) &&
+                                (homeData?.show_external_portfolio_banner) &&
                                 <View style={[Styles.marginTop16]}>
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         style={[Styles.paddingLeft16]}

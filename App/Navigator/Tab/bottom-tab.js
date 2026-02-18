@@ -59,7 +59,7 @@ export default function TabElement(props) {
                                 onPress={() => _handleNavigation(props?.state?.routeNames[index])}
                                 style={[Styles.rowCenter, Styles.height72, is_focused && [Styles.height58, Styles.paddingHorizontal20, Styles.backgroundColorWhite, Styles.borderRadius100, Styles.cardShadowLite]]}>
 
-                                <Icon name={item.icon}
+                                <Icon name={is_focused ? `${item.icon}-active` : item.icon}
                                     size={CONSTANTS.Width24}
                                     color={(is_focused) ? COLORS.BLUE : COLORS.BLACK} />
 
