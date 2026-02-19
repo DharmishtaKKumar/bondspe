@@ -27,7 +27,6 @@ import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { firebase } from "@react-native-firebase/app";
 import * as Clarity from '@microsoft/react-native-clarity';
 import JailMonkey from 'jail-monkey';
-import { BlurView } from '@sbaiahmed1/react-native-blur';
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
@@ -214,7 +213,7 @@ function Tabs() {
     const insets = useSafeAreaInsets();
     return (
         <Tab.Navigator backBehavior={'initialRoute'}
-        tabBar={(props) => <TabElement {...props} />}
+            tabBar={(props) => <TabElement {...props} />}
             screenOptions={{
                 headerShadowVisible: true,
                 headerShown: false,
@@ -227,7 +226,7 @@ function Tabs() {
                     // paddingBottom: CONSTANTS.Width16,
                     backgroundColor: 'transparent',
                     overflow: 'hidden',
-                    position: 'absolute',
+                    // position: 'absolute',
                 },
                 // tabBarBackground: () => (
                 //     <BlurView
@@ -236,14 +235,13 @@ function Tabs() {
                 //         blurAmount={3.5}
                 //     />
                 // ),
-            }}
-            >
+            }}>
 
             <Tab.Screen name='home'
                 component={Home} />
 
             <Tab.Screen name='lifegoals'
-                component={Goals}/>
+                component={Goals} />
 
             <Tab.Screen name='explorefund'
                 component={Funds} />
@@ -611,7 +609,7 @@ function SingIn() {
                             headerShown: false,
                             ...TransitionPresets.SlideFromRightIOS
                         }} />
-                     <Stack.Screen name='sipDetails'
+                    <Stack.Screen name='sipDetails'
                         component={SipDetails}
                         options={{
                             headerShown: false,
@@ -1220,7 +1218,7 @@ export default function App() {
         <ReduxProvider store={Store}>
             <SafeAreaProvider>
                 <AuthContext.Provider value={authContext}>
-                    <SafeAreaView style= {{backgroundColor: 'black', flexGrow: 1}} edges={Platform.OS === 'android' ? ['bottom']: []}>
+                    <SafeAreaView style={{ backgroundColor: 'black', flexGrow: 1 }} edges={Platform.OS === 'android' ? ['bottom'] : []}>
                         <NavigationContainer ref={navigationRef}
                             onReady={() => {
                                 routeNameRef.current = navigationRef?.getCurrentRoute()?.name;

@@ -2,14 +2,14 @@
  *   File : bottom-tab.js
  *   Author URI : https://evoqins.com
  *   Description : bottom tab file for app
- *   Integrations :
+ *   Integrations : @react-native-community/blur
  *   Version : v1.1
  */
 
 import React, { useEffect } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { BlurView } from '@sbaiahmed1/react-native-blur';
+import { BlurView } from "@react-native-community/blur";
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../Theme';
@@ -32,11 +32,16 @@ const TABS = [
         icon: 'portfolio',
         label: 'Portfolio'
     },
-]
+];
 
 export default function TabElement(props) {
+
     const insets = useSafeAreaInsets();
     const navigation = useNavigation();
+
+    // useEffect(() => {
+    //     console.log('props |', JSON.stringify(props));
+    // }, []);
 
     const _handleNavigation = (route) => {
         navigation.navigate(route);
@@ -44,8 +49,8 @@ export default function TabElement(props) {
 
     return (
         <BlurView style={[Styles.height72, Styles.fullWidth, Styles.position, { bottom: -insets.bottom }]}
-            blurType="light"
-            blurAmount={3.5}>
+            blurType={'light'}
+            blurAmount={1}>
 
             <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingHorizontal20]}>
                 {
@@ -75,25 +80,6 @@ export default function TabElement(props) {
                     })
                 }
             </View>
-
-            {/* <View style={[Styles.center, { height: CONSTANTS.Width72, backgroundColor: 'transparent' }]}>
-
-                <View style={[Styles.rowCenter, (props.focused) && [Styles.backgroundColorWhite, Styles.marginVertical8, Styles.borderRadius42, Styles.paddingVertical16, Styles.paddingHorizontal20, Styles.cardShadowLite]]}>
-
-                    <Icon name={ICONS[props.index]}
-                        size={CONSTANTS.Width24}
-                        color={(props.focused) ? COLORS.BLUE : COLORS.BLACK} />
-
-
-                    {
-                        (props.focused) && (
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.marginLeft4, Styles.marginTop2, Styles.colorBlue]}>
-                                {LABELS[props.index]}
-                            </Text>
-                        )
-                    }
-                </View>
-            </View> */}
-        </BlurView >
+        </BlurView>
     )
 }

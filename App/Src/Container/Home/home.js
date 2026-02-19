@@ -376,9 +376,9 @@ export default function Home() {
                 };
 
                 if (data?.show_external_portfolio_banner == true) {
-                    setBannerList(BANNER_LIST);
-                } else {
                     setBannerList(BANNER_LIST.slice(1));
+                } else {
+                    setBannerList(BANNER_LIST);
                 }
 
                 // update notification-count to redux
@@ -783,7 +783,7 @@ export default function Home() {
 
                                         <View style={[Styles.row, Styles.center, Styles.marginTop16]}>
                                             {
-                                                (!homeData?.show_external_portfolio_banner ? [2] : [1, 2]).map((item, index) => <View style={[Styles.width6, Styles.height6, Styles.borderRadius10, (index == activeBanner) ? [Styles.backgroundColorBlue] : [{ backgroundColor: '#1C359F1A' }], index != 2 && [Styles.marginRight8]]} />)
+                                                (bannerList).map((item, index) => <View style={[Styles.width6, Styles.height6, Styles.borderRadius10, (index == activeBanner) ? [Styles.backgroundColorBlue] : [{ backgroundColor: '#1C359F1A' }], index != 2 && [Styles.marginRight8]]} />)
                                             }
                                         </View>
                                     </View>
