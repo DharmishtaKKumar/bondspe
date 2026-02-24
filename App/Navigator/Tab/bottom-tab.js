@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, FlatList } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BlurView } from "@react-native-community/blur";
 
@@ -39,9 +39,9 @@ export default function TabElement(props) {
     const insets = useSafeAreaInsets();
     const navigation = useNavigation();
 
-    // useEffect(() => {
-    //     console.log('props |', JSON.stringify(props));
-    // }, []);
+    useEffect(() => {
+        console.log('props |', JSON.stringify(props));
+    }, []);
 
     const _handleNavigation = (route) => {
         navigation.navigate(route);
@@ -52,34 +52,35 @@ export default function TabElement(props) {
             blurType={'light'}
             blurAmount={1}>
 
-            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingHorizontal20]}>
-                {
-                    TABS.map((item, index) => {
+            <FlatList data={TABS}
+                horizontal={true}
+                showsHorizontalScrollIndicator={false}
+                bounces={false}
+                overScrollMode={'never'}
+                keyExtractor={(item, i) => `key-${i}`}
+                contentContainerStyle={[Styles.paddingHorizontal20, Styles.fullWidth, Styles.spaceBetween]}
+                renderItem={({ item, index }) => {
 
-                        let is_focused = props?.state?.index === index;
+                    let is_focused = props?.state?.index === index;
+                    return (
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => _handleNavigation(props?.state?.routeNames[index])}
+                            style={[Styles.rowCenter, is_focused && [Styles.paddingHorizontal20, Styles.marginVertical8, Styles.backgroundColorWhite, Styles.borderRadius100, Styles.cardShadowLite]]}>
 
-                        return (
-                            <TouchableOpacity key={index}
-                                activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _handleNavigation(props?.state?.routeNames[index])}
-                                style={[Styles.rowCenter, Styles.height72, is_focused && [Styles.height58, Styles.paddingHorizontal20, Styles.backgroundColorWhite, Styles.borderRadius100, Styles.cardShadowLite]]}>
+                            <Icon name={is_focused ? `${item.icon}-active` : item.icon}
+                                size={CONSTANTS.Width24}
+                                color={(is_focused) ? COLORS.BLUE : COLORS.BLACK} />
 
-                                <Icon name={is_focused ? `${item.icon}-active` : item.icon}
-                                    size={CONSTANTS.Width24}
-                                    color={(is_focused) ? COLORS.BLUE : COLORS.BLACK} />
-
-                                {
-                                    (is_focused) && (
-                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.marginLeft4, Styles.marginTop2, Styles.colorBlue]}>
-                                            {item.label}
-                                        </Text>
-                                    )
-                                }
-                            </TouchableOpacity>
-                        )
-                    })
-                }
-            </View>
+                            {
+                                (is_focused) && (
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.marginLeft4, Styles.marginTop2, Styles.colorBlue]}>
+                                        {item.label}
+                                    </Text>
+                                )
+                            }
+                        </TouchableOpacity>
+                    )
+                }} />
         </BlurView>
     )
 }
