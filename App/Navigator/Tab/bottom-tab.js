@@ -48,7 +48,7 @@ export default function TabElement(props) {
     }
 
     return (
-        <BlurView style={[Styles.height72, Styles.fullWidth, Styles.position, { bottom: -insets.bottom }]}
+        <BlurView style={[Styles.height72, Styles.fullWidth, Styles.position, { bottom: 0 }]}
             blurType={'light'}
             blurAmount={1}>
 

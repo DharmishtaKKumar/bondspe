@@ -90,7 +90,6 @@ export default function Home() {
     const [isMasked, setIsMasked] = useState(false);
     const [showUpdateNomineeModal, setShowUpdateNomineeModal] = useState(false);
     const [bannerList, setBannerList] = useState([]);
-    const [previousImportDetails, setPreviousImportDetails] = useState({});
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -192,10 +191,10 @@ export default function Home() {
         if (banner.type == 1) {
             // await Store.dispatch({ type: 'UPDATE_PORTFOLIO_FILTER', payload: { family_id: -1, investment_type: 2 } });
             // navigation.navigate('portfolio');
-            // navigation.navigate('fetch-external-portfolio');
-            navigation.navigate('external-portfolio', {
-                portfolio_imported: previousImportDetails.external_portfolio_imported
-            });
+            navigation.navigate('fetch-external-portfolio');
+            // navigation.navigate('external-portfolio', {
+            //     portfolio_imported: previousImportDetails.external_portfolio_imported
+            // });
         } else if (banner.type == 2) {
             navigation.navigate('explorefund');
         }
@@ -353,7 +352,6 @@ export default function Home() {
                 setBasketData(data.basket);
                 setNFOList(data?.nfo_list ?? []);
                 setVideosList(data?.videos ?? []);
-                await _getExternalImportDetails();
 
                 if (data['signup_progress'] == "INVESTED") {
                     let masked_status = await EncryptedStorage.getItem('@MASKED_STATUS');
@@ -398,27 +396,6 @@ export default function Home() {
         } catch (error) {
             Toast.show({ type: 'failure', text1: 'error' });
             setPageLoadingStatus(false);
-        }
-    };
-
-    // API - Get external holdings
-    async function _getExternalImportDetails() {
-        let get = true;
-        let api = 'external-portfolio/dashboard';
-        let params = null;
-
-        try {
-            let response = await Service(get, api, params);
-            console.log(api, 'response |', JSON.stringify(response), params);
-
-            if (response.status_code == 200) {
-                setPreviousImportDetails({
-                    "external_portfolio_imported": response.data.external_portfolio_imported,
-                    "external_portfolio_imported_on": response.data.external_portfolio_imported_on
-                });
-            }
-        } catch (err) {
-            console.log(api, 'catch error |', error);
         }
     };
 

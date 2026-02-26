@@ -29,7 +29,7 @@ export default function UploadexternalPortfolioQRModal(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [qrCode, setQrCode] = useState('');
     const [qrCodeError, setQrCodeError] = useState('');
-    const [UIStatus, setUIStatus] = useState(1);
+    const [UIStatus, setUIStatus] = useState(props.initialUIStatus ?? 1);
     const [image, setImage] = useState('');
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
@@ -43,9 +43,9 @@ export default function UploadexternalPortfolioQRModal(props) {
         switch (UIStatus) {
             case 2:
                 setImage(require('../../../Assets/images/success.png'));
-                setTitle('Fetching Portfolio');
-                setDescription('We are securely fetching your mutual fund investments. This may take a moment.');
-                setButton('View portfolio');
+                setTitle('Import Request Sent Successfully');
+                setDescription('Funds will appear on your dashboard in 5-8mins. We will notify you once it is done.');
+                setButton('View Home');
                 break;
             case 3:
                 setImage(require('../../../Assets/images/failed.png'));
@@ -55,9 +55,9 @@ export default function UploadexternalPortfolioQRModal(props) {
                 break;
             default:
                 setImage(require('../../../Assets/images/success.png'));
-                setTitle('Fetching Portfolio');
-                setDescription('We are securely fetching your mutual fund investments. This may take a moment.');
-                setButton('View portfolio');
+                setTitle('Import Request Sent Successfully');
+                setDescription('Funds will appear on your dashboard in 5-8mins. We will notify you once it is done.');
+                setButton('View Home');
                 break;
         }
     }, [UIStatus]);
@@ -65,13 +65,13 @@ export default function UploadexternalPortfolioQRModal(props) {
     // handle toast error
     async function _handlePrimayButton() {
         if (UIStatus == 3) {
-            setQrCode('');
-            setUIStatus(1);
+            props.onClose();
+            navigation.goBack();
         } else if (UIStatus == 2) {
             props.onClose();
             navigation.popToTop();
-            await Store.dispatch({ type: 'UPDATE_PORTFOLIO_FILTER', payload: { family_id: -1, investment_type: 2 } });
-            navigation.navigate('portfolio');
+            // await Store.dispatch({ type: 'UPDATE_PORTFOLIO_FILTER', payload: { family_id: -1, investment_type: 2 } });
+            // navigation.navigate('portfolio');
         }
     }
 
@@ -159,7 +159,7 @@ export default function UploadexternalPortfolioQRModal(props) {
                                     </Text>
 
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={() => props.onClose()}>
+                                        onPress={() => _handlePrimayButton()}>
                                         <Icon name={'close'}
                                             size={CONSTANTS.Width24}
                                             color={COLORS.BLACK} />

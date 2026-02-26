@@ -20,6 +20,7 @@ import { IFSHIndicator } from "../../Components/Activity-Indicator";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
 import { UploadexternalPortfolioQRModal } from "../../Components/Modal";
+import { toastConfig } from "../../../Navigator/route";
 
 export default function FetchExternalPortfolio(props) {
 
@@ -50,11 +51,14 @@ export default function FetchExternalPortfolio(props) {
             console.log(api, 'response |', response);
 
             if (response.status_code == 200) {
-                await Linking.openURL(response.data?.redirectUrl);
-                setData(response.data);
-                setTimeout(() => {
-                     setShowUploadExternalPortfolioModal(true);
-                }, 2000);
+                navigation.navigate('webview', { url: response.data?.redirectUrl, from: 'fetch-external-portfolio', reqId: response.data?.reqId, clientRefNo: response.data?.clientRefNo, title: '  ' });
+                // await Linking.openURL(response.data?.redirectUrl);
+                // setData(response.data);
+                // setTimeout(() => {
+                //      setShowUploadExternalPortfolioModal(true);
+                // }, 2000);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
             }
             setApiLoading(false);
         } catch (error) {
@@ -173,6 +177,13 @@ export default function FetchExternalPortfolio(props) {
                         onClose={() => setShowUploadExternalPortfolioModal(false)} />
                 )
             }
+
+            {/* toast component */}
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </SafeAreaView>
     )
 }
