@@ -380,7 +380,7 @@ export default function Portfolio(props) {
                                             color={COLORS.BLUE}
                                             style={[Styles.marginRight8, Styles.transForm180]} />
                                         <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.colorBlue]}>
-                                            {(previousImportDetails?.external_portfolio_imported != true) ? 'Import external funds' : 'Refresh external funds'}
+                                            {(previousImportDetails?.external_portfolio_imported != true) ? 'Import external funds' : `Refresh external funds (${previousImportDetails?.external_portfolio_holdings_count})`}
                                         </Text>
                                     </TouchableOpacity>
 

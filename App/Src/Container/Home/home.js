@@ -373,7 +373,7 @@ export default function Home() {
                     }
                 };
 
-                if (data?.show_external_portfolio_banner == true) {
+                if (data?.external_portfolio_imported == true) {
                     setBannerList(BANNER_LIST.slice(1));
                 } else {
                     setBannerList(BANNER_LIST);
@@ -624,15 +624,17 @@ export default function Home() {
 
                             {
                                 (homeData?.show_external_portfolio_banner) &&
-                                <View style={[Styles.marginTop16]}>
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        style={[Styles.paddingLeft16]}
-                                        onPress={() => _handleBanners({ type: 1 })}>
-                                        <Image source={require('../../../Assets/images/external_import.png')}
-                                            resizeMode={'contain'}
-                                            style={[Styles.width328, Styles.height144]} />
-                                    </TouchableOpacity>
-                                </View>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    style={[Styles.paddingLeft16, Styles.marginTop16]}
+                                    onPress={() => _handleBanners({ type: 1 })}>
+                                    <Image source={require('../../../Assets/images/external_import.png')}
+                                        resizeMode={'contain'}
+                                        style={[Styles.width328, Styles.height144]} />
+
+                                    <Text style={[Styles.interRegular, Styles.fontSize10, Styles.position, { color: '#EAEAEA', left: CONSTANTS.Width32, top: CONSTANTS.Width58 }]}>
+                                        Last update: {homeData?.external_portfolio_imported_on}
+                                    </Text>
+                                </TouchableOpacity>
                             }
 
                             <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
