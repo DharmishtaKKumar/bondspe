@@ -56,7 +56,7 @@ const MANDATES_DATA = [
     {
         id: 1,
         icon: require('../../../Assets/images/upi.png'),
-        name: 'UPI Autopayy',
+        name: 'UPI Autopay',
         caption: 'Fast,instant approval via UPI apps'
     },
     {
@@ -606,7 +606,7 @@ export default function InvestmentSummary(props) {
             }
         }
 
-        if (paymentMethod == 2 && selectedItem == 1) {
+        if (paymentMethod == 2 && selectedItem == 1 && (mandate === true)) { // mandate == false => create mandate
             if (UPIId == '') {
                 if (selectedUPIApp == null) {
                     Keyboard.dismiss();
@@ -971,8 +971,8 @@ export default function InvestmentSummary(props) {
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
+                setPaymentId(response.data?.payment_id);
                 if (response.data.payment_url != null && response.data.payment_url != undefined) {
-                    setPaymentId(response.data?.payment_id);
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
                         if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
@@ -1044,12 +1044,11 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(get, api, params, undefined, true);
-            console.log(api, 'response |===========> ', response, params);
+            console.log(api, 'response |===========> ', response);
 
             if (response.status_code == 200) {
+                setPaymentId(response.data?.payment_id);
                 if (response.data.payment_url != null && response.data.payment_url != undefined) {
-                    setPaymentId(response.data?.payment_id);
-                    console.log("here ..... ", paymentMethod)
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
                         if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
@@ -1122,8 +1121,8 @@ export default function InvestmentSummary(props) {
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
+                setPaymentId(response.data?.payment_id);
                 if (response.data.payment_url != null && response.data.payment_url) {
-                    setPaymentId(response.data?.payment_id);
                     if (paymentMethod == 2) {
                         setShowUPIPaymentLoader(true);
                         if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
