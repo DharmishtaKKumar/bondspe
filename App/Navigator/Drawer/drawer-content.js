@@ -207,6 +207,11 @@ export default function DrawerContent({ navigation }) {
                             icon={'reports'} />
                     }
 
+                    {/* Rebalance */}
+                    <DrawerItem label={'Rebalance'}
+                        navigationId={'rebalance'}
+                        icon={'reports'} />
+
                     {/* risk profiling */}
                     <DrawerItem label={'Risk profiling'}
                         navigationId={'personalFinance'}
