@@ -1,14 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="primary">#ffffff</color>
-    <color name="notification">#002A5C</color>
-    <color name="white">#ffffff</color>
-    <color name="haiti">#1F1136</color>
-    <color name="spring_green">#10FF7E</color>
-    <color name="topaz">#7D7688</color>
-    <color name="purple">#4A06B8</color>
-    <color name="blue">#4F6D7A</color>
-    
-    <!-- splash screen status bar color -->
     <color name="status_bar_color">#FCFCFD</color>
+    <color name="white">#FFFFFF</color>
+    <color name="primary_dark">#FFFFFF</color>
+    <color name="blue">#4F6D7A</color>
+    <color name="transparent">#00000000</color>
 </resources>

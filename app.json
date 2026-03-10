@@ -1,4 +1,18 @@
 {
-  "name": "Index Funds Sahi Hai",
-  "displayName": "Index Funds Sahi Hai"
+  "name": "indexfundssahihai",
+  "displayName": "Index Funds Sahi Hai",
+  "expo": {
+    "name": "indexfundssahihai",
+    "displayName": "Index Funds Sahi Hai",
+    "plugins": [
+      [
+        "@sentry/react-native/expo",
+        {
+          "url": "https://sentry.io/",
+          "project": "indexfundssahihai",
+          "organization": "evo-qz"
+        }
+      ]
+    ]
+  }
 }

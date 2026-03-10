@@ -1,68 +1,48 @@
 package com.indexfundssahihai
 
-import expo.modules.ReactActivityDelegateWrapper
+import android.os.Bundle
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
-import android.os.Bundle
-
-import org.devio.rn.splashscreen.SplashScreen // here
-
-import android.content.Intent
-import android.content.res.Configuration
-
+import expo.modules.ReactActivityDelegateWrapper
+import org.devio.rn.splashscreen.SplashScreen
+import com.onesignal.OneSignal
+import com.onesignal.debug.LogLevel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-import com.onesignal.OneSignal
-import com.onesignal.debug.LogLevel
+val ONESIGNAL_APP_ID = "9956dfbe-d5e5-4808-ba3f-3be8092c3606"
 
 class MainActivity : ReactActivity() {
 
-  /**
-   * Returns the name of the main component registered from JavaScript. This is
-   * used to schedule
-   * rendering of the component.
-   */
-
   override fun onCreate(savedInstanceState: Bundle?) {
-    SplashScreen.show(this,true) // here
+    SplashScreen.show(this, true)
     super.onCreate(null)
-    
+
     // Verbose Logging set to help debug issues, remove before releasing your app.
     OneSignal.Debug.logLevel = LogLevel.VERBOSE
 
     // OneSignal Initialization
-    OneSignal.initWithContext(this, "6f46a010-a7b8-48c6-ace4-a816c5db863a")
+    OneSignal.initWithContext(this, ONESIGNAL_APP_ID)
 
     // requestPermission will show the native Android notification permission prompt.
-    // NOTE: It's recommended to use a OneSignal In-App Message to prompt instead.
     CoroutineScope(Dispatchers.IO).launch {
-       OneSignal.Notifications.requestPermission(true)
+        OneSignal.Notifications.requestPermission(false)
     }
   }
 
-  override fun onConfigurationChanged(newConfig: Configuration) {
-    super.onConfigurationChanged(newConfig)
-    val intent = Intent("onConfigurationChanged")
-    intent.putExtra("newConfig", newConfig)
-    sendBroadcast(intent)
-  }
-
-  override fun getMainComponentName(): String = "Index Funds Sahi Hai"
-
-     override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        setIntent(intent) 
-    }
+  /**
+   * Returns the name of the main component registered from JavaScript. This is used to schedule
+   * rendering of the component.
+   */
+  override fun getMainComponentName(): String = "indexfundssahihai"
 
   /**
    * Returns the instance of the [ReactActivityDelegate]. We use [DefaultReactActivityDelegate]
    * which allows you to enable New Architecture with a single boolean flags [fabricEnabled]
    */
   override fun createReactActivityDelegate(): ReactActivityDelegate =
-      ReactActivityDelegateWrapper(this, BuildConfig.IS_NEW_ARCHITECTURE_ENABLED,
-      DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled))
+      ReactActivityDelegateWrapper(this, BuildConfig.IS_NEW_ARCHITECTURE_ENABLED, DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled))
 }

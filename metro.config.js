@@ -1,19 +1,20 @@
-const {getDefaultConfig, mergeConfig} = require('@react-native/metro-config');
+// const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');
 
-const {
- createSentryMetroSerializer
-} = require("@sentry/react-native/dist/js/tools/sentryMetroSerializer");
+// /**
+//  * Metro configuration
+//  * https://reactnative.dev/docs/metro
+//  *
+//  * @type {import('@react-native/metro-config').MetroConfig}
+//  */
+// const config = {};
 
-/**
- * Metro configuration
- * https://facebook.github.io/metro/docs/configuration
- *
- * @type {import('metro-config').MetroConfig}
- */
+// module.exports = mergeConfig(getDefaultConfig(__dirname), config);
+const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');
+
 const config = {
- serializer: {
-  customSerializer: createSentryMetroSerializer()
- }
+  resolver: {
+    sourceExts: ['js', 'jsx', 'ts', 'tsx', 'json'],
+  },
 };
 
 module.exports = mergeConfig(getDefaultConfig(__dirname), config);

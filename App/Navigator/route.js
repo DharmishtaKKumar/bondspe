@@ -3,7 +3,7 @@
 /* File : route.js
  * Description : initial screen for the app
  *  Author URI : https://evoqins.com
- * Integrations : react-native-vector-icons, react-native-encrypted-storage, react-native-code-push, react-native-onesignal, react-native-config, @microsoft/react-native-clarity
+ * Integrations : react-native-vector-icons, react-native-encrypted-storage, react-native-onesignal, react-native-config, @microsoft/react-native-clarity
  * Version : v1.1
 */
 
@@ -17,7 +17,7 @@ import { Provider as ReduxProvider } from 'react-redux';
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
 import EncryptedStorage from 'react-native-encrypted-storage';
-import CodePush from 'react-native-code-push';
+
 import * as Sentry from "@sentry/react-native";
 import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
@@ -1107,19 +1107,6 @@ export default function App() {
         }
     }
 
-    function _codePush() {
-        // console.log('code push ');
-        CodePush.sync({
-            updateDialog: false,
-            installMode: CodePush.InstallMode.ON_NEXT_RESUME,
-            minimumBackgroundDuration: 60 * 1, // 30 minutes
-            rollbackRetryOptions: {
-                delayInHours: 1,
-                maxRetryAttempts: 3
-            }
-        });
-    }
-
 
     // Sentry.nativeCrash();     // intentionally making an error
 
@@ -1186,7 +1173,6 @@ export default function App() {
 
         }
         _initializeOneSignal();
-        _codePush();
     }, []);
 
 

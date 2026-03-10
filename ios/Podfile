@@ -1,21 +1,34 @@
-# Resolve react_native_pods.rb with node to allow for hoisting
 require File.join(File.dirname(`node --print "require.resolve('expo/package.json')"`), "scripts/autolinking")
+# Resolve react_native_pods.rb with node to allow for hoisting
 require Pod::Executable.execute_command('node', ['-p',
   'require.resolve(
     "react-native/scripts/react_native_pods.rb",
     {paths: [process.argv[1]]},
   )', __dir__]).strip
 
-platform :ios, '15.0'
-
+platform :ios, '18.0'
 prepare_react_native_project!
+
+pod 'GoogleUtilities', :modular_headers => true
+pod 'nanopb', :modular_headers => true
+pod 'GoogleDataTransport', :modular_headers => true
+pod 'FirebaseCore', :modular_headers => true
+pod 'FirebaseInstallations', :modular_headers => true
+pod 'FirebaseCoreExtension', :modular_headers => true
+pod 'FirebaseCoreInternal', :modular_headers => true
 
 linkage = ENV['USE_FRAMEWORKS']
 if linkage != nil
-  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks"
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
   use_frameworks! :linkage => linkage.to_sym
-  $RNFirebaseAsStaticFramework = true
 end
+
+ENVFILES = {
+    'Debug' => '$(PODS_ROOT)/../../.env',
+    'Release' => '$(PODS_ROOT)/../../.env.production',
+  }
+
+project 'IndexFundSahiHai.xcodeproj'
 
 target 'IndexFundsSahiHai' do
   use_expo_modules!
@@ -26,82 +39,64 @@ target 'IndexFundsSahiHai' do
       Pod::UI.warn e
     end
   end
-
   config = use_native_modules!
-  use_modular_headers!
 
-  # Core pods
-  pod 'glog', :podspec => '../node_modules/react-native/third-party-podspecs/glog.podspec', :modular_headers => true
-
-  # --- Firebase pods pinned to 10.24.0 ---
-  pod 'FirebaseCore', '10.24.0', :modular_headers => true
-  pod 'FirebaseCrashlytics', '10.24.0'
-  pod 'FirebaseAnalytics', '10.24.0'
-  pod 'FirebaseCoreExtension', '10.24.0', :modular_headers => true
-  pod 'FirebaseInstallations', '10.24.0', :modular_headers => true
-  pod 'FirebaseSessions', '10.24.0', :modular_headers => true
-  pod 'GoogleDataTransport', '9.2.0', :modular_headers => true
-  pod 'GoogleSignIn'
-
-  # pod 'nanopb', '2.30906.0', :modular_headers => true
-
-  # --- Google Sign-In (use v7 for compatibility with Firebase 10.x) ---
+  # pod 'react-native-appsflyer', :path => '../node_modules/react-native-appsflyer'  # uncomment after npm install react-native-appsflyer
 
   use_react_native!(
-    :path => config[:reactNativePath],
-    :app_path => "#{Pod::Config.instance.installation_root}/..",
-  )
-
-  pod 'react-native-config/Extension', :path => '../node_modules/react-native-config'
-
-  target 'IndexFundsSahiHaiTests' do
-    inherit! :complete
-  end
-
-  ENVFILES = {
-    'Debug' => '$(PODS_ROOT)/../../.env',
-    'Release' => '$(PODS_ROOT)/../../.env.production',
-  }
-
-  pre_install do |installer|
-
-
-    installer.pod_targets.each do |pod|
-      if pod.name.start_with?("Firebase")
-        def pod.build_type;
-          Pod::BuildType.dynamic_framework
-        end
-        pod.recursive_dependent_targets.each do |dep_pod|
-          def dep_pod.build_type;
-            Pod::BuildType.dynamic_framework
-          end
-        end
-      end
-    end
-  end
+  :path => config[:reactNativePath],
+  :app_path => "#{Pod::Config.instance.installation_root}/..",
+  :fabric_enabled => false,
+  :hermes_enabled => true,
+  :new_arch_enabled => false
+)
 
   post_install do |installer|
-    react_native_post_install(installer, config[:reactNativePath], :mac_catalyst_enabled => false)
-    installer.pods_project.targets.each do |target|
+    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false,
+      # :ccache_enabled => true
+    )
+
+
+
+   installer.pods_project.targets.each do |target|
       target.build_configurations.each do |config|
         if target.name == 'react-native-config'
           config.build_settings['ENVFILE'] = ENVFILES[config.name]
         end
       end
     end
-    # Fix Sentry build with Xcode 26 / libc++: std::vector<const T> is invalid
-    sentry_hpp = File.join(installer.sandbox.root, 'Sentry/Sources/Sentry/include/SentryThreadMetadataCache.hpp')
-    if File.exist?(sentry_hpp)
-      contents = File.read(sentry_hpp)
-      if contents.include?('std::vector<const ThreadHandleMetadataPair>')
-        File.write(sentry_hpp, contents.gsub('std::vector<const ThreadHandleMetadataPair>', 'std::vector<ThreadHandleMetadataPair>'))
-        Pod::UI.puts 'Patched SentryThreadMetadataCache.hpp for Xcode 26 compatibility'
+
+    # Disable User Script Sandboxing for OneSignalNotificationServiceExtension (fixes Pods file-write deny)
+    require 'xcodeproj'
+    project_path = File.join(File.dirname(installer.sandbox.root), 'IndexFundSahiHai.xcodeproj')
+    if File.exist?(project_path)
+      project = XcodeProj::Project.open(project_path)
+      project.targets.each do |target|
+        if target.name == 'OneSignalNotificationServiceExtension'
+          target.build_configurations.each do |config|
+            config.build_settings['ENABLE_USER_SCRIPT_SANDBOXING'] = 'NO'
+          end
+        end
+      end
+      project.save
+    end
+
+    # Patch CocoaPods scripts: replace GNU realpath -mq with macOS-compatible version
+    Dir.glob(File.join(installer.sandbox.root, 'Target Support Files/**/*.sh')).each do |script|
+      content = File.read(script)
+      if content.include?('realpath -mq')
+        content.gsub!('realpath -mq "${0}"', '"${0}"')
+        File.write(script, content)
       end
     end
   end
 end
 
-# --- OneSignal Extension pinned explicitly ---
- target 'OneSignalNotificationServiceExtension' do
-      pod 'OneSignalXCFramework', '>= 5.0.0', '< 6.0'
-    end
+target 'OneSignalNotificationServiceExtension' do
+  platform :ios, '18.0'
+  pod 'OneSignalXCFramework', '5.4.2'
+end

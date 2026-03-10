@@ -1,14 +1,4 @@
 {
-    "java.configuration.updateBuildConfiguration": "automatic",
     "java.compile.nullAnalysis.mode": "automatic",
-    "cSpell.words": [
-        "afghanisthan",
-        "handlepagination",
-        "Indexfund",
-        "loginflow",
-        "Pressable",
-        "signin",
-        "verifyotp",
-        "verifyotpreset"
-    ]
+    "java.configuration.updateBuildConfiguration": "interactive"
 }

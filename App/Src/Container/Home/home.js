@@ -15,7 +15,7 @@ import { useNavigation, useIsFocused } from '@react-navigation/native';
 import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
 import Toast from 'react-native-toast-message';
 import { OneSignal } from 'react-native-onesignal';
-import Carousel, { Pagination } from 'react-native-snap-carousel';
+import Carousel from 'react-native-reanimated-carousel';
 
 // manual import
 import { Store } from '../../../Store';
@@ -743,10 +743,10 @@ export default function Home() {
                                     <View style={[Styles.marginTop16]}>
                                         <Carousel ref={bannersRef}
                                             data={bannerList}
-                                            sliderWidth={CONSTANTS.Width}
-                                            itemWidth={CONSTANTS.Width}
+                                            width={CONSTANTS.Width}
+                                            height={CONSTANTS.Width144}
                                             onSnapToItem={(index) => setActiveBanner(index)}
-                                            autoplay={true}
+                                            autoPlay={true}
                                             loop={true}
                                             renderItem={({ item, index }) => {
                                                 return (

@@ -9,7 +9,7 @@
 import React, { useEffect, useState, memo } from "react";
 import { View, Text, TouchableOpacity, Image, ActivityIndicator, Platform, Keyboard } from 'react-native';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
-import DocumentPicker from 'react-native-document-picker';
+import DocumentPicker from '@react-native-documents/picker';
 import ImageCropPicker, { openCamera } from "react-native-image-crop-picker";
 
 // manual import
