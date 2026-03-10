@@ -6,8 +6,8 @@ apply plugin: 'com.google.firebase.crashlytics'
 
 
 project.ext.envConfigFiles = [
-    debug: ".env.dev",
-    release: ".env.prod"
+    debug: ".env",
+    release: ".env.production"
 ]
 
 apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
@@ -81,13 +81,6 @@ def enableProguardInReleaseBuilds = false
  * this variant is about 6MiB larger per architecture than default.
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
-
-project.ext.envConfigFiles = [
-    debug:  ".env",
-    release: ".env",   // in dev mode remove production
-]
-
-apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
 
 android {
     ndkVersion rootProject.ext.ndkVersion
