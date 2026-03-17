@@ -12,7 +12,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
-import { _amountInWords, _formatToRupees } from '../../../Helper';
+import { _amountFormat, _amountInWords, _formatToRupees } from '../../../Helper';
 import { useNavigation } from '@react-navigation/native';
 
 export default memo(InvestmentSummaryCard);
@@ -74,7 +74,7 @@ function InvestmentSummaryCard(props) {
 
                         <View style={[Styles.rowCenter]}>
                             <Text style={[Styles.interSemiBold, Styles.fontSize20, Styles.lineHeight28, props.type == 2 ? { color: '#1D1B20' } : data?.returns_amount < 0 ? [Styles.colorTomatoRed] : [{ color: '#006048' }]]}>
-                                {isMasked ? data?.masked_current_amount :  '₹'+_amountInWords(data?.current_amount)}
+                                {isMasked ? data?.masked_current_amount :  '₹'+_amountFormat(data?.current_amount)}
                             </Text>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -137,7 +137,7 @@ function InvestmentSummaryCard(props) {
                         Invested
                     </Text>
                     <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, { color: '#1D1B20' }]}>
-                        {isMasked ? data?.masked_invested_amount : _amountInWords(data?.invested_amount)}
+                        {isMasked ? data?.masked_invested_amount : _amountFormat(data?.invested_amount)}
                     </Text>
                 </View>
 
