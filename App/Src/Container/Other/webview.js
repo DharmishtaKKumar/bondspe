@@ -6,7 +6,7 @@
  * Version : v1.1
 */
 
-import React, { useState, createRef, useContext } from "react";
+import React, { useState, useRef, useContext } from "react";
 import { Dimensions, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
@@ -25,6 +25,7 @@ import EncryptedStorage from "react-native-encrypted-storage";
 import { KYCStepProgressCard } from "../../Components/Cards";
 import { Service, AwsService } from "../../../Service";
 import { PrimaryButton } from "../../Components/Button";
+import { buildQRScannerScript } from "../../Utils/qrScannerScript";
 
 // ecpected params decleration
 // type: 1 => payment, 2 => create bank mandate, 3 => create e-sign, 4 => funds import, 5 => fetch aadhaar
@@ -39,7 +40,7 @@ export default function Webview(props) {
     const navigation = useNavigation();
 
     // ref variables
-    const webViewRef = createRef();
+    const webViewRef = useRef(null);
 
     const { signIn } = useContext(AuthContext);
 
@@ -65,38 +66,16 @@ export default function Webview(props) {
     const showQrOverlay = isFromFetchPortfolio && currentUrl?.includes('/qr-code');
 
 
-    // Inject JS to extract QR image from MF Central page and post back
+    // Inject bundled jsQR + scanner script into WebView
     const _handleQRProceed = () => {
+        if (!webViewRef.current) {
+            Toast.show({ type: 'error', text1: 'WebView not ready. Please try again.' });
+            return;
+        }
+        if (qrCaptureLoading) return;
+
         setQrCaptureLoading(true);
-        webViewRef.current.injectJavaScript(`
-            (function() {
-                try {
-                    var canvas = document.querySelector('canvas');
-                    if (canvas) {
-                        window.ReactNativeWebView.postMessage(JSON.stringify({
-                            type: 'QR_CAPTURED',
-                            data: canvas.toDataURL('image/png')
-                        }));
-                        return;
-                    }
-                    var imgs = document.querySelectorAll('img');
-                    for (var i = 0; i < imgs.length; i++) {
-                        var img = imgs[i];
-                        if (img.naturalWidth > 80 || img.width > 80) {
-                            window.ReactNativeWebView.postMessage(JSON.stringify({
-                                type: 'QR_CAPTURED',
-                                data: img.src
-                            }));
-                            return;
-                        }
-                    }
-                    window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'QR_CAPTURED', data: null }));
-                } catch(e) {
-                    window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'QR_CAPTURED', data: null, error: e.message }));
-                }
-            })();
-            true;
-        `);
+        webViewRef.current.injectJavaScript(buildQRScannerScript());
     };
 
 
@@ -114,14 +93,21 @@ export default function Webview(props) {
             }
         } catch (e) {
             setQrCaptureLoading(false);
+            Toast.show({ type: 'error', text1: 'Something went wrong. Please try again.' });
         }
     };
 
     // Called with the captured QR image data (base64 or URL)
     const _onQRCodeCaptured = async (imageData) => {
         try {
-            console.log('QR imageData: ', imageData);
-            const success = await _validateQR(imageData?.split(',')[1]);
+            const base64Data = imageData?.includes(',') ? imageData.split(',')[1] : imageData;
+            if (!base64Data) {
+                setQrResultUIStatus(3);
+                setShowQrResultModal(true);
+                setQrCaptureLoading(false);
+                return;
+            }
+            const success = await _validateQR(base64Data);
             setQrResultUIStatus(success ? 2 : 3);
             setShowQrResultModal(true);
         } catch (e) {
@@ -141,8 +127,7 @@ export default function Webview(props) {
             qrCode: qrCode,
         };
         let response = await Service(false, 'mf-services/cas/validate-qr', params, undefined, true);
-        console.log('QR validation response', JSON.stringify(response), 'with params', params);
-        return response?.status_code == 200;
+        return response?.status_code === 200;
     };
 
 
@@ -336,7 +321,7 @@ export default function Webview(props) {
                         source={{ uri: webUrl }}
                         ref={webViewRef}
                         renderLoading={true}
-                        ignoreSslError={true}
+                        ignoreSslError={false}
                         javaScriptEnabled={true}
                         domStorageEnabled={true}
                         incognito={true}
