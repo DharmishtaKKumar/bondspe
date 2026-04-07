@@ -5,7 +5,7 @@
  * Version : v1.1
 */
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text } from 'react-native';
 import { LineChart } from 'react-native-gifted-charts';
 
@@ -14,15 +14,26 @@ import { ActivityIndicators } from "../Activity-Indicator";
 
 const AreaChart = (props) => {
 
-  const [labels, setLabel] = useState(props.labels ? props.labels : []);
-  const [chartData, setChartData] = useState([]);
   const [chartData2, setChartData2] = useState([]);
 
-  const [minYAxis, setYaxisMin] = useState(0);
   const [returns, setReturns] = useState(0);
-  const [selectedPeriod, setSelectedPeriod] = useState(props.filterId);
   const [tenure, setTenure] = useState('');
-  const [isApiLoading, setApiLoading] = useState(props.apiLoading);
+
+  const isApiLoading = props.chartLoading ?? props.apiLoading;
+  const labels = props.labels ?? [];
+
+  // Parse chartData synchronously to avoid render delay
+  const { chartData, minYAxis } = useMemo(() => {
+    let data = props.data ? props.data : [];
+    if (data.length > 2) {
+      let temp_array = [];
+      for (let i = 0; i < data.length; i++) {
+        temp_array.push({ 'value': data[i], index: i });
+      }
+      return { chartData: temp_array, minYAxis: Math.min(...data) - 4 };
+    }
+    return { chartData: [], minYAxis: 0 };
+  }, [props.data]);
 
   const screenWidth = CONSTANTS.Width328;
   const chartPadding = CONSTANTS.Width32;
@@ -33,7 +44,6 @@ const AreaChart = (props) => {
   const spacing = totalPoints > 1 ? (chartWidth - initialSpacing) / (totalPoints - 1) : 0;
 
   useEffect(() => {
-      setSelectedPeriod(props.filterId);
       let selected_tenure = props.periods.fund_perf_filters.findIndex(
         (item) => item.filter_type == props.filterId);
       if (selected_tenure != -1) {
@@ -41,32 +51,6 @@ const AreaChart = (props) => {
         setReturns(props.periods.trailing_returns[selected_tenure].fund);
       }
   }, [props.filterId]);
-
-  // Handle chart loading state
-  useEffect(() => {
-    setApiLoading(props.chartLoading ?? props.apiLoading);
-  }, [props.chartLoading, props.apiLoading]);
-
-  // Set Label Data
-  useEffect(() => {
-      setLabel(props.labels ?? []);
-  }, [props.labels])
-
-  // Parse chartData dynamically
-  useEffect(() => {
-      let data = props.data ? props.data : [];
-      let temp_array = [];
-      if (data.length > 2) {
-        for (let i = 0; i < data.length; i++) {
-          temp_array.push({ 'value': data[i], index: i });
-        }
-        setChartData([...temp_array]);
-        setYaxisMin(Math.min(...data) - 4);
-      } else {
-        setChartData([]);
-      }
-
-  }, [props.data]);
 
 
   return (
@@ -98,7 +82,7 @@ const AreaChart = (props) => {
         >
           <ActivityIndicators />
         </View>
-      ) : chartData.length === 0 ? (
+      ) : (!props.data || props.data.length === 0) ? (
         <View
           style={[
             Styles.height226,

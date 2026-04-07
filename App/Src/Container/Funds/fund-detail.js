@@ -641,7 +641,7 @@ function FundDetail(props) {
                                                         <ActivityIndicators />
                                                     </View>
                                                     :
-                                                    <View>
+                                                    <View style={[Styles.height226]}>
                                                         <AreaChart data={chartData?.datasets} // dates
                                                             labels={chartData?.labels} // nav data
                                                             periods={fundData}
