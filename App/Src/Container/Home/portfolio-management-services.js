@@ -26,22 +26,6 @@ const TABS = [
     },
 ];
 
-
-const PORTFOLIO_ALLOCATION = [
-    {
-        name: 'Equity',
-        amount_text: '₹21,593,534.15',
-        percentage: '79.55%',
-        color: '#525388'
-    },
-    {
-        name: 'Cash & Equivalent',
-        amount_text: '₹5,550,480.35',
-        percentage: '20.45%',
-        color: '#A2A3AC'
-    }
-];
-
 export default function PortfolioManagementServices(props) {
 
     // navigation variables
@@ -264,11 +248,12 @@ export default function PortfolioManagementServices(props) {
                                             </View>
 
                                             {
-                                                [1, 2, 3]?.map((item, index) => {
+                                                investmentsData?.map((item, index) => {
                                                     return (
                                                         <PMSTransactionCard key={index}
                                                             type={transactionCardType}
-                                                            data={item} />
+                                                            data={item}
+                                                            onPress={() => navigation.navigate('pms-transaction-detail', { data: item })} />
                                                     )
                                                 })
                                             }

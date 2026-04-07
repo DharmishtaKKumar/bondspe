@@ -9,7 +9,7 @@
 import React, { useEffect, useState, memo } from "react";
 import { View, Text, TouchableOpacity, Image, ActivityIndicator, Platform, Keyboard } from 'react-native';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
-import DocumentPicker from '@react-native-documents/picker';
+import { pick, types, errorCodes, isErrorWithCode } from '@react-native-documents/picker';
 import ImageCropPicker, { openCamera } from "react-native-image-crop-picker";
 
 // manual import
@@ -21,7 +21,7 @@ import { ImagePreviewModal, ImageSelector } from "../Modal";
 export default memo(FileSelector);
 function FileSelector(props) {
 
-    const DOC_TYPE = DocumentPicker.types.pdf;
+    const DOC_TYPE = types?.pdf;
 
     // useState variable
     const [type, setType] = useState(props.type);
@@ -180,7 +180,7 @@ function FileSelector(props) {
         } else {
             // pdf upload
             try {
-                DocumentPicker.pick({
+                pick({
                     type: DOC_TYPE
                 }).then((document) => {
                     let file = {
@@ -190,7 +190,9 @@ function FileSelector(props) {
                     // _uploadFile(file);
                 })
                     .catch((err) => {
-                        if (DocumentPicker.isCancel(err)) {
+                        if (isErrorWithCode(err) && err.code === errorCodes.OPERATION_CANCELED) {
+                            console.log('user cancelled');
+                            // user cancelled, do nothing
                         } else {
                             props.onPress(false, 'Something went wrong');
                         }

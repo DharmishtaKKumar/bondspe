@@ -7,9 +7,9 @@
 */
 
 import React, { memo } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 
-import { Styles, CONSTANTS } from '../../../Theme';
+import { CONSTANTS, Styles } from '../../../Theme';
 
 const LabelValueItem = ({ label, value, type }) => {
     return (
@@ -31,44 +31,48 @@ function PMSTransactionCard(props) {
 
     if (type == 2) {
         return (
-            <View style={[Styles.padding12, Styles.borderRadius16, Styles.marginBottom16, Styles.rowCenter, Styles.spaceBetween, { backgroundColor: '#F9F9F9' }]}>
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                onPress={() => props.onPress && props.onPress()}
+                style={[Styles.padding12, Styles.borderRadius16, Styles.marginBottom16, Styles.rowCenter, Styles.spaceBetween, { backgroundColor: '#F9F9F9' }]}>
                 <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.flexOne, Styles.marginRight8, { color: '#000000' }]}>
-                    {data?.name}
+                    {data?.fund_name}
                 </Text>
 
                 <View style={[Styles.rowCenter]}>
                     <View style={[Styles.heightWidth4, Styles.borderRadius10, Styles.marginRight4, { backgroundColor: data?.is_purchase ? '#04B488' : '#D65538' }]} />
 
                     <Text style={[Styles.interMedium, Styles.fontSize10, Styles.lineHeight16, { color: '#000000' }]}>
-                        {data?.type_text}
+                        {data?.transaction_type}
                     </Text>
                 </View>
-            </View>
+            </TouchableOpacity>
         )
     }
 
     return (
-        <View style={[Styles.padding12, Styles.borderRadius16, Styles.marginBottom16, { backgroundColor: '#F9F9F9' }]}>
+        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+            onPress={() => props.onPress && props.onPress()}
+            style={[Styles.padding12, Styles.borderRadius16, Styles.marginBottom16, { backgroundColor: '#F9F9F9' }]}>
             <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween, Styles.marginBottom8]}>
                 <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.width224, { color: '#000000' }]}>
-                    {data?.name}
+                    {data?.fund_name}
                 </Text>
 
                 <View style={[Styles.rowCenter]}>
                     <View style={[Styles.heightWidth4, Styles.borderRadius10, Styles.marginRight4, { backgroundColor: data?.is_purchase ? '#04B488' : '#D65538' }]} />
 
                     <Text style={[Styles.interMedium, Styles.fontSize10, Styles.lineHeight16, { color: '#000000' }]}>
-                        {data?.type_text}
+                        {data?.transaction_type}
                     </Text>
                 </View>
             </View>
 
             <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom12]}>
                 <Text style={[Styles.interMedium, Styles.fontSize8, Styles.lineHeight10, Styles.colorLiteLightGrey]}>
-                    Transaction date {data?.transaction_date_text}
+                    Transaction date {data?.transaction_date}
                 </Text>
                 <Text style={[Styles.interMedium, Styles.fontSize8, Styles.lineHeight10, Styles.colorLiteLightGrey]}>
-                    Settlement date {data?.settlement_date_text}
+                    Settlement date {data?.settlement_date}
                 </Text>
             </View>
 
@@ -89,6 +93,6 @@ function PMSTransactionCard(props) {
                     value={data?.settlement_amount_text}
                     type={1} />
             </View>
-        </View>
+        </TouchableOpacity>
     )
 }
