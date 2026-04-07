@@ -52,6 +52,52 @@ function InvestmentSummaryCard(props) {
         }
     }, [props.data, isInternal]);
 
+    // Type 3 - PMS portfolio summary card
+    if (props.type == 3) {
+        return (
+            <View style={[Styles.backgroundColorBlue, Styles.borderRadius24, Styles.padding4]}>
+                <View style={[Styles.backgroundColorWhite, Styles.borderRadius24, Styles.padding12]}>
+                    <Text style={[Styles.interSemiBold, Styles.fontSize8, Styles.colorLiteLightGrey, Styles.marginBottom8]}>
+                        Current portfolio value as of {props.data?.date_text}
+                    </Text>
+
+                    <Text style={[Styles.interSemiBold, Styles.fontSize20, Styles.lineHeight28, { color: '#1D1B20' }]}>
+                        {props.data?.current_portfolio_value_text}
+                    </Text>
+
+                    <View style={[Styles.marginTop12, Styles.marginBottom12, Styles.fullWidth, { height: CONSTANTS.Width1, backgroundColor: '#E6E6E6' }]} />
+
+                    <View style={[Styles.rowCenter, Styles.spaceBetween]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
+                            Invested value
+                        </Text>
+                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
+                            {props.data?.invested_value_text}
+                        </Text>
+                    </View>
+
+                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop6]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
+                            Total gain
+                        </Text>
+                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
+                            {props.data?.total_gain_text}
+                        </Text>
+                    </View>
+
+                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop6]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
+                            XIRR
+                        </Text>
+                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
+                            {props.data?.xirr_text}
+                        </Text>
+                    </View>
+                </View>
+            </View>
+        )
+    }
+
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             disabled={props.type != 1}

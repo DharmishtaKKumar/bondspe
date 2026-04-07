@@ -13,6 +13,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Service } from "../../../Service";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { InvestmentSummaryCard, PMSTransactionCard } from "../../Components/Cards";
 
 const TABS = [
     {
@@ -53,6 +54,7 @@ export default function PortfolioManagementServices(props) {
     const [performanceStatus, setPerformanceStatus] = useState(false);
     const [overviewData, setOverviewData] = useState(null);
     const [investmentsData, setInvestmentsData] = useState([]);
+    const [transactionCardType, setTransactionCardType] = useState(1);
 
     useEffect(() => {
         if (selectedTab == 1) {
@@ -95,27 +97,13 @@ export default function PortfolioManagementServices(props) {
             console.log(api, 'response |', JSON.stringify(response), params);
 
             if (response.status_code == 200) {
-                setInvestmentsData(response.data);
+                setInvestmentsData(response.data?.transactions);
             }
 
             setPageLoading(false);
         } catch (error) {
             console.log(api, 'catch error |', error);
         }
-    }
-
-    // Inline component
-    const LabelValueItem = ({ label, value, type }) => {
-        return (
-            <View style={[Styles.marginBottom8, { width: '50%' }]}>
-                <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight14, Styles.marginBottom2, { color: '#424242' }, (type == 2) && [Styles.textAlignRight]]}>
-                    {label}
-                </Text>
-                <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight14, { color: '#000000' }, (type == 2) && [Styles.textAlignRight]]}>
-                    {value}
-                </Text>
-            </View>
-        )
     }
 
     return (
@@ -174,46 +162,9 @@ export default function PortfolioManagementServices(props) {
                                 {
                                     (selectedTab == 1) ? (
                                         <View style={[Styles.flexOne]}>
-                                            <View style={[Styles.padding4, Styles.borderRadius24, Styles.backgroundColorBlue]}>
-                                                <View style={[Styles.padding12, Styles.backgroundColorWhite, Styles.borderRadius24]}>
-                                                    <Text style={[Styles.interSemiBold, Styles.fontSize8, Styles.colorLiteLightGrey, Styles.marginBottom8]}>
-                                                        Current portfolio value as of {overviewData?.portfolio?.date_text}
-                                                    </Text>
-
-                                                    <Text style={[Styles.interSemiBold, Styles.fontSize20, Styles.lineHeight28, { color: '#1D1B20' }]}>
-                                                        {overviewData?.portfolio?.current_portfolio_value_text}
-                                                    </Text>
-
-                                                    <View style={[Styles.marginTop12, Styles.marginBottom12, Styles.fullWidth, { height: CONSTANTS.Width1, backgroundColor: '#E6E6E6' }]} />
-
-                                                    <View style={[Styles.rowCenter, Styles.spaceBetween]}>
-                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
-                                                            Invested value
-                                                        </Text>
-                                                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
-                                                            {overviewData?.portfolio?.invested_value_text}
-                                                        </Text>
-                                                    </View>
-
-                                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop6]}>
-                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
-                                                            Total gain
-                                                        </Text>
-                                                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
-                                                            {overviewData?.portfolio?.total_gain_text}
-                                                        </Text>
-                                                    </View>
-
-                                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop6]}>
-                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
-                                                            XIRR
-                                                        </Text>
-                                                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
-                                                            {overviewData?.portfolio?.xirr_text}
-                                                        </Text>
-                                                    </View>
-                                                </View>
-                                            </View>
+                                            <InvestmentSummaryCard
+                                                data={overviewData?.portfolio}
+                                                type={3} />
 
                                             <View style={[Styles.padding12, Styles.borderRadius16, Styles.marginTop16, { backgroundColor: '#F9F9F9' }]}>
                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -298,56 +249,26 @@ export default function PortfolioManagementServices(props) {
                                         </View>
                                     ) : (
                                         <View style={[Styles.flexOne]}>
-                                            <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, Styles.marginVertical16, { color: '#1D1B20' }]}>
-                                                Transactions
-                                            </Text>
+
+                                            <View style={[Styles.rowCenter, Styles.spaceBetween]}>
+                                                <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, Styles.marginVertical16, { color: '#1D1B20' }]}>
+                                                    Transactions
+                                                </Text>
+
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    onPress={() => setTransactionCardType(transactionCardType == 1 ? 2 : 1)}>
+                                                    <Icon name={transactionCardType == 1 ? 'row-vertical' : 'grids'}
+                                                        size={CONSTANTS.Width16}
+                                                        color={COLORS.BLACK} />
+                                                </TouchableOpacity>
+                                            </View>
 
                                             {
-                                                [1, 2, 3].map((item, index) => {
+                                                [1, 2, 3]?.map((item, index) => {
                                                     return (
-                                                        <View key={index}
-                                                            style={[Styles.padding12, Styles.borderRadius16, Styles.marginBottom16, { backgroundColor: '#F9F9F9' }]}>
-                                                            <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween, Styles.marginBottom8]}>
-                                                                <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.width224, { color: '#000000' }]}>
-                                                                    DSP Nifty Smallcap250 Quality 50 Index Fund-Direct-Growth
-                                                                </Text>
-
-                                                                <View style={[Styles.rowCenter]}>
-                                                                    <View style={[Styles.heightWidth4, Styles.borderRadius10, Styles.marginRight4, { backgroundColor: true ? '#04B488' : '#D65538' }]} />
-
-                                                                    <Text style={[Styles.interMedium, Styles.fontSize10, Styles.lineHeight16, { color: '#000000' }]}>
-                                                                        Purchase
-                                                                    </Text>
-                                                                </View>
-                                                            </View>
-
-                                                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom12]}>
-                                                                <Text style={[Styles.interMedium, Styles.fontSize8, Styles.lineHeight10, Styles.colorLiteLightGrey]}>
-                                                                    Transaction date 22 Aug 2024
-                                                                </Text>
-                                                                <Text style={[Styles.interMedium, Styles.fontSize8, Styles.lineHeight10, Styles.colorLiteLightGrey]}>
-                                                                    Settlement date 22 Aug 2024
-                                                                </Text>
-                                                            </View>
-
-                                                            <View style={[Styles.rowCenter, Styles.flexWrap]}>
-                                                                <LabelValueItem label={'Quantity'}
-                                                                    value={'34,444.184'}
-                                                                    type={1} />
-                                                                <LabelValueItem label={'Unit Price'}
-                                                                    value={'13.1020'}
-                                                                    type={2} />
-                                                                <LabelValueItem label={'Brkg'}
-                                                                    value={'0.0007'}
-                                                                    type={1} />
-                                                                <LabelValueItem label={'STT'}
-                                                                    value={'0.00'}
-                                                                    type={2} />
-                                                                <LabelValueItem label={'Settlement amount'}
-                                                                    value={'449,999.99'}
-                                                                    type={1} />
-                                                            </View>
-                                                        </View>
+                                                        <PMSTransactionCard key={index}
+                                                            type={transactionCardType}
+                                                            data={item} />
                                                     )
                                                 })
                                             }
