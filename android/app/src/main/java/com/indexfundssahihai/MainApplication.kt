@@ -24,6 +24,8 @@ class MainApplication : Application(), ReactApplication {
               // add(MyReactNativePackage())
               add(VPNDetectorPackage())
               add(UpiIntentPackage())
+              add(PlayIntegrityPackage())
+              add(NativeRootDetectionPackage())
             }
 
         override fun getJSMainModuleName(): String = "index"
