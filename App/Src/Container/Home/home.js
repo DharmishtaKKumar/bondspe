@@ -197,6 +197,8 @@ export default function Home() {
             // });
         } else if (banner.type == 2) {
             navigation.navigate('explorefund');
+        } else if (banner.type == 3) {
+            navigation.navigate('rebalance', { id: homeData?.rebalance_run_id});
         }
     }
 
@@ -634,6 +636,17 @@ export default function Home() {
                                     <Text style={[Styles.interRegular, Styles.fontSize10, Styles.position, { color: '#EAEAEA', left: CONSTANTS.Width32, top: CONSTANTS.Width58 }]}>
                                         Last update: {homeData?.external_portfolio_imported_on}
                                     </Text>
+                                </TouchableOpacity>
+                            }
+
+                            {
+                                (homeData?.rebalance_available == true) &&
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    style={[Styles.paddingLeft16, Styles.marginTop16]}
+                                    onPress={() => _handleBanners({ type: 3 })}>
+                                    <Image source={require('../../../Assets/images/rebalance-banner.png')}
+                                        resizeMode={'cover'}
+                                        style={[Styles.width328, Styles.height144, Styles.borderRadius24]} />
                                 </TouchableOpacity>
                             }
 

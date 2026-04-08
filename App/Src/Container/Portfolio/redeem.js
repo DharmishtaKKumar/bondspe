@@ -240,16 +240,21 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
+            console.log(api, 'response |', JSON.stringify(response));
+
             if (response.status_code == 200) {
                 setOrderId(response.data.order_id);
                 setOrderStatus(true); // Order success
-                setShowModal(false);
             } else {
                 setFailureMessage(response.message); // Failure message 
                 setOrderStatus(false); // Order failed
             }
-            setApiLoading(false);
-            setShowOrderModal(true); // open order status modal
+            setShowModal(false);
+            
+            setTimeout(() => {
+                setApiLoading(false);
+                setShowOrderModal(true); // open order status modal
+            }, 500);
         } catch (error) {
             setFailureMessage(error);
             setShowModal(false);
@@ -270,18 +275,21 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-
+            console.log(api, 'response |', JSON.stringify(response));
+            
             if (response.status_code == 200) {
                 setOrderId(response.data.order_id);
                 setOrderStatus(true); // Order success
-                setShowModal(false);
             } else {
                 setFailureMessage(response.message); // Failure message 
                 setOrderStatus(false); // Order failed
             }
+            setShowModal(false);
 
-            setShowOrderModal(true); // open order status modal
-            setApiLoading(false);
+            setTimeout(() => {
+                setShowOrderModal(true); // open order status modal
+                setApiLoading(false);
+            }, 500);
         } catch (error) {
             // setFailureMessage(error);
             setShowModal(false);

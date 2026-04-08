@@ -35,10 +35,11 @@ import HoldingsCard from "./holdings";
 import InvestmentSummaryOldCard from './investment-summary-old';
 import OrderCardV2 from './order-v2';
 import PMSTransactionCard from './pms-transactions';
+import RebalanceBreakdownCard from './rebalance-breakdown';
 
 export {
     FundCard, GoalCard, MfCard, FundCategoryCard, KYCCard, KYCStatusCard, InvestmentSummaryCard, KYCStepProgressCard, RateCard,
     PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard, OrderCard, FundOrderCard, NotificationCard, TicketCard,
     ExternalFundCard, ImportFundCard, FundAllocationCard,InvestmentDetailCard, FamilyCard, SwitchOrderDetail, AuthNomineeCard,
-    FundCardV2, HoldingsCard, InvestmentSummaryOldCard, OrderCardV2, PMSTransactionCard
+    FundCardV2, HoldingsCard, InvestmentSummaryOldCard, OrderCardV2, PMSTransactionCard, RebalanceBreakdownCard
 }
