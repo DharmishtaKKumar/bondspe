@@ -27,6 +27,8 @@ import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { firebase } from "@react-native-firebase/app";
 import * as Clarity from '@microsoft/react-native-clarity';
 import JailMonkey from 'jail-monkey';
+import { verifyPlayIntegrity } from '../Service/play-integrity';
+import { checkNativeIntegrity } from '../Service/native-root-detection';
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
@@ -1157,11 +1159,40 @@ export default function App() {
     useEffect(() => {
         const bootstrapAsync = async () => {
             // Check for jailbroken/rooted device
+            // Client-side root detection (JailMonkey)
             let is_jail_broken = JailMonkey.isJailBroken();
             console.log("is_jail_broken", is_jail_broken)
             if (is_jail_broken) {
                 dispatch({ type: 'JAILBROKEN' });
                 return;
+            }
+
+            // Native C/C++ root and hook detection (NDK layer — not hookable via Frida)
+            if (Platform.OS === 'android') {
+                try {
+                    const nativeResult = await checkNativeIntegrity();
+                    console.log("native_integrity_result", nativeResult);
+                    if (!nativeResult.isSafe) {
+                        dispatch({ type: 'JAILBROKEN' });
+                        return;
+                    }
+                } catch (error) {
+                    console.log("Native integrity check error:", error);
+                }
+            }
+
+            // Server-side device attestation (Google Play Integrity API)
+            if (Platform.OS === 'android') {
+                try {
+                    const integrityResult = await verifyPlayIntegrity();
+                    console.log("play_integrity_result", integrityResult);
+                    if (!integrityResult.is_verified) {
+                        dispatch({ type: 'JAILBROKEN' });
+                        return;
+                    }
+                } catch (error) {
+                    console.log("Play Integrity check error:", error);
+                }
             }
 
             let user_token = null;
