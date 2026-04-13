@@ -29,7 +29,7 @@
     "@react-navigation/drawer": "^6.6.11",
     "@react-navigation/native": "^6.1.14",
     "@react-navigation/stack": "^6.3.25",
-    "@sentry/react-native": "5.20.0",
+    "@sentry/react-native": "^8.7.0",
     "axios": "1.6.7",
     "expo": "^54",
     "expo-local-authentication": "~17.0.8",
