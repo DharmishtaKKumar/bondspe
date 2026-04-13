@@ -21,7 +21,7 @@ export default function SecondaryButton(props) {
             disabled={props.isDisabled}>
             {(props.loading) ?
                 <View>
-                    <ActivityIndicator color={COLORS.WHITE} size={'small'} />
+                    <ActivityIndicator color={props.loaderColor ? props.loaderColor : COLORS.WHITE} size={'small'} />
                 </View>
                 :
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
