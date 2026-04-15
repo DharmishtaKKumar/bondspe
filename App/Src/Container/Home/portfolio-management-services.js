@@ -10,6 +10,7 @@ import React, { useEffect, useState, Fragment, useRef } from "react";
 import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, ScrollView } from "react-native";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 import { Service } from "../../../Service";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -39,6 +40,7 @@ export default function PortfolioManagementServices(props) {
     const [overviewData, setOverviewData] = useState(null);
     const [investmentsData, setInvestmentsData] = useState([]);
     const [transactionCardType, setTransactionCardType] = useState(1);
+    const [isMasked, setIsMasked] = useState(false);
 
     useEffect(() => {
         if (selectedTab == 1) {
@@ -61,6 +63,12 @@ export default function PortfolioManagementServices(props) {
 
             if (response.status_code == 200) {
                 setOverviewData(response.data);
+                let masked_status = await EncryptedStorage.getItem('@MASKED_STATUS');
+                if (masked_status === 'TRUE') {
+                    setIsMasked(true);
+                } else {
+                    setIsMasked(false);
+                }
             }
 
             setPageLoading(false);
@@ -146,7 +154,7 @@ export default function PortfolioManagementServices(props) {
                                 {
                                     (selectedTab == 1) ? (
                                         <View style={[Styles.flexOne]}>
-                                            <InvestmentSummaryCard
+                                            <InvestmentSummaryCard isMasked={isMasked}
                                                 data={overviewData?.portfolio}
                                                 type={3} />
 

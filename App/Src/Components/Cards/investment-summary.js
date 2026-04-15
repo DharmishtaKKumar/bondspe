@@ -61,9 +61,20 @@ function InvestmentSummaryCard(props) {
                         Current portfolio value as of {props.data?.date_text}
                     </Text>
 
-                    <Text style={[Styles.interSemiBold, Styles.fontSize20, Styles.lineHeight28, { color: '#1D1B20' }]}>
-                        {props.data?.current_portfolio_value_text}
-                    </Text>
+                    <View style={[Styles.rowCenter]}>
+                        <Text style={[Styles.interSemiBold, Styles.fontSize20, Styles.lineHeight28, { color: '#1D1B20' }]}>
+                            {isMasked ? props.data?.masked_current_portfolio_value : props.data?.current_portfolio_value_text}
+                        </Text>
+
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => _handleMask()}
+                            hitSlop={CONSTANTS.normalHitSlop}>
+                            <Icon name={isMasked ? 'eye-slash' : 'eye'}
+                                size={CONSTANTS.Width16}
+                                color={'#414141'}
+                                style={[Styles.marginLeft6]} />
+                        </TouchableOpacity>
+                    </View>
 
                     <View style={[Styles.marginTop12, Styles.marginBottom12, Styles.fullWidth, { height: CONSTANTS.Width1, backgroundColor: '#E6E6E6' }]} />
 
@@ -72,7 +83,7 @@ function InvestmentSummaryCard(props) {
                             Invested value
                         </Text>
                         <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
-                            {props.data?.invested_value_text}
+                            {isMasked ? props.data?.masked_invested_value : props.data?.invested_value_text}
                         </Text>
                     </View>
 
@@ -81,7 +92,7 @@ function InvestmentSummaryCard(props) {
                             Total gain
                         </Text>
                         <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
-                            {props.data?.total_gain_text}
+                            {isMasked ? props.data?.masked_total_gain_amount : props.data?.total_gain_amount_text}
                         </Text>
                     </View>
 
@@ -90,7 +101,7 @@ function InvestmentSummaryCard(props) {
                             XIRR
                         </Text>
                         <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, { color: '#1D1B20' }]}>
-                            {props.data?.xirr_text}
+                            {isMasked ? props.data?.masked_xirr : props.data?.xirr_text}
                         </Text>
                     </View>
                 </View>
@@ -120,7 +131,7 @@ function InvestmentSummaryCard(props) {
 
                         <View style={[Styles.rowCenter]}>
                             <Text style={[Styles.interSemiBold, Styles.fontSize20, Styles.lineHeight28, props.type == 2 ? { color: '#1D1B20' } : data?.returns_amount < 0 ? [Styles.colorTomatoRed] : [{ color: '#006048' }]]}>
-                                {isMasked ? data?.masked_current_amount :  '₹'+_amountFormat(data?.current_amount)}
+                                {isMasked ? data?.masked_current_amount : '₹' + _amountFormat(data?.current_amount)}
                             </Text>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
