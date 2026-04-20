@@ -62,7 +62,10 @@ export default function DrawerContent({ navigation }) {
     // handle navigation 
     function _handleNavigation(navigationId) {
         if (navigationId == null) {
-            setLogoutModalVisible(true);
+            navigation.closeDrawer();
+            setTimeout(() => {
+                setLogoutModalVisible(true);
+            }, 100);
             // _logOut();
         } else if (navigationId == 'login') {
             signOut(false);
@@ -295,8 +298,7 @@ export default function DrawerContent({ navigation }) {
                     onContinue={() => _logOut()}
                     onClose={() => _logoutModalClose()}
                 />
-
             }
-        </SafeAreaView >
+        </SafeAreaView>
     )
 }
