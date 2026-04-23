@@ -41,7 +41,7 @@ import { Store } from '../Store';
 import { COLORS, CONSTANTS, Styles } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
-import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen, FetchAadhaar } from '../Src/Container/KYC';
+import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen, FetchAadhaar, FatcaUpdates } from '../Src/Container/KYC';
 import { PersonalFinance, RiskAssessment, SelfEvaluation, RiskScore } from '../Src/Container/Risk-Profiling';
 import { AboutUs, Calculators, FAQ, Webview } from '../Src/Container/Other';
 import { HomeGoal, GoalSummary, CarGoal, EmergencyFund, KidsEducationGoal, Retirement } from '../Src/Container/Goals';
@@ -550,6 +550,13 @@ function SingIn() {
 
                     <Stack.Screen name='verifypan'
                         component={VerifyPan}
+                        options={{
+                            headerShown: false,
+                            ...TransitionPresets.SlideFromRightIOS
+                        }} />
+
+                    <Stack.Screen name='fatcaUpdates'
+                        component={FatcaUpdates}
                         options={{
                             headerShown: false,
                             ...TransitionPresets.SlideFromRightIOS

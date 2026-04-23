@@ -65,6 +65,9 @@ export default function AuthPersonalDetails(props) {
     const corresCityRef = useRef();
     const corresPinCodeRef = useRef();
     const taxRefNumberRef = useRef('');
+    const countryOfBirthRef = useRef();
+    const placeOfBirthRef = useRef();
+    const tinNumberRef = useRef();
 
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
@@ -153,6 +156,21 @@ export default function AuthPersonalDetails(props) {
     const [otherCitizenCountryError, setOtherCitizenCountryError] = useState('');
     const [signupProgress, setSignupProgress] = useState({});
 
+    const [nationalityCountryId, setNationalityCountryId] = useState(null);
+    const [nationalityCountryError, setNationalityCountryError] = useState('');
+    const [countryOfBirth, setCountryOfBirth] = useState('');
+    const [countryOfBirthError, setCountryOfBirthError] = useState('');
+    const [placeOfBirth, setPlaceOfBirth] = useState('');
+    const [placeOfBirthError, setPlaceOfBirthError] = useState('');
+    const [applicableFrom, setApplicableFrom] = useState('');
+    const [applicableFromDate, setApplicableFromDate] = useState(null);
+    const [applicableFromError, setApplicableFromError] = useState('');
+    const [applicableTo, setApplicableTo] = useState('');
+    const [applicableToDate, setApplicableToDate] = useState(null);
+    const [applicableToError, setApplicableToError] = useState('');
+    const [tinNumber, setTinNumber] = useState('');
+    const [tinNumberError, setTinNumberError] = useState('');
+
     useEffect(() => {
         _maxDate(18);
         _getDetails();
@@ -197,6 +215,30 @@ export default function AuthPersonalDetails(props) {
     useEffect(() => {
         setTaxRefNumberError('');
     }, [taxRefNumber]);
+
+    useEffect(() => {
+        setNationalityCountryError('');
+    }, [nationalityCountryId]);
+
+    useEffect(() => {
+        setCountryOfBirthError('');
+    }, [countryOfBirth]);
+
+    useEffect(() => {
+        setPlaceOfBirthError('');
+    }, [placeOfBirth]);
+
+    useEffect(() => {
+        setApplicableFromError('');
+    }, [applicableFrom]);
+
+    useEffect(() => {
+        setApplicableToError('');
+    }, [applicableTo]);
+
+    useEffect(() => {
+        setTinNumberError('');
+    }, [tinNumber]);
 
     useEffect(() => {
         setUserImageError('');
@@ -400,8 +442,30 @@ export default function AuthPersonalDetails(props) {
                 setTaxProofId(id);
             } else if (type == 12) {
                 setOtherCitizenCountry(id.id);
+            } else if (type == 13) {
+                setNationalityCountryId(id.id);
             }
         }
+    }
+
+    // handle applicable from / to date confirm
+    function _handleApplicableFrom(date) {
+        setApplicableFrom(date.string);
+        setApplicableFromDate(new Date(date.date));
+    }
+
+    function _handleApplicableTo(date) {
+        setApplicableTo(date.string);
+        setApplicableToDate(new Date(date.date));
+    }
+
+    // format Date -> YYYY-MM-DD for API
+    function _formatDateForApi(dateObj) {
+        let d = new Date(dateObj);
+        let year = d.getFullYear();
+        let month = String(d.getMonth() + 1).padStart(2, '0');
+        let day = String(d.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
     }
 
     // fields validation
@@ -459,6 +523,42 @@ export default function AuthPersonalDetails(props) {
             setIncomeError('Please provide your income information');
             incomeRef.current?.focus();
             return false;
+        }
+        if (!nationalityCountryId) {
+            setNationalityCountryError('Please select your nationality country');
+            return false;
+        }
+        if (countryOfBirth.trim().length == 0) {
+            setCountryOfBirthError('Please enter your country of birth');
+            countryOfBirthRef.current?.focus();
+            return false;
+        }
+        if (placeOfBirth.trim().length == 0) {
+            setPlaceOfBirthError('Please enter your place of birth');
+            placeOfBirthRef.current?.focus();
+            return false;
+        } else if (placeOfBirth.trim().toLowerCase() === countryOfBirth.trim().toLowerCase()) {
+            setPlaceOfBirthError('Place of birth cannot be same as country of birth');
+            placeOfBirthRef.current?.focus();
+            return false;
+        }
+        if (isNRI) {
+            if (!applicableFromDate) {
+                setApplicableFromError('Please select applicable from date');
+                return false;
+            }
+            if (!applicableToDate) {
+                setApplicableToError('Please select applicable to date');
+                return false;
+            } else if (applicableToDate < applicableFromDate) {
+                setApplicableToError('Applicable to date cannot be before applicable from date');
+                return false;
+            }
+            if (tinNumber.trim().length == 0) {
+                setTinNumberError('Please enter your TIN number');
+                tinNumberRef.current?.focus();
+                return false;
+            }
         }
         if (isKycComplaint == false) {
             if (pan.length == 0) {
@@ -714,10 +814,19 @@ export default function AuthPersonalDetails(props) {
                 reference_proof_id: (otherCountryTaxPayer == 2) ? null : taxProofId,
                 tax_reference_number: (otherCountryTaxPayer == 2) ? null : taxRefNumber,
                 tax_country_id: (otherCountryTaxPayer == 2) ? null : taxPayingCountryId,
+                nationality_country_id: nationalityCountryId,
+                country_of_birth: countryOfBirth.trim(),
+                place_of_birth_city: placeOfBirth.trim(),
             };
 
             if (isNRI == true && indianCitizen == 2) {
                 personal_data.country_id = otherCitizenCountry;
+            }
+
+            if (isNRI == true) {
+                personal_data.tax_residency_from_date = _formatDateForApi(applicableFromDate);
+                personal_data.tax_residency_to_date = _formatDateForApi(applicableToDate);
+                personal_data.tax_id_type = tinNumber.trim();
             }
 
             if (isKycComplaint == false) {
@@ -1084,6 +1193,110 @@ export default function AuthPersonalDetails(props) {
                                         onChangeText={value => {
                                             setIncome(value);
                                         }} />
+
+                                    {/* nationality country */}
+                                    <Dropdown label={'Nationality country*'}
+                                        isV2={true}
+                                        type={'country'}
+                                        data={countryData}
+                                        selectedId={nationalityCountryId}
+                                        placeholder={'Select'}
+                                        error={nationalityCountryError}
+                                        onSelect={(item, status) => _handleDropdown(item, status, 13)} />
+
+                                    {/* country of birth */}
+                                    <CustomInputV2 id={'countryOfBirth'}
+                                        label={'Country of birth*'}
+                                        placeholder={'India'}
+                                        value={countryOfBirth}
+                                        autoCapitalize='words'
+                                        focusId={focusId}
+                                        editable={true}
+                                        inputRef={countryOfBirthRef}
+                                        placeholderTextColor={COLORS.LAVENDER_GREY}
+                                        returnKeyType={'next'}
+                                        keyboardType={'default'}
+                                        secureTextEntry={false}
+                                        autoCompleteType={'off'}
+                                        selectionColor={COLORS.GREY}
+                                        error={countryOfBirthError}
+                                        maxLength={null}
+                                        onFocus={() => setFocusId('countryOfBirth')}
+                                        onEndEditing={() => setFocusId('')}
+                                        onSubmitEditing={() => placeOfBirthRef.current?.focus()}
+                                        onChangeText={value => {
+                                            setCountryOfBirth(value);
+                                        }} />
+
+                                    {/* place of birth */}
+                                    <CustomInputV2 id={'placeOfBirth'}
+                                        label={'Place of birth*'}
+                                        placeholder={'Mumbai'}
+                                        value={placeOfBirth}
+                                        autoCapitalize='words'
+                                        focusId={focusId}
+                                        editable={true}
+                                        inputRef={placeOfBirthRef}
+                                        placeholderTextColor={COLORS.LAVENDER_GREY}
+                                        returnKeyType={'done'}
+                                        keyboardType={'default'}
+                                        secureTextEntry={false}
+                                        autoCompleteType={'off'}
+                                        selectionColor={COLORS.GREY}
+                                        error={placeOfBirthError}
+                                        maxLength={null}
+                                        onFocus={() => setFocusId('placeOfBirth')}
+                                        onEndEditing={() => setFocusId('')}
+                                        onSubmitEditing={() => placeOfBirthRef.current?.blur()}
+                                        onChangeText={value => {
+                                            setPlaceOfBirth(value);
+                                        }} />
+
+                                    {
+                                        isNRI && (
+                                            <Fragment>
+                                                {/* applicable from */}
+                                                <DatePicker label={'Applicable from*'}
+                                                    isV2={true}
+                                                    value={applicableFrom}
+                                                    maxDate={applicableToDate ?? undefined}
+                                                    error={applicableFromError}
+                                                    onConfirm={_handleApplicableFrom} />
+
+                                                {/* applicable to */}
+                                                <DatePicker label={'Applicable to*'}
+                                                    isV2={true}
+                                                    value={applicableTo}
+                                                    minDate={applicableFromDate ?? undefined}
+                                                    error={applicableToError}
+                                                    onConfirm={_handleApplicableTo} />
+
+                                                {/* TIN number */}
+                                                <CustomInputV2 id={'tinNumber'}
+                                                    label={'TIN number*'}
+                                                    placeholder={'Enter TIN number'}
+                                                    value={tinNumber}
+                                                    autoCapitalize='characters'
+                                                    focusId={focusId}
+                                                    editable={true}
+                                                    inputRef={tinNumberRef}
+                                                    placeholderTextColor={COLORS.LAVENDER_GREY}
+                                                    returnKeyType={'done'}
+                                                    keyboardType={'default'}
+                                                    secureTextEntry={false}
+                                                    autoCompleteType={'off'}
+                                                    selectionColor={COLORS.GREY}
+                                                    error={tinNumberError}
+                                                    maxLength={null}
+                                                    onFocus={() => setFocusId('tinNumber')}
+                                                    onEndEditing={() => setFocusId('')}
+                                                    onSubmitEditing={() => tinNumberRef.current?.blur()}
+                                                    onChangeText={value => {
+                                                        setTinNumber(value);
+                                                    }} />
+                                            </Fragment>
+                                        )
+                                    }
 
                                     {
                                         (isKycComplaint == false) &&

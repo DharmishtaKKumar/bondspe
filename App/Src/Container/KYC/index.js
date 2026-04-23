@@ -14,5 +14,6 @@ import BankDetails from "./bank-detail";
 import NomineeDetail from "./nominee-detail";
 import IpvScreen from "./ipv";
 import FetchAadhaar from "./fetch-aadhaar";
+import FatcaUpdates from "./fatca-updates";
 
-export { VerifyPan, KycSummary, PersonalDetails, Address, BankDetails, NomineeDetail, IpvScreen, FetchAadhaar }
+export { VerifyPan, KycSummary, PersonalDetails, Address, BankDetails, NomineeDetail, IpvScreen, FetchAadhaar, FatcaUpdates }
