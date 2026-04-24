@@ -276,6 +276,7 @@ export default function Reports(props) {
                     : 'profile/holdings-html';
         let is_get = false;
         let params = null;
+        let isV2 = (id == 3) ? true : false;
 
         if (id != 3) {
             params = {
@@ -289,7 +290,7 @@ export default function Reports(props) {
         }
 
         try {
-            let response = await Service(is_get, api, params, undefined, true);
+            let response = await Service(is_get, api, params, undefined, isV2);
             console.log(api, 'response:', response, params);
 
             if (response.status_code == 400 || response.status == 'error') {
