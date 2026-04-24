@@ -398,9 +398,10 @@ export default function Home() {
             };
 
             let user_data = Store.getState().Reducer.USER_DATA;
-            if (user_data?.fatca_updated == false) {
-                setShowFatcaUpdateModal(true);
-            } else if (!PROFILE?.nominee_updated) {
+            // if (user_data?.fatca_updated == false) {
+            //     setShowFatcaUpdateModal(true);
+            // } else
+            if (!PROFILE?.nominee_updated) {
                 setShowUpdateNomineeModal(true);
             }
 
@@ -972,11 +973,11 @@ export default function Home() {
                 }
 
                 {/* fatca updates modal */}
-                {
+                {/* {
                     (showFatcaUpdateModal) &&
                     <FatcaUpdatesModal show={showFatcaUpdateModal}
                         handleClose={_handleFatcaUpdates} />
-                }
+                } */}
             </KeyboardAvoidingView>
         </SafeAreaView>
     )
