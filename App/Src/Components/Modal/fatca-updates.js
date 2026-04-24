@@ -38,38 +38,36 @@ export default function FatcaUpdatesModal(props) {
 
             <SafeAreaView style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                 <View style={[Styles.backgroundColorSmokeWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24]}>
-                   
+
                     <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
-                        <Text style={[Styles.fontSize16, Styles.lineHeight29, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                            FATCA Updates
+                        <Image source={require('../../../Assets/images/fatca.png')}
+                            resizeMode={'contain'}
+                            style={[Styles.heightWidth44, Styles.alignSelfCenter, Styles.marginBottom8]} />
+
+                        <Text style={[Styles.fontSize20, Styles.poppinsSemiBold, Styles.colorBlack, Styles.textAlignCenter]}>
+                            Update your FATCA details
                         </Text>
                     </View>
 
                     <ScrollView showsVerticalScrollIndicator={false}
                         scrollEnabled={true}
                         bounces={false}
-                        contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBkottom48]}
+                        contentContainerStyle={[Styles.flexGrowOne]}
                         overScrollMode={'never'}>
 
-                        <View style={[Styles.paddingTop4, Styles.paddingHorizontal16]}>
-                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                description
+                        <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLightBlack, Styles.textAlignCenter]}>
+                                Please update your FATCA details to continue seamless investments and transactions
                             </Text>
                         </View>
 
 
                         <View style={[Styles.row, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
-                            {/* <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                                <SecondaryButton
-                                    label={'Cancel'}
-                                    isDisabled={false}
-                                    onPress={() => _handleClose(false)} />
-                            </View> */}
 
                             <View style={[Styles.flexOne]}>
-                                <PrimaryButton
-                                    label={"Confirm"}
+                                <PrimaryButton label={"Update details"}
                                     isDisabled={false}
+                                    btnStyle={[Styles.borderRadius10]}
                                     onPress={() => _handleClose(true)} />
                             </View>
                         </View>

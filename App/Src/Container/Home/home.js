@@ -90,7 +90,7 @@ export default function Home() {
     const [isMasked, setIsMasked] = useState(false);
     const [showUpdateNomineeModal, setShowUpdateNomineeModal] = useState(false);
     const [bannerList, setBannerList] = useState([]);
-    const [showFatcaUpdateModal, setShowFatcaUpdateModal] = useState(true);
+    const [showFatcaUpdateModal, setShowFatcaUpdateModal] = useState(false);
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -397,14 +397,13 @@ export default function Home() {
                 Toast.show({ type: 'failure', text1: response.message });
             };
 
-            if (!PROFILE?.nominee_updated) {
-                setShowUpdateNomineeModal(true);
-            }
-
             let user_data = Store.getState().Reducer.USER_DATA;
             if (user_data?.fatca_updated == false) {
                 setShowFatcaUpdateModal(true);
+            } else if (!PROFILE?.nominee_updated) {
+                setShowUpdateNomineeModal(true);
             }
+
             setPageLoadingStatus(false);
 
         } catch (error) {

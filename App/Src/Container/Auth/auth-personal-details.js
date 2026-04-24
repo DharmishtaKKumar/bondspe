@@ -65,9 +65,7 @@ export default function AuthPersonalDetails(props) {
     const corresCityRef = useRef();
     const corresPinCodeRef = useRef();
     const taxRefNumberRef = useRef('');
-    const countryOfBirthRef = useRef();
     const placeOfBirthRef = useRef();
-    const tinNumberRef = useRef();
 
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
@@ -158,8 +156,6 @@ export default function AuthPersonalDetails(props) {
 
     const [nationalityCountryId, setNationalityCountryId] = useState(null);
     const [nationalityCountryError, setNationalityCountryError] = useState('');
-    const [countryOfBirth, setCountryOfBirth] = useState('');
-    const [countryOfBirthError, setCountryOfBirthError] = useState('');
     const [placeOfBirth, setPlaceOfBirth] = useState('');
     const [placeOfBirthError, setPlaceOfBirthError] = useState('');
     const [applicableFrom, setApplicableFrom] = useState('');
@@ -168,8 +164,6 @@ export default function AuthPersonalDetails(props) {
     const [applicableTo, setApplicableTo] = useState('');
     const [applicableToDate, setApplicableToDate] = useState(null);
     const [applicableToError, setApplicableToError] = useState('');
-    const [tinNumber, setTinNumber] = useState('');
-    const [tinNumberError, setTinNumberError] = useState('');
 
     useEffect(() => {
         _maxDate(18);
@@ -221,10 +215,6 @@ export default function AuthPersonalDetails(props) {
     }, [nationalityCountryId]);
 
     useEffect(() => {
-        setCountryOfBirthError('');
-    }, [countryOfBirth]);
-
-    useEffect(() => {
         setPlaceOfBirthError('');
     }, [placeOfBirth]);
 
@@ -235,10 +225,6 @@ export default function AuthPersonalDetails(props) {
     useEffect(() => {
         setApplicableToError('');
     }, [applicableTo]);
-
-    useEffect(() => {
-        setTinNumberError('');
-    }, [tinNumber]);
 
     useEffect(() => {
         setUserImageError('');
@@ -325,7 +311,7 @@ export default function AuthPersonalDetails(props) {
     }, [corresStateId]);
 
     const _handleBack = () => {
-       navigation.replace('reviewDetails');
+        navigation.replace('reviewDetails');
     }
 
     // get age
@@ -468,6 +454,24 @@ export default function AuthPersonalDetails(props) {
         return `${year}-${month}-${day}`;
     }
 
+    // parse API date string (YYYY-MM-DD or DD-MM-YYYY) into { date, string } — string in DD-MM-YYYY
+    function _parseApiDate(raw) {
+        if (typeof raw !== 'string') return null;
+        let ymd = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+        let dmy = /^(\d{2})-(\d{2})-(\d{4})$/.exec(raw);
+        let year, month, day;
+        if (ymd) {
+            year = ymd[1]; month = ymd[2]; day = ymd[3];
+        } else if (dmy) {
+            day = dmy[1]; month = dmy[2]; year = dmy[3];
+        } else {
+            return null;
+        }
+        let dateObj = new Date(`${year}-${month}-${day}T00:00:00`);
+        if (isNaN(dateObj.getTime())) return null;
+        return { date: dateObj, string: `${day}-${month}-${year}` };
+    }
+
     // fields validation
     const _validateFields = () => {
         const addressRegex = /^[a-zA-Z0-9\s,'\-./#()]{3,100}$/;
@@ -528,17 +532,8 @@ export default function AuthPersonalDetails(props) {
             setNationalityCountryError('Please select your nationality country');
             return false;
         }
-        if (countryOfBirth.trim().length == 0) {
-            setCountryOfBirthError('Please enter your country of birth');
-            countryOfBirthRef.current?.focus();
-            return false;
-        }
         if (placeOfBirth.trim().length == 0) {
             setPlaceOfBirthError('Please enter your place of birth');
-            placeOfBirthRef.current?.focus();
-            return false;
-        } else if (placeOfBirth.trim().toLowerCase() === countryOfBirth.trim().toLowerCase()) {
-            setPlaceOfBirthError('Place of birth cannot be same as country of birth');
             placeOfBirthRef.current?.focus();
             return false;
         }
@@ -552,11 +547,6 @@ export default function AuthPersonalDetails(props) {
                 return false;
             } else if (applicableToDate < applicableFromDate) {
                 setApplicableToError('Applicable to date cannot be before applicable from date');
-                return false;
-            }
-            if (tinNumber.trim().length == 0) {
-                setTinNumberError('Please enter your TIN number');
-                tinNumberRef.current?.focus();
                 return false;
             }
         }
@@ -756,6 +746,22 @@ export default function AuthPersonalDetails(props) {
                 setTaxRefNumber(kyc_data?.tax_reference_number ?? '');
                 setTaxPayingCountryId(kyc_data?.tax_country_id ?? null);
             }
+            if (kyc_data?.nationality_country_id != null) setNationalityCountryId(kyc_data?.nationality_country_id);
+            if (kyc_data?.place_of_birth_city != null) setPlaceOfBirth(kyc_data?.place_of_birth_city);
+            if (kyc_data?.tax_residency_from_date) {
+                let parsed = _parseApiDate(kyc_data.tax_residency_from_date);
+                if (parsed) {
+                    setApplicableFrom(parsed.string);
+                    setApplicableFromDate(parsed.date);
+                }
+            }
+            if (kyc_data?.tax_residency_to_date) {
+                let parsed = _parseApiDate(kyc_data.tax_residency_to_date);
+                if (parsed) {
+                    setApplicableTo(parsed.string);
+                    setApplicableToDate(parsed.date);
+                }
+            }
             setOccupationId(kyc_data?.occupation_id);
             setIncomeSourceId(kyc_data?.income_source_id);
             setIncome(kyc_data?.anual_income ?? '');
@@ -815,7 +821,6 @@ export default function AuthPersonalDetails(props) {
                 tax_reference_number: (otherCountryTaxPayer == 2) ? null : taxRefNumber,
                 tax_country_id: (otherCountryTaxPayer == 2) ? null : taxPayingCountryId,
                 nationality_country_id: nationalityCountryId,
-                country_of_birth: countryOfBirth.trim(),
                 place_of_birth_city: placeOfBirth.trim(),
             };
 
@@ -826,7 +831,6 @@ export default function AuthPersonalDetails(props) {
             if (isNRI == true) {
                 personal_data.tax_residency_from_date = _formatDateForApi(applicableFromDate);
                 personal_data.tax_residency_to_date = _formatDateForApi(applicableToDate);
-                personal_data.tax_id_type = tinNumber.trim();
             }
 
             if (isKycComplaint == false) {
@@ -1204,30 +1208,6 @@ export default function AuthPersonalDetails(props) {
                                         error={nationalityCountryError}
                                         onSelect={(item, status) => _handleDropdown(item, status, 13)} />
 
-                                    {/* country of birth */}
-                                    <CustomInputV2 id={'countryOfBirth'}
-                                        label={'Country of birth*'}
-                                        placeholder={'India'}
-                                        value={countryOfBirth}
-                                        autoCapitalize='words'
-                                        focusId={focusId}
-                                        editable={true}
-                                        inputRef={countryOfBirthRef}
-                                        placeholderTextColor={COLORS.LAVENDER_GREY}
-                                        returnKeyType={'next'}
-                                        keyboardType={'default'}
-                                        secureTextEntry={false}
-                                        autoCompleteType={'off'}
-                                        selectionColor={COLORS.GREY}
-                                        error={countryOfBirthError}
-                                        maxLength={null}
-                                        onFocus={() => setFocusId('countryOfBirth')}
-                                        onEndEditing={() => setFocusId('')}
-                                        onSubmitEditing={() => placeOfBirthRef.current?.focus()}
-                                        onChangeText={value => {
-                                            setCountryOfBirth(value);
-                                        }} />
-
                                     {/* place of birth */}
                                     <CustomInputV2 id={'placeOfBirth'}
                                         label={'Place of birth*'}
@@ -1254,47 +1234,27 @@ export default function AuthPersonalDetails(props) {
 
                                     {
                                         isNRI && (
-                                            <Fragment>
+                                            <View style={[Styles.rowCenter, Styles.alignItemsCenter]}>
                                                 {/* applicable from */}
-                                                <DatePicker label={'Applicable from*'}
-                                                    isV2={true}
-                                                    value={applicableFrom}
-                                                    maxDate={applicableToDate ?? undefined}
-                                                    error={applicableFromError}
-                                                    onConfirm={_handleApplicableFrom} />
+                                                <View style={[Styles.flexOne, Styles.marginRight8]}>
+                                                    <DatePicker label={'Applicable from*'}
+                                                        isV2={true}
+                                                        value={applicableFrom}
+                                                        maxDate={applicableToDate ?? undefined}
+                                                        error={applicableFromError}
+                                                        onConfirm={_handleApplicableFrom} />
+                                                </View>
 
                                                 {/* applicable to */}
-                                                <DatePicker label={'Applicable to*'}
-                                                    isV2={true}
-                                                    value={applicableTo}
-                                                    minDate={applicableFromDate ?? undefined}
-                                                    error={applicableToError}
-                                                    onConfirm={_handleApplicableTo} />
-
-                                                {/* TIN number */}
-                                                <CustomInputV2 id={'tinNumber'}
-                                                    label={'TIN number*'}
-                                                    placeholder={'Enter TIN number'}
-                                                    value={tinNumber}
-                                                    autoCapitalize='characters'
-                                                    focusId={focusId}
-                                                    editable={true}
-                                                    inputRef={tinNumberRef}
-                                                    placeholderTextColor={COLORS.LAVENDER_GREY}
-                                                    returnKeyType={'done'}
-                                                    keyboardType={'default'}
-                                                    secureTextEntry={false}
-                                                    autoCompleteType={'off'}
-                                                    selectionColor={COLORS.GREY}
-                                                    error={tinNumberError}
-                                                    maxLength={null}
-                                                    onFocus={() => setFocusId('tinNumber')}
-                                                    onEndEditing={() => setFocusId('')}
-                                                    onSubmitEditing={() => tinNumberRef.current?.blur()}
-                                                    onChangeText={value => {
-                                                        setTinNumber(value);
-                                                    }} />
-                                            </Fragment>
+                                                <View style={[Styles.flexOne]}>
+                                                    <DatePicker label={'Applicable to*'}
+                                                        isV2={true}
+                                                        value={applicableTo}
+                                                        minDate={applicableFromDate ?? undefined}
+                                                        error={applicableToError}
+                                                        onConfirm={_handleApplicableTo} />
+                                                </View>
+                                            </View>
                                         )
                                     }
 

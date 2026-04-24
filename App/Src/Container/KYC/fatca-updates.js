@@ -19,6 +19,7 @@ import { Statusbar } from '../../Components/Banner';
 import { IFSHIndicator } from '../../Components/Activity-Indicator';
 import { CustomInputV2, Dropdown, DatePicker } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
+import { InfoModal } from '../../Components/Modal';
 import { Service } from '../../../Service';
 import { Store } from '../../../Store';
 
@@ -28,7 +29,6 @@ export default function FatcaUpdates(props) {
     const navigation = useNavigation();
 
     // ref variables
-    const countryOfBirthRef = useRef();
     const placeOfBirthRef = useRef();
     const tinNumberRef = useRef();
 
@@ -36,13 +36,11 @@ export default function FatcaUpdates(props) {
     const [screenLoading, setScreenLoading] = useState(true);
     const [focusId, setFocusId] = useState('');
     const [isNRI, setIsNRI] = useState(false);
+    const [referenceProofId, setReferenceProofId] = useState(null);
 
     const [countryData, setCountryData] = useState([]);
     const [nationalityCountryId, setNationalityCountryId] = useState(null);
     const [nationalityCountryError, setNationalityCountryError] = useState('');
-
-    const [countryOfBirth, setCountryOfBirth] = useState('');
-    const [countryOfBirthError, setCountryOfBirthError] = useState('');
 
     const [placeOfBirth, setPlaceOfBirth] = useState('');
     const [placeOfBirthError, setPlaceOfBirthError] = useState('');
@@ -59,6 +57,7 @@ export default function FatcaUpdates(props) {
     const [tinNumberError, setTinNumberError] = useState('');
 
     const [apiLoading, setApiLoading] = useState(false);
+    const [showSuccessModal, setShowSuccessModal] = useState(false);
 
     useEffect(() => {
         _getCountry();
@@ -67,10 +66,6 @@ export default function FatcaUpdates(props) {
     useEffect(() => {
         setNationalityCountryError('');
     }, [nationalityCountryId]);
-
-    useEffect(() => {
-        setCountryOfBirthError('');
-    }, [countryOfBirth]);
 
     useEffect(() => {
         setPlaceOfBirthError('');
@@ -130,15 +125,8 @@ export default function FatcaUpdates(props) {
             setNationalityCountryError('Please select your nationality country');
             return false;
         }
-        if (countryOfBirth.trim().length == 0) {
-            setCountryOfBirthError('Please enter your country of birth');
-            return false;
-        }
         if (placeOfBirth.trim().length == 0) {
             setPlaceOfBirthError('Please enter your place of birth');
-            return false;
-        } else if (placeOfBirth.trim().toLowerCase() === countryOfBirth.trim().toLowerCase()) {
-            setPlaceOfBirthError('Place of birth cannot be same as country of birth');
             return false;
         }
         if (isNRI) {
@@ -153,9 +141,11 @@ export default function FatcaUpdates(props) {
                 setApplicableToError('Applicable to date cannot be before applicable from date');
                 return false;
             }
-            if (tinNumber.trim().length == 0) {
-                setTinNumberError('Please enter your TIN number');
-                return false;
+            if (referenceProofId != 65) {
+                if (tinNumber.trim().length == 0) {
+                    setTinNumberError('Please enter your TIN number');
+                    return false;
+                }
             }
         }
         return true;
@@ -169,6 +159,12 @@ export default function FatcaUpdates(props) {
         }
     }
 
+    // handle success modal continue
+    function _handleSuccessContinue() {
+        setShowSuccessModal(false);
+        navigation.popToTop();
+    }
+
     // API - get country data
     async function _getCountry() {
         let is_get = true;
@@ -177,10 +173,11 @@ export default function FatcaUpdates(props) {
         try {
             let response = await Service(is_get, api, params);
             // console.log(api, 'response |', JSON.stringify(response));
-            
+
             if (response.status_code == 200) {
                 let SIGNUP_PROGRESS_DATA = Store.getState().Reducer.SIGNUP_PROGRESS_DATA;
                 setIsNRI(SIGNUP_PROGRESS_DATA?.kyc_data?.is_nri ?? false);
+                setReferenceProofId(SIGNUP_PROGRESS_DATA?.kyc_data?.reference_proof_id ?? null);
                 setCountryData(response.data.countries_for_address);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -194,26 +191,24 @@ export default function FatcaUpdates(props) {
     // API - update customer details
     async function _updateCustomerDetails() {
         let is_get = false;
-        let api = 'kyc/update-customer-details';
+        let api = 'kyc/update-details';
         let params = {
             nationality_country_id: nationalityCountryId,
-            country_of_birth: countryOfBirth.trim(),
             place_of_birth_city: placeOfBirth.trim(),
         };
         if (isNRI) {
             params.tax_residency_from_date = _formatDateForApi(applicableFromDate);
             params.tax_residency_to_date = _formatDateForApi(applicableToDate);
-            params.tax_id_type = tinNumber.trim();
+            if (referenceProofId != 65) {
+                params.tax_reference_number = tinNumber.trim();
+            }
         }
         try {
-            let response = await Service(is_get, api, params);
+            let response = await Service(is_get, api, params, undefined, true);
             console.log(api, 'response |', response, params);
-            
+
             if (response.status_code == 200) {
-                Toast.show({ type: 'success', text1: response.message ?? 'Details updated successfully' });
-                setTimeout(() => {
-                    navigation.goBack();
-                }, 1000);
+                setShowSuccessModal(true);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -254,7 +249,7 @@ export default function FatcaUpdates(props) {
                             <View style={[Styles.paddingHorizontal16, Styles.paddingTop4]}>
 
                                 {/* nationality country */}
-                                <Dropdown label={'Nationality country*'}
+                                <Dropdown label={'Nationality*'}
                                     isV2={true}
                                     type={'country'}
                                     data={countryData}
@@ -262,30 +257,6 @@ export default function FatcaUpdates(props) {
                                     placeholder={'Select'}
                                     error={nationalityCountryError}
                                     onSelect={_handleDropdown} />
-
-                                {/* country of birth */}
-                                <CustomInputV2 id={'countryOfBirth'}
-                                    label={'Country of birth*'}
-                                    placeholder={'India'}
-                                    value={countryOfBirth}
-                                    autoCapitalize='words'
-                                    focusId={focusId}
-                                    editable={true}
-                                    inputRef={countryOfBirthRef}
-                                    placeholderTextColor={COLORS.LAVENDER_GREY}
-                                    returnKeyType={'next'}
-                                    keyboardType={'default'}
-                                    secureTextEntry={false}
-                                    autoCompleteType={'off'}
-                                    selectionColor={COLORS.GREY}
-                                    error={countryOfBirthError}
-                                    maxLength={null}
-                                    onFocus={() => _onFocusAnimation('countryOfBirth')}
-                                    onEndEditing={() => _onBlurAnimation()}
-                                    onSubmitEditing={() => placeOfBirthRef.current.focus()}
-                                    onChangeText={value => {
-                                        setCountryOfBirth(value);
-                                    }} />
 
                                 {/* place of birth */}
                                 <CustomInputV2 id={'placeOfBirth'}
@@ -312,47 +283,57 @@ export default function FatcaUpdates(props) {
                                     }} />
 
                                 {
-                                    isNRI && (
+                                    (isNRI) && (
                                         <>
                                             {/* applicable from */}
-                                            <DatePicker label={'Applicable from*'}
-                                                isV2={true}
-                                                value={applicableFrom}
-                                                maxDate={applicableToDate ?? undefined}
-                                                error={applicableFromError}
-                                                onConfirm={_handleApplicableFrom} />
+                                            <View style={[Styles.rowCenter, Styles.alignItemsCenter]}>
+                                                <View style={[Styles.flexOne, Styles.marginRight8]}>
+                                                    <DatePicker label={'Applicable from*'}
+                                                        isV2={true}
+                                                        value={applicableFrom}
+                                                        maxDate={applicableToDate ?? undefined}
+                                                        error={applicableFromError}
+                                                        onConfirm={_handleApplicableFrom} />
+                                                </View>
 
-                                            {/* applicable to */}
-                                            <DatePicker label={'Applicable to*'}
-                                                isV2={true}
-                                                value={applicableTo}
-                                                minDate={applicableFromDate ?? undefined}
-                                                error={applicableToError}
-                                                onConfirm={_handleApplicableTo} />
+                                                {/* applicable to */}
+                                                <View style={[Styles.flexOne]}>
+                                                    <DatePicker label={'Applicable to*'}
+                                                        isV2={true}
+                                                        value={applicableTo}
+                                                        minDate={applicableFromDate ?? undefined}
+                                                        error={applicableToError}
+                                                        onConfirm={_handleApplicableTo} />
+                                                </View>
+                                            </View>
 
                                             {/* TIN number */}
-                                            <CustomInputV2 id={'tinNumber'}
-                                                label={'TIN number*'}
-                                                placeholder={'Enter TIN number'}
-                                                value={tinNumber}
-                                                autoCapitalize='characters'
-                                                focusId={focusId}
-                                                editable={true}
-                                                inputRef={tinNumberRef}
-                                                placeholderTextColor={COLORS.LAVENDER_GREY}
-                                                returnKeyType={'done'}
-                                                keyboardType={'default'}
-                                                secureTextEntry={false}
-                                                autoCompleteType={'off'}
-                                                selectionColor={COLORS.GREY}
-                                                error={tinNumberError}
-                                                maxLength={null}
-                                                onFocus={() => _onFocusAnimation('tinNumber')}
-                                                onEndEditing={() => _onBlurAnimation()}
-                                                onSubmitEditing={() => tinNumberRef.current.blur()}
-                                                onChangeText={value => {
-                                                    setTinNumber(value);
-                                                }} />
+                                            {
+                                                (referenceProofId != 65) && (
+                                                    <CustomInputV2 id={'tinNumber'}
+                                                        label={'TIN number*'}
+                                                        placeholder={'Enter TIN number'}
+                                                        value={tinNumber}
+                                                        autoCapitalize='characters'
+                                                        focusId={focusId}
+                                                        editable={true}
+                                                        inputRef={tinNumberRef}
+                                                        placeholderTextColor={COLORS.LAVENDER_GREY}
+                                                        returnKeyType={'done'}
+                                                        keyboardType={'default'}
+                                                        secureTextEntry={false}
+                                                        autoCompleteType={'off'}
+                                                        selectionColor={COLORS.GREY}
+                                                        error={tinNumberError}
+                                                        maxLength={null}
+                                                        onFocus={() => _onFocusAnimation('tinNumber')}
+                                                        onEndEditing={() => _onBlurAnimation()}
+                                                        onSubmitEditing={() => tinNumberRef.current.blur()}
+                                                        onChangeText={value => {
+                                                            setTinNumber(value);
+                                                        }} />
+                                                )
+                                            }
                                         </>
                                     )
                                 }
@@ -367,6 +348,17 @@ export default function FatcaUpdates(props) {
                                 onPress={_handleSubmit} />
                         </View>
                     </KeyboardAvoidingView>
+                )
+            }
+
+            {/* success modal */}
+            {
+                showSuccessModal && (
+                    <InfoModal show={showSuccessModal}
+                        title={'FATCA details updated'}
+                        description={'Your FATCA information has been updated successfully.'}
+                        primaryBtnTxt={'Continue'}
+                        onPrimarySubmit={_handleSuccessContinue} />
                 )
             }
         </SafeAreaView>
