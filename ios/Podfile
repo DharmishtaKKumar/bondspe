@@ -98,6 +98,28 @@ target 'IndexFundsSahiHai' do
         Pod::UI.puts 'Patched SentryThreadMetadataCache.hpp for Xcode 26 compatibility'
       end
     end
+
+    # Fix Sentry build with Xcode 26 / libc++: <typeinfo> no longer transitively
+    # includes <exception>, so std::terminate_handler / std::set_terminate fail.
+    sentry_cpp = File.join(installer.sandbox.root, 'Sentry/Sources/SentryCrash/Recording/Monitors/SentryCrashMonitor_CPPException.cpp')
+    if File.exist?(sentry_cpp)
+      contents = File.read(sentry_cpp)
+      unless contents.include?('#include <exception>')
+        File.write(sentry_cpp, contents.sub('#include <typeinfo>', "#include <exception>\n#include <typeinfo>"))
+        Pod::UI.puts 'Patched SentryCrashMonitor_CPPException.cpp for Xcode 26 compatibility'
+      end
+    end
+
+    # Fix Sentry build with Xcode 26 SDK: ucontext64_t is no longer transitively
+    # visible from <mach/mach.h>; pull in its declaration explicitly.
+    sentry_mc_c = File.join(installer.sandbox.root, 'Sentry/Sources/SentryCrash/Recording/Tools/SentryCrashMachineContext.c')
+    if File.exist?(sentry_mc_c)
+      contents = File.read(sentry_mc_c)
+      unless contents.include?('#include <sys/_types/_ucontext64.h>')
+        File.write(sentry_mc_c, contents.sub('#include <mach/mach.h>', "#include <mach/mach.h>\n#include <sys/_types/_ucontext64.h>"))
+        Pod::UI.puts 'Patched SentryCrashMachineContext.c for Xcode 26 compatibility'
+      end
+    end
   end
 end
 

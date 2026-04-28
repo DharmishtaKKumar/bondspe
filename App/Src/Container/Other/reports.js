@@ -13,7 +13,7 @@ import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import RNFetchBlob from 'rn-fetch-blob';
 import DeviceInfo from 'react-native-device-info';
-import { generatePDF } from 'react-native-html-to-pdf';
+import RNHTMLtoPDF from 'react-native-html-to-pdf';
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -313,7 +313,7 @@ export default function Reports(props) {
                 fileName: file_name,
             };
 
-            let pdf = await generatePDF(options);
+            let pdf = await RNHTMLtoPDF.convert(options);
 
             if (Platform.OS === 'ios') {
                 RNFetchBlob.ios.openDocument(pdf.filePath);
