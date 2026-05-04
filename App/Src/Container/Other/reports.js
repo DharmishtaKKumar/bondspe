@@ -23,6 +23,7 @@ import Accordion from 'react-native-collapsible/Accordion';
 import { DateRangePicker } from '../../Components/FormElement';
 import { PrimaryButton, SecondaryButton } from '../../Components/Button';
 import { Service } from '../../../Service';
+import { REPORT_LOGO_DATA_URI } from './reportLogo';
 
 // Report details data
 const REPORT_DETAILS = [
@@ -307,9 +308,16 @@ export default function Reports(props) {
                         : 'holdings-report';
             const file_name = `${report_name}-${Date.now()}`;
 
+            const html_with_logo = typeof response === 'string'
+                ? response.replace(
+                    /(<img\b[^>]*\bclass=["'][^"']*\bheader-logo\b[^"']*["'][^>]*\bsrc=)(["'])\2/i,
+                    `$1"${REPORT_LOGO_DATA_URI}" style="margin-top:8px;margin-right:8px"`,
+                )
+                : response;
+
             // A4 landscape in points (72 dpi): 842 x 595
             let options = {
-                html: response,
+                html: html_with_logo,
                 fileName: file_name,
             };
 
