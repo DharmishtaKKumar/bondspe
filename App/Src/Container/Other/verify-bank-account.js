@@ -42,7 +42,7 @@ export default function VerifyBankAccount(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [bankDoc, setBankDoc] = useState('');
     const [bankDocError, setBankDocError] = useState('');
-    const [showVerifyingModal, setShowVerifyingModal] = useState(false);
+    const [showVerificationPendingModal, setShowVerificationPendingModal] = useState(false);
 
     // handle file select
     function _handleFileSelect(data, type) {
@@ -91,7 +91,7 @@ export default function VerifyBankAccount(props) {
             console.log(api, 'response |', response, params);
             
             if (response.status_code == 200) {
-                setShowVerifyingModal(true);
+                setShowVerificationPendingModal(true);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -103,7 +103,7 @@ export default function VerifyBankAccount(props) {
 
     // close modal and route user back to home
     const _handleGoToHome = () => {
-        setShowVerifyingModal(false);
+        setShowVerificationPendingModal(false);
         navigation.popToTop();
     }
 
@@ -209,8 +209,8 @@ export default function VerifyBankAccount(props) {
 
                 {/* verifying details success modal */}
                 {
-                    (showVerifyingModal) && (
-                        <InfoModal show={showVerifyingModal}
+                    (showVerificationPendingModal) && (
+                        <InfoModal show={showVerificationPendingModal}
                             image={require('../../../Assets/images/bank-pending.png')}
                             title={`We’re verifying your details`}
                             description={`This usually takes up to 12 hours. We’ll notify you once it’s complete.`}
