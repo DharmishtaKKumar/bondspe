@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState, memo } from "react";
-import { View, Text, TouchableOpacity, Image, ActivityIndicator, Platform, Keyboard } from 'react-native';
+import { View, Text, TouchableOpacity, Image, ActivityIndicator, Platform, Keyboard, PermissionsAndroid, Alert, Linking } from 'react-native';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
 import { pick, types, errorCodes, isErrorWithCode } from '@react-native-documents/picker';
 import ImageCropPicker, { openCamera } from "react-native-image-crop-picker";
@@ -74,6 +74,43 @@ function FileSelector(props) {
         }
     }
 
+    // request android camera permission up front so the picker doesn't throw on first launch
+    async function _requestAndroidCameraPermission() {
+        if (Platform.OS != 'android') {
+            return true;
+        }
+        try {
+            const granted_check = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.CAMERA);
+            if (granted_check) {
+                return true;
+            }
+            const granted = await PermissionsAndroid.request(
+                PermissionsAndroid.PERMISSIONS.CAMERA,
+                {
+                    title: 'Camera permission',
+                    message: 'Allow access to your camera to capture the document.',
+                    buttonPositive: 'Allow',
+                    buttonNegative: 'Deny'
+                }
+            );
+            return granted == PermissionsAndroid.RESULTS.GRANTED;
+        } catch (error) {
+            return false;
+        }
+    }
+
+    // prompt user to enable camera permission from app settings
+    function _showCameraPermissionAlert() {
+        Alert.alert(
+            'Camera permission required',
+            'We need access to your camera to capture the document. Please enable camera permission from settings.',
+            [
+                { text: 'Cancel', style: 'cancel' },
+                { text: 'Open settings', onPress: () => Linking.openSettings() }
+            ]
+        );
+    }
+
     //handling the camera image
     async function _handleCamera() {
         setSelectorModalVisible(false);
@@ -91,10 +128,16 @@ function FileSelector(props) {
             cropperToolbarTitle: 'Edit document',
         }
         if (props.docType == 'image') {
-            try {
-                setTimeout(async () => {
+            const has_permission = await _requestAndroidCameraPermission();
+            if (has_permission == false) {
+                _showCameraPermissionAlert();
+                return;
+            }
+
+            setTimeout(async () => {
+                try {
                     let document = await ImageCropPicker.openCamera(option);
-                    // console.log('document |', document);
+                    console.log('document |', document);
                     let file_name = document.path.substring(document.path.lastIndexOf('/') + 1);
                     let file = {
                         name: file_name != undefined ? file_name : document.path,
@@ -108,10 +151,22 @@ function FileSelector(props) {
                     } else {
                         _uploadFile(file);
                     }
-                }, Platform.OS == 'android' ? 0 : 1000);
-            } catch (error) {
-                console.log('error filePicker || catch ||', error);
-            }
+                } catch (error) {
+                    console.log('error filePicker || catch ||', error);
+                    // user cancelled the picker — silent
+                    if (error?.code == 'E_PICKER_CANCELLED') {
+                        return;
+                    }
+                    // permission denied (iOS or Android) — guide user to settings
+                    const message = (error?.message || '').toLowerCase();
+                    if (error?.code == 'E_NO_CAMERA_PERMISSION' || message.includes('camera permission')) {
+                        _showCameraPermissionAlert();
+                        return;
+                    }
+                    // unknown failure — surface via toast so the user knows it failed
+                    props.onToastError && props.onToastError('Could not open camera. Please try again.');
+                }
+            }, Platform.OS == 'android' ? 0 : 1000);
         }
 
         //     console.log('camera');
@@ -283,9 +338,9 @@ function FileSelector(props) {
                             }
 
 
-                            <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, (fileName) ? Styles.spaceBetween : Styles.center]}>
+                            <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.spaceBetween]}>
                                 {/* file name */}
-                                <View style={[Styles.width236]}>
+                                <View style={[Styles.flexOne]}>
                                     <Text style={[Styles.poppinsRegular, Styles.fontSize14, (fileName) ? [Styles.colorDarkishBlack] : Styles.colorDarkishGrey]}
                                         numberOfLines={1}>
                                         {(fileName) ? fileName : 'Click here to upload(PNG or JPG)'}
@@ -296,15 +351,13 @@ function FileSelector(props) {
                                         <TouchableOpacity onPress={() => _handleClose()}>
                                             <Icon name={'close-circle'}
                                                 size={CONSTANTS.Width24}
-                                                color={COLORS.TOMATO_RED}
-                                                style={[Styles.marginLeft8]} />
+                                                color={COLORS.TOMATO_RED} />
                                         </TouchableOpacity>
 
                                         :
                                         <Icon name={'file-upload'}
                                             size={CONSTANTS.Width24}
-                                            color={COLORS.LIVER}
-                                            style={[Styles.marginLeft8]} />
+                                            color={COLORS.LIVER} />
                                 }
                             </View>
                         </TouchableOpacity>

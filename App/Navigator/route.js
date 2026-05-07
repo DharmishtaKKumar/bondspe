@@ -34,7 +34,7 @@ import { FundDetail, Funds, InvestmentSummary } from '../Src/Container/Funds';
 import { CancelSIP, EditSip, SIPListing, SipDetails } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing, OrdersListingV2 } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
-import { AddEditBank, ConnectivityError, CreateMandate, CreateTicket, ManageBank, ManageBankDetails, ManageFamily, ManageNominee, Refer, Reports, Support, YoutubeVideoPlayer, JailbrokenDevice } from '../Src/Container/Other';
+import { AddEditBank, ConnectivityError, CreateMandate, CreateTicket, ManageBank, ManageBankDetails, ManageFamily, ManageNominee, Refer, Reports, Support, YoutubeVideoPlayer, JailbrokenDevice, VerifyBankAccount } from '../Src/Container/Other';
 import { ExternalFundsModal, Portfolio, Redeem, InvestedMf, InvestedGoal, InvestedBasket, PortfolioAnalysis, FetchExternalPortfolio, Rebalance } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin, VerifySignupOTP, ConfirmPAN, ReviewDetails, AuthPersonalDetails, AuthNomineeDetails, StartInvestment, SelectBankAuth, AddBankAuth, AuthAttachDocuments, AuthESignDocuments, InitialInvestOptions, AuthBankDetails, MandatoryInvestmentInfo } from '../Src/Container/Auth';
 import { Store } from '../Store';
@@ -550,6 +550,13 @@ function SingIn() {
 
                     <Stack.Screen name='verifypan'
                         component={VerifyPan}
+                        options={{
+                            headerShown: false,
+                            ...TransitionPresets.SlideFromRightIOS
+                        }} />
+
+                    <Stack.Screen name='verifyBank'
+                        component={VerifyBankAccount}
                         options={{
                             headerShown: false,
                             ...TransitionPresets.SlideFromRightIOS

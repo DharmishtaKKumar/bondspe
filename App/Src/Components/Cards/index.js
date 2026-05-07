@@ -36,10 +36,12 @@ import InvestmentSummaryOldCard from './investment-summary-old';
 import OrderCardV2 from './order-v2';
 import PMSTransactionCard from './pms-transactions';
 import RebalanceBreakdownCard from './rebalance-breakdown';
+import VerifyYourBankAccountCard from './verify-your-bank-account';
 
 export {
     FundCard, GoalCard, MfCard, FundCategoryCard, KYCCard, KYCStatusCard, InvestmentSummaryCard, KYCStepProgressCard, RateCard,
     PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard, OrderCard, FundOrderCard, NotificationCard, TicketCard,
     ExternalFundCard, ImportFundCard, FundAllocationCard,InvestmentDetailCard, FamilyCard, SwitchOrderDetail, AuthNomineeCard,
-    FundCardV2, HoldingsCard, InvestmentSummaryOldCard, OrderCardV2, PMSTransactionCard, RebalanceBreakdownCard
+    FundCardV2, HoldingsCard, InvestmentSummaryOldCard, OrderCardV2, PMSTransactionCard, RebalanceBreakdownCard,
+    VerifyYourBankAccountCard
 }

@@ -22,7 +22,7 @@ import { Store } from '../../../Store';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { SectionTitle } from '../../Components/FormElement';
 import { WelcomeModal, IndexFundModal, HowItWorksModal, AccountOpeningModal, UpdateNomineeModal } from '../../Components/Modal';
-import { FundCard, GoalCard, MfCard, KYCCard, InvestmentSummaryCard, KYCStatusCard, ImportFundCard, FundCardV2 } from '../../Components/Cards';
+import { FundCard, GoalCard, MfCard, KYCCard, InvestmentSummaryCard, KYCStatusCard, ImportFundCard, FundCardV2, VerifyYourBankAccountCard } from '../../Components/Cards';
 import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
@@ -198,7 +198,7 @@ export default function Home() {
         } else if (banner.type == 2) {
             navigation.navigate('explorefund');
         } else if (banner.type == 3) {
-            navigation.navigate('rebalance', { id: homeData?.rebalance_run_id});
+            navigation.navigate('rebalance', { id: homeData?.rebalance_run_id });
         }
     }
 
@@ -591,6 +591,15 @@ export default function Home() {
                             contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom48]}
                             showsVerticalScrollIndicator={false}>
 
+                            {/* bank account verification status card */}
+                            {
+                                (homeData?.bank_verification_pending == true) && (
+                                    <View style={[Styles.margin16]}>
+                                        <VerifyYourBankAccountCard type={1}     // type to be changed based on status
+                                            onPress={() => _navigateTo('verifyBank')} />
+                                    </View>
+                                )
+                            }
 
                             {/* Header  -Banner || Investment-Summary-Card */}
                             {

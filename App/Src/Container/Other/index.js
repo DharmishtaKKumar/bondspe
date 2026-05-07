@@ -26,9 +26,10 @@ import AddEditBank from "./add-edit-bank";
 import CreateMandate from "./create-mandate";
 import YoutubeVideoPlayer from "./youtube-player";
 import JailbrokenDevice from "./jailbroken-device";
+import VerifyBankAccount from "./verify-bank-account";
 
 export {
     Refer, AboutUs, Calculators, Support, CreateTicket, FAQ, UpdatePhoneModal, Reports, ConnectivityError,
     FundPortfolio, Webview, ManageBank, ManageNominee, Update, ManageFamily, ManageBankDetails, AddEditBank,
-    CreateMandate, YoutubeVideoPlayer, JailbrokenDevice
+    CreateMandate, YoutubeVideoPlayer, JailbrokenDevice, VerifyBankAccount
 };

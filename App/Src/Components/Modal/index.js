@@ -60,6 +60,7 @@ import ManageSipModal from "./manage-sip";
 import UpiPaymentLoaderModal from './upi-payment-loader';
 import UploadexternalPortfolioQRModal from './upload-external-portfolio-qr';
 import RebalanceConfirmationModal from './rebalance-confirmation';
+import BankVerifyingModal from './bank-verifying';
 
 export {
     WelcomeModal, UpdateNomineeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
@@ -69,6 +70,6 @@ export {
     FirstInvestmentModal, ManageSipModal, SipFilterModal, Bank, BankBranch, NRIWarningModal, AccountOpeningModal, FamilyList, RemoveFamMember, KycStatusCheckModal, 
     CountriesModal, ExternalFundStatus, IdentityDocument, InfoModal, ActionModal, MandateInfoModal, ImagePreviewModal,
     PortfolioFilterModal, OrderFilterModalV2, UpiPaymentLoaderModal, UploadexternalPortfolioQRModal, RebalanceConfirmationModal,
-    
+    BankVerifyingModal,
 }
 
