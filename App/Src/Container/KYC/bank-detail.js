@@ -337,7 +337,7 @@ export default function BankDetails(props) {
         };
 
         try {
-            let response = await Service(is_get, api, params);
+            let response = await Service(is_get, api, params, null, 'v3');
             // console.log('Response :: ', response)
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();

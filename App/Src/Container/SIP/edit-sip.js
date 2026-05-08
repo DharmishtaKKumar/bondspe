@@ -267,7 +267,7 @@ export default function EditSip(props) {
         };
 
         try {
-            let response = await Service(get, api, params, undefined, true);
+            let response = await Service(get, api, params, undefined, 'v3');
             console.log('check mandate edit', JSON.stringify(response), params);
 
             if (response.status_code == 200) {

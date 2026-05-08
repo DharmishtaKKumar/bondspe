@@ -87,7 +87,7 @@ export default function VerifyBankAccount(props) {
             bank_proof_url: bankDoc,
         }
         try {
-            let response = await Service(is_get, api, params, null, 'v3');
+            let response = await Service(is_get, api, params, undefined, 'v3');
             console.log(api, 'response |', response, params);
             
             if (response.status_code == 200) {

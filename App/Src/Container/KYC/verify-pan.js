@@ -146,7 +146,7 @@ export default function VerifyPan(props) {
             "investor_type": selectedResiding == 1 ? 2 : 1,
         };
         try {
-            let response = await Service(is_get, api, params);
+            let response = await Service(is_get, api, params, undefined, 'v3');
             // console.log('pan verify ', JSON.stringify(response), params);
 
             if (response.status_code == 200) {

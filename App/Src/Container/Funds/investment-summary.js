@@ -853,7 +853,7 @@ export default function InvestmentSummary(props) {
         };
 
         try {
-            let response = await Service(get, api, params, undefined, true);
+            let response = await Service(get, api, params, undefined, 'v3');
 
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
@@ -967,7 +967,7 @@ export default function InvestmentSummary(props) {
         }
 
         try {
-            let response = await Service(get, api, params, undefined, true);
+            let response = await Service(get, api, params, undefined, 'v3');
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
@@ -1043,7 +1043,7 @@ export default function InvestmentSummary(props) {
             params.sip = sip_amount
         }
         try {
-            let response = await Service(get, api, params, undefined, true);
+            let response = await Service(get, api, params, undefined, 'v3');
             console.log(api, 'response |===========> ', response);
 
             if (response.status_code == 200) {

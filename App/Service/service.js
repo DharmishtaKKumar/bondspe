@@ -19,13 +19,13 @@ var Service = async function (isGet, api, params, auth_token, isV2) {
     
     try {
         var API_URL = Config.API_URL_AUTH + api;
-        
         if (isV2 == true) {
             API_URL = API_URL.replace('v1', 'v2');
-            console.log('API_URL |', API_URL);
         } else if (isV2 == 'v3') {
             API_URL = API_URL.replace('v1', 'v3');
         }
+
+        console.log('API_URL >>', API_URL);
         if (isGet) {  // get request
             return await await axios.get(API_URL, {
                 headers: {

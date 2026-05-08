@@ -67,7 +67,7 @@ export default function AuthBankDetails(props) {
 
         try {
             setApiLoading(true);
-            let response = await Service(is_get, api, params, undefined, true);
+            let response = await Service(is_get, api, params, undefined, 'v3');
             console.log(api, 'response |', response, params);
             
             if (response.status_code == 200) {

@@ -6,7 +6,7 @@
 */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking, Image } from 'react-native';
+import { View, AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
@@ -15,22 +15,29 @@ import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from '../../Components/Header';
 import { PrimaryButton } from '../../Components/Button';
-import { CustomInputV2 } from '../../Components/FormElement';
+import { CustomInputV2, DatePicker, PhoneInput, RadioGroup } from '../../Components/FormElement';
 import { Service } from '../../../Service';
 import { _getSignupProgress } from '../../../Helper';
 import { NRIWarningModal } from '../../Components/Modal';
 import { Store } from '../../../Store';
 import { useSelector } from 'react-redux';
 
+const NRI_OPTIONS = [
+    { id: 1, label: 'Yes' },
+    { id: 2, label: 'No' },
+];
+
 export default function ConfirmPAN(props) {
 
     // navigation variables
     const navigation = useNavigation();
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+    const USER_DATA = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
 
     // reference variables
     const panRef = useRef();
     const nameRef = useRef();
+    const phoneRef = useRef();
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(false);
@@ -41,14 +48,34 @@ export default function ConfirmPAN(props) {
     const [name, setName] = useState('');
     const [validName, setValidName] = useState(false);
     const [namerError, setNameError] = useState('');
+    const [dateOfBirth, setDateOfBirth] = useState('');
+    const [dateOfBirthError, setDateOfBirthError] = useState('');
+    const [maxDate, setMaxDate] = useState(null);
+    const [nriOption, setNriOption] = useState(2);
+    const [phone, setPhone] = useState(USER_DATA?.phone?.number ?? '');
+    const [phoneError, setPhoneError] = useState('');
+    const [countryCode, setCountryCode] = useState(USER_DATA?.phone?.country_code ?? '+91');
     const [nriModal, setNriModal] = useState(false);
 
-    useEffect(()=> {
+    useEffect(() => {
+        // 18 years ago = max date for DOB
+        let today = new Date();
+        let max = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+        setMaxDate(max);
+
         if (SIGNUP_PROGRESS_DATA?.kyc_data?.status === 'KYC_REJECTED') {
             setPan(SIGNUP_PROGRESS_DATA?.kyc_data?.pan ?? '');
             setName(SIGNUP_PROGRESS_DATA?.kyc_data?.name ?? '');
         }
     }, [])
+
+    useEffect(() => {
+        setDateOfBirthError('');
+    }, [dateOfBirth]);
+
+    useEffect(() => {
+        setPhoneError('');
+    }, [phone, countryCode]);
 
     useEffect(() => {
         setPanError('');
@@ -71,6 +98,22 @@ export default function ConfirmPAN(props) {
     function _handleButton() {
         navigation.popToTop()
         setNriModal(false);
+    }
+
+    // handle date of birth selection
+    function _handleDate(date) {
+        setDateOfBirth(date.string);
+    }
+
+    // handle NRI option selection
+    function _handleNriSelect(id) {
+        setNriOption(id);
+    }
+
+    // handle country code selection
+    function _handleCountryCode(code) {
+        setCountryCode(code);
+        setPhone('');
     }
 
     // fields validation
@@ -106,6 +149,23 @@ export default function ConfirmPAN(props) {
             }
             status = false;
         }
+        if (dateOfBirth.length == 0) {
+            setDateOfBirthError('Please select your date of birth');
+            status = false;
+        }
+        if (phone.length == 0) {
+            setPhoneError('Please enter your phone number');
+            if (phoneRef.current) {
+                phoneRef.current.focus();
+            }
+            status = false;
+        } else if (countryCode == '+91' && phone.length != 10) {
+            setPhoneError('Please enter a valid phone number');
+            if (phoneRef.current) {
+                phoneRef.current.focus();
+            }
+            status = false;
+        }
         return status;
     }
 
@@ -118,12 +178,16 @@ export default function ConfirmPAN(props) {
             let params = {
                 pan: pan,
                 name: name,
+                dob: dateOfBirth,
+                is_nri: nriOption == 1,
+                mobile: phone,
+                country_code: countryCode,
             }
 
             try {
                 Keyboard.dismiss();
                 setApiLoading(true);
-                let response = await Service(get, api, params, undefined, true);
+                let response = await Service(get, api, params, undefined, 'v3');
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
@@ -197,7 +261,7 @@ export default function ConfirmPAN(props) {
                         editable={true}
                         inputRef={nameRef}
                         placeholderTextColor={COLORS.LAVENDER_GREY}
-                        validInput={validName}
+                        // validInput={validName}
                         returnKeyType={'done'}
                         keyboardType={'default'}
                         secureTextEntry={false}
@@ -212,9 +276,41 @@ export default function ConfirmPAN(props) {
                             setName(value);
                         }} />
 
-                        <Image source={require('../../../Assets/images/pan.png')}
-                            resizeMode={'contain'}
-                            style={[Styles.Width246, Styles.height240, Styles.alignSelfCenter, Styles.marginTop28]} />
+                    {/* date of birth */}
+                    <DatePicker label={'Date of birth*'}
+                        isV2={true}
+                        maxDate={maxDate}
+                        value={dateOfBirth}
+                        error={dateOfBirthError}
+                        onConfirm={_handleDate} />
+
+                    {/* phone */}
+                    <PhoneInput id={'phone'}
+                        isV2={true}
+                        isCountriesDisabled={false}
+                        countryCode={countryCode}
+                        label={'Phone number*'}
+                        placeholder={'Enter phone number'}
+                        value={phone}
+                        focusId={focusId}
+                        editable={true}
+                        inputRef={phoneRef}
+                        error={phoneError}
+                        returnKeyType={'done'}
+                        keyboardType={'number-pad'}
+                        onFocus={() => setFocusId('phone')}
+                        onBlur={() => setFocusId('')}
+                        onChangeCountryCode={_handleCountryCode}
+                        onChangeText={(value) => setPhone(value)} />
+
+                    {/* NRI option */}
+                    <RadioGroup data={NRI_OPTIONS}
+                        type={2}
+                        wrapperStyle={{ paddingHorizontal: 0 }}
+                        label={'Are you a NRI investor?*'}
+                        addMargin={true}
+                        selectedItem={nriOption}
+                        onSelectItem={_handleNriSelect} />
                 </ScrollView>
 
                 {/* get started button */}
