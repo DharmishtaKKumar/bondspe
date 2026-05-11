@@ -407,7 +407,7 @@ function Funds(props) {
                                             showsVerticalScrollIndicator={false}
                                             keyExtractor={(item, i) => `key-${i}`}
                                             style={[Styles.flexGrowOne]}
-                                            contentContainerStyle={[searchQuery.length == 0 && Styles.paddingBottom184]}
+                                            contentContainerStyle={[{paddingBottom: CONSTANTS.Width200}]}
                                             onEndReachedThreshold={0.01}
                                             onEndReached={() => {
                                                 _handlePagination();
