@@ -18,6 +18,7 @@ import { PrimaryButton } from '../../Components/Button';
 import { Service } from '../../../Service';
 import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 import { KYCStepProgressCard } from '../../Components/Cards';
+import { BankVerifyingModal, InfoModal } from '../../Components/Modal';
 import { _getSignupProgress } from '../../../Helper';
 import { Store } from '../../../Store';
 
@@ -31,14 +32,30 @@ export default function AuthBankDetails(props) {
     const [screenLoading, setScreenLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
     const [isKycComplaint, setIsKycComplaint] = useState(Store.getState().Reducer.SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
+    const [isNRI, setIsNRI] = useState(Store.getState().Reducer.SIGNUP_PROGRESS_DATA?.kyc_data?.is_nri == true);
     const [banksList, setBanksList] = useState([]);
     const [defaultBankIndex, setDefaultBankIndex] = useState(0);
+    const [showVerifyingModal, setShowVerifyingModal] = useState(false);
+    const [showConsecutiveFailureModal, setShowConsecutiveFailureModal] = useState(false);
+
+    // ref for verification poll timer
+    const verifyTimeoutRef = useRef(null);
 
     useEffect(() => {
         if (isFocused) {
             _getBankDetails();
         }
     }, [isFocused]);
+
+    // cleanup verification poll on unmount
+    useEffect(() => {
+        return () => {
+            if (verifyTimeoutRef.current) {
+                clearTimeout(verifyTimeoutRef.current);
+                verifyTimeoutRef.current = null;
+            }
+        };
+    }, []);
 
     // Function - add another bank page
     const _addAnotherBank = async () => {
@@ -60,27 +77,91 @@ export default function AuthBankDetails(props) {
             ifsc: banksList[defaultBankIndex]?.ifsc,
             is_joint_account: banksList[defaultBankIndex]?.is_joint_account ?? false,
             is_default: true,
+            bank_proof_url: isNRI ? banksList[defaultBankIndex]?.proof ?? null : null,
         }
-        // if (isKycComplaint === false) {
-        //     params.bank_proof_url = banksList[defaultBankIndex]?.proof;
-        // }
 
         try {
             setApiLoading(true);
             let response = await Service(is_get, api, params, undefined, 'v3');
             console.log(api, 'response |', response, params);
-            
+
             if (response.status_code == 200) {
-                navigation.replace('nomineeDetailAuth', {
-                    is_kyc_compliant: isKycComplaint
-                });
+                if (isNRI) {
+                    // NRI: verification handled offline; skip polling
+                    setApiLoading(false);
+                    await _getSignupProgress();
+                    navigation.replace('nomineeDetailAuth', {
+                        is_kyc_compliant: isKycComplaint
+                    });
+                } else {
+                    // RI: poll penny-drop verification status
+                    setApiLoading(false);
+                    setShowVerifyingModal(true);
+                    _verifyBank();
+                }
             } else {
-                Toast.show({ type: 'failure', text1: response.message });
+                setApiLoading(false);
+                if (response?.data?.consecutive_bank_failure == true) {
+                    setShowConsecutiveFailureModal(true);
+                } else {
+                    Toast.show({ type: 'failure', text1: response.message });
+                }
             }
-            setApiLoading(false);
         } catch (error) {
             console.log(api, 'catch error |', error);
+            setApiLoading(false);
         }
+    }
+
+    // API - check bank verification status (RI penny-drop)
+    const _verifyBank = async () => {
+        let is_get = true;
+        let api = 'kyc/check-bank-verification';
+        try {
+            let response = await Service(is_get, api, null, undefined, 'v3');
+            console.log(api, 'response |', response);
+
+            if (response.status_code == 200) {
+                let status = response.data?.status;
+                if (status === 'SUCCESS') {
+                    setShowVerifyingModal(false);
+                    await _getSignupProgress();
+                    navigation.replace('nomineeDetailAuth', {
+                        is_kyc_compliant: isKycComplaint
+                    });
+                } else if (status === 'PENDING') {
+                    if (isFocused) {
+                        verifyTimeoutRef.current = setTimeout(() => {
+                            _verifyBank();
+                        }, 10000);
+                    }
+                } else if (status === 'FAILED') {
+                    setShowVerifyingModal(false);
+                    if (response?.data?.proof_required == true) {
+                        navigation.replace('verifyBank');
+                    } else {
+                        Toast.show({ type: 'failure', text1: response.data?.message ?? 'Bank verification failed' });
+                    }
+                }
+            } else {
+                setShowVerifyingModal(false);
+                if (response?.data?.consecutive_bank_failure == true) {
+                    setShowConsecutiveFailureModal(true);
+                } else {
+                    Toast.show({ type: 'failure', text1: response.message });
+                }
+            }
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+            setShowVerifyingModal(false);
+        }
+    }
+
+    // handle consecutive-failure modal -> route to support
+    const _handleGetHelp = () => {
+        setShowConsecutiveFailureModal(false);
+        navigation.popToTop();
+        navigation.navigate('support');
     }
 
     // API - getting bank details
@@ -203,6 +284,23 @@ export default function AuthBankDetails(props) {
                                     onPress={() => _handleVerify()} />
                             </View>
                         </View>
+                    )
+                }
+
+                {
+                    (showVerifyingModal) && (
+                        <BankVerifyingModal visible={showVerifyingModal} />
+                    )
+                }
+
+                {
+                    (showConsecutiveFailureModal) && (
+                        <InfoModal show={showConsecutiveFailureModal}
+                            image={require('../../../Assets/images/bank-pending.png')}
+                            title={'Verification unsuccessful'}
+                            description={`We're unable to verify your bank account after multiple attempts. Please contact our support team for assistance.`}
+                            primaryBtnTxt={'Get help'}
+                            onPrimarySubmit={_handleGetHelp} />
                     )
                 }
             </View>

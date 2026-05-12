@@ -423,6 +423,18 @@ function Login() {
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
+                <Stack.Screen name='verifyBank'
+                    component={VerifyBankAccount}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='support'
+                    component={Support}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
             </Stack.Navigator>
         </>
     )

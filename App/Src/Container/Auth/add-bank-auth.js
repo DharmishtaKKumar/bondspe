@@ -9,7 +9,7 @@
 import React, { useState, useRef, Fragment, useEffect, memo } from 'react';
 import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform, Image, Modal, Keyboard } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 
 //manual imports
@@ -20,7 +20,7 @@ import { CustomHeader } from "../../Components/Header";
 import { PrimaryButton } from '../../Components/Button';
 import { CustomInputV2, Dropdown, FileSelector, RadioGroup } from '../../Components/FormElement';
 import { Store } from '../../../Store';
-import { InfoModal } from '../../Components/Modal';
+import { BankVerifyingModal, InfoModal } from '../../Components/Modal';
 import { _getSignupProgress } from '../../../Helper';
 import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 import { KYCStepProgressCard } from '../../Components/Cards';
@@ -40,16 +40,19 @@ export default function AddBankAuth(props) {
 
     // navigation variables
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
 
     // reference variables
     const accountNumberRef = useRef();
     const nameRef = useRef();
     const ifscCodeRef = useRef();
+    const verifyTimeoutRef = useRef(null);
 
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
     const [isKycComplaint, setIsKycComplaint] = useState(Store.getState().Reducer.SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
+    const [isNRI, setIsNRI] = useState(Store.getState().Reducer.SIGNUP_PROGRESS_DATA?.kyc_data?.is_nri == true);
     const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
     const [focusId, setFocusId] = useState('');
     const [accountNumber, setAccountNumber] = useState('');
@@ -63,6 +66,8 @@ export default function AddBankAuth(props) {
     const [bankDoc, setBankDoc] = useState('');
     const [bankDocError, setBankDocError] = useState('');
     const [showpennyDropSuccessModal, setShowpennyDropSuccessModal] = useState(false);
+    const [showVerifyingModal, setShowVerifyingModal] = useState(false);
+    const [showConsecutiveFailureModal, setShowConsecutiveFailureModal] = useState(false);
     const [ifscTrue, setIfscTrue] = useState(false);
     const [bankList, setBankList] = useState([]);
     const [bankError, setBankError] = useState('');
@@ -71,6 +76,16 @@ export default function AddBankAuth(props) {
     const [branchError, setBranchError] = useState('');
     const [selectedBranchId, setSelectedBranchId] = useState(null);
     const [loadBranch, setLoadBranch] = useState(false);
+
+    // Cleanup verification poll timer on unmount
+    useEffect(() => {
+        return () => {
+            if (verifyTimeoutRef.current) {
+                clearTimeout(verifyTimeoutRef.current);
+                verifyTimeoutRef.current = null;
+            }
+        };
+    }, []);
 
     useEffect(() => {
         _getDetails();
@@ -126,8 +141,9 @@ export default function AddBankAuth(props) {
     }
 
     // Function - add nominee details page
-    const _addNomineeDetails = () => {
+    const _addNomineeDetails = async () => {
         setShowpennyDropSuccessModal(false);
+        await _getSignupProgress();
         navigation.popToTop();
         navigation.replace('nomineeDetailAuth', {
             is_kyc_compliant: isKycComplaint
@@ -180,12 +196,10 @@ export default function AddBankAuth(props) {
             ifscCodeRef.current.focus();
             return false;
         }
-        // if (isKycComplaint === false) {
-        //     if (bankDoc.length == 0) {
-        //         setBankDocError('Please upload the required document');
-        //         return false;
-        //     }
-        // }
+        if (isNRI == true && bankDoc.length == 0) {
+            setBankDocError('Please upload the required document');
+            return false;
+        }
         return true;
     }
 
@@ -203,7 +217,7 @@ export default function AddBankAuth(props) {
                 ifsc: ifscCode,
                 is_joint_account: isJointAccount == 1 ? true : false,
                 is_default: true,
-                // bank_proof_url: !isKycComplaint ? bankDoc : null
+                bank_proof_url: isNRI ? bankDoc : null,
             }
 
             try {
@@ -213,17 +227,81 @@ export default function AddBankAuth(props) {
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
+                    if (isNRI) {
+                        // NRI: verification handled offline; skip polling
+                        setApiLoading(false);
+                        setTimeout(() => {
+                            setShowpennyDropSuccessModal(true);
+                        }, Platform.OS == 'ios' ? 1000 : 200);
+                    } else {
+                        // RI: penny-drop verification — poll status
+                        setApiLoading(false);
+                        setShowVerifyingModal(true);
+                        _verifyBank();
+                    }
+                } else {
+                    setApiLoading(false);
+                    if (response?.data?.consecutive_bank_failure == true) {
+                        setShowConsecutiveFailureModal(true);
+                    } else {
+                        Toast.show({ type: 'failure', text1: response.message });
+                    }
+                }
+            } catch (error) {
+                console.log(api, 'catch error |', error);
+                setApiLoading(false);
+            }
+        }
+    }
+
+    // API - check bank verification status (RI penny-drop)
+    const _verifyBank = async () => {
+        let is_get = true;
+        let api = 'kyc/check-bank-verification';
+        try {
+            let response = await Service(is_get, api, null, undefined, 'v3');
+            console.log(api, 'response |', response);
+
+            if (response.status_code == 200) {
+                let status = response.data?.status;
+                if (status === 'SUCCESS') {
+                    setShowVerifyingModal(false);
                     setTimeout(() => {
                         setShowpennyDropSuccessModal(true);
-                    }, Platform.OS == 'ios' ? 1000 : 200);
+                    }, Platform.OS == 'ios' ? 600 : 200);
+                } else if (status === 'PENDING') {
+                    if (isFocused) {
+                        verifyTimeoutRef.current = setTimeout(() => {
+                            _verifyBank();
+                        }, 10000);
+                    }
+                } else if (status === 'FAILED') {
+                    setShowVerifyingModal(false);
+                    if (response?.data?.proof_required == true) {
+                        navigation.replace('verifyBank');
+                    } else {
+                        Toast.show({ type: 'failure', text1: response.data?.message ?? 'Bank verification failed' });
+                    }
+                }
+            } else {
+                setShowVerifyingModal(false);
+                if (response?.data?.consecutive_bank_failure == true) {
+                    setShowConsecutiveFailureModal(true);
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });
                 }
-                setApiLoading(false);
-            } catch (error) {
-                console.log(api, 'catch error |', error);
             }
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+            setShowVerifyingModal(false);
         }
+    }
+
+    // handle consecutive failure get help
+    const _handleGetHelp = () => {
+        setShowConsecutiveFailureModal(false);
+        navigation.popToTop();
+        navigation.navigate('support');
     }
 
     // API - get details from signup progress
@@ -448,8 +526,8 @@ export default function AddBankAuth(props) {
                                         selectedItem={isJointAccount}
                                         onSelectItem={(id, type) => setIsJointAccount(id)} />
 
-                                    {/* {
-                                        (isKycComplaint == false) && (
+                                    {
+                                        (isNRI == true) && (
                                             <FileSelector label={"Cancelled cheque image*(max. 5mb) "}
                                                 fileName={bankDoc}
                                                 isV2={true}
@@ -461,7 +539,7 @@ export default function AddBankAuth(props) {
                                                 onToastError={_handleToastError}
                                                 onSelect={_handleFileSelect} />
                                         )
-                                    } */}
+                                    }
                                 </View>
                             </ScrollView>
 
@@ -476,6 +554,12 @@ export default function AddBankAuth(props) {
                 }
 
                 {
+                    (showVerifyingModal) && (
+                        <BankVerifyingModal visible={showVerifyingModal} />
+                    )
+                }
+
+                {
                     (showpennyDropSuccessModal) && (
                         <InfoModal show={showpennyDropSuccessModal}
                             image={require('../../../Assets/images/success.png')}
@@ -483,6 +567,17 @@ export default function AddBankAuth(props) {
                             description={'Now you can create the SIP mandate for smooth investments.'}
                             primaryBtnTxt={'Add Nominee Details'}
                             onPrimarySubmit={_addNomineeDetails} />
+                    )
+                }
+
+                {
+                    (showConsecutiveFailureModal) && (
+                        <InfoModal show={showConsecutiveFailureModal}
+                            image={require('../../../Assets/images/bank-pending.png')}
+                            title={'Verification unsuccessful'}
+                            description={`We're unable to verify your bank account after multiple attempts. Please contact our support team for assistance.`}
+                            primaryBtnTxt={'Get help'}
+                            onPrimarySubmit={_handleGetHelp} />
                     )
                 }
 
