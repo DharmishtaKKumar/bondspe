@@ -34,7 +34,7 @@ export default function RebalanceConfirmationModal(props) {
     const [second, setSecond] = useState(0);
     const [type, setType] = useState(props.type);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
-    const [UIStatus, setUIStatus] = useState(0);
+    const [UIStatus, setUIStatus] = useState(1);
 
     useEffect(() => {
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
@@ -96,7 +96,6 @@ export default function RebalanceConfirmationModal(props) {
         } else {
             props.onClose();
             navigation.popToTop();
-            navigation.navigate('orders');
         }
     }
 
@@ -246,16 +245,20 @@ export default function RebalanceConfirmationModal(props) {
 
                         {/* cancel and redeem button */}
                         <View style={[Styles.row, Styles.spaceBetween, Styles.margin16, Styles.marginTop24, Styles.safeAreaBottom]}>
-                            <View style={[Styles.flexOne, Styles.marginRight8]}>
-                                <SecondaryButton
-                                    btnStyle={[Styles.borderRadius10]}
-                                    label={UIStatus == 0 ? 'Cancel' : 'Home'}
-                                    onPress={_onClose} />
-                            </View>
-                            <View style={[Styles.flexOne, Styles.marginLeft8]}>
+                            {
+                                (UIStatus == 0) && (
+                                    <View style={[Styles.flexOne, Styles.marginRight8]}>
+                                        <SecondaryButton
+                                            btnStyle={[Styles.borderRadius10]}
+                                            label={'Cancel'}
+                                            onPress={_onClose} />
+                                    </View>
+                                )
+                            }
+                            <View style={[Styles.flexOne]}>
                                 <PrimaryButton loading={apiLoading}
                                     btnStyle={[Styles.borderRadius10]}
-                                    label={UIStatus == 0 ? 'Confirm' : 'View Orders'}
+                                    label={UIStatus == 0 ? 'Confirm' : 'Home'}
                                     onPress={() => _handleConfirm()} />
                             </View>
                         </View>

@@ -59,6 +59,7 @@ import SipFilterModal from "./SipFilter";
 import ManageSipModal from "./manage-sip";
 import UpiPaymentLoaderModal from './upi-payment-loader';
 import UploadexternalPortfolioQRModal from './upload-external-portfolio-qr';
+import FatcaUpdatesModal from "./fatca-updates";
 import RebalanceConfirmationModal from './rebalance-confirmation';
 
 export {
@@ -68,7 +69,6 @@ export {
     CancelSIPModal, CalculateCorpusModal, EditGoalModal, ManageEmailModal, LogoutModal, ImageSelector, DigiLockerModal, HowItWorksModal,
     FirstInvestmentModal, ManageSipModal, SipFilterModal, Bank, BankBranch, NRIWarningModal, AccountOpeningModal, FamilyList, RemoveFamMember, KycStatusCheckModal, 
     CountriesModal, ExternalFundStatus, IdentityDocument, InfoModal, ActionModal, MandateInfoModal, ImagePreviewModal,
-    PortfolioFilterModal, OrderFilterModalV2, UpiPaymentLoaderModal, UploadexternalPortfolioQRModal, RebalanceConfirmationModal,
-    
+    PortfolioFilterModal, OrderFilterModalV2, UpiPaymentLoaderModal, UploadexternalPortfolioQRModal, FatcaUpdatesModal, RebalanceConfirmationModal
 }
 

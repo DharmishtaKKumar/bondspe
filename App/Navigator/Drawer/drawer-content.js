@@ -215,7 +215,7 @@ export default function DrawerContent({ navigation }) {
                         navigationId={'personalFinance'}
                         icon={'risk-profiling'} />
 
-                    {/* risk profiling */}
+                    {/* PMS */}
                     <DrawerItem label={'PMS'}
                         navigationId={'portfolio-management-services'}
                         icon={'risk-profiling'} />

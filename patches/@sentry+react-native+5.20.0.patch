@@ -1,0 +1,40 @@
+diff --git a/node_modules/@sentry/react-native/dist/js/tools/vendor/metro/utils.js b/node_modules/@sentry/react-native/dist/js/tools/vendor/metro/utils.js
+index 5e43d56..4737573 100644
+--- a/node_modules/@sentry/react-native/dist/js/tools/vendor/metro/utils.js
++++ b/node_modules/@sentry/react-native/dist/js/tools/vendor/metro/utils.js
+@@ -2,7 +2,8 @@
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.createDefaultMetroSerializer = exports.getSortedModules = void 0;
+ const baseJSBundle = require("metro/src/DeltaBundler/Serializers/baseJSBundle");
+-const sourceMapString = require("metro/src/DeltaBundler/Serializers/sourceMapString");
++const sourceMapStringMod = require("metro/src/DeltaBundler/Serializers/sourceMapString");
++const sourceMapString = typeof sourceMapStringMod === "function" ? sourceMapStringMod : sourceMapStringMod.sourceMapString;
+ const bundleToString = require("metro/src/lib/bundleToString");
+ /**
+  * This function ensures that modules in source maps are sorted in the same
+diff --git a/node_modules/@sentry/react-native/ios/RNSentry.h b/node_modules/@sentry/react-native/ios/RNSentry.h
+index f07dee1..b3cc498 100644
+--- a/node_modules/@sentry/react-native/ios/RNSentry.h
++++ b/node_modules/@sentry/react-native/ios/RNSentry.h
+@@ -1,7 +1,7 @@
+ #if __has_include(<React/RCTBridge.h>)
+ #import <React/RCTBridge.h>
+ #else
+-#import "RCTBridge.h"
++#import <React/RCTBridge.h>
+ #endif
+ 
+ #import <dlfcn.h>
+diff --git a/node_modules/@sentry/react-native/ios/RNSentry.mm b/node_modules/@sentry/react-native/ios/RNSentry.mm
+index aa9362c..b02afe3 100644
+--- a/node_modules/@sentry/react-native/ios/RNSentry.mm
++++ b/node_modules/@sentry/react-native/ios/RNSentry.mm
+@@ -4,7 +4,7 @@
+ #if __has_include(<React/RCTConvert.h>)
+ #import <React/RCTConvert.h>
+ #else
+-#import "RCTConvert.h"
++#import <React/RCTConvert.h>
+ #endif
+ 
+ #if __has_include(<hermes/hermes.h>) && SENTRY_PROFILING_SUPPORTED

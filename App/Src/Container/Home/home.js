@@ -21,7 +21,7 @@ import Carousel from 'react-native-reanimated-carousel';
 import { Store } from '../../../Store';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { SectionTitle } from '../../Components/FormElement';
-import { WelcomeModal, IndexFundModal, HowItWorksModal, AccountOpeningModal, UpdateNomineeModal } from '../../Components/Modal';
+import { WelcomeModal, IndexFundModal, HowItWorksModal, AccountOpeningModal, UpdateNomineeModal, FatcaUpdatesModal } from '../../Components/Modal';
 import { FundCard, GoalCard, MfCard, KYCCard, InvestmentSummaryCard, KYCStatusCard, ImportFundCard, FundCardV2 } from '../../Components/Cards';
 import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
@@ -90,6 +90,7 @@ export default function Home() {
     const [isMasked, setIsMasked] = useState(false);
     const [showUpdateNomineeModal, setShowUpdateNomineeModal] = useState(false);
     const [bannerList, setBannerList] = useState([]);
+    const [showFatcaUpdateModal, setShowFatcaUpdateModal] = useState(false);
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -254,6 +255,14 @@ export default function Home() {
         setShowUpdateNomineeModal(false);
     }
 
+    // handle fatca updates modal
+    const _handleFatcaUpdates = (status) => {
+        setShowFatcaUpdateModal(false);
+        if (status) {
+            navigation.navigate('fatcaUpdates');
+        }
+    }
+
     // handel indexFund modal
     function _handleIndexFundModal(status) {
         setShowIndexFundModal(false);
@@ -390,9 +399,14 @@ export default function Home() {
                 Toast.show({ type: 'failure', text1: response.message });
             };
 
+            let user_data = Store.getState().Reducer.USER_DATA;
+            // if (user_data?.fatca_updated == false) {
+            //     setShowFatcaUpdateModal(true);
+            // } else
             if (!PROFILE?.nominee_updated) {
                 setShowUpdateNomineeModal(true);
             }
+
             setPageLoadingStatus(false);
 
         } catch (error) {
@@ -970,6 +984,13 @@ export default function Home() {
                     <UpdateNomineeModal show={showUpdateNomineeModal}
                         handleClose={_handleUpdateNominee} />
                 }
+
+                {/* fatca updates modal */}
+                {/* {
+                    (showFatcaUpdateModal) &&
+                    <FatcaUpdatesModal show={showFatcaUpdateModal}
+                        handleClose={_handleFatcaUpdates} />
+                } */}
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

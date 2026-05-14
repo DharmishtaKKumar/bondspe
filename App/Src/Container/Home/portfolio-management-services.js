@@ -154,7 +154,7 @@ export default function PortfolioManagementServices(props) {
                                 {
                                     (selectedTab == 1) ? (
                                         <View style={[Styles.flexOne]}>
-                                            <InvestmentSummaryCard isMasked={isMasked}
+                                            <InvestmentSummaryCard
                                                 data={overviewData?.portfolio}
                                                 type={3} />
 

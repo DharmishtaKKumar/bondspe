@@ -13,7 +13,7 @@ import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import RNFetchBlob from 'react-native-blob-util';
 import DeviceInfo from 'react-native-device-info';
-import { generatePDF } from 'react-native-html-to-pdf';
+import RNHTMLtoPDF from 'react-native-html-to-pdf';
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -23,6 +23,7 @@ import Accordion from 'react-native-collapsible/Accordion';
 import { DateRangePicker } from '../../Components/FormElement';
 import { PrimaryButton, SecondaryButton } from '../../Components/Button';
 import { Service } from '../../../Service';
+import { REPORT_LOGO_DATA_URI } from './reportLogo';
 
 // Report details data
 const REPORT_DETAILS = [
@@ -276,6 +277,7 @@ export default function Reports(props) {
                     : 'profile/holdings-html';
         let is_get = false;
         let params = null;
+        let isV2 = (id == 3) ? true : false;
 
         if (id != 3) {
             params = {
@@ -289,7 +291,7 @@ export default function Reports(props) {
         }
 
         try {
-            let response = await Service(is_get, api, params, undefined, true);
+            let response = await Service(is_get, api, params, undefined, isV2);
             console.log(api, 'response:', response, params);
 
             if (response.status_code == 400 || response.status == 'error') {
@@ -306,13 +308,20 @@ export default function Reports(props) {
                         : 'holdings-report';
             const file_name = `${report_name}-${Date.now()}`;
 
+            const html_with_logo = typeof response === 'string'
+                ? response.replace(
+                    /(<img\b[^>]*\bclass=["'][^"']*\bheader-logo\b[^"']*["'][^>]*\bsrc=)(["'])\2/i,
+                    `$1"${REPORT_LOGO_DATA_URI}" style="margin-top:8px;margin-right:8px"`,
+                )
+                : response;
+
             // A4 landscape in points (72 dpi): 842 x 595
             let options = {
-                html: response,
+                html: html_with_logo,
                 fileName: file_name,
             };
 
-            let pdf = await generatePDF(options);
+            let pdf = await RNHTMLtoPDF.convert(options);
 
             if (Platform.OS === 'ios') {
                 RNFetchBlob.ios.openDocument(pdf.filePath);

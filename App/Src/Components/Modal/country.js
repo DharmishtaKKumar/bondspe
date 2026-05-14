@@ -72,7 +72,7 @@ export default function Country(props) {
 
             {/* name of the  dropdown and list*/}
             <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal24, Styles.paddingTop24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.maxHeightFull80]}>
+                <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal24, Styles.paddingTop24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, { height: '85%'}]}>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingTop4]}>
@@ -113,6 +113,7 @@ export default function Country(props) {
                         bounces={false}
                         overScrollMode={'never'}
                         showsVerticalScrollIndicator={false}
+                        keyboardShouldPersistTaps={true}
                         keyExtractor={(item, i) => `key-${i}`}
                         renderItem={({ item, index }) => {
                             return (
