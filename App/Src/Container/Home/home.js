@@ -198,9 +198,11 @@ export default function Home() {
             // });
         } else if (banner.type == 2) {
             navigation.navigate('explorefund');
-        } else if (banner.type == 3) {
-            navigation.navigate('rebalance', { id: homeData?.rebalance_run_id});
         }
+        // Rebalance banner navigation disabled
+        // else if (banner.type == 3) {
+        //     navigation.navigate('rebalance', { id: homeData?.rebalance_run_id});
+        // }
     }
 
     // handle kyc card navigation
@@ -653,7 +655,8 @@ export default function Home() {
                                 </TouchableOpacity>
                             }
 
-                            {
+                            {/* Rebalance banner disabled */}
+                            {/* {
                                 (homeData?.rebalance_available == true) &&
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     style={[Styles.paddingLeft16, Styles.marginTop16]}
@@ -662,7 +665,7 @@ export default function Home() {
                                         resizeMode={'cover'}
                                         style={[Styles.width328, Styles.height144, Styles.borderRadius24]} />
                                 </TouchableOpacity>
-                            }
+                            } */}
 
                             <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
                                 <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }]}>

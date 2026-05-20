@@ -29,13 +29,15 @@ import * as Clarity from '@microsoft/react-native-clarity';
 import JailMonkey from 'jail-monkey';
 
 // manual import
-import { Home, Goals, PortfolioManagementServices, PMSTransactionDetail } from '../Src/Container/Home';
+import { Home, Goals } from '../Src/Container/Home';
+// import { PortfolioManagementServices, PMSTransactionDetail } from '../Src/Container/Home'; // PMS flow disabled
 import { FundDetail, Funds, InvestmentSummary } from '../Src/Container/Funds';
 import { CancelSIP, EditSip, SIPListing, SipDetails } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing, OrdersListingV2 } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
 import { AddEditBank, ConnectivityError, CreateMandate, CreateTicket, ManageBank, ManageBankDetails, ManageFamily, ManageNominee, Refer, Reports, Support, YoutubeVideoPlayer, JailbrokenDevice } from '../Src/Container/Other';
-import { ExternalFundsModal, Portfolio, Redeem, InvestedMf, InvestedGoal, InvestedBasket, PortfolioAnalysis, FetchExternalPortfolio, Rebalance } from '../Src/Container/Portfolio';
+import { ExternalFundsModal, Portfolio, Redeem, InvestedMf, InvestedGoal, InvestedBasket, PortfolioAnalysis, FetchExternalPortfolio } from '../Src/Container/Portfolio';
+// import { Rebalance } from '../Src/Container/Portfolio'; // Rebalance flow disabled
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin, VerifySignupOTP, ConfirmPAN, ReviewDetails, AuthPersonalDetails, AuthNomineeDetails, StartInvestment, SelectBankAuth, AddBankAuth, AuthAttachDocuments, AuthESignDocuments, InitialInvestOptions, AuthBankDetails, MandatoryInvestmentInfo } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import { COLORS, CONSTANTS, Styles } from '../Theme';
@@ -698,12 +700,13 @@ function SingIn() {
                             headerShown: false,
                             ...TransitionPresets.SlideFromRightIOS
                         }} />
-                    <Stack.Screen name='rebalance'
+                    {/* Rebalance flow disabled */}
+                    {/* <Stack.Screen name='rebalance'
                         component={Rebalance}
                         options={{
                             headerShown: false,
                             ...TransitionPresets.SlideFromRightIOS
-                        }} />
+                        }} /> */}
                     <Stack.Screen name='profile'
                         component={Profile}
                         options={{
@@ -917,7 +920,8 @@ function SingIn() {
                             headerShown: false,
                             ...TransitionPresets.SlideFromRightIOS
                         }} />
-                    <Stack.Screen name='portfolio-management-services'
+                    {/* PMS flow disabled */}
+                    {/* <Stack.Screen name='portfolio-management-services'
                         component={PortfolioManagementServices}
                         options={{
                             headerShown: false,
@@ -928,7 +932,7 @@ function SingIn() {
                         options={{
                             headerShown: false,
                             ...TransitionPresets.SlideFromRightIOS
-                        }} />
+                        }} /> */}
                 </Stack.Group>
 
                 <Stack.Group screenOptions={{ presentation: 'modal' }}>
