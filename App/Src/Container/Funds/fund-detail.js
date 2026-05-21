@@ -303,13 +303,13 @@ function FundDetail(props) {
                 setChartFilterId(response.data.fund_perf_filters[0].filter_type);
 
                 let trailingReturns = response.data.trailing_returns;
-                let threeYrPeriod = trailingReturns.filter(timePeriod => timePeriod.period == '3Y'); //  filtering if we have time period 3y 
-                let filteredReturn = trailingReturns[trailingReturns.length - 2] // if we don't have time period 3y we will filter the data of last 2nd one
+                let threeYrPeriod = trailingReturns.filter(timePeriod => timePeriod.period == '3Y'); //  filtering if we have time period 3y
+                let filteredReturn = trailingReturns[Math.max(trailingReturns.length - 2, 0)] // if we don't have time period 3y we will filter the data of last 2nd one, or the only entry if just one exists
 
                 if (threeYrPeriod.length > 0) {
                     setReturnInYr(threeYrPeriod);
                     setReturnsPercentage(threeYrPeriod[0].fund)
-                } else {
+                } else if (filteredReturn) {
                     setReturnInYr(filteredReturn);
                     setReturnsPercentage(filteredReturn.fund)
                 }

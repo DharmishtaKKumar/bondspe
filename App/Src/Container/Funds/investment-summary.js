@@ -1727,7 +1727,7 @@ export default function InvestmentSummary(props) {
                         show={showOrderSuccessModal}
                         date={sipDate}
                         suffixe={suffixes}
-                        isAuthflow={props.route.params?.isAuthflow ?? false}
+                        isAuthflow={props.route.params?.authFlow ?? false}
                         message={(paymentStatus === false && upiPaymentFailedReason.trim().length > 0) && upiPaymentFailedReason}
                         onClose={_handelSuccessModal} />
                 }
