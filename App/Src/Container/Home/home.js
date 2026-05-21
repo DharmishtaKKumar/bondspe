@@ -485,12 +485,12 @@ export default function Home() {
                     <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorLightBlack, Styles.marginBottom14]}>
                         {props.data.name?.replace(' ', '\n')}
                     </Text>
-                    <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorLightBlack, Styles.marginBottom2]}>
+                    {/* <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorLightBlack, Styles.marginBottom2]}>
                         Avg Returns
                     </Text>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize10, Styles.lineHeight14, { color: '#04B488' }]}>
                         {props.data?.returns?.returns_percentage_text}
-                    </Text>
+                    </Text> */}
                 </View>
 
                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.textAlignCenter, Styles.colorGrey, Styles.marginTop4]}>
