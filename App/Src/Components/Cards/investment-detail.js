@@ -99,13 +99,13 @@ export default function InvestmentDetailCard(props) {
                             // year={data.returns.tenure} 
                             /> */}
 
-                        <Details //label={`Avg returns`}
+                        {/* <Details //label={`Avg returns`}
                             label= {`${data.returns.tenure_text} CAGR`}
                             //value={`${data.returns.returns_percentage}% (${data.returns.tenure_text})`}
                             value={`${data.returns.returns_percentage}%`}
                             isGreen= {true}
                         // year={data.returns.tenure} 
-                        />
+                        /> */}
 
                         {/* {
                             data.sip_enabled == true &&
