@@ -17,7 +17,7 @@ const LabelValueItem = ({ label, value, type }) => {
             <Text style={[Styles.interRegular, Styles.fontSize10, Styles.lineHeight14, Styles.marginBottom2, { color: '#424242' }, (type == 2) && [Styles.textAlignRight]]}>
                 {label}
             </Text>
-            <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight14, { color: '#000000' }, (type == 2) && [Styles.textAlignRight]]}>
+            <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight16, { color: '#000000' }, (type == 2) && [Styles.textAlignRight]]}>
                 {value}
             </Text>
         </View>
@@ -53,45 +53,25 @@ function PMSTransactionCard(props) {
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             onPress={() => props.onPress && props.onPress()}
             style={[Styles.padding12, Styles.borderRadius16, Styles.marginBottom16, { backgroundColor: '#F9F9F9' }]}>
-            <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween, Styles.marginBottom8]}>
-                <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.width224, { color: '#000000' }]}>
-                    {data?.fund_name}
+            <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween, Styles.marginBottom24]}>
+                <Text style={[Styles.flexOne, Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight16, Styles.marginRight4, { color: '#000000' }]}>
+                    {data?.security}
                 </Text>
 
-                <View style={[Styles.rowCenter]}>
-                    <View style={[Styles.heightWidth4, Styles.borderRadius10, Styles.marginRight4, { backgroundColor: data?.is_purchase ? '#04B488' : '#D65538' }]} />
-
+                <View style={[Styles.paddingVertical4, Styles.paddingHorizontal10, Styles.borderRadius10, { backgroundColor: '#E9E9EB'}]}>
                     <Text style={[Styles.interMedium, Styles.fontSize10, Styles.lineHeight16, { color: '#000000' }]}>
-                        {data?.transaction_type}
+                        {data?.sector}
                     </Text>
                 </View>
             </View>
 
-            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom12]}>
-                <Text style={[Styles.interMedium, Styles.fontSize8, Styles.lineHeight10, Styles.colorLiteLightGrey]}>
-                    Transaction date {data?.transaction_date}
-                </Text>
-                <Text style={[Styles.interMedium, Styles.fontSize8, Styles.lineHeight10, Styles.colorLiteLightGrey]}>
-                    Settlement date {data?.settlement_date}
-                </Text>
-            </View>
-
             <View style={[Styles.rowCenter, Styles.flexWrap]}>
-                <LabelValueItem label={'Quantity'}
-                    value={data?.quantity_text}
+                <LabelValueItem label={'Market value'}
+                    value={data?.market_value_text}
                     type={1} />
-                <LabelValueItem label={'Unit Price'}
-                    value={data?.unit_price_text}
+                <LabelValueItem label={'% of assets'}
+                    value={data?.asset_pct_text}
                     type={2} />
-                <LabelValueItem label={'Brkg'}
-                    value={data?.brokerage_text}
-                    type={1} />
-                <LabelValueItem label={'STT'}
-                    value={data?.stt_text}
-                    type={2} />
-                <LabelValueItem label={'Settlement amount'}
-                    value={data?.settlement_amount_text}
-                    type={1} />
             </View>
         </TouchableOpacity>
     )

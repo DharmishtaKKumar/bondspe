@@ -30,7 +30,7 @@ import JailMonkey from 'jail-monkey';
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
-// import { PortfolioManagementServices, PMSTransactionDetail } from '../Src/Container/Home'; // PMS flow disabled
+import { PortfolioManagementServices, PMSTransactionDetail } from '../Src/Container/Home';
 import { FundDetail, Funds, InvestmentSummary } from '../Src/Container/Funds';
 import { CancelSIP, EditSip, SIPListing, SipDetails } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing, OrdersListingV2 } from '../Src/Container/Order';
@@ -920,8 +920,7 @@ function SingIn() {
                             headerShown: false,
                             ...TransitionPresets.SlideFromRightIOS
                         }} />
-                    {/* PMS flow disabled */}
-                    {/* <Stack.Screen name='portfolio-management-services'
+                    <Stack.Screen name='portfolio-management-services'
                         component={PortfolioManagementServices}
                         options={{
                             headerShown: false,
@@ -932,7 +931,7 @@ function SingIn() {
                         options={{
                             headerShown: false,
                             ...TransitionPresets.SlideFromRightIOS
-                        }} /> */}
+                        }} />
                 </Stack.Group>
 
                 <Stack.Group screenOptions={{ presentation: 'modal' }}>

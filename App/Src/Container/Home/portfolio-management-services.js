@@ -10,7 +10,6 @@ import React, { useEffect, useState, Fragment, useRef } from "react";
 import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, ScrollView } from "react-native";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import EncryptedStorage from 'react-native-encrypted-storage';
 
 import { Service } from "../../../Service";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -40,15 +39,12 @@ export default function PortfolioManagementServices(props) {
     const [overviewData, setOverviewData] = useState(null);
     const [investmentsData, setInvestmentsData] = useState([]);
     const [transactionCardType, setTransactionCardType] = useState(1);
-    const [isMasked, setIsMasked] = useState(false);
 
     useEffect(() => {
         if (selectedTab == 1) {
             _getPortfolioOverview();
-        } else {
-            _getPortfolioInvestments();
         }
-    }, [selectedTab]);
+    }, []);
 
     // API - get overview data
     const _getPortfolioOverview = async () => {
@@ -63,33 +59,7 @@ export default function PortfolioManagementServices(props) {
 
             if (response.status_code == 200) {
                 setOverviewData(response.data);
-                let masked_status = await EncryptedStorage.getItem('@MASKED_STATUS');
-                if (masked_status === 'TRUE') {
-                    setIsMasked(true);
-                } else {
-                    setIsMasked(false);
-                }
-            }
-
-            setPageLoading(false);
-        } catch (error) {
-            console.log(api, 'catch error |', error);
-        }
-    }
-
-    // API - get investments data
-    const _getPortfolioInvestments = async () => {
-        setPageLoading(true);
-        let api = 'portfolio/transactions';
-        let is_get = true;
-        let params = null;
-
-        try {
-            let response = await Service(is_get, api, params, undefined, true);
-            console.log(api, 'response |', JSON.stringify(response), params);
-
-            if (response.status_code == 200) {
-                setInvestmentsData(response.data?.transactions);
+                setInvestmentsData(response.data?.holdings ?? []);
             }
 
             setPageLoading(false);
@@ -99,7 +69,7 @@ export default function PortfolioManagementServices(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             edges={CONSTANTS.edges}>
 
             <View style={[Styles.rowCenter, Styles.alignItemsCenter, Styles.padding16]}>
