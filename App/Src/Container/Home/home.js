@@ -198,11 +198,9 @@ export default function Home() {
             // });
         } else if (banner.type == 2) {
             navigation.navigate('explorefund');
+        } else if (banner.type == 3) {
+            navigation.navigate('rebalance', { id: homeData?.rebalance_run_id});
         }
-        // Rebalance banner navigation disabled
-        // else if (banner.type == 3) {
-        //     navigation.navigate('rebalance', { id: homeData?.rebalance_run_id});
-        // }
     }
 
     // handle kyc card navigation
@@ -656,7 +654,7 @@ export default function Home() {
                             }
 
                             {/* Rebalance banner disabled */}
-                            {/* {
+                            {
                                 (homeData?.rebalance_available == true) &&
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     style={[Styles.paddingLeft16, Styles.marginTop16]}
@@ -665,7 +663,7 @@ export default function Home() {
                                         resizeMode={'cover'}
                                         style={[Styles.width328, Styles.height144, Styles.borderRadius24]} />
                                 </TouchableOpacity>
-                            } */}
+                            }
 
                             <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
                                 <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }]}>
@@ -862,35 +860,47 @@ export default function Home() {
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                 key={index}
                                                 onPress={() => _handleYoutubePlayer(item)}
-                                                style={[Styles.borderRadius16, Styles.width156, Styles.marginRight16, { backgroundColor: '#F9FAFF', borderColor: '#E1E7FF' }, Styles.borderWidth2]}>
-                                                <Image source={{ uri: item?.thumbnail }}
-                                                    resizeMode={'cover'}
-                                                    style={[Styles.width156, Styles.height52, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]} />
+                                                style={[Styles.borderRadius16, Styles.padding8, Styles.marginRight16, { backgroundColor: '#F4F6F9', borderColor: '#E1E7FF' }, Styles.borderWidth2]}>
+                                                <View>
+                                                    <Image source={{ uri: item?.thumbnail }}
+                                                        resizeMode={'cover'}
+                                                        style={[Styles.width272, Styles.height153, Styles.borderRadius8]} />
 
-                                                <View style={[Styles.padding4, Styles.borderRadius100, Styles.rowCenter, Styles.position, { top: CONSTANTS.Width22, left: CONSTANTS.Width12, backgroundColor: '#FFFFFF80' }]}>
-                                                    <Icon name={'video-circle'}
-                                                        size={CONSTANTS.Width16}
-                                                        color={'#151515'}
-                                                        style={[Styles.marginRight4]} />
+                                                    <View style={[Styles.paddingHorizontal4, Styles.paddingVertical2, Styles.borderRadius100, Styles.rowCenter, Styles.position, { bottom: CONSTANTS.Width12, left: CONSTANTS.Width12, backgroundColor: '#FFFFFFCC' }]}>
+                                                        <Icon name={'video-circle'}
+                                                            size={CONSTANTS.Width16}
+                                                            color={'#151515'}
+                                                            style={[Styles.marginRight4]} />
 
-                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
-                                                        {item?.duration}
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                            {item?.duration}
+                                                        </Text>
+                                                    </View>
+                                                </View>
+
+                                                <View style={[Styles.marginTop8, Styles.marginBottom16]}>
+                                                    <Text numberOfLines={2}
+                                                        style={[Styles.poppinsMedium, Styles.fontSize16, { color: '#000000' }]}>
+                                                        {item?.title}
                                                     </Text>
                                                 </View>
 
-                                                <View style={[Styles.padding8, Styles.paddingBottom12]}>
-                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#000000' }]}>
-                                                        {item?.title}
-                                                    </Text>
-
-                                                    <View style={[Styles.marginTop12, Styles.marginBottom2]}>
-                                                        <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingHorizontal8, Styles.paddingVertical6, Styles.backgroundColorWhite]}>
+                                                    <View style={[Styles.flexOne, Styles.marginRight8]}>
+                                                        <Text numberOfLines={1}
+                                                            style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, { color: '#151515' }]}>
                                                             {item?.speaker_name}
                                                         </Text>
+                                                        <Text numberOfLines={1}
+                                                            style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight20, { color: '#000000A3' }]}>
+                                                            {item?.designation}
+                                                        </Text>
                                                     </View>
-                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, { color: '#151515' }]}>
-                                                        {item?.designation}
-                                                    </Text>
+
+                                                    <Icon name={'back-arrow'}
+                                                        size={CONSTANTS.Width12}
+                                                        color={'#151515'}
+                                                        style={[Styles.transForm180, Styles.marginRight8]} />
                                                 </View>
                                             </TouchableOpacity>
                                         )
