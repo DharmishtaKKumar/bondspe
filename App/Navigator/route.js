@@ -27,6 +27,7 @@ import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { firebase } from "@react-native-firebase/app";
 import * as Clarity from '@microsoft/react-native-clarity';
 import JailMonkey from 'jail-monkey';
+import { _initAppsFlyer } from '../Helper';
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
@@ -1197,10 +1198,11 @@ export default function App() {
         };
         bootstrapAsync();
 
-        if (Platform.OS == 'android') {     // needs to remove this condition after ios setup 
+        if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
 
         }
         _initializeOneSignal();
+        _initAppsFlyer();
     }, []);
 
 

@@ -280,7 +280,8 @@ export default function UpdatePhoneModal(props) {
                         <ScrollView showsVerticalScrollIndicator={false}
                             scrollEnabled={true}
                             bounces={false}
-                            overScrollMode={'never'}>
+                            overScrollMode={'never'}
+                            keyboardShouldPersistTaps={'always'}>
 
 
                             <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>

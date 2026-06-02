@@ -41,7 +41,7 @@ target 'IndexFundsSahiHai' do
   end
   config = use_native_modules!
 
-  # pod 'react-native-appsflyer', :path => '../node_modules/react-native-appsflyer'  # uncomment after npm install react-native-appsflyer
+  # react-native-appsflyer is auto-linked via use_native_modules! above (installed in package.json)
 
   use_react_native!(
   :path => config[:reactNativePath],
