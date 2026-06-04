@@ -26,6 +26,7 @@ export default function UpdatePhoneModal(props) {
 
     //useState variables
     const [apiLoading, setApiLoading] = useState(false);
+    const [sendOtpLoading, setSendOtpLoading] = useState(false);
     const [visible, setVisible] = useState(props.show);
     const [number, setNumber] = useState('');
     const [numberError, setNumberError] = useState('');
@@ -60,7 +61,7 @@ export default function UpdatePhoneModal(props) {
 
     // clear number error
     useEffect(() => {
-        if (/^[6-9]\d{10}$/gi.test(number)) {
+        if (/^[6-9]\d{9}$/.test(number)) {
             setValidNumber(true);
         } else {
             setValidNumber(false);
@@ -124,12 +125,13 @@ export default function UpdatePhoneModal(props) {
 
     // handle send otp
     function _handleSendOtp() {
-        const is_valid = validateFields();
+        // Only validate the phone number here. The OTP fields are validated
+        // separately on Update; validating them here would block re-sending
+        // once otpPressed becomes true.
+        const is_valid = validateNumber();
         if (is_valid == true) {
-            numberRef.current.blur();
-            setFocusOldNumber(true);
-            setOtpPressed(true);
-            setSecond(30);
+            Keyboard.dismiss();
+            numberRef.current && numberRef.current.blur();
             _changePhoneNumber(null);
         }
     }
@@ -142,6 +144,19 @@ export default function UpdatePhoneModal(props) {
             setSecond(30);
             _changePhoneNumber('RESEND');
         }
+    }
+
+    // validate only the phone number (used when sending/resending OTP)
+    const validateNumber = () => {
+        if (number.length == 0) {
+            setNumberError('Number cannot be empty');
+            return false;
+        }
+        else if (/^[6-9]\d{9}$/.test(number) == false) {
+            setNumberError('Number is not valid');
+            return false;
+        }
+        return true;
     }
 
     // handle validation
@@ -200,20 +215,38 @@ export default function UpdatePhoneModal(props) {
             country_code: '+91',
             type: type
         };
+        setSendOtpLoading(true);
         try {
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'Otp send on your old and new phone number' });
                 setCreatedNum(true);
+                // Only start the OTP step / countdown once the OTP is actually sent.
+                setOtpPressed(true);
+                setFocusOldNumber(true);
+                setSecond(30);
             } else {
 
                 if (response.message == 'An account already exists with this mobile number') {
                     setCreatedNum(false);
                 }
+                // Keep the Send OTP button clickable so the user can correct the
+                // number. Only collapse back to the number step on the initial send
+                // (not on resend, where the OTP section should stay visible).
+                if (type == null) {
+                    setOtpPressed(false);
+                }
+                setSecond(0);
                 Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
+            if (type == null) {
+                setOtpPressed(false);
+            }
+            setSecond(0);
             console.log('api error');
+        } finally {
+            setSendOtpLoading(false);
         }
     }
 
@@ -304,7 +337,8 @@ export default function UpdatePhoneModal(props) {
                                     onBlur={() => _onBlurAnimation()}
                                     // onSubmitEditing={_handleGetOtp}
                                     inputButton={(number.length == 10) && true}
-                                    disableButton={validNumber || second > 0}
+                                    buttonLoading={sendOtpLoading}
+                                    disableButton={!validNumber || second > 0 || sendOtpLoading}
                                     onSendOtp={_handleSendOtp}
                                     onSubmitEditing={() => Keyboard.dismiss()}
                                     onChangeText={(value) => {

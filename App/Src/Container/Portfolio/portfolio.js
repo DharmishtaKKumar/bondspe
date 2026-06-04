@@ -108,8 +108,20 @@ export default function Portfolio(props) {
     }
 
     //Function to navigate to orders
-    const _handleProcessingAmt = () => {
-        navigation.navigate('orders')
+    const _handleProcessingAmt = async () => {
+        // Pre-select the "Pending" order status filter (payment_status = 1) so the
+        // orders listing opens showing only processing/pending orders. The listing
+        // reads this filter from the store on focus. Keep the current family
+        // context and show all order types of pending orders.
+        await Store.dispatch({
+            type: 'UPDATE_ORDERS_FILTER',
+            payload: {
+                family_id: familyId,
+                order_type: null,
+                order_status: 1
+            }
+        });
+        navigation.navigate('orders');
     }
 
     // open external fund import

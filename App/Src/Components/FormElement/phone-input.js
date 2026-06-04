@@ -7,7 +7,7 @@
 */
 
 import React, { useEffect, useState } from 'react';
-import { View, TextInput, Text, TouchableOpacity, Keyboard } from 'react-native';
+import { View, TextInput, Text, TouchableOpacity, Keyboard, ActivityIndicator } from 'react-native';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -25,7 +25,7 @@ export default function PhoneTextInput(props) {
     }, [props.countryCode]);
 
     // common props for text input
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, returnKeyType, keyboardType, onFocus, onBlur, selectionColor, error, focusId, inputRef, inputButton, buttonType, disableButton } = { ...props };
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, returnKeyType, keyboardType, onFocus, onBlur, selectionColor, error, focusId, inputRef, inputButton, buttonType, disableButton, buttonLoading } = { ...props };
 
     // handle send otp
     function _handleSendOtp() {
@@ -102,13 +102,18 @@ export default function PhoneTextInput(props) {
 
                 {
                     (inputButton) &&
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        disabled={disableButton}
-                        onPress={_handleSendOtp}
-                        style={[Styles.justifyCenter]}>
-                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue,
-                        Styles.borderBottomWidth1, Styles.borderColorBlue]}>{(buttonType == 1) ? 'Send OTP' : 'Edit'}</Text>
-                    </TouchableOpacity>
+                    (buttonLoading ?
+                        <View style={[Styles.justifyCenter]}>
+                            <ActivityIndicator size={'small'} color={COLORS.BLUE} />
+                        </View>
+                        :
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            disabled={disableButton}
+                            onPress={_handleSendOtp}
+                            style={[Styles.justifyCenter]}>
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue,
+                            Styles.borderBottomWidth1, Styles.borderColorBlue]}>{(buttonType == 1) ? 'Send OTP' : 'Edit'}</Text>
+                        </TouchableOpacity>)
                 }
             </View>
 
@@ -144,6 +149,7 @@ export default function PhoneTextInput(props) {
 
 PhoneTextInput.defaultProps = {
     disableButton: false,
+    buttonLoading: false,
     validInput: false,
     inputButton: false,
     buttonType: 1,
