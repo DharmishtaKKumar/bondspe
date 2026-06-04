@@ -17,7 +17,7 @@ import { CustomHeader } from '../../Components/Header';
 import { PrimaryButton } from '../../Components/Button';
 import { CustomInputV2 } from '../../Components/FormElement';
 import { Service } from '../../../Service';
-import { _getSignupProgress } from '../../../Helper';
+import { _getSignupProgress, _logAppsFlyerEvent, AF_EVENTS } from '../../../Helper';
 import { NRIWarningModal } from '../../Components/Modal';
 import { Store } from '../../../Store';
 import { useSelector } from 'react-redux';
@@ -44,6 +44,7 @@ export default function ConfirmPAN(props) {
     const [nriModal, setNriModal] = useState(false);
 
     useEffect(()=> {
+        _logAppsFlyerEvent(AF_EVENTS.PAN_SCREEN_VIEWED);
         if (SIGNUP_PROGRESS_DATA?.kyc_data?.status === 'KYC_REJECTED') {
             setPan(SIGNUP_PROGRESS_DATA?.kyc_data?.pan ?? '');
             setName(SIGNUP_PROGRESS_DATA?.kyc_data?.name ?? '');
@@ -121,12 +122,14 @@ export default function ConfirmPAN(props) {
             }
 
             try {
+                _logAppsFlyerEvent(AF_EVENTS.PAN_SUBMITTED);
                 Keyboard.dismiss();
                 setApiLoading(true);
                 let response = await Service(get, api, params, undefined, true);
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
+                    _logAppsFlyerEvent(AF_EVENTS.PAN_VERIFICATION_SUCCESS);
                     let is_nri = Store.getState().Reducer.SIGNUP_PROGRESS_DATA?.kyc_data?.is_nri;
                     if (response.data?.is_kyc_compliant == false && is_nri == true) {
                         setNriModal(true);
@@ -134,10 +137,12 @@ export default function ConfirmPAN(props) {
                         navigation.replace('authPersonalDetails');
                     }
                 } else {
+                    _logAppsFlyerEvent(AF_EVENTS.PAN_VERIFICATION_FAILED);
                     Toast.show({ type: 'failure', text1: response.message });
                 }
                 setApiLoading(false);
             } catch (error) {
+                _logAppsFlyerEvent(AF_EVENTS.PAN_VERIFICATION_FAILED);
                 console.log(api, 'catch error |', error)
             }
         }

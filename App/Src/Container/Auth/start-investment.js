@@ -22,6 +22,7 @@ import { AmountChip, Chip } from '../../Components/Chip';
 import { AmountTextInput, OTPInput, RadioGroup } from '../../Components/FormElement';
 import { InfoModal, SIPDatesModal } from '../../Components/Modal';
 import { PrimaryButton } from '../../Components/Button';
+import { _logAppsFlyerEvent, AF_EVENTS } from '../../../Helper';
 
 const YES_NO = [
     {
@@ -65,6 +66,7 @@ export default function StartInvestment({ route }) {
     const [showpaymentSuccessModal, setShowpaymentSuccessModal] = useState(false);
 
     useEffect(() => {
+        _logAppsFlyerEvent(AF_EVENTS.INVESTMENT_SETUP_VIEWED);
         let today = new Date();
         let tomorrow = today.getDate() + 1;
         setSipDate(tomorrow);
@@ -120,6 +122,7 @@ export default function StartInvestment({ route }) {
 
     // handling primary button
     const _handlePrimaryButton = () => {
+        _logAppsFlyerEvent(AF_EVENTS.CREATE_MANDATE_CLICKED);
         if (route.params.from == 'NOMINEE') {
             navigation.navigate('selectBankAuth');
         } else {

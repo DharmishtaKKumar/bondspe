@@ -701,7 +701,6 @@ function SingIn() {
                             headerShown: false,
                             ...TransitionPresets.SlideFromRightIOS
                         }} />
-                    {/* Rebalance flow disabled */}
                     <Stack.Screen name='rebalance'
                         component={Rebalance}
                         options={{

@@ -79,6 +79,8 @@ export async function _getGoal(id) {
         };
         try {
             let response = await Service(get, api, params);
+            console.log(api, 'response |', JSON.stringify(response));
+            
             if (response.status_code === 200) {
                 resolve(response);
             };

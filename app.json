@@ -12,7 +12,8 @@
           "project": "indexfundssahihai",
           "organization": "evo-qz"
         }
-      ]
+      ],
+      "expo-tracking-transparency"
     ]
   }
 }

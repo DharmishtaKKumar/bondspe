@@ -26,7 +26,7 @@ import { PrimaryButton } from '../../Components/Button';
 import { toastConfig } from "../../../Navigator/route";
 import { Store } from '../../../Store';
 import EncryptedStorage from 'react-native-encrypted-storage';
-import { _getSignupProgress } from '../../../Helper';
+import { _getSignupProgress, _logAppsFlyerEvent, AF_EVENTS } from '../../../Helper';
 import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 
 // tabs data
@@ -104,6 +104,8 @@ export default function Signup(props) {
     // }, [isConnected]);
 
     useEffect(() => {
+        _logAppsFlyerEvent(AF_EVENTS.SIGNUP_DETAILS_VIEWED);
+
         const subscription = AppState.addEventListener('change', nextAppState => {
             appState.current = nextAppState;
             setAppStateVisible(appState.current);
@@ -186,6 +188,7 @@ export default function Signup(props) {
 
     // handle get otp
     const _handleGetOtp = () => {
+        _logAppsFlyerEvent(AF_EVENTS.SIGNUP_GET_OTP_CLICKED);
         setFocusId('');
         let valid = _validate();
         if (valid == true) {
@@ -255,6 +258,7 @@ export default function Signup(props) {
 
     //Function to handle the google login
     const _handleOnGoogleLogin = async () => {
+        _logAppsFlyerEvent(AF_EVENTS.SIGNUP_GOOGLE_CLICKED);
         try {
             Keyboard.dismiss();
             let has_service = await GoogleSignin.hasPlayServices();
@@ -275,6 +279,7 @@ export default function Signup(props) {
 
     //Function to handle the apple login
     const _handleAppleLogin = async () => {
+        _logAppsFlyerEvent(AF_EVENTS.SIGNUP_APPLE_CLICKED);
         try {
             setGoogleAppleLoading(true);
             if (Platform.OS === 'ios') {
@@ -324,6 +329,7 @@ export default function Signup(props) {
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
+                _logAppsFlyerEvent(AF_EVENTS.SIGNUP_GOOGLE_SUCCESS);
                 setSdkSignup(true);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -346,6 +352,7 @@ export default function Signup(props) {
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
+                _logAppsFlyerEvent(AF_EVENTS.SIGNUP_APPLE_SUCCESS);
                 setSdkSignup(true);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -374,6 +381,7 @@ export default function Signup(props) {
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
+                _logAppsFlyerEvent(AF_EVENTS.SIGNUP_OTP_SENT);
 
                 // mobile number is not registered on Indexfund, navigate to sigUp flow
                 params.flow = 'SIGNUP';
@@ -389,6 +397,7 @@ export default function Signup(props) {
                         navigation.navigate('login', params);
                     }, 1000);
                 } else if (response.status_code = 400) {
+                    _logAppsFlyerEvent(AF_EVENTS.SIGNUP_OTP_SEND_FAILED);
                     Toast.show({ type: 'failure', text1: response.message });
                 };
             };
@@ -398,6 +407,7 @@ export default function Signup(props) {
             }, 500)
 
         } catch (err) {
+            _logAppsFlyerEvent(AF_EVENTS.SIGNUP_OTP_SEND_FAILED);
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
@@ -485,6 +495,7 @@ export default function Signup(props) {
                                                 addMargin={true}
                                                 selectedItem={NRIInvestor}
                                                 onSelectItem={(id, type) => {
+                                                    _logAppsFlyerEvent(AF_EVENTS.SIGNUP_NRI_SELECTION_CLICKED);
                                                     setNRIInvestor(id);
                                                     if (id == 2) {
                                                         setCountryCode('+91');
@@ -516,7 +527,12 @@ export default function Signup(props) {
                                                 returnKeyType={'next'}
                                                 keyboardType={'number-pad'}
                                                 onFocus={() => _onFocusAnimation('phone')}
-                                                onBlur={() => _onBlurAnimation()}
+                                                onBlur={() => {
+                                                    if (phone) {
+                                                        _logAppsFlyerEvent(AF_EVENTS.SIGNUP_MOBILE_NUMBER_ENTERED);
+                                                    }
+                                                    _onBlurAnimation();
+                                                }}
                                                 onSubmitEditing={() => emailRef.current?.focus()}
                                                 onChangeCountryCode={_handleCountryCode}
                                                 onChangeText={(value) => setPhone(value)} />
@@ -539,7 +555,12 @@ export default function Signup(props) {
                                                     selectionColor={COLORS.GREY}
                                                     error={emailError}
                                                     onFocus={() => _onFocusAnimation('email')}
-                                                    onBlur={() => _onBlurAnimation()}
+                                                    onBlur={() => {
+                                                        if (email) {
+                                                            _logAppsFlyerEvent(AF_EVENTS.SIGNUP_EMAIL_ENTERED);
+                                                        }
+                                                        _onBlurAnimation();
+                                                    }}
                                                     onSubmitEditing={() => Keyboard.dismiss()}
                                                     onChangeText={text => {
                                                         setEmail(text?.trim()?.toLowerCase());
@@ -558,7 +579,10 @@ export default function Signup(props) {
                                                             Already have an account?
                                                         </Text>
                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                            onPress={() => navigation.goBack()}>
+                                                            onPress={() => {
+                                                                _logAppsFlyerEvent(AF_EVENTS.SIGNUP_SIGNIN_CLICKED);
+                                                                navigation.goBack();
+                                                            }}>
                                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue, Styles.marginLeft4]}>
                                                                 Signin
                                                             </Text>

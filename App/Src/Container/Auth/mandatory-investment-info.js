@@ -20,6 +20,7 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 import { PrimaryButton } from '../../Components/Button';
+import { _logAppsFlyerEvent, AF_EVENTS } from '../../../Helper';
 
 const FAQ = [
     {
@@ -59,6 +60,7 @@ export default function MandatoryInvestmentInfo(props) {
 
     useEffect(() => {
         SplashScreen.hide();
+        _logAppsFlyerEvent(AF_EVENTS.SIP_ACTIVATION_VIEWED);
         _getInfo();
     }, []);
 
@@ -80,6 +82,8 @@ export default function MandatoryInvestmentInfo(props) {
 
     // handlig primary button
     const _startInvesting = async () => {
+        _logAppsFlyerEvent(AF_EVENTS.INVEST_NOW_CLICKED);
+        _logAppsFlyerEvent(AF_EVENTS.INVESTMENT_INITIATED);
         navigation.navigate('initialInvestmentOptions');
     }
 

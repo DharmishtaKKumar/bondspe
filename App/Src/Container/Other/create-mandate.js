@@ -19,6 +19,7 @@ import { PrimaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
 import { ToastView } from "../../Components/Toast";
 import { InfoModal } from "../../Components/Modal";
+import { _logAppsFlyerEvent, AF_EVENTS } from "../../../Helper";
 
 const MANDATES_DATA = [
     {
@@ -175,7 +176,10 @@ export default function CreateMandate(props) {
                                             return (
                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                     style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginHorizontal16, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, { borderColor: '#BFD8FE' }, index == 0 && [Styles.marginBottom16]]}
-                                                    onPress={() => setSelectedMandateId(item.id)}>
+                                                    onPress={() => {
+                                                        _logAppsFlyerEvent(AF_EVENTS.MANDATE_TYPE_SELECTED, { mandate_type: item.id == 1 ? 'UPI' : 'E_MANDATE' });
+                                                        setSelectedMandateId(item.id);
+                                                    }}>
                                                     <View style={[Styles.rowCenter]}>
                                                         <View style={[Styles.heightWidth32, Styles.center, Styles.borderRadius8, { backgroundColor: '#EFF5FF' }]}>
                                                             <Image source={item.icon}

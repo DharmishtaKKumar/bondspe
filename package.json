@@ -34,6 +34,7 @@
     "expo": "^54",
     "expo-local-authentication": "~17.0.8",
     "expo-modules-autolinking": "~3.0.22",
+    "expo-tracking-transparency": "~6.0.8",
     "jail-monkey": "^2.8.4",
     "jsqr": "^1.4.0",
     "moment": "^2.30.1",

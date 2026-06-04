@@ -16,7 +16,7 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from '../../Components/Header';
 import { PrimaryButton } from '../../Components/Button';
 import { AmountTextInput, CustomInputV2, DatePicker, Dropdown, FileSelector, RadioGroup } from '../../Components/FormElement';
-import { _formatDate, _getSignupProgress } from '../../../Helper';
+import { _formatDate, _getSignupProgress, _logAppsFlyerEvent, AF_EVENTS } from '../../../Helper';
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
 import { KYCStepProgressCard } from '../../Components/Cards';
@@ -154,6 +154,7 @@ export default function AuthPersonalDetails(props) {
     const [signupProgress, setSignupProgress] = useState({});
 
     useEffect(() => {
+        _logAppsFlyerEvent(AF_EVENTS.PERSONAL_DETAILS_VIEWED);
         _maxDate(18);
         _getDetails();
     }, []);
@@ -762,17 +763,21 @@ export default function AuthPersonalDetails(props) {
             try {
                 Keyboard.dismiss();
                 setApiLoading(true);
+                _logAppsFlyerEvent(AF_EVENTS.PERSONAL_DETAILS_SUBMITTED);
                 let response = await Service(is_get, api, params, undefined, true);
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
+                    _logAppsFlyerEvent(AF_EVENTS.PERSONAL_DETAILS_COMPLETED);
                     await _getSignupProgress();
                     navigation.replace('reviewDetails');
                 } else {
+                    _logAppsFlyerEvent(AF_EVENTS.PERSONAL_DETAILS_FAILED);
                     Toast.show({ type: 'failure', text1: response.message });
                 }
                 setApiLoading(false);
             } catch (error) {
+                _logAppsFlyerEvent(AF_EVENTS.PERSONAL_DETAILS_FAILED);
                 console.log(api, 'catch error |', error);
             }
         }

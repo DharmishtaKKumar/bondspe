@@ -21,7 +21,7 @@ import { AuthBannerV2, AuthFooterBanner, Statusbar } from '../../Components/Bann
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
-import { _getGeneralData, _getProfile, _getSignupProgress } from '../../../Helper';
+import { _getGeneralData, _getProfile, _getSignupProgress, _logAppsFlyerEvent, AF_EVENTS } from '../../../Helper';
 import { Store } from '../../../Store';
 import { InfoModal } from '../../Components/Modal';
 import Config from 'react-native-config';
@@ -66,6 +66,10 @@ export default function VerifyOtp(props) {
     //     // Return the function to unsubscribe from the event so it gets removed on unmount
     //     return unsubscribe;
     // }, [navigation]);
+
+    useEffect(() => {
+        _logAppsFlyerEvent(AF_EVENTS.OTP_SCREEN_VIEWED, { flow: 'login' });
+    }, []);
 
     useEffect(() => {
         setOtpError('');
@@ -162,6 +166,7 @@ export default function VerifyOtp(props) {
     }
 
     const _handleTermsConditions = async () => {
+        _logAppsFlyerEvent(AF_EVENTS.OTP_TERMS_CLICKED, { flow: 'login' });
         let link = Config.TERMS_CONDITION;
 
         const is_supported = await Linking.canOpenURL(link);
@@ -181,6 +186,7 @@ export default function VerifyOtp(props) {
 
     // handle navigation 
     function _handleNavigation() {
+        _logAppsFlyerEvent(AF_EVENTS.OTP_EDIT_CONTACT_CLICKED, { flow: 'login' });
         navigation.goBack();
     };
 
@@ -198,6 +204,7 @@ export default function VerifyOtp(props) {
 
     // API -  handle resend otp
     async function _handleResendOtp() {
+        _logAppsFlyerEvent(AF_EVENTS.OTP_RESEND_CLICKED, { flow: 'login' });
         let is_get = false;
         let api = (flowType == 'LOGIN' || flowType == 'RESET') ? 'auth/get-login-otp' : 'auth/get-signin-otp';
         let token = null;
@@ -229,6 +236,7 @@ export default function VerifyOtp(props) {
 
     // API - Verify otp
     async function _verifyOtp() {
+        _logAppsFlyerEvent(AF_EVENTS.OTP_VERIFICATION_SUBMITTED, { flow: 'login' });
         let get = false;
         let api = 'auth/verify-otp';
         let token = props.route?.params?.isSdk == true ? props.route?.params?.token : null;
@@ -260,6 +268,13 @@ export default function VerifyOtp(props) {
             console.log(api, 'response | ==================>', response, params);
 
             if (response.status_code == 200) {
+                _logAppsFlyerEvent(AF_EVENTS.OTP_VERIFICATION_SUCCESS, { flow: 'login' });
+                // OTP verified on auth/verify-otp success (applies to both LOGIN and RESET flows)
+                _logAppsFlyerEvent(AF_EVENTS.LOGIN_OTP_VERIFIED, { flow: (flowType || '').toLowerCase() });
+                // OTP verified for the LOGIN flow => the user is now actually logged in
+                if (flowType == 'LOGIN') {
+                    _logAppsFlyerEvent(AF_EVENTS.LOGIN_SUCCESS);
+                }
                 try {
 
                     // ---------------- forgot pin flow ----------------
@@ -367,6 +382,7 @@ export default function VerifyOtp(props) {
                     setApiLoading(false);
                 }
             } else {
+                _logAppsFlyerEvent(AF_EVENTS.OTP_VERIFICATION_FAILED, { flow: 'login' });
                 Toast.show({ type: 'failure', text1: response.message });
                 setInvalidOtp(true);
                 setOtp('');
@@ -375,6 +391,7 @@ export default function VerifyOtp(props) {
                 setApiLoading(false);
             }
         } catch (err) {
+            _logAppsFlyerEvent(AF_EVENTS.OTP_VERIFICATION_FAILED, { flow: 'login' });
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }

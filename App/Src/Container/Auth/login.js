@@ -26,7 +26,7 @@ import { PrimaryButton } from '../../Components/Button';
 import { AuthContext, toastConfig } from "../../../Navigator/route";
 import { Store } from '../../../Store';
 import EncryptedStorage from 'react-native-encrypted-storage';
-import { _getGeneralData, _getProfile, _getSignupProgress } from '../../../Helper';
+import { _getGeneralData, _getProfile, _getSignupProgress, _logAppsFlyerEvent, AF_EVENTS } from '../../../Helper';
 import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 
 // tabs data
@@ -98,6 +98,7 @@ export default function Login(props) {
     // }, [isConnected]);
 
     useEffect(() => {
+        _logAppsFlyerEvent(AF_EVENTS.LOGIN_SCREEN_VIEWED);
         const subscription = AppState.addEventListener('change', nextAppState => {
             appState.current = nextAppState;
             setAppStateVisible(appState.current);
@@ -185,6 +186,7 @@ export default function Login(props) {
 
     // handle get otp
     const _handleGetOtp = () => {
+        _logAppsFlyerEvent(AF_EVENTS.LOGIN_CTA_CLICKED);
         setFocusId('');
         let valid = _validate();
         if (valid == true) {
@@ -248,6 +250,7 @@ export default function Login(props) {
 
     // handling signup navigation
     const _signup = () => {
+        _logAppsFlyerEvent(AF_EVENTS.LOGIN_SIGNUP_CTA_CLICKED);
         Keyboard.dismiss();
         navigation.navigate('signup');
     }
@@ -383,6 +386,7 @@ export default function Login(props) {
         if (response?.data?.flow === 'SIGNUP' || response?.data?.is_mobile_verified == false) {
             navigation.navigate('signup', { data: data });
         } else {
+            _logAppsFlyerEvent(AF_EVENTS.LOGIN_EXISTING_USER_DETECTED);
             // ---------------- onboarding flow flow ----------------
             let refresh_token = response.data?.refresh_token;
             let access_token = response.data?.access_token;
@@ -474,6 +478,7 @@ export default function Login(props) {
 
     // API - auth login
     async function _login() {
+        _logAppsFlyerEvent(AF_EVENTS.LOGIN_STARTED);
         let get = false;
         let api = 'auth/get-login-otp';
         let token = null;
@@ -494,13 +499,15 @@ export default function Login(props) {
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
-
+                // OTP sent successfully - login is NOT complete yet; it completes after OTP verification (see verify-otp.js)
+                _logAppsFlyerEvent(AF_EVENTS.LOGIN_OTP_REQUESTED);
                 params.flow = 'LOGIN';
                 navigation.navigate('verifyotp', params);
             } else {
                 if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
                     navigation.navigate('signup', params);
                 } else if (response.status_code = 400) {
+                    _logAppsFlyerEvent(AF_EVENTS.LOGIN_FAILED);
                     Toast.show({ type: 'failure', text1: response.message });
                 };
             };
@@ -510,6 +517,7 @@ export default function Login(props) {
             }, 500)
 
         } catch (err) {
+            _logAppsFlyerEvent(AF_EVENTS.LOGIN_FAILED);
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
@@ -634,7 +642,10 @@ export default function Login(props) {
                                                         returnKeyType={'done'}
                                                         keyboardType={'number-pad'}
                                                         onFocus={() => _onFocusAnimation('phone')}
-                                                        onBlur={() => _onBlurAnimation()}
+                                                        onBlur={() => {
+                                                            if (phone) _logAppsFlyerEvent(AF_EVENTS.LOGIN_MOBILE_NUMBER_ENTERED);
+                                                            _onBlurAnimation();
+                                                        }}
                                                         onSubmitEditing={() => phoneRef.current?.blur()}
                                                         onChangeCountryCode={_handleCountryCode}
                                                         onChangeText={(value) => setPhone(value)} />

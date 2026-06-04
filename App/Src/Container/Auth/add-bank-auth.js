@@ -21,7 +21,7 @@ import { PrimaryButton } from '../../Components/Button';
 import { CustomInputV2, Dropdown, FileSelector, RadioGroup } from '../../Components/FormElement';
 import { Store } from '../../../Store';
 import { InfoModal } from '../../Components/Modal';
-import { _getSignupProgress } from '../../../Helper';
+import { _getSignupProgress, _logAppsFlyerEvent, AF_EVENTS } from '../../../Helper';
 import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 import { KYCStepProgressCard } from '../../Components/Cards';
 
@@ -73,6 +73,7 @@ export default function AddBankAuth(props) {
     const [loadBranch, setLoadBranch] = useState(false);
 
     useEffect(() => {
+        _logAppsFlyerEvent(AF_EVENTS.BANK_DETAILS_VIEWED);
         _getDetails();
         _getBankList();
     }, []);
@@ -209,18 +210,22 @@ export default function AddBankAuth(props) {
             try {
                 Keyboard.dismiss();
                 setApiLoading(true);
+                _logAppsFlyerEvent(AF_EVENTS.BANK_DETAILS_SUBMITTED);
                 let response = await Service(is_get, api, params, undefined, true);
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
+                    _logAppsFlyerEvent(AF_EVENTS.BANK_DETAILS_COMPLETED);
                     setTimeout(() => {
                         setShowpennyDropSuccessModal(true);
                     }, Platform.OS == 'ios' ? 1000 : 200);
                 } else {
+                    _logAppsFlyerEvent(AF_EVENTS.BANK_DETAILS_FAILED);
                     Toast.show({ type: 'failure', text1: response.message });
                 }
                 setApiLoading(false);
             } catch (error) {
+                _logAppsFlyerEvent(AF_EVENTS.BANK_DETAILS_FAILED);
                 console.log(api, 'catch error |', error);
             }
         }
@@ -421,7 +426,7 @@ export default function AddBankAuth(props) {
                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                     style={[Styles.marginTopMinus24, Styles.justifyFlexEnd, Styles.marginRight16, Styles.marginBottom24]}
                                                     hitSlop={CONSTANTS.normalHitSlop}
-                                                    onPress={() => setIfscTrue(true)}>
+                                                    onPress={() => { _logAppsFlyerEvent(AF_EVENTS.BANK_FIND_IFSC_CLICKED); setIfscTrue(true); }}>
                                                     <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.textAlignRight, Styles.textAlignFlexEnd, Styles.poppinsSemiBold, Styles.colorBlue]}>
                                                         Find IFSC code
                                                     </Text>

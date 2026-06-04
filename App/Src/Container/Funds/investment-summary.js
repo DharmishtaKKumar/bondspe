@@ -25,7 +25,7 @@ import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { SIPDatesModal, OrderStatusModal, VerifyOTPModal, UpiPaymentLoaderModal } from '../../Components/Modal';
 import { _get2FAOtp, _setGoal } from '../../../Helper/api';
-import { _getSignupProgress, _maskNumber } from '../../../Helper';
+import { _getSignupProgress, _maskNumber, _logAppsFlyerEvent, AF_EVENTS } from '../../../Helper';
 import { IFSHIndicator } from '../../Components/Activity-Indicator';
 
 // tab bar data 
@@ -380,9 +380,11 @@ export default function InvestmentSummary(props) {
         setOrderSuccessModalStatus(false);
     };
 
-    // handle select tab 
+    // handle select tab
     function _handleSelectTab(id) {
         Keyboard.dismiss();
+        // id 0 = SIP, id 1 = Lumpsum (consistent across all tab data sets)
+        _logAppsFlyerEvent(id == 0 ? AF_EVENTS.SIP_SELECTED : AF_EVENTS.LUMPSUM_SELECTED);
         setSelectedTab(id);
         // if (type === 'MF') {
         //     setSip(props.route.params.sip ? String(props.route.params.sip) : '');
@@ -1439,7 +1441,10 @@ export default function InvestmentSummary(props) {
                                                     return (
                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                             style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginHorizontal16, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, { borderColor: '#BFD8FE' }, index == 0 && [Styles.marginBottom16]]}
-                                                            onPress={() => setSelectedMandateId(item.id)}>
+                                                            onPress={() => {
+                                                                _logAppsFlyerEvent(AF_EVENTS.MANDATE_TYPE_SELECTED, { mandate_type: item.id == 1 ? 'UPI' : 'E_MANDATE' });
+                                                                setSelectedMandateId(item.id);
+                                                            }}>
                                                             <View style={[Styles.rowCenter]}>
                                                                 <View style={[Styles.heightWidth32, Styles.center, Styles.borderRadius8, { backgroundColor: '#EFF5FF' }]}>
                                                                     <Image source={item.icon}

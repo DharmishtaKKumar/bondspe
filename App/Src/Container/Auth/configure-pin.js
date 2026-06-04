@@ -23,7 +23,7 @@ import { AuthBanner, AuthBannerV2, AuthFooterBanner, Statusbar } from '../../Com
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
-import { _getProfile } from '../../../Helper';
+import { _getProfile, _logAppsFlyerEvent, AF_EVENTS } from '../../../Helper';
 import LinearGradient from 'react-native-linear-gradient';
 import { InfoModal } from '../../Components/Modal';
 
@@ -57,6 +57,7 @@ export default function ConfigurePin(props) {
 
     useEffect(() => {
         SplashScreen.hide();
+        _logAppsFlyerEvent(AF_EVENTS.PIN_CREATION_VIEWED);
     }, []);
 
     // clear pin error
@@ -166,6 +167,7 @@ export default function ConfigurePin(props) {
 
     // API - Configure pin for the very first time 
     async function _onHandleSetPin() {
+        _logAppsFlyerEvent(AF_EVENTS.PIN_CREATION_SUBMITTED);
         setApiLoading(true);
         Keyboard.dismiss();
         let get = false;
@@ -177,10 +179,13 @@ export default function ConfigurePin(props) {
             let response = await Service(get, api, params, refresh_token, true);
             console.log(api, 'response |', JSON.stringify(response), refresh_token);
             if (response.status_code == 200) {
+                _logAppsFlyerEvent(AF_EVENTS.PIN_CREATION_COMPLETED);
                 try {
                     if (flowType == 'RESET') {
                         navigation.popToTop();
                     } else {
+                        // setting the PIN is the final onboarding step (only for the signup flow, not a PIN reset)
+                        _logAppsFlyerEvent(AF_EVENTS.ONBOARDING_COMPLETED);
 
                         if (isKycComplaint) {
                             setTitle('Almost done!');
@@ -203,10 +208,12 @@ export default function ConfigurePin(props) {
                     Toast.show({ type: 'failure', text1: err });
                 }
             } else {
+                _logAppsFlyerEvent(AF_EVENTS.PIN_CREATION_FAILED);
                 Toast.show({ type: 'failure', text1: response.message });
             }
             setApiLoading(false);
         } catch (err) {
+            _logAppsFlyerEvent(AF_EVENTS.PIN_CREATION_FAILED);
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }

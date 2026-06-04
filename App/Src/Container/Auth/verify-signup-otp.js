@@ -19,6 +19,7 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { AuthBanner, AuthFooterBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
+import { _logAppsFlyerEvent, AF_EVENTS } from '../../../Helper';
 
 export default function VerifySignupOTP(props) {
 
@@ -40,6 +41,10 @@ export default function VerifySignupOTP(props) {
     const [invalidEmailOTP, setInvalidEmailOTP] = useState(false);
     const [invalidPhoneOTP, setInvalidPhoneOTP] = useState(false);
 
+    useEffect(() => {
+        _logAppsFlyerEvent(AF_EVENTS.OTP_SCREEN_VIEWED, { flow: 'signup' });
+    }, []);
+
     // Set timer
     useEffect(() => {
         if (second > 0) {
@@ -49,6 +54,7 @@ export default function VerifySignupOTP(props) {
 
     // Function - handling back button
     const _handleNavigation = () => {
+        _logAppsFlyerEvent(AF_EVENTS.OTP_EDIT_CONTACT_CLICKED, { flow: 'signup' });
         navigation.goBack();
     }
 
@@ -103,6 +109,7 @@ export default function VerifySignupOTP(props) {
         
     // API -  handle resend otp
     async function _handleResendOtp() {
+        _logAppsFlyerEvent(AF_EVENTS.OTP_RESEND_CLICKED, { flow: 'signup' });
         let get = false;
         let api = 'auth/get-signin-otp';
         let token = null;
@@ -132,6 +139,7 @@ export default function VerifySignupOTP(props) {
         let is_valid = _validateFields();
 
         if (is_valid) {
+            _logAppsFlyerEvent(AF_EVENTS.OTP_VERIFICATION_SUBMITTED, { flow: 'signup' });
             Keyboard.dismiss();
             setApiLoading(true);
             let is_get = false;
@@ -154,6 +162,7 @@ export default function VerifySignupOTP(props) {
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
+                    _logAppsFlyerEvent(AF_EVENTS.OTP_VERIFICATION_SUCCESS, { flow: 'signup' });
                     let refresh_token = response.data.refresh_token;
                     navigation.replace('configurePin', {
                         token: refresh_token,
@@ -161,6 +170,7 @@ export default function VerifySignupOTP(props) {
                         flow: 'SIGNUP'
                     });
                 } else {
+                    _logAppsFlyerEvent(AF_EVENTS.OTP_VERIFICATION_FAILED, { flow: 'signup' });
                     Toast.show({ type: 'failure', text1: response.message });
                     setInvalidEmailOTP(true);
                     setEmailOTP('');
@@ -169,6 +179,7 @@ export default function VerifySignupOTP(props) {
                 }
                 setApiLoading(false);
             } catch (error) {
+                _logAppsFlyerEvent(AF_EVENTS.OTP_VERIFICATION_FAILED, { flow: 'signup' });
                 console.log(api, 'catch error |', error);
                 setApiLoading(false);
             }

@@ -19,7 +19,7 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
 import { EmptyScreen } from '../../Components/EmptyScreen';
-import { _formatToRupees } from '../../../Helper';
+import { _formatToRupees, _logAppsFlyerEvent, AF_EVENTS } from '../../../Helper';
 import { IFSHIndicator } from '../../Components/Activity-Indicator';
 
 const OPTIONS = [
@@ -60,6 +60,7 @@ export default function InitialInvestOptions(props) {
     const [pageLoading, setPageLoading] = useState(false);
 
     useEffect(() => {
+        _logAppsFlyerEvent(AF_EVENTS.INVESTMENT_ACTIVATION_VIEWED);
         _getExploreFundList(selectedCategory);
     }, []);
 
@@ -87,15 +88,24 @@ export default function InitialInvestOptions(props) {
 
     // toggling search
     const _toggleSearch = (status) => {
+        if (status) {
+            _logAppsFlyerEvent(AF_EVENTS.EXPLORE_MORE_FUNDS_CLICKED);
+        }
         setSearchEnabled(status);
     }
 
     // toggling why modal
     const _toggleWhyModal = (status) => {
+        if (status) {
+            _logAppsFlyerEvent(AF_EVENTS.MANDATORY_INVEST_INFO_CLICKED);
+        } else {
+            _logAppsFlyerEvent(AF_EVENTS.MANDATORY_INVEST_INFO_CLOSED);
+        }
         setShowWhyModal(status);
     }
 
     const _handleInvest = (item) => {
+        _logAppsFlyerEvent(AF_EVENTS.FUND_SELECTED, { fund_name: item?.scheme_name, fund_id: item?.mf_id });
         // navigation.navigate("startInvestment", {fundData: item});
         navigation.navigate('investmentSummaryAuth', {
             mf_id: item.mf_id,

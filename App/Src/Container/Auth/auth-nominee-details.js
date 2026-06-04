@@ -21,6 +21,7 @@ import { CustomHeader } from "../../Components/Header";
 import { RadioGroup, SectionTitle } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthNomineeCard, KYCStepProgressCard } from '../../Components/Cards';
+import { _logAppsFlyerEvent, AF_EVENTS } from '../../../Helper';
 
 const YES_NO = [
     {
@@ -124,6 +125,7 @@ export default function AuthNomineeDetails(props) {
     }, [optInNominee])
 
     useEffect(() => {
+        _logAppsFlyerEvent(AF_EVENTS.NOMINEE_DETAILS_VIEWED);
         _getCountry();
         _getState();
     }, []);
@@ -147,6 +149,7 @@ export default function AuthNomineeDetails(props) {
 
     // handle nominee list on save data
     const _onHandleDataCallback = (data, index) => {
+        _logAppsFlyerEvent(AF_EVENTS.NOMINEE_SELECTION_CHANGED);
         let temp_data = [...nomineeData];
         temp_data[index] = data;
 
@@ -155,6 +158,9 @@ export default function AuthNomineeDetails(props) {
 
     // API - handling submit
     const _handleSubmit = async () => {
+        _logAppsFlyerEvent(AF_EVENTS.NOMINEE_SUBMITTED);
+        // this screen has no API call - proceeding to the next step completes the nominee step
+        _logAppsFlyerEvent(AF_EVENTS.NOMINEE_COMPLETED);
         if (isNRI) {
             navigation.navigate('authESignDocuments');
         } else {
