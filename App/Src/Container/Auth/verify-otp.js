@@ -265,7 +265,7 @@ export default function VerifyOtp(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
-            console.log(api, 'response | ==================>', response, params);
+            console.log(api, 'response | ==================>', JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 _logAppsFlyerEvent(AF_EVENTS.OTP_VERIFICATION_SUCCESS, { flow: 'login' });

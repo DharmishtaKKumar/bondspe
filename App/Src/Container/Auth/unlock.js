@@ -251,7 +251,7 @@ export default function Unlock(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
-            console.log(api, 'response |', response, params, token);
+            console.log(api, 'response |', JSON.stringify(response), params, token);
             
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'SIGN_IN', payload: response.data.access_token });

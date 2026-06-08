@@ -34,7 +34,7 @@ export default function RebalanceConfirmationModal(props) {
     const [second, setSecond] = useState(0);
     const [type, setType] = useState(props.type);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
-    const [UIStatus, setUIStatus] = useState(1);
+    const [UIStatus, setUIStatus] = useState(0);
 
     useEffect(() => {
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
