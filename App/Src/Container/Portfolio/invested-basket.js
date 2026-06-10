@@ -393,7 +393,7 @@ export default function InvestedGoalDetail(props) {
                                                                     style={[index != arr?.length - 1 && [Styles.marginBottom16]]}>
                                                                     <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom4]}>
                                                                         <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                                                            Invested
+                                                                            {item?.type == 'Withdraw' ? 'Withdrawal' : 'Invested'}
                                                                         </Text>
                                                                         <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsSemiBold, Styles.colorBlack]}>
                                                                             {item?.amount_text}
