@@ -65,7 +65,8 @@ export default function VerifyOTPModal(props) {
 
     //initial render
     useEffect(() => {
-        if (type != 'ADD_FAM') {
+        // skipOtpRequest: OTP already sent by the caller's step-1 API (e.g. mf/confirm-invest)
+        if (type != 'ADD_FAM' && !props.skipOtpRequest) {
             _requestOtp(type);
             setApiLoading(false);
             setSecond(30);
@@ -128,6 +129,9 @@ export default function VerifyOTPModal(props) {
             setSecond(30);
             if (type == 'ADD_FAM') {
                 _resendFamilyOtp()
+            } else if (props.onResend) {
+                // caller re-runs its step-1 API to re-issue the OTP (e.g. mf/confirm-invest)
+                props.onResend();
             } else {
                 _requestOtp(type);
             }

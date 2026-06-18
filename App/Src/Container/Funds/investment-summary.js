@@ -168,6 +168,10 @@ export default function InvestmentSummary(props) {
     const [upiPaymentFailedReason, setUpiPaymentFailedReason] = useState('');
     const [paymentId, setPaymentId] = useState('');
 
+    // ONDC v3 - 2-step invest: ids returned by step 1 (mf/confirm-invest), passed into step 2 (mf/invest)
+    const [orderId, setOrderId] = useState(null);
+    const [fundInvestmentId, setFundInvestmentId] = useState(null);
+
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -438,9 +442,9 @@ export default function InvestmentSummary(props) {
                 setApiLoading(true);
                 _checkMandate();
             } else {
-                // // _handleInvestSip();
-                // // _requestOtp();
-                setShowOtpModal(true);
+                // ONDC v3 - step 1: create order (MF) / preview (Goal) then open OTP modal
+                setApiLoading(true);
+                _confirmInvest();
             }
         }
     };
@@ -854,7 +858,8 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params, undefined, 'v3');
-
+            console.log(api, 'response |', JSON.stringify(response), JSON.stringify(params));
+            
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
                     navigation.navigate(props.route?.params?.authFlow ? 'webviewAuth' : "webview", {
@@ -901,6 +906,101 @@ export default function InvestmentSummary(props) {
     };
 
 
+    // ONDC v3 - step 1 dispatcher. Creates the order / preview, then opens the OTP modal.
+    function _confirmInvest() {
+        if (type === 'MF') {
+            _confirmInvestMF();        // mf/confirm-invest -> order_id + fund_investment_id + sends OTP
+        } else if (type === 'Basket') {
+            // Basket stays on the v2 single-step flow (out of scope) - modal sends its own OTP
+            setApiLoading(false);
+            setShowOtpModal(true);
+        } else {
+            _previewGoalInvest();      // goal/invest (preview only, no OTP/FP)
+        }
+    };
+
+    // ONDC v3 - MF invest step 1: create FP ONDC order + send 2FA OTP. No payment URL here.
+    async function _confirmInvestMF() {
+        let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
+        let sip_amount = sip ? {
+            amount: sip,
+            date: sipDate,
+            tenure: tenure,
+            step_sip: sipStep,
+            get_first_installment: selectedItem === 1
+        } : null;
+
+        let get = false;
+        let api = 'mf/confirm-invest';
+        let params = {
+            mf_id: fundId,
+            platform: 'mobile',
+            otp_type: 'MF',   // OTP flow type: "Goal" | "MF" | "Edit SIP" | "Nominee" | "Switch" | "Cancel SIP"
+            type: isReInvest,  // null => initial investment || REINVEST => reinvest (lumpsum only)
+        };
+
+        if (selectedTab == 1) {
+            params.lumpsum = lumpsum_amount;
+        } else {
+            params.sip = sip_amount;
+        }
+
+        try {
+            let response = await Service(get, api, params, undefined, 'v3');
+            console.log(api, 'response |', JSON.stringify(response), JSON.stringify(params));
+
+            if (response.status_code == 200) {
+                setOrderId(response.data?.order_id ?? null);
+                setFundInvestmentId(response.data?.fund_investment_id ?? null);
+                setShowOtpModal(true);   // OTP already sent by confirm-invest; modal won't re-request
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (err) {
+            setApiLoading(false);
+        }
+    };
+
+    // ONDC v3 - Goal invest step 1: preview only (no OTP, no FP). Validates amounts before OTP.
+    async function _previewGoalInvest() {
+        let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
+        let sip_amount = sip ? {
+            amount: sip,
+            date: sipDate,
+            get_first_installment: (selectedItem === 1)
+        } : null;
+
+        let get = false;
+        let api = 'goal/invest';
+        let params = {
+            goal_id: goalId,
+            payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
+            lumpsum: lumpsum_amount,
+            type: isReInvest,
+            platform: 'mobile'
+        };
+
+        if (isReInvest == null) {   // include SIP only for initial investment
+            params.sip = sip_amount;
+        }
+
+        try {
+            let response = await Service(get, api, params, undefined, 'v3');
+            console.log(api, 'response |', response, params);
+
+            if (response.status_code == 200) {
+                // OTP for goal is sent by the modal via consent/generate-2fa (preview is OTP-less)
+                setShowOtpModal(true);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (error) {
+            setApiLoading(false);
+        }
+    };
+
     // API - set goal
     async function _setGoalInvestment() {
 
@@ -944,7 +1044,7 @@ export default function InvestmentSummary(props) {
             get_first_installment: (selectedItem === 1)
         } : null;
         let get = false;
-        let api = 'goal/invest';
+        let api = 'goal/confirm-invest';   // ONDC v3 - step 2: validate OTP + place orders + payment URL
         let params = {
             goal_id: goalId,
             payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
@@ -972,22 +1072,26 @@ export default function InvestmentSummary(props) {
 
             if (response.status_code == 200) {
                 setPaymentId(response.data?.payment_id);
-                if (response.data.payment_url != null && response.data.payment_url != undefined) {
-                    if (paymentMethod == 2) {
-                        setShowUPIPaymentLoader(true);
-                        if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
-                    } else {
-                        navigation.navigate("webview", {
-                            type: 1,
-                            url: response.data.payment_url,
-                            title: 'Payment',
-                            goalId: response.data.order_id,
-                        });
-                    }
-                } else if (selectedTab == 0 && selectedItem === 2) {    // if user choose to skip SIP for this month
+                const upi_uri = response.data?.upi_data?.uri;
+                if (response.data?.invested === true || (selectedTab == 0 && selectedItem === 2)) {
+                    // SIP with no first installment - no payment needed
+                    setShowOtpModal(false);
                     setOrderSuccessModalStatus(true);
-                } else if (paymentMethod == 2 && params.upi_method === 'collect') {
+                } else if (paymentMethod == 2 && params.upi_method === 'uri' && upi_uri) {
+                    setShowOtpModal(false);
                     setShowUPIPaymentLoader(true);
+                    if (selectedUPIApp != null) _launchUpiApp(upi_uri);
+                } else if (paymentMethod == 2 && params.upi_method === 'collect') {
+                    setShowOtpModal(false);
+                    setShowUPIPaymentLoader(true);
+                } else if (response.data?.payment_url != null && response.data?.payment_url != 'dummy-url') {
+                    setShowOtpModal(false);
+                    navigation.navigate("webview", {
+                        type: 1,
+                        url: response.data.payment_url,
+                        title: 'Payment',
+                        goalId: response.data.order_id,
+                    });
                 } else {
                     Toast.show({ type: 'failure', text1: 'Something went wrong' });
                 }
@@ -1020,11 +1124,13 @@ export default function InvestmentSummary(props) {
         } : null;
 
         let get = false;
-        let api = 'mf/invest';
+        let api = 'mf/invest';   // ONDC v3 - step 2: validate OTP + place order + payment URL
         let params = {
             payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
             otp: investOtp,
             mf_id: fundId,
+            order_id: orderId,                       // from step 1 (mf/confirm-invest)
+            fund_investment_id: fundInvestmentId,    // from step 1 (mf/confirm-invest)
             type: isReInvest,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
             platform: 'mobile'
         }
@@ -1044,32 +1150,35 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(get, api, params, undefined, 'v3');
-            console.log(api, 'response |===========> ', response);
+            console.log(api, 'response |===========> ', JSON.stringify(response), JSON.stringify(params));
 
             if (response.status_code == 200) {
                 setPaymentId(response.data?.payment_id);
-                if (response.data.payment_url != null && response.data.payment_url != undefined) {
-                    if (paymentMethod == 2) {
-                        setShowUPIPaymentLoader(true);
-                        if (selectedUPIApp != null) _launchUpiApp(response.data.payment_url);
-                    } else {
-                        navigation.navigate(props.route?.params?.authFlow ? 'webviewAuth' : "webview", {
-                            type: 1,
-                            url: response.data.payment_url,
-                            title: 'Payment',
-                            goalId: response.data.order_id,
-                            isAuthflow: props.route?.params?.authFlow ?? false
-                        });
-                    }
-                } else if (selectedTab == 0 && selectedItem === 2) {    // if user choose to skip SIP for this month
+                const upi_uri = response.data?.upi_data?.uri;
+                if (response.data?.invested === true || (selectedTab == 0 && selectedItem === 2)) {
+                    // SIP with no first installment - no payment needed
+                    setShowOtpModal(false);
                     setOrderSuccessModalStatus(true);
-                } else if (paymentMethod == 2 && params.upi_method === 'collect') {
+                } else if (paymentMethod == 2 && params.upi_method === 'uri' && upi_uri) {
+                    setShowOtpModal(false);
                     setShowUPIPaymentLoader(true);
+                    if (selectedUPIApp != null) _launchUpiApp(upi_uri);
+                } else if (paymentMethod == 2 && params.upi_method === 'collect') {
+                    setShowOtpModal(false);
+                    setShowUPIPaymentLoader(true);
+                } else if (response.data?.payment_url != null && response.data?.payment_url != 'dummy-url') {
+                    setShowOtpModal(false);
+                    navigation.navigate(props.route?.params?.authFlow ? 'webviewAuth' : "webview", {
+                        type: 1,
+                        url: response.data.payment_url,
+                        title: 'Payment',
+                        goalId: response.data.order_id,
+                        isAuthflow: props.route?.params?.authFlow ?? false
+                    });
                 } else {
                     Toast.show({ type: 'failure', text1: 'Something went wrong' });
                 }
                 setApiLoading(false);
-                setShowOtpModal(false);
             } else {
                 setApiLoading(false);
                 Toast.show({ type: 'failure', text1: response.message });
@@ -1738,6 +1847,8 @@ export default function InvestmentSummary(props) {
                 (showOtpModal) &&
                 <VerifyOTPModal show={showOtpModal}
                     type={type}
+                    skipOtpRequest={type === 'MF'}
+                    onResend={type === 'MF' ? _confirmInvestMF : undefined}
                     isAuthflow={props.route?.params?.authFlow ?? false}
                     loadingStatus={apiLoading}
                     onClose={() => _handleCloseOtpModal(false)}
