@@ -552,7 +552,7 @@ function NomineeDetail(props) {
 
         try {
             Keyboard.dismiss();
-            let response = await Service(get, api, params, null, true);
+            let response = await Service(get, api, params, undefined, true);
             console.log(api, 'response', JSON.stringify(response), JSON.stringify(params));
 
             if (response.status_code == 200) {

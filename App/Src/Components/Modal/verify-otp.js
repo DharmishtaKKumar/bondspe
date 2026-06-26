@@ -245,7 +245,7 @@ export default function VerifyOTPModal(props) {
                                         Purchase Confirmation OTP
                                     </Text>
 
-                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
                                         onPress={() => _onClose(true)}>
                                         <Icon name={'close'}
@@ -261,7 +261,7 @@ export default function VerifyOTPModal(props) {
                                         </Text>
                                     </View>
 
-                                   <OTPInput label={"Enter your OTP*"}
+                                    <OTPInput label={"Enter your OTP*"}
                                         error={otpError}
                                         maxLength={4}
                                         pinInvalid={invalidOtp}
@@ -275,7 +275,7 @@ export default function VerifyOTPModal(props) {
                                                 disabled={second > 0}
                                                 onPress={() => _handleOtp(false, type)}>
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight17, Styles.colorBlue]}>
-                                                    Resend OTP{'  '}{ (second > 0) && <Text style={[Styles.poppinsMedium, Styles.colorBlack]}> In  {second} {(second > 1) ? 'seconds' : 'second'}</Text>}
+                                                    Resend OTP{'  '}{(second > 0) && <Text style={[Styles.poppinsMedium, Styles.colorBlack]}> In  {second} {(second > 1) ? 'seconds' : 'second'}</Text>}
                                                 </Text>
                                             </TouchableOpacity>
 
@@ -288,16 +288,16 @@ export default function VerifyOTPModal(props) {
                                 </View>
 
                                 <View>
-                                        <PrimaryButton type={2}
-                                            label={'Verify & Invest Now'}
-                                            loading={apiLoading}
-                                            isDisabled={false}
-                                            // onPress={() => _handleOtp(true, type)} />
-                                            // isDisabled={false}
-                                            onPress={() => _handleOtp(true, type)} />
+                                    <PrimaryButton type={2}
+                                        label={'Verify & Invest Now'}
+                                        loading={props.loadingStatus ?? false}
+                                        isDisabled={false}
+                                        // onPress={() => _handleOtp(true, type)} />
+                                        // isDisabled={false}
+                                        onPress={() => _handleOtp(true, type)} />
                                 </View>
                             </View>
-                        :
+                            :
                             <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                                 {/* title and close button */}
                                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.marginHorizontal16]}>
