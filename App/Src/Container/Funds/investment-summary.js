@@ -168,7 +168,7 @@ export default function InvestmentSummary(props) {
     const [upiPaymentFailedReason, setUpiPaymentFailedReason] = useState('');
     const [paymentId, setPaymentId] = useState('');
 
-    // ONDC v3 - 2-step invest: ids returned by step 1 (mf/confirm-invest), passed into step 2 (mf/invest)
+    // ONDC v3 - 2-step invest: ids returned by step 1 (mf/confirm-invest), passed into step 2 (mf/invest-new)
     const [orderId, setOrderId] = useState(null);
     const [fundInvestmentId, setFundInvestmentId] = useState(null);
 
@@ -668,7 +668,6 @@ export default function InvestmentSummary(props) {
         let api = 'goal/summary';
         let params = {
             type: isReInvest
-
         }
 
         if (type == 'Goal') {
@@ -1124,7 +1123,7 @@ export default function InvestmentSummary(props) {
         } : null;
 
         let get = false;
-        let api = 'mf/invest';   // ONDC v3 - step 2: validate OTP + place order + payment URL
+        let api = 'mf/invest-new';   // ONDC v3 - step 2: validate OTP + place order + payment URL
         let params = {
             payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
             otp: investOtp,
