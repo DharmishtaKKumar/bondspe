@@ -119,11 +119,16 @@ export default function Redeem(props) {
     // handle request otp
     function _handleRequestOtp() {
         const is_valid = validateFields();
-        if (redeemAll == false) {
-            if (is_valid) {
-                setShowModal(true);
-            }
+        // when not redeeming all, the amount must be valid first
+        if (redeemAll == false && !is_valid) {
+            return;
+        }
+        if (type == 'Goal' || type == 'Basket') {
+            // goal/basket: OTP is requested by goal/confirm-redeem (v3) before opening the modal
+            setApiLoading(true);
+            _requestGoalRedeemOtp();
         } else {
+            // MF: OTP is requested by the modal via consent/generate-2fa (v1)
             setShowModal(true);
         }
     }
@@ -185,6 +190,30 @@ export default function Redeem(props) {
         }
     }
 
+    // API - goal/basket redeem: request OTP (goal/confirm-redeem, v3), then open the OTP modal
+    async function _requestGoalRedeemOtp() {
+        let is_get = false;
+        let api = 'goal/confirm-redeem';
+        let params = {
+            goal_id: goalId,
+            amount: (redeemAll == true) ? null : redeemAmount,
+            redeem_all: redeemAll,
+        };
+        try {
+            let response = await Service(is_get, api, params, undefined, 'v3');
+            console.log(api, 'response |', JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                setShowModal(true);   // OTP sent by goal/confirm-redeem; modal won't re-request
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (error) {
+            setApiLoading(false);
+        }
+    }
+
     // API - get goal and basket redeem overview 
     async function _getGoalRedeemOverview(goal_id) {
         let is_get = false;
@@ -231,7 +260,7 @@ export default function Redeem(props) {
     // API - handle goal and basket redeem
     async function _handleGoalRedeem(otp) {
         let is_get = false;
-        let api = 'goal/redeem';
+        let api = 'goal/redeem-ondc';   // ONDC v3 - validate OTP + place redemption
         let params = {
             goal_id: goalId,
             amount: (redeemAll == true) ? null : redeemAmount,
@@ -239,7 +268,7 @@ export default function Redeem(props) {
             otp: otp
         }
         try {
-            let response = await Service(is_get, api, params);
+            let response = await Service(is_get, api, params, undefined, 'v3');
             console.log(api, 'response |', JSON.stringify(response));
 
             if (response.status_code == 200) {
@@ -266,7 +295,7 @@ export default function Redeem(props) {
     // API - handle fund redeem
     async function _handleFundRedeem(otp) {
         let is_get = false;
-        let api = 'mf/redeem';
+        let api = 'mf/redeem-ondc';   // ONDC v3 - validate OTP + place redemption
         let params = {
             mf_id: goalId,
             amount: (redeemAll == true) ? null : redeemAmount,
@@ -274,7 +303,7 @@ export default function Redeem(props) {
             otp: otp
         }
         try {
-            let response = await Service(is_get, api, params);
+            let response = await Service(is_get, api, params, undefined, 'v3');
             console.log(api, 'response |', JSON.stringify(response));
             
             if (response.status_code == 200) {
@@ -535,6 +564,8 @@ export default function Redeem(props) {
                 (showModal) &&
                 <VerifyOTPModal show={showModal}
                     type={type == 'Fund' ? 'MF' : type}   // type of investment
+                    skipOtpRequest={type == 'Goal' || type == 'Basket'}   // OTP already sent by goal/confirm-redeem
+                    onResend={(type == 'Goal' || type == 'Basket') ? _requestGoalRedeemOtp : undefined}
                     loadingStatus={apiLoading}
                     onClose={_handleModal}
                     onPress={_handleRedeemOtpModal} />
