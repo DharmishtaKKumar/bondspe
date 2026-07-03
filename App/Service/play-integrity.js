@@ -6,20 +6,39 @@
  */
 
 import { NativeModules, Platform } from 'react-native';
-import Config from 'react-native-config';
-import axios from 'axios';
+
+import Service from './service';
 
 const { PlayIntegrityModule } = NativeModules;
 
 /**
- * Generate a random nonce for integrity token request
+ * Generate a random nonce, base64url-encoded (no padding) as required by
+ * the Play Integrity Standard API's setNonce().
  */
 function generateNonce() {
-    const array = new Array(32);
+    const bytes = new Array(32);
     for (let i = 0; i < 32; i++) {
-        array[i] = Math.floor(Math.random() * 256);
+        bytes[i] = Math.floor(Math.random() * 256);
     }
-    return array.map(b => b.toString(16).padStart(2, '0')).join('');
+    const binary = bytes.map(b => String.fromCharCode(b)).join('');
+    const base64 = global.btoa ? global.btoa(binary) : _base64Encode(binary);
+    return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+// manual base64 fallback for environments without global.btoa
+function _base64Encode(binary) {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+    let output = '';
+    for (let i = 0; i < binary.length; i += 3) {
+        const b1 = binary.charCodeAt(i);
+        const b2 = i + 1 < binary.length ? binary.charCodeAt(i + 1) : NaN;
+        const b3 = i + 2 < binary.length ? binary.charCodeAt(i + 2) : NaN;
+        output += chars[b1 >> 2];
+        output += chars[((b1 & 3) << 4) | (isNaN(b2) ? 0 : b2 >> 4)];
+        output += isNaN(b2) ? '=' : chars[((b2 & 15) << 2) | (isNaN(b3) ? 0 : b3 >> 6)];
+        output += isNaN(b3) ? '=' : chars[b3 & 63];
+    }
+    return output;
 }
 
 /**
@@ -35,32 +54,25 @@ export async function verifyPlayIntegrity() {
         // Step 1: Generate nonce
         const nonce = generateNonce();
 
-        // Step 2: Request integrity token from Google Play
+        // Step 2: Request integrity token from Google Play, using the same nonce
         const integrityToken = await PlayIntegrityModule.requestIntegrityToken(nonce);
 
-        // Step 3: Send token to backend for server-side verification
-        const API_URL = Config.API_URL_AUTH + 'general/verify-play-integrity';
-
-        console.log('Requesting Play Integrity verification with nonce:', nonce);
-        console.log('Received integrity token:', integrityToken);
-        const response = await axios.post(API_URL, {
+        // Step 3: Send token + the same nonce to backend for server-side verification
+        // POST /api/v2/customer/verify-play-integrity
+        const response = await Service(false, 'general/verify-play-integrity', {
             integrity_token: integrityToken,
             nonce: nonce,
-        }, {
-            headers: { 'Content-Type': 'application/json' },
-            timeout: 15000,
-        });
-
-        if (response.data && response.data.status_code === 200) {
+        }, undefined, true);
+        console.log('Play Integrity verification response:', response, 'nonce:', nonce, 'integrity_token:', integrityToken);
+        if (response.status_code === 200) {
             return {
-                is_verified: response.data.data?.is_verified ?? false,
-                message: response.data.message || 'Verification complete',
+                is_verified: response.data?.is_verified ?? false,
+                message: response.message || 'Verification complete',
             };
         }
 
-        return { is_verified: false, message: response.data?.message || 'Verification failed' };
+        return { is_verified: false, message: response.message || 'Verification failed' };
     } catch (error) {
-        console.log('Play Integrity Error:', error?.message);
         return { is_verified: false, message: error?.message || 'Integrity check failed' };
     }
 }
