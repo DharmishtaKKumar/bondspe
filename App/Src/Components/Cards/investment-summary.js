@@ -131,7 +131,7 @@ function InvestmentSummaryCard(props) {
 
                         <View style={[Styles.rowCenter]}>
                             <Text style={[Styles.interSemiBold, Styles.fontSize20, Styles.lineHeight28, props.type == 2 ? { color: '#1D1B20' } : data?.returns_amount < 0 ? [Styles.colorTomatoRed] : [{ color: '#006048' }]]}>
-                                {isMasked ? data?.masked_current_amount : '₹' + _amountFormat(data?.current_amount)}
+                                {isMasked ? data?.masked_current_amount : data?.current_amount_text}
                             </Text>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -161,7 +161,7 @@ function InvestmentSummaryCard(props) {
 
                 <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorLightBlack]}>
-                        1 D returns
+                        1 D Returns
                     </Text>
                     <View style={[Styles.rowCenter]}>
                         <Icon name={'arrow-up'}
@@ -169,7 +169,7 @@ function InvestmentSummaryCard(props) {
                             color={data?.one_day_returns < 0 ? COLORS.TOAST_RED : '#006048'}
                             style={data?.one_day_returns < 0 && Styles.transForm180} />
                         <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.marginLeft4, data?.one_day_returns < 0 ? [Styles.colorTomatoRed] : { color: '#006048' }]}>
-                            {data?.one_day_returns < 0 ? '' : '+'}{isMasked ? data?.masked_one_day_returns : data?.one_day_returns_text}<Text style={[Styles.interMedium, Styles.fontSize10]}>({isMasked ? data?.masked_one_day_returns_percentage : data?.one_day_returns_percentage})</Text>
+                            {data?.one_day_returns < 0 ? '' : '+'}{isMasked ? data?.masked_one_day_returns : data?.one_day_returns_text}<Text style={[Styles.interMedium, Styles.fontSize10]}>({isMasked ? data?.masked_one_day_returns_percentage : data?.one_day_returns_percentage_text})</Text>
                         </Text>
                     </View>
                 </View>
@@ -194,7 +194,7 @@ function InvestmentSummaryCard(props) {
                         Invested
                     </Text>
                     <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight22, { color: '#1D1B20' }]}>
-                        {isMasked ? data?.masked_invested_amount : _amountFormat(data?.invested_amount)}
+                        {isMasked ? data?.masked_invested_amount : data?.invested_amount_text}
                     </Text>
                 </View>
 
