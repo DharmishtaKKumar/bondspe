@@ -9,7 +9,7 @@
 import React, { useState, useRef, Fragment, useEffect, memo } from 'react';
 import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform, Image, Modal, Keyboard } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 
 //manual imports
@@ -20,7 +20,7 @@ import { CustomHeader } from "../../Components/Header";
 import { PrimaryButton } from '../../Components/Button';
 import { CustomInputV2, Dropdown, FileSelector, RadioGroup } from '../../Components/FormElement';
 import { Store } from '../../../Store';
-import { InfoModal } from '../../Components/Modal';
+import { BankVerifyingModal, InfoModal } from '../../Components/Modal';
 import { _getSignupProgress } from '../../../Helper';
 import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 import { KYCStepProgressCard } from '../../Components/Cards';
@@ -41,18 +41,20 @@ export default function AddEditBank(props) {
 
     // navigation variables
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
 
     // reference variables
     const accountNumberRef = useRef();
     const nameRef = useRef();
     const ifscCodeRef = useRef();
+    const verifyTimeoutRef = useRef(null);
 
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
-    const [pennyDropLoading, setPennyDropLoading] = useState(false);
     const [routeParams, setRouteParams] = useState(props.route.params);
     const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
+    const [isNRI, setIsNRI] = useState(Store.getState().Reducer.SIGNUP_PROGRESS_DATA?.kyc_data?.is_nri == true);
     const [focusId, setFocusId] = useState('');
     const [accountNumber, setAccountNumber] = useState('');
     const [accountNumberError, setAccountNumberError] = useState('');
@@ -62,7 +64,11 @@ export default function AddEditBank(props) {
     const [ifscCode, setIfscCode] = useState('');
     const [ifscCodeError, setIfscCodeError] = useState('');
     const [isJointAccount, setIsJointAccount] = useState(2);
+    const [bankDoc, setBankDoc] = useState('');
+    const [bankDocError, setBankDocError] = useState('');
     const [showpennyDropSuccessModal, setShowpennyDropSuccessModal] = useState(false);
+    const [showVerifyingModal, setShowVerifyingModal] = useState(false);
+    const [showConsecutiveFailureModal, setShowConsecutiveFailureModal] = useState(false);
     const [ifscTrue, setIfscTrue] = useState(false);
     const [bankList, setBankList] = useState([]);
     const [bankError, setBankError] = useState('');
@@ -71,6 +77,16 @@ export default function AddEditBank(props) {
     const [branchError, setBranchError] = useState('');
     const [selectedBranchId, setSelectedBranchId] = useState(null);
     const [loadBranch, setLoadBranch] = useState(false);
+
+    // Cleanup verification poll timer on unmount
+    useEffect(() => {
+        return () => {
+            if (verifyTimeoutRef.current) {
+                clearTimeout(verifyTimeoutRef.current);
+                verifyTimeoutRef.current = null;
+            }
+        };
+    }, []);
 
     useEffect(() => {
         _getDetails();
@@ -98,6 +114,10 @@ export default function AddEditBank(props) {
     }, [ifscCode]);
 
     useEffect(() => {
+        setBankDocError('');
+    }, [bankDoc]);
+
+    useEffect(() => {
         setBankError('');
     }, [selectedBankId]);
 
@@ -109,6 +129,25 @@ export default function AddEditBank(props) {
     const _bankToHome = () => {
         setShowpennyDropSuccessModal(false);
         navigation.popToTop();
+    }
+
+    // handle toast error
+    function _handleToastError(error) {
+        Toast.show({ type: 'failure', text1: error });
+    }
+
+    // handling document file input
+    function _handleFileSelect(data, type) {
+        if (type == 1) {
+            setBankDoc(data);
+        }
+    }
+
+    // handle consecutive failure get help
+    const _handleGetHelp = () => {
+        setShowConsecutiveFailureModal(false);
+        navigation.popToTop();
+        navigation.navigate('support');
     }
 
 
@@ -157,52 +196,149 @@ export default function AddEditBank(props) {
             ifscCodeRef.current.focus();
             return false;
         }
+        if (routeParams.type == 'ADD' && isNRI == true && bankDoc.length == 0) {
+            setBankDocError('Please upload the required document');
+            return false;
+        }
         return true;
     }
 
     // API - adding or editing bank
-    const _addEditBank = async () => {
+    const _addEditBank = () => {
         let is_valid = _validateFields();
-
         if (is_valid) {
-            let is_get = false;
-            let api = 'profile/bank/update';
-            let params = {
-                account_number: accountNumber,
-                account_holder_name: name,
-                account_type: accountType,
-                ifsc: ifscCode,
-                is_joint_account: isJointAccount == 1 ? true : false,
-                is_default: false,
-            }
-
             if (routeParams.type == 'EDIT') {
-                params.bank_id = routeParams?.data?.id;
+                _updateBank();
+            } else {
+                _addBank();
             }
+        }
+    }
 
-            try {
-                Keyboard.dismiss();
-                setApiLoading(true);
-                if (routeParams.type == 'ADD') setPennyDropLoading(true);
-                let response = await Service(is_get, api, params, undefined, true);
-                console.log(api, 'response |', response, params);
+    // API - editing an existing bank (profile endpoint; may require penny-drop re-verification)
+    const _updateBank = async () => {
+        let is_get = false;
+        let api = 'profile/bank/update';
+        let params = {
+            account_number: accountNumber,
+            account_holder_name: name,
+            account_type: accountType,
+            ifsc: ifscCode,
+            is_default: false,
+            bank_id: routeParams?.data?.id,
+            bank_proof_url: isNRI ? bankDoc : null,
+        }
+        try {
+            Keyboard.dismiss();
+            setApiLoading(true);
+            let response = await Service(is_get, api, params, undefined, true);
+            console.log(api, 'response |', JSON.stringify(response), JSON.stringify(params));
 
-                if (response.status_code == 200) {
-                    if (routeParams?.type == 'EDIT') {
-                        navigation.pop(2);
-                    } else {
-                        setTimeout(() => {
-                            setShowpennyDropSuccessModal(true);
-                        }, Platform.OS == 'ios' ? 1000 : 200);
-                    }
+            if (response.status_code == 200) {
+                if (response?.data?.should_verify == true) {
+                    // RI with changed acct/IFSC/type — re-verification required; poll penny-drop status
+                    setApiLoading(false);
+                    setShowVerifyingModal(true);
+                    _verifyBank();
+                } else if (response?.data?.mandate_url != null) {
+                    // No re-verification (NRI always; RI with unchanged details) — proceed to mandate
+                    setApiLoading(false);
+                    navigation.navigate('webview', {
+                        type: 2,
+                        url: response.data.mandate_url,
+                        title: 'Create bank mandate',
+                    });
+                } else {
+                    setApiLoading(false);
+                    navigation.pop(2);
+                }
+            } else {
+                setApiLoading(false);
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+            setApiLoading(false);
+        }
+    }
+
+    // API - adding a bank (v3 save-bank + penny-drop / NRI proof verification)
+    const _addBank = async () => {
+        let is_get = false;
+        let api = 'kyc/save-bank';
+        let params = {
+            account_number: accountNumber,
+            account_holder_name: name,
+            account_type: accountType,
+            ifsc: ifscCode,
+            is_default: false,
+            bank_proof_url: isNRI ? bankDoc : null,
+        }
+        try {
+            Keyboard.dismiss();
+            setApiLoading(true);
+            let response = await Service(is_get, api, params, undefined, 'v3');
+            console.log(api, 'response |', response, params);
+
+            if (response.status_code == 200) {
+                // RI & NRI: penny-drop verification — poll status
+                setApiLoading(false);
+                setShowVerifyingModal(true);
+                _verifyBank();
+            } else {
+                setApiLoading(false);
+                if (response?.data?.consecutive_bank_failure == true) {
+                    setShowConsecutiveFailureModal(true);
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });
                 }
-                setApiLoading(false);
-                setPennyDropLoading(false);
-            } catch (error) {
-                console.log(api, 'catch error |', error);
             }
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+            setApiLoading(false);
+        }
+    }
+
+    // API - check bank verification status (RI & NRI penny-drop)
+    const _verifyBank = async () => {
+        let is_get = true;
+        let api = 'kyc/check-bank-verification';
+        try {
+            let response = await Service(is_get, api, null, undefined, 'v3');
+            console.log(api, 'response |', JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                let status = response.data?.status;
+                if (status === 'SUCCESS') {
+                    setShowVerifyingModal(false);
+                    setTimeout(() => {
+                        setShowpennyDropSuccessModal(true);
+                    }, Platform.OS == 'ios' ? 600 : 200);
+                } else if (status === 'PENDING') {
+                    if (isFocused) {
+                        verifyTimeoutRef.current = setTimeout(() => {
+                            _verifyBank();
+                        }, 10000);
+                    }
+                } else if (status === 'FAILED') {
+                    setShowVerifyingModal(false);
+                    if (response?.data?.proof_required == true) {
+                        navigation.replace('verifyBank');
+                    } else {
+                        Toast.show({ type: 'failure', text1: response.data?.message ?? 'Bank verification failed' });
+                    }
+                }
+            } else {
+                setShowVerifyingModal(false);
+                if (response?.data?.consecutive_bank_failure == true) {
+                    setShowConsecutiveFailureModal(true);
+                } else {
+                    Toast.show({ type: 'failure', text1: response.message });
+                }
+            }
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+            setShowVerifyingModal(false);
         }
     }
 
@@ -213,6 +349,7 @@ export default function AddEditBank(props) {
             setName(routeParams?.data?.account_holder_name);
             setAccountType(routeParams?.data?.account_type_id);
             setIfscCode(routeParams?.data?.ifsc);
+            setBankDoc(routeParams?.data?.proof ?? '');
         }
         setScreenLoading(false);
     }
@@ -417,7 +554,22 @@ export default function AddEditBank(props) {
                                         onSelectItem={(id, type) => setIsJointAccount(id)} />
 
                                     {
-                                        (routeParams.type == 'ADD') && (
+                                        (isNRI == true) && (
+                                            <FileSelector label={routeParams.type == 'ADD' ? "Cancelled cheque image*(max. 5mb) " : "Cancelled cheque image (max. 5mb) "}
+                                                fileName={bankDoc}
+                                                isV2={true}
+                                                type={1}
+                                                docType={'image'}
+                                                error={bankDocError}
+                                                wrapperStyle={[{ paddingHorizontal: 0 }]}
+                                                onRemoveDoc={() => setBankDoc('')}
+                                                onToastError={_handleToastError}
+                                                onSelect={_handleFileSelect} />
+                                        )
+                                    }
+
+                                    {
+                                        (routeParams.type == 'ADD' && isNRI == false) && (
                                             <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.padding8, Styles.borderRadius16, Styles.backgroundColorLightOrange]}>
                                                 <Icon name={'info-circle'}
                                                     size={CONSTANTS.Width12}
@@ -444,6 +596,12 @@ export default function AddEditBank(props) {
                 }
 
                 {
+                    (showVerifyingModal) && (
+                        <BankVerifyingModal visible={showVerifyingModal} />
+                    )
+                }
+
+                {
                     (showpennyDropSuccessModal) && (
                         <InfoModal show={showpennyDropSuccessModal}
                             image={require('../../../Assets/images/success.png')}
@@ -455,12 +613,23 @@ export default function AddEditBank(props) {
                 }
 
                 {
-                    (pennyDropLoading == true) && (
+                    (showConsecutiveFailureModal) && (
+                        <InfoModal show={showConsecutiveFailureModal}
+                            image={require('../../../Assets/images/bank-pending.png')}
+                            title={'Verification unsuccessful'}
+                            description={`We're unable to verify your bank account after multiple attempts. Please contact our support team for assistance.`}
+                            primaryBtnTxt={'Get help'}
+                            onPrimarySubmit={_handleGetHelp} />
+                    )
+                }
+
+                {
+                    (apiLoading == true && routeParams.type == 'ADD') && (
                         <Modal animationType={'fade'}
                             statusBarTranslucent
                             transparent
                             onRequestClose={() => null}
-                            visible={pennyDropLoading}>
+                            visible={apiLoading}>
 
                             <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                                 <View style={[{ height: '50%' }, Styles.fullWidth, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.backgroundColorWhite, Styles.center]}>

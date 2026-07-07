@@ -215,7 +215,6 @@ export default function AddBankAuth(props) {
                 account_holder_name: name,
                 account_type: accountType,
                 ifsc: ifscCode,
-                is_joint_account: isJointAccount == 1 ? true : false,
                 is_default: true,
                 bank_proof_url: isNRI ? bankDoc : null,
             }
@@ -227,18 +226,10 @@ export default function AddBankAuth(props) {
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
-                    if (isNRI) {
-                        // NRI: verification handled offline; skip polling
-                        setApiLoading(false);
-                        setTimeout(() => {
-                            setShowpennyDropSuccessModal(true);
-                        }, Platform.OS == 'ios' ? 1000 : 200);
-                    } else {
-                        // RI: penny-drop verification — poll status
-                        setApiLoading(false);
-                        setShowVerifyingModal(true);
-                        _verifyBank();
-                    }
+                    // RI & NRI: penny-drop verification — poll status
+                    setApiLoading(false);
+                    setShowVerifyingModal(true);
+                    _verifyBank();
                 } else {
                     setApiLoading(false);
                     if (response?.data?.consecutive_bank_failure == true) {
@@ -254,13 +245,13 @@ export default function AddBankAuth(props) {
         }
     }
 
-    // API - check bank verification status (RI penny-drop)
+    // API - check bank verification status (RI & NRI penny-drop)
     const _verifyBank = async () => {
         let is_get = true;
         let api = 'kyc/check-bank-verification';
         try {
             let response = await Service(is_get, api, null, undefined, 'v3');
-            console.log(api, 'response |', response);
+            console.log(api, 'response |', JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let status = response.data?.status;
@@ -278,7 +269,7 @@ export default function AddBankAuth(props) {
                 } else if (status === 'FAILED') {
                     setShowVerifyingModal(false);
                     if (response?.data?.proof_required == true) {
-                        navigation.replace('verifyBank');
+                        navigation.replace('verifyBank', { is_onboarding: true });
                     } else {
                         Toast.show({ type: 'failure', text1: response.data?.message ?? 'Bank verification failed' });
                     }

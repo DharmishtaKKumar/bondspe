@@ -75,7 +75,6 @@ export default function AuthBankDetails(props) {
             account_holder_name: banksList[defaultBankIndex]?.account_holder_name,
             account_type: banksList[defaultBankIndex]?.account_type_id,
             ifsc: banksList[defaultBankIndex]?.ifsc,
-            is_joint_account: banksList[defaultBankIndex]?.is_joint_account ?? false,
             is_default: true,
             bank_proof_url: isNRI ? banksList[defaultBankIndex]?.proof ?? null : null,
         }
@@ -86,19 +85,10 @@ export default function AuthBankDetails(props) {
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
-                if (isNRI) {
-                    // NRI: verification handled offline; skip polling
-                    setApiLoading(false);
-                    await _getSignupProgress();
-                    navigation.replace('nomineeDetailAuth', {
-                        is_kyc_compliant: isKycComplaint
-                    });
-                } else {
-                    // RI: poll penny-drop verification status
-                    setApiLoading(false);
-                    setShowVerifyingModal(true);
-                    _verifyBank();
-                }
+                // RI & NRI: poll penny-drop verification status
+                setApiLoading(false);
+                setShowVerifyingModal(true);
+                _verifyBank();
             } else {
                 setApiLoading(false);
                 if (response?.data?.consecutive_bank_failure == true) {
@@ -113,13 +103,13 @@ export default function AuthBankDetails(props) {
         }
     }
 
-    // API - check bank verification status (RI penny-drop)
+    // API - check bank verification status (RI & NRI penny-drop)
     const _verifyBank = async () => {
         let is_get = true;
         let api = 'kyc/check-bank-verification';
         try {
             let response = await Service(is_get, api, null, undefined, 'v3');
-            console.log(api, 'response |', response);
+            console.log(api, 'response |', JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let status = response.data?.status;
@@ -138,7 +128,7 @@ export default function AuthBankDetails(props) {
                 } else if (status === 'FAILED') {
                     setShowVerifyingModal(false);
                     if (response?.data?.proof_required == true) {
-                        navigation.replace('verifyBank');
+                        navigation.replace('verifyBank', { is_onboarding: true });
                     } else {
                         Toast.show({ type: 'failure', text1: response.data?.message ?? 'Bank verification failed' });
                     }

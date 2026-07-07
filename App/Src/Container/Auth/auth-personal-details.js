@@ -763,7 +763,7 @@ export default function AuthPersonalDetails(props) {
                 Keyboard.dismiss();
                 setApiLoading(true);
                 let response = await Service(is_get, api, params, undefined, true);
-                console.log(api, 'response |', response, params);
+                console.log(api, 'response |', JSON.stringify(response), JSON.stringify(params));
 
                 if (response.status_code == 200) {
                     await _getSignupProgress();

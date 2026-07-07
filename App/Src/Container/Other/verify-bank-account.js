@@ -20,6 +20,8 @@ import { FileSelector } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { InfoModal } from '../../Components/Modal';
 import { Service } from '../../../Service';
+import { Store } from '../../../Store';
+import { _getSignupProgress } from '../../../Helper';
 
 const ACCEPTED_DOCUMENTS = [
     'Bank statement',
@@ -37,6 +39,11 @@ export default function VerifyBankAccount(props) {
 
     // navigation declaration
     const navigation = useNavigation();
+
+    // flow + user type (onboarding param passed by auth bank screens; absent in manage-bank flow)
+    const isOnboarding = props?.route?.params?.is_onboarding == true;
+    const isNRI = Store.getState().Reducer.SIGNUP_PROGRESS_DATA?.kyc_data?.is_nri == true;
+    const isKycComplaint = Store.getState().Reducer.SIGNUP_PROGRESS_DATA?.kyc_data?.is_kyc_compliant;
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(false);
@@ -91,6 +98,16 @@ export default function VerifyBankAccount(props) {
             console.log(api, 'response |', response, params);
             
             if (response.status_code == 200) {
+                if (isOnboarding == true && isNRI == true) {
+                    // Onboarding + NRI: proof captured, continue to nominee
+                    setApiLoading(false);
+                    await _getSignupProgress();
+                    navigation.replace('nomineeDetailAuth', {
+                        is_kyc_compliant: isKycComplaint
+                    });
+                    return;
+                }
+                // Onboarding RI & manage-bank (RI/NRI): block with pending modal
                 setShowVerificationPendingModal(true);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });

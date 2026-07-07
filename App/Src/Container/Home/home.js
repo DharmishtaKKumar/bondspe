@@ -737,10 +737,10 @@ export default function Home() {
                                 }
 
                                 <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight24, { color: '#1D1B20' }, Styles.marginBottom2]}>
-                                    Curated investment basket
+                                    Alpha on Index Select
                                 </Text>
                                 <Text style={[Styles.interRegular, Styles.fontSize12, Styles.lineHeight14, { color: '#1D1B20' }, Styles.marginBottom16]}>
-                                    Curated investment basket
+                                    Selecting Better Index Funds Through a Proven Framework
                                 </Text>
                             </View>
 
