@@ -21,6 +21,8 @@ import { CustomHeader } from "../../Components/Header";
 import { EmptyScreen } from '../../Components/EmptyScreen';
 import { _formatToRupees } from '../../../Helper';
 import { IFSHIndicator } from '../../Components/Activity-Indicator';
+import { InfoModal } from '../../Components/Modal';
+import { Store } from '../../../Store';
 
 const OPTIONS = [
 
@@ -58,6 +60,7 @@ export default function InitialInvestOptions(props) {
     const [endReached, setEndReached] = useState(false);
     const [pageNum, setPageNum] = useState(0);
     const [pageLoading, setPageLoading] = useState(false);
+    const [showVerificationPendingModal, setShowVerificationPendingModal] = useState(false);
 
     useEffect(() => {
         _getExploreFundList(selectedCategory);
@@ -96,6 +99,14 @@ export default function InitialInvestOptions(props) {
     }
 
     const _handleInvest = (item) => {
+        // NRI with pending bank verification (proof uploaded) can't invest yet — show pending modal
+        let signup_progress = Store.getState().Reducer.SIGNUP_PROGRESS_DATA?.kyc_data?.status;
+        console.log('signup_progress |', signup_progress);
+        
+        if (signup_progress == 'BANK_VERIFICATION_PENDING') {
+            setShowVerificationPendingModal(true);
+            return;
+        }
         // navigation.navigate("startInvestment", {fundData: item});
         navigation.navigate('investmentSummaryAuth', {
             mf_id: item.mf_id,
@@ -104,6 +115,11 @@ export default function InitialInvestOptions(props) {
             authFlow: true,
             data: item
         });
+    }
+
+    // pending modal -> dismiss and stay on invest options
+    const _handleClosePendingModal = () => {
+        setShowVerificationPendingModal(false);
     }
 
 
@@ -556,6 +572,17 @@ export default function InitialInvestOptions(props) {
                             </View>
                         </View>
                     </Modal>
+                )
+            }
+
+            {
+                (showVerificationPendingModal) && (
+                    <InfoModal show={showVerificationPendingModal}
+                        image={require('../../../Assets/images/bank-pending.png')}
+                        title={`We’re verifying your details`}
+                        description={`This usually takes up to 12 hours. We’ll notify you once it’s complete.`}
+                        primaryBtnTxt={'Got it'}
+                        onPrimarySubmit={_handleClosePendingModal} />
                 )
             }
         </SafeAreaView>

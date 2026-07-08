@@ -25,17 +25,6 @@ import { _getSignupProgress } from '../../../Helper';
 import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 import { KYCStepProgressCard } from '../../Components/Cards';
 
-const YES_NO = [
-    {
-        id: 1,
-        label: 'Yes'
-    },
-    {
-        id: 2,
-        label: 'No'
-    }
-];
-
 export default function AddBankAuth(props) {
 
     // navigation variables
@@ -62,7 +51,6 @@ export default function AddBankAuth(props) {
     const [accountType, setAccountType] = useState(Store.getState().Reducer.USER_KYC_DATA?.bank_account_types[0]?.id);
     const [ifscCode, setIfscCode] = useState('');
     const [ifscCodeError, setIfscCodeError] = useState('');
-    const [isJointAccount, setIsJointAccount] = useState(2);
     const [bankDoc, setBankDoc] = useState('');
     const [bankDocError, setBankDocError] = useState('');
     const [showpennyDropSuccessModal, setShowpennyDropSuccessModal] = useState(false);
@@ -305,7 +293,6 @@ export default function AddBankAuth(props) {
                 setName(bank_details[0]?.account_holder_name);
                 setAccountType(bank_details[0]?.account_type_id);
                 setIfscCode(bank_details[0]?.ifsc);
-                // joint account param is needed here
                 setBankDoc(bank_details[0]?.proof ?? '');
             }
         }
@@ -508,14 +495,6 @@ export default function AddBankAuth(props) {
                                                 </TouchableOpacity>
                                         }
                                     </View>
-
-                                    <RadioGroup data={YES_NO}
-                                        type={1}
-                                        wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
-                                        label={'Is the bank account a joint account?*'}
-                                        addMargin={true}
-                                        selectedItem={isJointAccount}
-                                        onSelectItem={(id, type) => setIsJointAccount(id)} />
 
                                     {
                                         (isNRI == true) && (

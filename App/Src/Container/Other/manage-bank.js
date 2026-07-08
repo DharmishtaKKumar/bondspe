@@ -69,7 +69,6 @@ export default function ManageBank(props) {
                 account_number: data.account_number,
                 ifsc_code: data.ifsc,
                 account_type: data.account_type_id,
-                joint_account: data.is_joint_account
             }
         });
     }

@@ -65,6 +65,7 @@ export default function AuthPersonalDetails(props) {
     const corresCityRef = useRef();
     const corresPinCodeRef = useRef();
     const taxRefNumberRef = useRef('');
+    const placeOfBirthRef = useRef();
 
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
@@ -153,6 +154,18 @@ export default function AuthPersonalDetails(props) {
     const [otherCitizenCountryError, setOtherCitizenCountryError] = useState('');
     const [signupProgress, setSignupProgress] = useState({});
 
+    // FATCA fields (ported from fatca-updates.js)
+    const [nationalityCountryId, setNationalityCountryId] = useState(null);
+    const [nationalityCountryError, setNationalityCountryError] = useState('');
+    const [placeOfBirth, setPlaceOfBirth] = useState('');
+    const [placeOfBirthError, setPlaceOfBirthError] = useState('');
+    const [applicableFrom, setApplicableFrom] = useState('');
+    const [applicableFromDate, setApplicableFromDate] = useState(null);
+    const [applicableFromError, setApplicableFromError] = useState('');
+    const [applicableTo, setApplicableTo] = useState('');
+    const [applicableToDate, setApplicableToDate] = useState(null);
+    const [applicableToError, setApplicableToError] = useState('');
+
     useEffect(() => {
         _maxDate(18);
         _getDetails();
@@ -197,6 +210,22 @@ export default function AuthPersonalDetails(props) {
     useEffect(() => {
         setTaxRefNumberError('');
     }, [taxRefNumber]);
+
+    useEffect(() => {
+        setNationalityCountryError('');
+    }, [nationalityCountryId]);
+
+    useEffect(() => {
+        setPlaceOfBirthError('');
+    }, [placeOfBirth]);
+
+    useEffect(() => {
+        setApplicableFromError('');
+    }, [applicableFrom]);
+
+    useEffect(() => {
+        setApplicableToError('');
+    }, [applicableTo]);
 
     useEffect(() => {
         setUserImageError('');
@@ -345,6 +374,26 @@ export default function AuthPersonalDetails(props) {
         }
     }
 
+    // handle FATCA tax-residency dates
+    function _handleApplicableFrom(date) {
+        setApplicableFrom(date.string);
+        setApplicableFromDate(new Date(date.date));
+    }
+
+    function _handleApplicableTo(date) {
+        setApplicableTo(date.string);
+        setApplicableToDate(new Date(date.date));
+    }
+
+    // format Date -> DD-MM-YYYY for API
+    function _formatDateForApi(dateObj) {
+        let d = new Date(dateObj);
+        let year = d.getFullYear();
+        let month = String(d.getMonth() + 1).padStart(2, '0');
+        let day = String(d.getDate()).padStart(2, '0');
+        return `${day}-${month}-${year}`;
+    }
+
 
     // handle selected item 
     function _handleSelectItem(data, type) {
@@ -400,6 +449,8 @@ export default function AuthPersonalDetails(props) {
                 setTaxProofId(id);
             } else if (type == 12) {
                 setOtherCitizenCountry(id.id);
+            } else if (type == 13) {
+                setNationalityCountryId(id.id);
             }
         }
     }
@@ -421,6 +472,14 @@ export default function AuthPersonalDetails(props) {
             setDateOfBirthError('Please select your date of birth');
             return false;
         }
+        if (nationalityCountryId == null) {
+            setNationalityCountryError('Please select your nationality');
+            return false;
+        }
+        if (placeOfBirth.trim().length == 0) {
+            setPlaceOfBirthError('Please enter your place of birth');
+            return false;
+        }
         if (indianCitizen == 2 && isNRI == true) {
             if (otherCitizenCountry == null) {
                 setOtherCitizenCountryError('Please select Country of citizenship');
@@ -439,6 +498,19 @@ export default function AuthPersonalDetails(props) {
             if (taxRefNumber?.length == 0 || taxRefNumber == null) {
                 setTaxRefNumberError('Please provide tax ref. number');
                 taxRefNumberRef.current?.focus();
+                return false;
+            }
+        }
+        if (isNRI == true) {
+            if (!applicableFromDate) {
+                setApplicableFromError('Please select applicable from date');
+                return false;
+            }
+            if (!applicableToDate) {
+                setApplicableToError('Please select applicable to date');
+                return false;
+            } else if (applicableToDate < applicableFromDate) {
+                setApplicableToError('Applicable to date cannot be before applicable from date');
                 return false;
             }
         }
@@ -714,10 +786,17 @@ export default function AuthPersonalDetails(props) {
                 reference_proof_id: (otherCountryTaxPayer == 2) ? null : taxProofId,
                 tax_reference_number: (otherCountryTaxPayer == 2) ? null : taxRefNumber,
                 tax_country_id: (otherCountryTaxPayer == 2) ? null : taxPayingCountryId,
+                nationality_country_id: nationalityCountryId,
+                place_of_birth_city: placeOfBirth.trim(),
             };
 
             if (isNRI == true && indianCitizen == 2) {
                 personal_data.country_id = otherCitizenCountry;
+            }
+
+            if (isNRI == true) {
+                personal_data.tax_residency_from_date = _formatDateForApi(applicableFromDate);
+                personal_data.tax_residency_to_date = _formatDateForApi(applicableToDate);
             }
 
             if (isKycComplaint == false) {
@@ -957,6 +1036,40 @@ export default function AuthPersonalDetails(props) {
                                         Nationality, Tax & Source
                                     </Text>
 
+                                    {/* nationality */}
+                                    <Dropdown label={'Nationality*'}
+                                        isV2={true}
+                                        type={'country'}
+                                        data={countryData}
+                                        selectedId={nationalityCountryId}
+                                        placeholder={'Select'}
+                                        error={nationalityCountryError}
+                                        onSelect={(data, status) => _handleDropdown(data, status, 13)} />
+
+                                    {/* place of birth */}
+                                    <CustomInputV2 id={'placeOfBirth'}
+                                        label={'Place of birth*'}
+                                        placeholder={'Mumbai'}
+                                        value={placeOfBirth}
+                                        autoCapitalize='words'
+                                        focusId={focusId}
+                                        editable={true}
+                                        inputRef={placeOfBirthRef}
+                                        placeholderTextColor={COLORS.LAVENDER_GREY}
+                                        returnKeyType={'done'}
+                                        keyboardType={'default'}
+                                        secureTextEntry={false}
+                                        autoCompleteType={'off'}
+                                        selectionColor={COLORS.GREY}
+                                        error={placeOfBirthError}
+                                        maxLength={null}
+                                        onFocus={() => setFocusId('placeOfBirth')}
+                                        onEndEditing={() => setFocusId('')}
+                                        onSubmitEditing={() => placeOfBirthRef.current?.blur()}
+                                        onChangeText={value => {
+                                            setPlaceOfBirth(value);
+                                        }} />
+
                                     {
                                         (isNRI == true) && (
                                             <RadioGroup data={YES_NO}
@@ -1038,6 +1151,30 @@ export default function AuthPersonalDetails(props) {
                                                     onChangeText={value => {
                                                         setTaxRefNumber(value);
                                                     }} />
+                                            </View>
+                                        )
+                                    }
+
+                                    {
+                                        (isNRI == true) && (
+                                            <View style={[Styles.rowCenter, Styles.alignItemsCenter]}>
+                                                <View style={[Styles.flexOne, Styles.marginRight8]}>
+                                                    <DatePicker label={'Applicable from*'}
+                                                        isV2={true}
+                                                        value={applicableFrom}
+                                                        maxDate={applicableToDate ?? undefined}
+                                                        error={applicableFromError}
+                                                        onConfirm={_handleApplicableFrom} />
+                                                </View>
+
+                                                <View style={[Styles.flexOne]}>
+                                                    <DatePicker label={'Applicable to*'}
+                                                        isV2={true}
+                                                        value={applicableTo}
+                                                        minDate={applicableFromDate ?? undefined}
+                                                        error={applicableToError}
+                                                        onConfirm={_handleApplicableTo} />
+                                                </View>
                                             </View>
                                         )
                                     }

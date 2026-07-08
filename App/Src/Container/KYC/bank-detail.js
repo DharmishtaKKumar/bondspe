@@ -69,7 +69,6 @@ export default function BankDetails(props) {
     const [confirmAccountNoError, setConfirmAccountNoError] = useState('');
     const [nameError, setNameError] = useState('');
     const [ifscError, setIfscError] = useState('');
-    const [jointType, setJointType] = useState(2);
     // const [accountProof, setAccountProof] = useState('');
     // const [accountProofError, setAccountProofError] = useState('');
     const [bankDocError, setBankDocError] = useState('');
@@ -329,7 +328,6 @@ export default function BankDetails(props) {
             account_holder_name: name,
             account_type: accountType,
             ifsc: ifsc,
-            // is_joint_account: (jointType === 1),
         }
 
         if (isKycComplaint === false) {
@@ -566,12 +564,6 @@ export default function BankDetails(props) {
                                         onSelect={_handleFileSelect} />
                                 </Fragment>
                             }
-
-                            {/* <RadioGroup data={JOINT_ACCOUNT_TYPE}
-                                type={2}
-                                label={"Is the bank account a joint account?"}
-                                selectedItem={jointType}
-                                onSelectItem={_handleSelectAccountType} /> */}
                         </Fragment>
                     </View>
                 </ScrollView>

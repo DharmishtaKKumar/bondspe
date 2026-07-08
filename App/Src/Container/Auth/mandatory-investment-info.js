@@ -20,6 +20,7 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { ActivityIndicators, IFSHIndicator } from '../../Components/Activity-Indicator';
 import { PrimaryButton } from '../../Components/Button';
+import { _getSignupProgress } from '../../../Helper';
 
 const FAQ = [
     {
@@ -54,6 +55,7 @@ export default function MandatoryInvestmentInfo(props) {
 
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
+    const [apiLoading, setApiLoading] = useState(false);
     const [activeSection, setActiveSection] = useState([]);
     const [videosList, setVideosList] = useState([]);
 
@@ -80,6 +82,9 @@ export default function MandatoryInvestmentInfo(props) {
 
     // handlig primary button
     const _startInvesting = async () => {
+        setApiLoading(true);
+        await _getSignupProgress();
+        setApiLoading(false);
         navigation.navigate('initialInvestmentOptions');
     }
 
@@ -374,7 +379,7 @@ export default function MandatoryInvestmentInfo(props) {
                 }
                 <View style={[Styles.padding16]}>
                     <PrimaryButton label={"Start Investing"}
-                        loading={false}
+                        loading={apiLoading}
                         btnStyle={[Styles.borderRadius10]}
                         onPress={() => _startInvesting()} />
                 </View>
