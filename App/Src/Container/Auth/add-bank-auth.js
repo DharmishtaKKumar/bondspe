@@ -132,7 +132,7 @@ export default function AddBankAuth(props) {
     const _addNomineeDetails = async () => {
         setShowpennyDropSuccessModal(false);
         await _getSignupProgress();
-        navigation.popToTop();
+        // navigation.popToTop();
         navigation.replace('nomineeDetailAuth', {
             is_kyc_compliant: isKycComplaint
         });
