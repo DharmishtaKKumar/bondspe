@@ -76,9 +76,9 @@ export default function OrderDetail(props) {
                 let fund_list = data.funds;
 
                 setOrderData(response?.data);
-                if (Object.keys(order_summary).length != 0) {
-                    setOrderDetail(order_summary);
-                };
+                // if (Object.keys(order_summary).length != 0) {
+                //     setOrderDetail(order_summary);
+                // };
 
                 if (order_summary?.basket_order == true || order_summary?.is_goal == true) {
                     setFundData(fund_list);

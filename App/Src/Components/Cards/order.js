@@ -25,6 +25,10 @@ function OrderCard(props) {
     const [isSwitchFund, setIsSwitchFund] = useState(false);
 
     useEffect(() => {
+        setData(props.data);
+    }, [props.data]);
+
+    useEffect(() => {
         if (props.data.switch_in) {
             setIsSwitchFund(true)
         } else {
